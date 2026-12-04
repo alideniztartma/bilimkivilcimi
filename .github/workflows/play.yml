@@ -1,0 +1,98 @@
+# Google Play için imzalı App Bundle (.aab) derler.
+# Yalnızca elle çalışır: GitHub > Actions > "Google Play paketi" > Run workflow.
+# Play sürümünde kendi kendini güncelleme (www.zip) yoktur; güncellemeler Play Store'dan gelir.
+#
+# Gerekli repo sırları (Settings > Secrets and variables > Actions):
+#   PLAY_KEYSTORE_B64   yükleme anahtarı dosyasının (upload.jks) base64 hali
+#   PLAY_KEYSTORE_PASS  anahtar deposu şifresi
+#   PLAY_KEY_ALIAS      anahtar adı (ör. upload)
+#   PLAY_KEY_PASS       anahtar şifresi
+name: Google Play paketi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Sırlar tanımlı mı?
+        env:
+          K: ${{ secrets.PLAY_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$K" ]; then echo "::error::PLAY_KEYSTORE_B64 sırrı yok. Repo ayarlarından yükleme anahtarını ekleyin."; exit 1; fi
+
+      - name: Web dosyalarını uygulamaya kopyala
+        run: |
+          mkdir -p app/www app/assets
+          cp -r index.html gizlilik.html css js img fonts audio app/www/
+          cp assets/*.png app/assets/
+          echo "window.BK_BUILD='play.${GITHUB_RUN_NUMBER}';window.BK_STORE=true;" > app/www/js/build.js
+
+      - name: Capacitor ile Android projesi oluştur
+        working-directory: app
+        run: |
+          npm init -y
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/haptics@7 @capacitor/status-bar@7 @capacitor/splash-screen@7 @capacitor/share@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/filesystem@7 @capacitor/app@7 @capacitor/assets@3
+          npx cap init "Anka #BilimKıvılcımı" org.antiochrising.bilimkivilcimi --web-dir www
+          node -e "const f='capacitor.config.json',fs=require('fs'),c=JSON.parse(fs.readFileSync(f));c.android=Object.assign({},c.android,{adjustMarginsForEdgeToEdge:'force'});c.backgroundColor='#D9822B';c.plugins=Object.assign({},c.plugins,{StatusBar:{overlaysWebView:false,style:'DARK',backgroundColor:'#D9822B'},SplashScreen:{launchAutoHide:false,launchShowDuration:0,launchFadeOutDuration:150,backgroundColor:'#D9822B',showSpinner:false}});fs.writeFileSync(f,JSON.stringify(c,null,2));console.log(c)"
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#C4602F' --splashBackgroundColor '#D9822B' --splashBackgroundColorDark '#D9822B'
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          cp ../android/splash_icon.png android/app/src/main/res/drawable-nodpi/splash_icon.png
+          cp ../android/MainActivity.java android/app/src/main/java/org/antiochrising/bilimkivilcimi/MainActivity.java
+          cp ../android/java/*.java android/app/src/main/java/org/antiochrising/bilimkivilcimi/
+          cp -r ../android/res/. android/app/src/main/res/
+          node ../android/patch-manifest.js
+          node -e "const fs=require('fs');for(const f of ['android/app/src/main/res/values/styles.xml','android/app/src/main/res/values-v31/styles.xml']){if(!fs.existsSync(f))continue;let s=fs.readFileSync(f,'utf8');s=s.replace(/(<style name=\"AppTheme.NoActionBarLaunch\"[^>]*>)/,'\$1<item name=\"windowSplashScreenBackground\">#D9822B</item><item name=\"windowSplashScreenAnimatedIcon\">@drawable/splash_icon</item><item name=\"android:windowBackground\">#D9822B</item>');fs.writeFileSync(f,s)}"
+          npx cap sync android
+
+      - name: Sürüm numarası ve hedef Android sürümü
+        working-directory: app/android
+        run: |
+          # Play her yüklemede daha büyük bir versionCode ister
+          sed -i -E "s/versionCode [0-9]+/versionCode $((GITHUB_RUN_NUMBER + 100))/; s/versionName \"[^\"]*\"/versionName \"1.0.${GITHUB_RUN_NUMBER}\"/" app/build.gradle
+          # Play'in güncel hedef API şartı (Android 16 / API 36)
+          sed -i -E "s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/" variables.gradle
+          echo "android.suppressUnsupportedCompileSdk=36" >> gradle.properties
+          grep -E "versionCode|versionName" app/build.gradle; grep -E "Sdk" variables.gradle
+
+      - name: Yükleme anahtarını yerleştir
+        env:
+          K: ${{ secrets.PLAY_KEYSTORE_B64 }}
+        run: echo "$K" | base64 -d > "$RUNNER_TEMP/upload.jks"
+
+      - name: İmzalı App Bundle derle
+        working-directory: app/android
+        env:
+          SP: ${{ secrets.PLAY_KEYSTORE_PASS }}
+          KA: ${{ secrets.PLAY_KEY_ALIAS }}
+          KP: ${{ secrets.PLAY_KEY_PASS }}
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3; do ./gradlew bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks" \
+            -Pandroid.injected.signing.store.password="$SP" \
+            -Pandroid.injected.signing.key.alias="$KA" \
+            -Pandroid.injected.signing.key.password="$KP" && break; [ $i = 3 ] && exit 1; sleep $((i*30)); done
+          cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/BilimKivilcimi-play-${GITHUB_RUN_NUMBER}.aab"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BilimKivilcimi-play-aab
+          path: BilimKivilcimi-play-*.aab
+          retention-days: 30
