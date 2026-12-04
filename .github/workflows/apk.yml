@@ -35,7 +35,7 @@ jobs:
       - name: Web dosyalarını uygulamaya kopyala
         run: |
           mkdir -p app/www app/assets
-          cp -r index.html css js img fonts audio app/www/
+          cp -r index.html gizlilik.html css js img fonts audio app/www/
           cp assets/*.png app/assets/
           echo "window.BK_BUILD='${GITHUB_SHA::7}.${GITHUB_RUN_NUMBER}';" > app/www/js/build.js
           echo "BUILD_ID=${GITHUB_SHA::7}.${GITHUB_RUN_NUMBER}" >> $GITHUB_ENV

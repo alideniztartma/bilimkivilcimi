@@ -66,7 +66,7 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
    Profil'deki "Güncellemeleri denetle" düğmesi aynı denetimi elle yapar ve sonucu yazar. */
 (function(){
   const U=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorUpdater;
-  if(!U)return;
+  if(!U||window.BK_STORE)return;/* Play sürümü Play Store'dan güncellenir */
   window.BK_UPD=true;
   try{U.notifyAppReady()}catch(e){}
   let busy=false,last=0;

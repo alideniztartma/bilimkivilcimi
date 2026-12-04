@@ -26,6 +26,12 @@ async function doSync(retry){
   }catch(e){/* çevrimdışı ya da sunucu uykuda: sonra tekrar denenir */}
   syncBusy=false;
 }
+/* Sunucudaki adsız kaydı sil (Profil > İlerlemeyi sıfırla). Kayıt yalnızca cihazdaki gizli anahtarla silinebilir. */
+async function forgetServer(){
+  clearTimeout(syncT);
+  try{const r=await sbFetch('/rest/v1/rpc/bk_forget',{method:'POST',body:JSON.stringify({p_uid:S.uid,p_token:S.tok})});return r.ok}
+  catch(e){return false}
+}
 addEventListener('online',()=>scheduleSync(1500));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleSync(2000)});
 scheduleSync(3000);
