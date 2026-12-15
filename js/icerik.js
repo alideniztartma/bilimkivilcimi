@@ -30,7 +30,7 @@ function icObj(v,d=0){
 const icFig=n=>typeof n==='string'&&n.length<=60&&(typeof FIG!=='object'||!!FIG[n]);
 const icNum=v=>typeof v==='number'&&isFinite(v);
 /* Etkileşimli türler (js/etkilesim.js) */
-const IC_NEWT=['devre','kaydir','ayir','tahmin'];
+const IC_NEWT=['devre','kaydir','ayir','tahmin','canli'];
 
 /* Bir alıştırmayı denetle ve temizle. Bozuksa null döner (o alıştırma atlanır). */
 function icEx(e){
@@ -76,6 +76,18 @@ function icEx(e){
     case 'tahmin':{if(!Array.isArray(o.opts)||o.opts.length<2||o.opts.length>6||!o.opts.every(x=>typeof x==='string'&&x.trim()))return null;
       o.a=e.a|0;if(o.a<0||o.a>=o.opts.length)return null;
       if(!icFig(o.once))delete o.once;if(!icFig(o.sonra))delete o.sonra;return o.q?o:null}
+    case 'canli':{/* adımlar: kimlik ya da {id,t,hata,i}; metinler kısaltılır, < etkisizleşir (icObj) */
+      const ID=/^[\w-]{1,24}$/,adm=x=>typeof x==='string'?(x.trim()?x.slice(0,120):null)
+        :x&&typeof x==='object'&&!Array.isArray(x)&&(typeof x.t==='string'&&x.t.trim()||typeof x.id==='string'&&ID.test(x.id))?
+          Object.assign({},typeof x.id==='string'&&ID.test(x.id)?{id:x.id}:{},typeof x.t==='string'&&x.t.trim()?{t:x.t.slice(0,120)}:{},typeof x.hata==='string'&&x.hata.trim()?{hata:x.hata.slice(0,300)}:{},typeof x.i==='string'&&ID.test(x.i)?{i:x.i}:{},Array.isArray(x.on)?{on:x.on.filter(k=>Number.isInteger(k)&&k>=0&&k<10).slice(0,10)}:{}):null;
+      if(o.sahne!=null&&(typeof o.sahne!=='string'||!/^[a-z]{2,20}$/.test(o.sahne)))return null;
+      if(!Array.isArray(o.adimlar))return null;o.adimlar=o.adimlar.slice(0,10).map(adm).filter(Boolean);if(o.adimlar.length<2)return null;
+      if(o.fazla!=null){o.fazla=Array.isArray(o.fazla)?o.fazla.slice(0,4).map(adm).filter(Boolean):[];if(!o.fazla.length)delete o.fazla}
+      if(o.hazir!=null){o.hazir=Array.isArray(o.hazir)?o.hazir.filter(x=>typeof x==='string'&&x.trim()).slice(0,14).map(x=>x.slice(0,120)):[];if(!o.hazir.length)delete o.hazir}
+      if(o.kim!=null&&!['anka','kivilcim','akim'].includes(o.kim))delete o.kim;
+      if(o.son!=null)o.son=typeof o.son==='string'?o.son.slice(0,300):undefined;if(o.son===undefined)delete o.son;
+      Object.keys(o).forEach(k=>{if(!['t','q','tip','boss','fig','sahne','adimlar','fazla','hazir','kim','son'].includes(k))delete o[k]});
+      return o.q?o:null}
   }
   /* etkilesim.js'e sonradan eklenen başka bir tür: en azından soru metni olmalı */
   if(ext&&e.t!=='info')return o.q?o:null;

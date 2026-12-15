@@ -146,7 +146,9 @@ function addHint(ex){
     }
     if(!msg){
       const ans=ex.t==='mc'||ex.t==='fill'?ex.opts[ex.a]:ex.t==='type'?ex.a[0]:'';
-      let t=String(ex.tip||'').split(/(?<=[.!?])\s+/)[0]||'';
+      /* Canlı durumu okuyan ipuçları (EXT[tür].hintFirst) açıklamanın önüne geçer */
+      const eh=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hintFirst&&EXT[ex.t].hint;
+      let t=eh?EXT[ex.t].hint(ex):String(ex.tip||'').split(/(?<=[.!?])\s+/)[0]||'';
       if(!t||(ans&&norm(t).includes(norm(ans))))t=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hint?EXT[ex.t].hint(ex):ex.t==='robot'?'Robotun hangi yöne baktığına dikkat et. Komutları tek tek aklından çalıştır.':ex.t==='match'?'Önce bildiğin eşleri seç, kalanlar kolaylaşır.':ex.t==='order'?'İlk adımı bul, sonra sırayla devam et.':'Soruyu bir kez daha yavaşça oku. Cevap sorunun içinde saklı olabilir.';
       msg=t}
     p.textContent=msg});
