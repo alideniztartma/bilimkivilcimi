@@ -68,7 +68,7 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 .xk-tr{position:absolute;left:18px;right:18px;top:50%;height:12px;margin-top:-6px;border-radius:6px;background:var(--sand)}
 .xk-tr>i{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);border-radius:6px;background:linear-gradient(90deg,var(--ember),var(--terra))}
 .xk-band{position:absolute;top:-9px;bottom:-9px;border:2px solid var(--olive);border-radius:8px;background:color-mix(in srgb,var(--olive) 22%,transparent);animation:xkIn .4s ease both}
-.xk-rg{position:absolute;inset:0;width:100%;height:52px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y}
+.xk-rw input.xk-rg{position:absolute;inset:0;width:100%;height:52px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y}
 .xk-rg:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px}
 .xk-rg::-webkit-slider-runnable-track{height:52px;background:transparent;border:0}
 .xk-rg::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:36px;height:36px;margin-top:8px;border-radius:50%;background:var(--raised);border:5px solid var(--terra);box-shadow:0 3px 0 var(--rust);cursor:grab}
@@ -94,11 +94,12 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 .xk-chip.xk-ghost{opacity:.3}
 .xk-chip.ok{border-color:var(--olive);background:var(--olive-soft);color:var(--olive-ts)}
 .xk-chip.bad{border-color:var(--garnet);background:var(--garnet-soft);color:var(--garnet);animation:xkShake .45s ease 2}
+.xk-chip.bad{flex-direction:column;gap:2px}
 .xk-chip small{display:block;font-weight:700;font-size:.75rem;opacity:.9}
 .xk-drag{position:fixed;z-index:200;pointer-events:none;margin:0;transform:rotate(-3deg) scale(1.06);box-shadow:0 12px 24px rgba(0,0,0,.25);opacity:.96;border-color:var(--terra)}
 .xk-bins{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
 .xk-bin{display:grid;grid-template-rows:auto 1fr;min-height:150px;border:2px solid var(--line);border-radius:12px;background:var(--raised);overflow:hidden;cursor:pointer;transition:border-color .15s,background-color .15s,transform .15s}
-.xk-binh{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 8px;border:0;border-bottom:2px solid var(--line);background:var(--bc);color:#FBF6EA;font:800 .95rem/1.15 var(--display);text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.xk-binh{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 8px;border:0;border-bottom:2px solid var(--line);background:var(--bc);color:#FBF6EA;font:800 1.05rem/1.15 var(--body);letter-spacing:.01em;text-align:center;cursor:pointer;overflow-wrap:anywhere}
 .xk-binin{display:flex;flex-direction:column;gap:6px;padding:8px 6px}
 .xk-binin .xk-chip{width:100%;min-height:44px;padding:6px 9px;font-size:.88rem;justify-content:center;text-align:center}
 .xk-bins.xk-arm .xk-bin{border-style:dashed;border-color:var(--terra);animation:xkArm 1.2s ease-in-out infinite}
@@ -159,7 +160,7 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 @keyframes xkBeat{to{transform:scale(1.25)}}
 @keyframes xkRev{0%{transform:scale(.9);clip-path:circle(0% at 50% 50%)}100%{transform:scale(1);clip-path:circle(75% at 50% 50%)}}
 @keyframes xkFlash{0%{opacity:.85}100%{opacity:0}}
-@media (max-width:400px){.xk-binh{font-size:.85rem}.xk-chip{font-size:.9rem;padding:8px 11px}.xk-val b{font-size:1.35rem}}
+@media (max-width:400px){.xk-binh{font-size:.98rem}.xk-chip{font-size:.9rem;padding:8px 11px}.xk-val b{font-size:1.35rem}}
 @media (prefers-reduced-motion:reduce){.xk-w *,.xk-w *::before,.xk-w *::after,.xk-drag{animation:none!important;transition:none!important}}
 `;document.head.appendChild(st)})();
 
@@ -417,9 +418,11 @@ const SAHNE={
    if(!burnt)s+=flow(d,cl(6/I,.18,2.4));
    s+=bt.s;
    s+=`<rect x="122" y="${Tp-6}" width="60" height="12" fill="${BG}"/><path d="M118 ${Tp}H186" stroke="${C.steelD}" stroke-width="4" stroke-linecap="round"/>`+resSvg(152,Tp,v,46)+gt(152,Tp+28,v+' Ω',{s:12});
-   s+=burnt?`<rect x="249" y="${Tp+5}" width="26" height="6" rx="2" fill="#5A4E48" stroke="${C.ink}" stroke-width="2"/><path d="M252 ${Tp+6}V${Tp-4}A10 10 0 0 1 272 ${Tp-4}V${Tp+6}Z" fill="#4A403B" stroke="${C.ink}" stroke-width="2.5"/><path d="M258 ${Tp-12}L263 ${Tp-5}L259 ${Tp}L264 ${Tp+5}" stroke="#E2553A" stroke-width="2" fill="none"/>`+smoke(262,Tp-16,'#7A6F66')+gt(262,Tp-34,'Çok akım!',{s:13,c:C.red})
+   s+=`<g transform="translate(262 ${Tp}) scale(1.45) translate(-262 ${-Tp})">`;
+   s+=burnt?`<rect x="249" y="${Tp+5}" width="26" height="6" rx="2" fill="#5A4E48" stroke="${C.ink}" stroke-width="2"/><path d="M252 ${Tp+6}V${Tp-4}A10 10 0 0 1 272 ${Tp-4}V${Tp+6}Z" fill="#4A403B" stroke="${C.ink}" stroke-width="2.5"/><path d="M258 ${Tp-12}L263 ${Tp-5}L259 ${Tp}L264 ${Tp+5}" stroke="#E2553A" stroke-width="2" fill="none"/>`+smoke(262,Tp-16,'#7A6F66')
      :ledSvg(262,Tp,true,b);
-   s+=gt(262,Tp+28,burnt?'LED yandı':'LED',{s:12,c:burnt?C.red:C.ink});
+   s+='</g>'+(burnt?gt(262,Tp-34,'Çok akım!',{s:13,c:C.red}):'');
+   s+=gt(262,Tp+36,burnt?'LED yandı':'LED',{s:12,c:burnt?C.red:C.ink});
    /* ampermetre */
    s+=`<rect x="158" y="${B-6}" width="52" height="12" fill="${BG}"/><circle cx="184" cy="${B}" r="26" fill="#fff" stroke="${C.ink}" stroke-width="3"/><path d="M166 ${B+4}A20 20 0 0 1 202 ${B+4}" fill="none" stroke="${C.sand}" stroke-width="5"/><path d="M${(184+20*Math.cos(Math.PI+Math.PI*.75)).toFixed(1)} ${(B+4+20*Math.sin(Math.PI+Math.PI*.75)).toFixed(1)}A20 20 0 0 1 202 ${B+4}" fill="none" stroke="#E2553A" stroke-width="5"/><g data-a="ndl"><path d="M184 ${B+4}V${B-16}" stroke="${C.red}" stroke-width="2.5" stroke-linecap="round"/></g><circle cx="184" cy="${B+4}" r="3" fill="${C.ink}"/>${gt(184,B+17,'mA',{s:9,c:MUT})}`;
    return s},
@@ -431,19 +434,19 @@ const SAHNE={
   msg(v){const I=ledI(v);return I>30?['bad','Çok akım! LED dayanamadı ve yandı.']:I>20?['warn','Çok parlak: LED ısınıyor, ömrü kısalır.']:I>=5?['ok','LED güzel ve güvenle parlıyor.']:I>=3.75?['warn','LED sönük: akım az.']:['warn','LED çok sönük: direnç akımı çok azaltıyor.']},
   ev(a,b){const x=ledI(a)>30,y=ledI(b)>30;if(!x&&y)SND.pop();else if(x&&!y){SND.on()}}},
 
- pil:{min:1,max:6,step:1,bas:1,ad:'Pil sayısı',fmt:v=>v+' pil',H:214,
+ pil:{min:1,max:6,step:1,bas:1,ad:'Pil sayısı',fmt:v=>v+' pil',H:224,
   ip:'Her pil 1,5 volt ekler. Bu lamba 4,5 volt için yapılmış.',
-  draw(v){const V=v*1.5,b=pilB(v),burnt=v>=5,L=40,R=320,Tp=58,B=166;
+  draw(v){const V=v*1.5,b=pilB(v),burnt=v>=5,L=40,R=320,Tp=78,B=176;
    let s=wire(`M${L} ${Tp}H${R}V${B}H${L}Z`);
    const cw=34,gap=4,tw=v*cw+(v-1)*gap,x0=180-tw/2;
    if(!burnt)s+=flow(`M${x0+tw} ${B}H${R}V${Tp}H${L}V${B}H${x0}`,cl(.9/(V/4.5),.25,2));
    s+=`<rect x="${x0-6}" y="${B-17}" width="${tw+12}" height="34" rx="6" fill="${BG}" stroke="${C.line}" stroke-width="2"/>`;
    for(let i=0;i<v;i++){const x=x0+i*(cw+gap);s+=`<rect x="${x}" y="${B-12}" width="${cw-5}" height="24" rx="4" fill="${C.ink}"/><rect x="${x+cw-5}" y="${B-5}" width="4" height="10" rx="1" fill="${C.red}"/>${gt(x+(cw-5)/2,B+4,'1,5V',{s:8,c:C.cream})}`}
    s+=gt(180,B+34,`${v} × 1,5 V = ${nf(V)} V`,{s:12,c:MUT});
-   if(burnt)s+=`<circle cx="180" cy="${Tp}" r="22" fill="#8C8577" stroke="${C.ink}" stroke-width="3"/><path d="M170 ${Tp+8}L174 ${Tp-4}L177 ${Tp+1}M183 ${Tp+1}L186 ${Tp-4}L190 ${Tp+8}" fill="none" stroke="${C.steelD}" stroke-width="2.5"/><path d="M172 ${Tp-14}L178 ${Tp-8}M186 ${Tp-16}L182 ${Tp-9}" stroke="#fff" stroke-width="2" opacity=".7"/>`+smoke(180,Tp-26)+gt(180,Tp+44,'Lambanın teli koptu!',{s:12,c:C.red});
+   if(burnt)s+=`<circle cx="180" cy="${Tp}" r="22" fill="#8C8577" stroke="${C.ink}" stroke-width="3"/><path d="M172 ${Tp+20}V${Tp+2}M188 ${Tp+20}V${Tp+2}" stroke="${C.steelD}" stroke-width="2"/><path d="M172 ${Tp+2}q2 -6 4 0t4 -2M182 ${Tp-1}q2 -4 3 1t3 2" fill="none" stroke="${C.steelD}" stroke-width="2.4" stroke-linecap="round"/><path d="M172 ${Tp-14}L178 ${Tp-8}M186 ${Tp-16}L182 ${Tp-9}" stroke="#fff" stroke-width="2" opacity=".7"/>`+smoke(180,Tp-26)+gt(180,Tp+44,'Lambanın teli koptu!',{s:12,c:C.red});
    else{const g=cl(b,0,1.8);
     s+=`<circle class="xk-glow" cx="180" cy="${Tp}" r="${(26+22*g).toFixed(1)}" fill="${b>1.2?'#FFD27A':C.ember}" opacity="${cl(.08+.28*g,.08,.6).toFixed(2)}" style="transform-origin:180px ${Tp}px"/>`+(b>.3?rays(180,Tp,28,30+14*g,b>1.2?'#F5B941':C.ember,12,2.5):'');
-    s+=`<circle cx="180" cy="${Tp}" r="22" fill="${b>1.2?'#FFFBEA':mix('#E9DCC0',C.gold,cl(b*1.3,0,1))}" stroke="${C.ink}" stroke-width="3"/><path d="M169 ${Tp+8}L174 ${Tp-6}L180 ${Tp+4}L186 ${Tp-6}L191 ${Tp+8}" fill="none" stroke="${b<.2?'#B4532A':b<.6?'#E0632B':b>1.2?'#FFFFFF':C.terra}" stroke-width="${b>1.2?3.5:2.5}" stroke-linejoin="round"/>`;
+    s+=`<circle cx="180" cy="${Tp}" r="22" fill="${b>1.2?'#FFFBEA':mix('#E9DCC0',C.gold,cl(b*1.3,0,1))}" stroke="${C.ink}" stroke-width="3"/><path d="M172 ${Tp+20}V${Tp+2}M188 ${Tp+20}V${Tp+2}" stroke="${C.steelD}" stroke-width="2"/><path d="M172 ${Tp+2}q2 -7 4 0t4 0t4 0t4 0" fill="none" stroke="${b<.2?'#B4532A':b<.6?'#E0632B':b>1.2?'#FFFFFF':C.terra}" stroke-width="${b>1.2?3.5:2.6}" stroke-linecap="round"/>`;
     s+=gt(180,Tp+44,'Lamba · 4,5 V',{s:12})}
    s+=`<rect x="169" y="${Tp+20}" width="22" height="10" rx="2" fill="${C.steel}" stroke="${C.ink}" stroke-width="2"/>`;
    return s},
@@ -453,14 +456,15 @@ const SAHNE={
 
  disli:{min:8,max:60,step:4,bas:20,ad:'Çıkış dişlisi',fmt:v=>v+' diş',H:250,
   ip:'Büyük çıkış dişlisi yavaş döner ama güçlüdür. Küçük çıkış dişlisi hızlı döner ama güçsüzdür.',
-  draw(v){const k=1.7,r1=20*k+3.5,r2=v*k+3.5,cx1=80,cy=124,cx2=cx1+(20+v)*k;
-   let s=`<rect x="40" y="${cy+42}" width="80" height="40" rx="8" fill="${C.olive}"/><rect x="76" y="${cy}" width="8" height="46" fill="${C.steelD}"/>${gt(80,cy+60,'MOTOR',{s:11,c:C.cream})}${gt(80,cy+74,'100 tur/dk',{s:10,c:C.cream,w:700})}`;
+  gx(v){const k=1.7,r1=20*k+3.5,r2=v*k+3.5,span=r1+(20+v)*k+r2,cx1=Math.round(180-span/2+r1);return {k,r1,r2,cx1,cx2:cx1+(20+v)*k,cy:124}},
+  draw(v){const {r1,r2,cx1,cx2,cy}=this.gx(v);
+   let s=`<rect x="${cx1-40}" y="${cy+42}" width="80" height="40" rx="8" fill="${C.olive}"/><rect x="${cx1-4}" y="${cy}" width="8" height="46" fill="${C.steelD}"/>${gt(cx1,cy+60,'MOTOR',{s:11,c:C.cream})}${gt(cx1,cy+74,'100 tur/dk',{s:10,c:C.cream,w:700})}`;
    s+=`<g data-a="g1">${gGear(cx1,cy,r1,20,C.ember)}<circle cx="${cx1+r1-12}" cy="${cy}" r="3.5" fill="${C.ink}"/></g>`;
    s+=`<g data-a="g2">${gGear(cx2,cy,r2,v,C.oliveL)}<circle cx="${cx2+Math.max(8,r2-12)}" cy="${cy}" r="3.5" fill="${C.ink}"/></g>`;
    s+=gt(cx1,cy-r1-8,'20 diş',{s:11,c:C.terra})+gt(352,22,`Çıkış: ${v} diş`,{s:12,a:'end',c:C.olive});
    return s},
   anim(svg,v,dt,mem){const g1=svg.querySelector('[data-a="g1"]'),g2=svg.querySelector('[data-a="g2"]');if(!g1)return;
-   if(!RM())mem.th=(mem.th||0)+dt*2*Math.PI*(100/60)*.35;const th=mem.th||0,cx1=80,cy=124,cx2=cx1+(20+v)*1.7;
+   if(!RM())mem.th=(mem.th||0)+dt*2*Math.PI*(100/60)*.35;const th=mem.th||0,{cx1,cx2,cy}=this.gx(v);
    const ph=Math.PI/v-th*20/v;g1.setAttribute('transform',`rotate(${(th*180/Math.PI).toFixed(2)} ${cx1} ${cy})`);g2.setAttribute('transform',`rotate(${(ph*180/Math.PI).toFixed(2)} ${cx2} ${cy})`)},
   read(v){const sp=100*20/v,tq=v/20;return [{l:'Çıkış hızı',v:nf(sp,0)+' tur/dk',p:sp/250,c:''},{l:'Güç (tork)',v:'× '+nf(tq,2),p:tq/3,c:''},{l:'Oran',v:'20 : '+v,p:v/60,c:''}]},
   msg(v){return v<20?['','Küçük çıkış dişlisi: hızlı döner ama gücü az.']:v===20?['','Eşit dişliler: hız da güç de aynı kalır.']:['','Büyük çıkış dişlisi: yavaş döner ama güçlüdür.']}},
@@ -480,7 +484,7 @@ const SAHNE={
   anim(svg,v,dt,mem){const g=svg.querySelector('[data-a="pl"]');if(!g)return;const mx=Math.asin(48/158)*180/Math.PI,tgt=v===8?0:-mx;
    if(RM()||mem.a==null){mem.a=tgt;mem.av=0}else{mem.av=(mem.av||0)+((tgt-mem.a)*60-(mem.av||0)*9)*dt;mem.a+=mem.av*dt;if(mem.a<-mx){mem.a=-mx;mem.av=-mem.av*.25}}
    g.setAttribute('transform',`rotate(${mem.a.toFixed(2)} 180 112)`)},
-  read(v){return [{l:'Sol: 2 kg × 4',v:'= 8',p:.5,c:''},{l:`Sağ: 1 kg × ${v}`,v:'= '+v,p:v/16,c:v===8?'':'warn'}]},
+  read(v){return [{l:'Sol taraf',v:'2 kg × 4 = 8',p:.5,c:''},{l:'Sağ taraf',v:`1 kg × ${v} = ${v}`,p:v/16,c:v===8?'':'warn'}]},
   msg(v){return v===8?['ok','Denge! İki tarafta da ağırlık × uzaklık = 8.']:['warn',`Sol taraf ağır basıyor: 8 > ${v}.`]},
   ev(a,b){if(b===8&&a!==8)SND.balance();else snd('thud')}},
 
@@ -494,7 +498,7 @@ const SAHNE={
    s+=`<text data-a="tt" x="338" y="44" font-size="24" font-weight="800" fill="${C.ink}" text-anchor="end" font-family="Manrope,system-ui,sans-serif">20 °C</text>${gt(338,60,'oda',{s:10,a:'end',c:MUT})}`;
    s+=`<path d="M258 148V182M238 184H278" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/><circle cx="258" cy="112" r="40" fill="#fff" stroke="${C.ink}" stroke-width="3"/><g data-a="fan">${[0,120,240].map(a=>`<ellipse cx="258" cy="91" rx="10" ry="20" fill="${C.steel}" stroke="${C.ink}" stroke-width="2" transform="rotate(${a} 258 112)"/>`).join('')}</g><circle cx="258" cy="112" r="7" fill="${C.cream}" stroke="${C.ink}" stroke-width="2"/>`;
    s+=`<g data-a="wind" opacity="0">${[96,112,128].map(yy=>`<path class="xk-wind" d="M212 ${yy}h-58" stroke="#7FB3D5" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 14"/>`).join('')}</g>`;
-   s+=`<text data-a="fs" x="${306}" y="186" font-size="12" font-weight="800" fill="${C.ink}" text-anchor="middle" font-family="Manrope,system-ui,sans-serif">FAN KAPALI</text>`;
+   s+=`<text data-a="fs" x="338" y="80" font-size="12" font-weight="800" fill="${C.ink}" text-anchor="middle" font-family="Manrope,system-ui,sans-serif">FAN KAPALI</text>`;
    return s},
   anim(svg,v,dt,mem){const q=n=>svg.querySelector(`[data-a="${n}"]`);if(!q('fan'))return;
    mem.t=(mem.t||0)+dt;const tt=RM()?Math.floor(mem.t):mem.t,T=29-9*Math.cos(2*Math.PI*tt/14),on=T>=v,y=150-(T-10)*3;
@@ -503,7 +507,7 @@ const SAHNE={
    mem.w=lerp(mem.w||0,on?1:0,Math.min(1,dt*2.5));if(!RM())mem.fa=((mem.fa||0)+mem.w*dt*900)%360;
    q('fan').setAttribute('transform',`rotate(${(mem.fa||0).toFixed(1)} 258 112)`);q('wind').setAttribute('opacity',RM()?(on?1:0):mem.w.toFixed(2));
    const fs=q('fs');fs.textContent=on?'FAN AÇIK':'FAN KAPALI';fs.setAttribute('fill',on?C.olive:MUT)},
-  read(v){return [{l:'Eşik',v:v+' °C',p:(v-15)/30,c:''},{l:'Oda sıcaklığı',v:'20 → 38 °C',p:1,c:''}]},
+  read(v){return [{l:'Eşik',v:v+' °C',p:(v-15)/30,c:''},{l:'Oda sıcaklığı',v:'20 – 38 °C',p:null,c:''}]},
   msg(v){return v<=20?['warn','Eşik çok düşük: fan hep açık, enerji boşa gider.']:v>38?['warn','Oda en fazla 38 °C oluyor: fan hiç açılmaz!']:['',`Oda ${v} °C olunca fan açılır.`]}},
 
  mesafe:{min:5,max:100,step:5,bas:50,ad:'Durma mesafesi',fmt:v=>v+' cm',H:176,
@@ -512,10 +516,9 @@ const SAHNE={
    let s=`<rect x="0" y="146" width="${W}" height="30" fill="#E3D3B0"/><rect x="${wx}" y="40" width="28" height="106" fill="#B4532A"/>`;
    for(let r=0;r<9;r++)s+=`<path d="M${wx} ${40+r*12}H${wx+28}" stroke="#7A3518" stroke-width="1.5"/><path d="M${wx+(r%2?8:20)} ${40+r*12}V${52+r*12}" stroke="#7A3518" stroke-width="1.5"/>`;
    s+=`<path d="M${tx} 30V146" stroke="${C.ember}" stroke-width="2.5" stroke-dasharray="6 4"/>`+gt(tx,24,v+' cm',{s:12,c:C.terra});
-   s+=`<path d="M${wx-D0*k} 160V168M${wx} 160V168" stroke="${MUT}" stroke-width="1.5"/>`;
    s+=`<g data-a="wv">${[0,1,2].map(i=>`<path data-w="${i}" d="M0 -14A14 14 0 0 1 0 14" fill="none" stroke="#3E6E8E" stroke-width="2.5" stroke-linecap="round" opacity="0"/>`).join('')}</g>`;
    s+=`<g data-a="bot"><rect x="-46" y="104" width="44" height="30" rx="7" fill="${C.olive}" stroke="${C.ink}" stroke-width="2.5"/><rect x="-6" y="110" width="8" height="18" rx="2" fill="${C.steelD}"/><circle cx="-2" cy="114" r="3.5" fill="${C.cream}" stroke="${C.ink}" stroke-width="1.5"/><circle cx="-2" cy="124" r="3.5" fill="${C.cream}" stroke="${C.ink}" stroke-width="1.5"/><circle cx="-36" cy="138" r="8" fill="${C.ink}"/><circle cx="-12" cy="138" r="8" fill="${C.ink}"/><circle cx="-36" cy="138" r="3" fill="${C.steel}"/><circle cx="-12" cy="138" r="3" fill="${C.steel}"/><path d="M-30 104V94" stroke="${C.ink}" stroke-width="2"/><circle cx="-30" cy="92" r="3.5" fill="${C.ember}"/><text data-a="rd" x="-24" y="84" font-size="12" font-weight="800" fill="${C.ink}" text-anchor="middle" font-family="Manrope,system-ui,sans-serif"></text></g>`;
-   s+=`<g data-a="bam" opacity="0">${spark(wx-6,112)}${gt(wx-30,70,'ÇARPTI!',{s:14,c:C.red})}</g>`;
+   s+=`<g data-a="bam" opacity="0">${spark(wx-6,112)}${gt(wx-52,58,'ÇARPTI!',{s:15,c:C.red})}</g>`;
    return s},
   anim(svg,v,dt,mem){const q=n=>svg.querySelector(`[data-a="${n}"]`),bot=q('bot');if(!bot)return;const k=2.4,wx=332,fin=v-BRK;
    if(mem.v0!==v){mem.v0=v;mem.d=D0;mem.sp=SPD;mem.ph='go';mem.h=0;mem.wt=0}
@@ -538,7 +541,7 @@ const SAHNE={
   draw(v){const g=this.geo(v),{PX,G,h,rw}=g,x0=PX-rw;
    let s=`<rect x="0" y="${G}" width="${W}" height="20" fill="#E3D3B0"/><rect x="${PX}" y="${G-h}" width="48" height="${h}" fill="${C.oliveL}" stroke="${C.ink}" stroke-width="2"/>`+gt(PX+24,G-h/2+4,'1 m',{s:11,c:C.cream});
    s+=`<path d="M${x0.toFixed(1)} ${G}L${PX} ${(G-h).toFixed(1)}L${PX} ${G}Z" fill="#D9B98A" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
-   const ar=Math.min(34,rw*.5);s+=`<path d="M${(x0+ar).toFixed(1)} ${G}A${ar.toFixed(1)} ${ar.toFixed(1)} 0 0 0 ${(x0+ar*Math.cos(g.th)).toFixed(1)} ${(G-ar*Math.sin(g.th)).toFixed(1)}" fill="none" stroke="${C.terra}" stroke-width="2.5"/>`+gt(x0+ar+16,G-6,v+'°',{s:12,c:C.terra,a:'start'});
+   const ar=Math.min(34,rw*.5);s+=`<path d="M${(x0+ar).toFixed(1)} ${G}A${ar.toFixed(1)} ${ar.toFixed(1)} 0 0 0 ${(x0+ar*Math.cos(g.th)).toFixed(1)} ${(G-ar*Math.sin(g.th)).toFixed(1)}" fill="none" stroke="${C.terra}" stroke-width="2.5"/>`+gt(x0-6,G-4,v+'°',{s:13,c:C.terra,a:'end'});
    const mx=(x0+PX)/2,my=G-h/2;s+=`<text x="${(mx-10*Math.sin(g.th)).toFixed(1)}" y="${(my-14*Math.cos(g.th)).toFixed(1)}" font-size="11" font-weight="800" fill="${C.ink}" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" transform="rotate(${(-v).toFixed(1)} ${(mx-10*Math.sin(g.th)).toFixed(1)} ${(my-14*Math.cos(g.th)).toFixed(1)})">yol ${nf(g.Lm)} m</text>`;
    const bs=cl(.35*g.s,16,30),al=14+60*g.F/100;
    s+=`<g data-a="box"><rect x="${-bs/2}" y="${-bs}" width="${bs}" height="${bs}" rx="3" fill="${C.ember}" stroke="${C.ink}" stroke-width="2"/><path d="M${bs/2} ${-bs/2}H${bs/2+al}" stroke="${C.red}" stroke-width="4" stroke-linecap="round"/><path d="M${bs/2+al-2} ${-bs/2-7}L${bs/2+al+8} ${-bs/2}L${bs/2+al-2} ${-bs/2+7}Z" fill="${C.red}"/></g>`;
@@ -554,7 +557,7 @@ const SAHNE={
  isik:{min:0,max:100,step:5,bas:0,ad:'Işık eşiği',fmt:v=>'%'+v,H:206,
   ip:'Sensör ortamdaki ışığı ölçer. Işık eşiğin altına inince lamba yanar.',
   draw(v){let s=`<rect data-a="sky" x="0" y="0" width="${W}" height="172" fill="#9CC9E6"/><g data-a="stars" opacity="0">${[[40,30],[96,58],[150,22],[212,48],[300,26],[330,70],[120,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('')}</g><circle data-a="sun" cx="110" cy="40" r="17" fill="${C.yellow}"/>`;
-   s+=`<path d="M0 172V128L26 110L52 128V172ZM58 172V120H112V172ZM120 172V136L150 116L180 136V172Z" fill="#5E5545"/><g data-a="win" opacity="0"><rect x="70" y="132" width="10" height="12" fill="#F5D37A"/><rect x="92" y="132" width="10" height="12" fill="#F5D37A"/><rect x="144" y="144" width="12" height="12" fill="#F5D37A"/><rect x="20" y="138" width="10" height="12" fill="#F5D37A"/></g>`;
+   s+=`<g transform="translate(40 0)"><path d="M0 172V128L26 110L52 128V172ZM58 172V120H112V172ZM120 172V136L150 116L180 136V172Z" fill="#5E5545"/><g data-a="win" opacity="0"><rect x="70" y="132" width="10" height="12" fill="#F5D37A"/><rect x="92" y="132" width="10" height="12" fill="#F5D37A"/><rect x="144" y="144" width="12" height="12" fill="#F5D37A"/><rect x="20" y="138" width="10" height="12" fill="#F5D37A"/></g></g>`;
    s+=`<rect x="0" y="172" width="${W}" height="34" fill="#4B5A3A"/><path d="M200 190H360" stroke="#E9DCC0" stroke-width="3" stroke-dasharray="14 10"/>`;
    s+=`<path data-a="cone" d="M226 70L192 176H262Z" fill="#FFE08A" opacity="0"/><path d="M262 176V62Q262 50 250 50H222" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/><path d="M212 52H238L232 66H218Z" fill="${C.steelD}" stroke="${C.ink}" stroke-width="2"/><circle data-a="bulb" cx="225" cy="68" r="6" fill="${C.sand}" stroke="${C.ink}" stroke-width="1.5"/>`;
    s+=`<rect x="266" y="96" width="22" height="16" rx="3" fill="${C.ink}"/><circle cx="277" cy="104" r="4.5" fill="#E9C46A"/>${gt(292,96,'sensör',{s:10,c:'#fff',a:'start'})}<text data-a="lv" x="292" y="114" font-size="12" font-weight="800" fill="#fff" text-anchor="start" font-family="Manrope,system-ui,sans-serif">%100</text>`;
@@ -570,15 +573,17 @@ const SAHNE={
   msg(v){return v===0?['warn','Işık %0\'dan aşağı inemez: lamba hiç yanmaz!']:v>=90?['warn','Lamba gündüz bile yanıyor: enerji boşa gider.']:v<=10?['warn','Lamba ancak zifiri karanlıkta yanar.']:['',`Işık eşiğin (%${v}) altına inince lamba yanar.`]}}
 };
 const KS=new WeakMap();
+/* hedef: [a,b] (uçlar dahil); tek sayı ya da [a] de kabul edilir */
+const hedefOf=(ex,S0)=>{let h=ex.hedef;if(h==null)h=[S0.min,S0.max];else if(!Array.isArray(h))h=[h,h];else if(h.length<2)h=[h[0],h[0]];return h.slice(0,2).map(Number).sort((a,b)=>a-b)};
 EXT.kaydir={btn:'Kontrol et',
  hint(ex){const S0=SAHNE[ex.sahne],st=KS.get(ex);if(!S0)return 'Kaydırıcıyı oynat ve sahnede ne değiştiğine bak.';
-  const h=ex.hedef||[S0.min,S0.max];let d='';
+  const h=hedefOf(ex,S0);let d='';
   if(st){d=st.v<h[0]?'Değeri biraz artır. ':st.v>h[1]?'Değeri biraz azalt. ':'Şu anki değer iyi görünüyor. Sahneye bak ve kontrol et. '}
   return d+S0.ip},
  build(ex,c){const {el,o}=c,S0=SAHNE[ex.sahne];
   if(!S0){el.innerHTML=c.qHead(ex,c.top)+`<p class="xk-st warn">Bu deney sahnesi bulunamadı (${esc(String(ex.sahne))}).</p>`;o.ready=()=>true;o.check=()=>({ok:true,tip:''});return}
   const snap=x=>cl(Math.round((+x-S0.min)/S0.step)*S0.step+S0.min,S0.min,S0.max);
-  const h=(ex.hedef||[S0.min,S0.max]).slice(0,2).map(Number).sort((a,b)=>a-b);
+  const h=hedefOf(ex,S0);
   let v=snap(ex.bas!=null?ex.bas:S0.bas),moved=false;const mem={},state={v};KS.set(ex,state);
   const pc=x=>((x-S0.min)/(S0.max-S0.min)*100).toFixed(2)+'%';
   el.innerHTML=c.qHead(ex,c.top)+`<div class="xk-w xk-ky">
@@ -597,7 +602,7 @@ EXT.kaydir={btn:'Kontrol et',
    rg.value=v;rg.setAttribute('aria-valuetext',S0.fmt(v));vb.textContent=S0.fmt(v);tr.style.setProperty('--p',pc(v));
    $$('.xk-pm',el).forEach(b=>b.disabled=o.done||(+b.dataset.d<0?v<=S0.min:v>=S0.max));
    const [k,t]=S0.msg(v);st.className='xk-st '+k;st.textContent=t;
-   rd.innerHTML=S0.read(v).map(m=>`<div class="xk-m ${m.c}"><span>${esc(m.l)}</span><b>${esc(m.v)}</b><i><u style="--p:${(cl(m.p,0,1)*100).toFixed(1)}%"></u></i></div>`).join('');
+   rd.innerHTML=S0.read(v).map(m=>`<div class="xk-m ${m.c}"><span>${esc(m.l)}</span><b>${esc(m.v)}</b>${m.p==null?'':`<i><u style="--p:${(cl(m.p,0,1)*100).toFixed(1)}%"></u></i>`}</div>`).join('');
    if(user)c.ch()};
   rg.addEventListener('input',()=>set(+rg.value,true));
   el.addEventListener('click',e=>{const b=e.target.closest('.xk-pm');if(b&&!o.done)set(v+ +b.dataset.d*S0.step,true)});
@@ -671,7 +676,7 @@ EXT.tahmin={btn:'Görelim!',
  build(ex,c){const {el,o}=c,opts=ex.opts||[];let sel=-1;const f0=figOf(ex.once);
   el.innerHTML=c.qHead(ex,c.top)+`<div class="xk-w xk-th">
    ${f0?`<figure class="xk-tf" aria-hidden="true"><div class="xk-fi">${f0}</div><span class="xk-q">?</span></figure>`:''}
-   <p class="xk-tl">Sence ne olur? Bir tahmin seç</p>
+   <p class="xk-tl xk-tq">Sence ne olur? Bir tahmin seç</p>
    <div class="opts">${opts.map((t,i)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="false"><kbd>${i+1}</kbd><span>${esc(t)}</span></button>`).join('')}</div>
    <div class="xk-nd" aria-live="polite"></div></div>`;
   const pick=i=>{if(o.done||i<0||i>=opts.length)return;sel=i;$$('.opt',el).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));snd('pick');c.ch()};
@@ -679,7 +684,7 @@ EXT.tahmin={btn:'Görelim!',
   o.key=k=>pick(+k-1);
   o.speech=ex.q+'. '+opts.join('. ');
   o.ready=()=>sel>=0;
-  o.check=async()=>{o.done=true;$$('.opt',el).forEach(b=>b.disabled=true);const tf=$('.xk-tf',el),ok=sel===ex.a;
+  o.check=async()=>{o.done=true;$$('.opt',el).forEach(b=>b.disabled=true);const tf=$('.xk-tf',el),ok=sel===ex.a;$('.xk-tq',el).textContent='Tahminin ve gerçek';
    if(tf){tf.classList.add('xk-tense');const q=$('.xk-q',tf);if(q)q.textContent='3';
     SND.drum();if(q&&!RM()){await sleep(270);q.textContent='2';await sleep(270);q.textContent='1';await sleep(260)}else await sleep(800);
     const f1=figOf(ex.sonra)||f0;tf.classList.remove('xk-tense');$('.xk-fi',tf).innerHTML=f1;if(q)q.remove();
