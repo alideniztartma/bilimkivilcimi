@@ -158,7 +158,7 @@ function buildEx0(ex,ch){
     if(!ad.length){el.innerHTML=`<div class="say">${anka('wave',130,undefined,'act-enter')}<div class="bubble"><h3>${ex.h}${spkBtn(ex.h+'. '+ex.p)}</h3><p>${ex.p}</p></div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
       o.speech=ex.h+'. '+ex.p;o.ready=()=>true;o.check=()=>({ok:true,silent:true});return o}
     /* Adım adım bilgi kartı: her "Devam" bir parça açar, son parçada "Anladım" */
-    el.innerHTML=`<div class="say">${anka('wave',130,undefined,'act-enter')}<div class="bubble"><h3>${ex.h||''}${spkBtn((ex.h||'')+'. '+(ex.p||''))}</h3>${ex.p?`<p>${ex.p}</p>`:''}<ol class="adim">${ad.map((t,i)=>`<li ${i?'hidden':''}>${t}</li>`).join('')}</ol></div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
+    el.innerHTML=`<div class="say">${anka('wave',130,undefined,'act-enter')}<div class="bubble"><h3>${ex.h||''}${spkBtn((ex.h||'')+'. '+(ex.p||''))}</h3>${ex.p?`<p>${ex.p}</p>`:''}<ol class="adim">${ad.map((t,i)=>`<li ${i?'hidden':''}><span>${t}</span></li>`).join('')}</ol></div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
     o.speech=(ex.h||'')+'. '+(ex.p||'')+' '+ad[0];o.ready=()=>true;
     let n=1;o.btnText=ad.length>1?'Devam':null;
     o.check=()=>{if(n>=ad.length)return{ok:true,silent:true};
