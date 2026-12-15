@@ -98,6 +98,26 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
   document.addEventListener('click',e=>{if(e.target.closest('#sUpd'))check(true)});
 })();
 
+/* Google Play (Aileler politikası): dışarıya giden bağlantılar ve adsız istatistiği açmak için basit ebeveyn kapısı.
+   Yönetici paneli çocuk sürümünde kapalıdır. Yalnızca Play sürümünde (BK_STORE) çalışır. */
+(function(){if(!window.BK_STORE)return;
+  const st=document.createElement('style');st.textContent='a[href="#yonetici"]{display:none!important}';document.head.appendChild(st);
+  const hideAdm=()=>{if(location.hash==='#yonetici')location.replace('#ogren')};hideAdm();addEventListener('hashchange',hideAdm);
+  function gate(ok){
+    const a=12+Math.floor(Math.random()*8),b=6+Math.floor(Math.random()*4),ans=a*b;
+    openModal(`<h2>Yetişkin kapısı</h2><p>Devam etmek için bir yetişkinin yardımı gerekir.</p><p><b>${a} × ${b} = ?</b></p><label class="sr" for="pgIn">Cevap</label><input id="pgIn" type="text" inputmode="numeric" autocomplete="off" style="width:100%;font-size:1.3rem;padding:10px;border-radius:12px;border:2px solid var(--line);margin:6px 0 12px"><p id="pgErr" class="muted" style="min-height:1.3em;color:var(--garnet)"></p><button class="b3" type="button" id="pgOk">Devam et</button><button class="b3 ghost" type="button" id="pgNo">Vazgeç</button>`);
+    const go=()=>{if(String($('#pgIn').value).trim()===String(ans)){closeModal();ok()}else{$('#pgErr').textContent='Olmadı. Bir yetişkinle tekrar dene.';$('#pgIn').value='';$('#pgIn').focus()}};
+    $('#pgOk').onclick=go;$('#pgNo').onclick=closeModal;$('#pgIn').addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
+  window.bkParentGate=gate;
+  /* Dışarıya giden bağlantı (web sitesi ya da e-posta): önce kapı */
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    const h=a.getAttribute('href')||'';if(!/^(https?:|mailto:|tel:|market:|intent:)/i.test(h))return;
+    e.preventDefault();e.stopPropagation();gate(()=>{window.open(h,'_blank','noopener')})},true);
+  /* Adsız istatistiği açmak ebeveyn onayı ister (kapatmak serbest) */
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#sShare button[data-v="1"]');if(!b||S.share)return;
+    e.preventDefault();e.stopPropagation();gate(()=>{S.share=true;save();renderAll();toast('Anonim istatistik açıldı.')})},true);
+})();
+
 /* Android geri tuşu: önce açık olan pencereyi kapat, sonra bir önceki sayfaya dön; ana sayfadaysa uygulamayı arka plana al */
 (function(){const A=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.App;if(!A)return;
   const vis=el=>!!el&&!el.hidden&&el.isConnected&&!el.closest('[hidden]')&&el.getClientRects().length>0;
