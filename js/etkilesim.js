@@ -696,4 +696,6 @@ EXT.tahmin={btn:'Görelim!',
     if(nd.scrollIntoView)setTimeout(()=>{try{nd.scrollIntoView({behavior:RM()?'auto':'smooth',block:'nearest'})}catch(_){}},120)}
    return {ok,ans:opts[ex.a]!=null?opts[ex.a]:'',tip:ex.tip}};
  }};
+/* Testler için iç yardımcılar (denetim betikleri kullanır) */
+Object.defineProperty(EXT,'_t',{value:{dvSim,isLoad,MAT,SAHNE,hedefOf},enumerable:false});
 })();

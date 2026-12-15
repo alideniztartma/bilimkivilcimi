@@ -17,26 +17,34 @@ U.push(
  guide:[{h:'Girdi, işlem, çıktı',p:'Her program girdi alır, işler ve çıktı verir. Robotta girdi sensörlerden gelir, çıktı motorlara gider.'},
         {h:'Algıla, karar ver, hareket et',p:'Robot programı bu üç işi durmadan tekrarlar. FRC robotları bunu saniyede 50 kez yapar.'}],
  lessons:[
- {id:'yz1',title:'Program nasıl çalışır?',desc:'Girdi, işlem ve çıktı.',ex:[
-  {t:'info',fig:'gio',h:'Girdi, işlem, çıktı',p:'Her program üç adımda çalışır: <b>girdi</b> alır, <b>işlem</b> yapar, <b>çıktı</b> verir. Hesap makinesinde bastığın tuşlar girdi, toplama işlem, ekrandaki sonuç çıktıdır.'},
-  {t:'mc',q:'Marketin kapısı biri yaklaşınca kendiliğinden açılıyor. Kapının açılması nedir?',opts:['Çıktı','Girdi','İşlem'],a:0,tip:'Yaklaşan kişi girdidir. Kapının açılması programın sonucudur, yani çıktı.'},
+ {id:'yz1',rev:2,title:'Program nasıl çalışır?',desc:'Girdi, işlem ve çıktı.',
+  gorev:{h:'Kıvılcım\'ın beyni',p:'Kıvılcım\'ın içinde bir program çalışıyor. Girdi alıyor, işliyor, çıktı veriyor. Bu üç adımı çözersek robotu anlarız!',son:'Kıvılcım\'ın beynini çözdün: girdi, işlem, çıktı!'},
+  ex:[
+  {t:'tahmin',once:'yzHesap',sonra:'yzHesap5',q:'Hesap makinesine 2 + 3 yazıp = tuşuna basıyoruz. Aynısını 10 kez yaparsak ne çıkar?',opts:['Hep 5 çıkar','Her seferinde farklı çıkar'],a:0,neden:'Bilgisayarın keyfi yoktur. Aynı girdiyle aynı adımları yapar, hep aynı çıktıyı verir.',tip:'Program her seferinde aynı adımları aynı sırayla yapar.'},
+  {t:'info',fig:'gio',h:'Girdi, işlem, çıktı',p:'Her program üç adımda çalışır.',adim:['<b>Girdi</b>: programa dışarıdan gelen bilgi. Hesap makinesinde bastığın tuşlar.','<b>İşlem</b>: programın yaptığı iş. Mesela toplamak.','<b>Çıktı</b>: programın verdiği sonuç. Ekrandaki sayı.']},
+  {t:'ayir',q:'Hangisi girdi, hangisi işlem, hangisi çıktı?',kutular:['Girdi','İşlem','Çıktı'],ogeler:[['Klavyede basılan tuş',0],['Kameranın gördüğü top',0],['Sayıları toplamak',1],['Mesafeye bakıp karar vermek',1],['Ekranda görünen sonuç',2],['Motorun dönmesi',2]],tip:'Dışarıdan gelen bilgi girdidir, programın yaptığı iş işlemdir, dışarıya verilen sonuç çıktıdır.'},
   {t:'match',q:'Kavramları anlamlarıyla eşleştir.',pairs:[['Girdi','Klavyeden yazılan sayı'],['İşlem','Sayıları toplamak'],['Çıktı','Ekranda görünen sonuç'],['Hata','Programdaki yanlış']]},
-  {t:'mc',q:'Robotun kamerası bir top gördü. Bu bilgi program için nedir?',opts:['Girdi','Çıktı','İşlem'],a:0,tip:'Programa dışarıdan gelen her bilgi girdidir.'},
+  {t:'mc',q:'Marketin kapısı biri yaklaşınca kendiliğinden açılıyor. Kapının açılması nedir?',opts:['Çıktı','Girdi','İşlem'],a:0,tip:'Yaklaşan kişi girdidir. Kapının açılması programın sonucudur, yani çıktı.'},
   {t:'order',q:'Hesap makinesi programının adımlarını sırala.',lines:true,plain:true,items:['İki sayıyı al','Sayıları topla','Sonucu ekrana yaz'],tip:'Önce girdi (sayılar), sonra işlem (toplama), en son çıktı (sonuç).'},
   {t:'info',h:'Kodu satır satır oku',p:'Bilgisayar satırları yukarıdan aşağıya sırayla okur. <code>yaz</code> komutu kutudakini ekrana yazar.',code:'sayı = 4\nsayı = sayı + 3\nyaz(sayı)   # 7'},
   {t:'type',q:'Bu program ekrana ne yazar?',code:'sayı = 4\nsayı = sayı + 3\nyaz(sayı)',a:['7','yedi'],tip:'Kutuda 4 vardı, 3 eklendi: 7.'},
   {t:'line',q:'Program 10 yazmalı ama 2 yazıyor. Hangi satır hatalı?',lines:['a = 6','b = 4','toplam = a - b','yaz(toplam)'],a:[2],tip:'6 − 4 = 2 eder. 10 bulmak için eksi yerine artı kullanılmalı.'},
-  {t:'mc',q:'Bir programa aynı girdiyi iki kez verirsen ne olur?',opts:['İki seferde de aynı çıktıyı verir','Her seferinde başka bir şey yapar','İkinci seferde çalışmaz'],a:0,tip:'Bilgisayarın keyfi yoktur; her seferinde aynı adımları aynı sırayla yapar.'}
+  {t:'ayir',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım\'ın bir anını parçala! Hangisi girdi, işlem, çıktı?',kutular:['Girdi','İşlem','Çıktı'],ogeler:[['Mesafe sensörü 35 cm okudu',0],['Işık sensörü değeri okudu',0],['35, 20\'den küçük mü diye bakmak',1],['İki sensörün ortalamasını almak',1],['Motor yavaşladı',2],['Ekrana "Engel var" yazıldı',2]],tip:'Sensör ölçümleri girdi, karşılaştırma ve hesap işlem, motor ve ekran çıktıdır.'}
  ]},
- {id:'yz2',title:'Algıla, karar ver, hareket et',desc:'Sensörle karar veren robot.',ex:[
-  {t:'info',fig:'sdh',h:'Robotun üç işi',p:'<b>Sensörler</b> robotun gözü ve kulağıdır. Robot programı üç işi durmadan tekrarlar: <b>algılar</b>, <b>karar verir</b>, <b>hareket eder</b>. FRC robotları bunu saniyede 50 kez yapar.'},
+ {id:'yz2',rev:2,title:'Algıla, karar ver, hareket et',desc:'Sensörle karar veren robot.',
+  gorev:{h:'Kıvılcım\'ın gözleri',p:'Kıvılcım\'a sensörler taktık: mesafe, ışık, sıcaklık. Şimdi bu sensörlerin söylediğine göre karar vermeyi öğreteceğiz.',son:'Kıvılcım algılıyor, karar veriyor, hareket ediyor!'},
+  ex:[
+  {t:'tahmin',once:'yzMesafe',sonra:'yzMesafeSon',q:'Programda "Eğer mesafe < 20: Dur" yazıyor. Duvar 50 cm uzakta. Kıvılcım ne yapar?',opts:['Yürümeye devam eder','Hemen durur'],a:0,neden:'50, 20\'den küçük değil. Koşul yanlış, robot yürür. Mesafe 20 cm\'in altına düşünce durur.',tip:'Koşul doğru olana kadar robot yürür.'},
+  {t:'info',fig:'sdh',h:'Robotun üç işi',p:'Sensörler robotun gözü ve kulağıdır. Robot üç işi durmadan tekrarlar.',adim:['<b>Algılar</b>: sensörden değer okur.','<b>Karar verir</b>: koşula bakar.','<b>Hareket eder</b>: motoru sürer. FRC robotları bunu saniyede 50 kez yapar.']},
   {t:'match',q:'Robotun parçalarını görevleriyle eşleştir.',pairs:[['Sensör','Çevreyi ölçer'],['Motor','Robotu hareket ettirir'],['Eğer','Karar verir'],['Döngü','İşi sürekli tekrarlar']]},
-  {t:'info',h:'Mesafe sensörü',p:'Mesafe sensörü, önündeki engelin kaç santimetre uzakta olduğunu söyler. <code>mesafe &lt; 20</code>, "engel 20 cm\'den yakın" demektir.',code:'Eğer mesafe < 20:\n    Motoru durdur'},
+  {t:'ayir',q:'Robotun işlerini algıla, karar ver, hareket et olarak ayır.',kutular:['Algıla','Karar ver','Hareket et'],ogeler:[['Mesafeyi ölçmek',0],['Işığı okumak',0],['Eğer mesafe < 20 diye bakmak',1],['Koşulu karşılaştırmak',1],['Motoru durdurmak',2],['Sola dönmek',2]],tip:'Sensör okumak algılamak, koşula bakmak karar vermek, motoru sürmek hareket etmektir.'},
   {t:'fill',q:'Engel yakınsa robot durmalı. Boşluğu doldur.',code:'Sürekli tekrarla:\n    mesafe = sensörü oku\n    ___ mesafe < 20:\n        Motoru durdur',opts:['Eğer','Tekrarla','Yaz'],a:0,tip:'Karar vermek için "Eğer" kullanırız.'},
-  {t:'mc',q:'Mesafe sensörü 50 cm gösteriyor. Programda "Eğer mesafe < 20 ise dur" yazıyor. Robot ne yapar?',opts:['Gitmeye devam eder','Durur','Geri döner'],a:0,tip:'50, 20\'den küçük değil. Koşul yanlış, robot durmaz.'},
-  {t:'mc',q:'Şimdi sensör 10 cm gösteriyor. Aynı programda robot ne yapar?',opts:['Durur','Gitmeye devam eder','Geri döner'],a:0,tip:'10, 20\'den küçüktür. Koşul doğru, robot durur.'},
+  {t:'kaydir',q:'Kıvılcım duvara çarpmadan dursun! Durma mesafesini ayarla.',sahne:'mesafe',bas:5,hedef:[20,40],tip:'Çok küçük mesafede robot duvara çarpar. Çok büyükte gereksiz yere erkenden durur.'},
+  {t:'mc',q:'Mesafe sensörü 10 cm gösteriyor. Programda "Eğer mesafe < 20 ise dur" yazıyor. Robot ne yapar?',opts:['Durur','Gitmeye devam eder','Geri döner'],a:0,tip:'10, 20\'den küçüktür. Koşul doğru, robot durur.'},
   {t:'order',q:'Çizgi izleyen robotun programını sırala.',lines:true,items:['Sürekli tekrarla:','    Işık sensörünü oku','    Eğer çizgi soldaysa:','        Sola dön','    Değilse:','        Sağa dön'],tip:'En dışta sürekli tekrar; içinde önce oku, sonra karar ver, sonra dön.'},
-  {t:'type',q:'Robotun döngüsü saniyede 50 kez çalışıyor. 2 saniyede kaç kez çalışır?',a:['100','yüz'],tip:'Her saniye 50 tur var. 2 saniye × 50 tur = 100 tur.'}
+  {t:'kaydir',q:'Karanlıkta Kıvılcım\'ın farı yansın! Işık sensörünün eşiğini ayarla.',sahne:'isik',bas:5,hedef:[20,50],tip:'Eşik çok düşükse far iyice kararınca yanar. Çok yüksekse gün ortasında yanar.'},
+  {t:'type',q:'Robotun döngüsü saniyede 50 kez çalışıyor. 2 saniyede kaç kez çalışır?',a:['100','yüz'],tip:'Her saniye 50 tur var. 2 saniye × 50 tur = 100 tur.'},
+  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım\'ın kontrol kutusu ısınıyor (20 °C\'den 38 °C\'ye). "Eğer sıcaklık > eşik: Fanı aç". Eşiği çok erken ya da çok geç koyma!',sahne:'termostat',bas:40,hedef:[26,30],tip:'Eşik 26-30 °C arasında olunca kutu ısındığında fan çalışır ama boşuna erken açılmaz.'}
  ]}]},
 /* ===== MEKANİK (FRC) ===== */
 MEK[2],MEK[3],MEK[4],
