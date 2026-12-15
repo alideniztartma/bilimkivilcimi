@@ -145,7 +145,7 @@ function addHint(ex){
     if(!msg){
       const ans=ex.t==='mc'||ex.t==='fill'?ex.opts[ex.a]:ex.t==='type'?ex.a[0]:'';
       let t=String(ex.tip||'').split(/(?<=[.!?])\s+/)[0]||'';
-      if(!t||(ans&&norm(t).includes(norm(ans))))t=ex.t==='robot'?'Robotun hangi yöne baktığına dikkat et. Komutları tek tek aklından çalıştır.':ex.t==='match'?'Önce bildiğin eşleri seç, kalanlar kolaylaşır.':ex.t==='order'?'İlk adımı bul, sonra sırayla devam et.':'Soruyu bir kez daha yavaşça oku. Cevap sorunun içinde saklı olabilir.';
+      if(!t||(ans&&norm(t).includes(norm(ans))))t=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hint?EXT[ex.t].hint(ex):ex.t==='robot'?'Robotun hangi yöne baktığına dikkat et. Komutları tek tek aklından çalıştır.':ex.t==='match'?'Önce bildiğin eşleri seç, kalanlar kolaylaşır.':ex.t==='order'?'İlk adımı bul, sonra sırayla devam et.':'Soruyu bir kez daha yavaşça oku. Cevap sorunun içinde saklı olabilir.';
       msg=t}
     p.textContent=msg});
 }
@@ -240,6 +240,8 @@ function buildEx0(ex,ch){
       const ok=got.size===stars.length;if(ok){bot.classList.add('yay');await sleep(500)}
       return{ok,robot:true,ans:crash?'Robot duvara ya da kenara çarptı.':ok?'':'Robot bütün yıldızlara ulaşamadı.',tip:crash?'Robotun hangi yöne baktığını unutma.':'Komutları tek tek takip ederek dene.'}};
     return o}
+  /* Etkileşimli alıştırmalar (js/etkilesim.js): devre, kaydir, ayir, tahmin ... */
+  if(typeof EXT==='object'&&EXT[ex.t]){EXT[ex.t].build(ex,{el,o,ch,top,qHead,mini,autoCheck:()=>autoCheck(o)});return o}
   return o;
 }
 
@@ -284,7 +286,7 @@ function showEx(){
   const btn=$('#lbtn');btn.className='b3';
   L.cur=null;L.cur=buildEx(ex,(auto)=>{if(!L||!L.cur)return;btn.disabled=!L.cur.ready();if(auto===true)mainBtn()});
   const body=$('#lbody');body.innerHTML='';body.appendChild(L.cur.el);body.scrollTop=0;
-  btn.textContent=ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':'Kontrol et';
+  btn.textContent=ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':(typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].btn)||'Kontrol et';
   btn.disabled=!L.cur.ready();
   if(canSpeak)stopSpeak();
   if(S.tts&&L.cur.speech)setTimeout(()=>{if(L&&L.cur&&L.queue[0]===ex)speak(L.cur.speech)},250);
