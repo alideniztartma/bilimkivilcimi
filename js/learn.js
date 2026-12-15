@@ -153,10 +153,20 @@ function buildEx(ex,ch){const o=buildEx0(ex,ch);if(ex.fig&&typeof figHtml==='fun
 function buildEx0(ex,ch){
   const el=document.createElement('div');el.className='ex';
   const o={el,ready:()=>false,check:()=>({ok:false})};
-  const top=L.mode==='exam'?`<span class="lbl eyebrow">KUPA SINAVI · ${L.done+1} / ${L.total}</span>`:L.mode==='speed'?`<span class="lbl eyebrow">HIZLI TUR · ${L.score} PUAN</span>`:L.combo>=3?`<span class="combo lbl">${fi('flame',18)} ${L.combo} doğru üst üste!</span>`:'';
-  if(ex.t==='info'){
-    el.innerHTML=`<div class="say">${anka('wave',130,undefined,'act-enter')}<div class="bubble"><h3>${ex.h}${spkBtn(ex.h+'. '+ex.p)}</h3><p>${ex.p}</p></div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
-    o.speech=ex.h+'. '+ex.p;o.ready=()=>true;o.check=()=>({ok:true,silent:true});return o}
+  const top=L.mode==='exam'?`<span class="lbl eyebrow">KUPA SINAVI · ${L.done+1} / ${L.total}</span>`:L.mode==='speed'?`<span class="lbl eyebrow">HIZLI TUR · ${L.score} PUAN</span>`:L.combo>=3?`<span class="combo lbl${L.combo>=5?' hot':''}" style="--cb:${Math.min(L.combo,8)}">${fi('flame',18)} ${L.combo} doğru üst üste!</span>`:'';
+  if(ex.t==='info'){const ad=Array.isArray(ex.adim)?ex.adim.filter(Boolean):[];
+    if(!ad.length){el.innerHTML=`<div class="say">${anka('wave',130,undefined,'act-enter')}<div class="bubble"><h3>${ex.h}${spkBtn(ex.h+'. '+ex.p)}</h3><p>${ex.p}</p></div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
+      o.speech=ex.h+'. '+ex.p;o.ready=()=>true;o.check=()=>({ok:true,silent:true});return o}
+    /* Adım adım bilgi kartı: her "Devam" bir parça açar, son parçada "Anladım" */
+    el.innerHTML=`<div class="say">${anka('wave',130,undefined,'act-enter')}<div class="bubble"><h3>${ex.h||''}${spkBtn((ex.h||'')+'. '+(ex.p||''))}</h3>${ex.p?`<p>${ex.p}</p>`:''}<ol class="adim">${ad.map((t,i)=>`<li ${i?'hidden':''}>${t}</li>`).join('')}</ol></div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
+    o.speech=(ex.h||'')+'. '+(ex.p||'')+' '+ad[0];o.ready=()=>true;
+    let n=1;o.btnText=ad.length>1?'Devam':null;
+    o.check=()=>{if(n>=ad.length)return{ok:true,silent:true};
+      const li=$$('.adim li',el)[n++];li.hidden=false;li.classList.add('on');sfx.tap();haptic('light');
+      li.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+      const sp=$('.bubble h3 .spk',el);if(sp)sp.dataset.say=strip([ex.h,ex.p].concat(ad.slice(0,n)).filter(Boolean).join('. '));
+      if(S.tts&&canSpeak){stopSpeak();speak(ad[n-1])}
+      return{more:true,btn:n>=ad.length?'Anladım':'Devam'}};return o}
   o.speech=ex.q;
   if(ex.t==='mc'){
     const order=shuffle(ex.opts.map((t,i)=>i));let sel=-1;
@@ -266,8 +276,13 @@ function startMode(mode,o={}){
   $('#lesson').hidden=false;document.body.style.overflow='hidden';
   $('#lclose').innerHTML=ic('x',28);
   if(mode==='speed'){L.end=Date.now()+60000;clearInterval(timerI);timerI=setInterval(tickTimer,250)}
-  renderHead();showEx();
+  renderHead();if(L.lesson&&L.lesson.gorev&&(mode==='lesson'||mode==='preview'))showGorev();else showEx();
 }
+/* Görev kartı: dersin başında kısa hikâye (ilerleme çubuğunu etkilemez) */
+function showGorev(){const g=L.lesson.gorev,say=(g.h||'')+'. '+(g.p||'');L.state='gorev';renderHead();$('#lfoot').className='lfoot';$('#fb').innerHTML='';
+  $('#lbody').innerHTML=`<div class="gorev"><div class="gv-ank">${anka('wave',150,undefined,'act-enter')}</div><div class="gv-card"><span class="lbl gv-tag">${ic('target',16)} GÖREV</span><h2>${icSafe(g.h||L.lesson.title)}</h2>${g.p?`<p>${icSafe(g.p)}</p>`:''}${spkBtn(say)}</div></div>`;
+  const btn=$('#lbtn');btn.className='b3 ember';btn.textContent='Göreve başla';btn.disabled=false;sfx.chirp();
+  if(canSpeak)stopSpeak();if(S.tts)setTimeout(()=>{if(L&&L.state==='gorev')speak(say)},250)}
 function renderHead(){
   const h=$('#lhearts');
   if(L.mode==='speed'){const s=Math.max(0,Math.ceil((L.end-Date.now())/1000));h.className='ltimer'+(s<=10?' low':'');h.innerHTML=`0:${String(s).padStart(2,'0')}`}
@@ -280,13 +295,19 @@ function renderHead(){
 function tickTimer(){if(!L||L.mode!=='speed'){clearInterval(timerI);return}
   const s=Math.ceil((L.end-Date.now())/1000);renderHead();if(s<=5&&s>0&&L.lastTick!==s){L.lastTick=s;sfx.tick()}
   if(Date.now()>=L.end&&L.state!=='end'){clearInterval(timerI);finish()}}
+/* Büyük meydan okuma (boss): sınavda ve hızlı turda yok */
+const bossOn=ex=>!!(ex&&ex.boss&&L&&L.mode!=='exam'&&L.mode!=='speed');
+const bossGem=()=>L.mode==='lesson'||L.mode==='preview';
 function showEx(){
-  const ex=L.queue[0];L.state='q';renderHead();
+  const ex=L.queue[0];
+  if(bossOn(ex)&&!(L.bossSeen=L.bossSeen||new Set).has(ex)){L.bossSeen.add(ex);showMoment('boss');return}
+  L.state='q';renderHead();
   $('#lfoot').className='lfoot';$('#fb').innerHTML='';
   const btn=$('#lbtn');btn.className='b3';
   L.cur=null;L.cur=buildEx(ex,(auto)=>{if(!L||!L.cur)return;btn.disabled=!L.cur.ready();if(auto===true)mainBtn()});
+  if(bossOn(ex)){L.cur.el.classList.add('boss');L.cur.el.insertAdjacentHTML('afterbegin',`<div class="bossband" role="note">${fi('flame',20)}<b>BÜYÜK MEYDAN OKUMA</b>${bossGem()&&!L.first.has(ex)?`<span>${fi('gem',16)}+3</span>`:''}</div>`)}
   const body=$('#lbody');body.innerHTML='';body.appendChild(L.cur.el);body.scrollTop=0;
-  btn.textContent=ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':(typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].btn)||'Kontrol et';
+  btn.textContent=L.cur.btnText?L.cur.btnText:ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':(typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].btn)||'Kontrol et';
   btn.disabled=!L.cur.ready();
   if(canSpeak)stopSpeak();
   if(S.tts&&L.cur.speech)setTimeout(()=>{if(L&&L.cur&&L.queue[0]===ex)speak(L.cur.speech)},250);
@@ -296,10 +317,14 @@ async function mainBtn(){
   const btn=$('#lbtn');if(btn.disabled||!L)return;
   if(L.state==='q'){
     btn.disabled=true;const ex=L.queue[0];
-    const r=await L.cur.check();if(!L)return;L.cur.el.classList.add('lock-ui');
+    const r=await L.cur.check();if(!L)return;
+    if(r.more){btn.textContent=r.btn||'Devam';btn.disabled=false;return}
+    L.cur.el.classList.add('lock-ui');
     if(r.silent){advance(true);return}
     const ok=r.ok;L.lastOk=ok;
     if(ex.t==='match'&&L.cur.miss)L.first.add(ex);
+    /* Boss ilk denemede doğruysa +3 mozaik taşı: derste bitişte eklenir, önizlemede yalnızca gösterilir */
+    const bonus=ok&&bossOn(ex)&&bossGem()&&!L.first.has(ex)?3:0;if(bonus){L.bonus=(L.bonus||0)+bonus;setTimeout(()=>{if(L)sfx.coin()},300)}
     if(ok){L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);if(r.robot)L.robotOK++;sfx.ok();
       if(L.mode==='speed')L.score++;
       if(L.mode==='mistakes'&&ex.id)delete S.wrong[ex.id]}
@@ -310,11 +335,12 @@ async function mainBtn(){
     if(L.mode==='speed'){advance(ok);return}
     const foot=$('#lfoot');foot.className='lfoot '+(ok?'ok':'bad');
     const okLine=L.combo>=8?ANKA.combo8:L.combo===5?ANKA.combo5:L.combo===3?ANKA.combo3:pickL(ANKA.ok);
-    $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot?pickL(ANKA.bad):'Doğru cevap:'}</h3>${!ok&&r.ans?(r.mono?`<pre>${esc(r.ans)}</pre>`:`<p>${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc')?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;
+    $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot?pickL(ANKA.bad):'Doğru cevap:'}</h3>${!ok&&r.ans?(r.mono?`<pre>${esc(r.ans)}</pre>`:`<p>${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc')?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
     btn.textContent=ok?'Devam':'Anladım';btn.className='b3 '+(ok?'olive':'garnet');btn.disabled=false;L.state='fb';btn.focus();
     if(!ok&&MODES[L.mode].hearts&&S.hearts<=0)L.state='dead';
   }else if(L.state==='fb')advance(L.lastOk);
   else if(L.state==='moment'){clearTimeout(L.momT);$('#lbtn').style.visibility='';showEx()}
+  else if(L.state==='gorev'){sfx.tap();showEx()}
   else if(L.state==='dead')heartsOut(true);
   else if(L.state==='end')L.endStep&&L.endStep();
 }
@@ -335,13 +361,16 @@ function countUp(root){if(reduce)return;root.querySelectorAll('.trio b,.stat.gm'
   const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3);n.textContent=m[1]+Math.round(to*e)+m[3];if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 /* Çoktan seçmeli ve boşluk doldurmada "Kontrol et"e gerek yok: seçince hemen değerlendirilir */
 function autoCheck(o){if(L&&L.state==='q'&&L.cur===o&&!$('#lbtn').disabled)mainBtn()}
+function bossHtml(){const sp=Array.from({length:10},(_,i)=>`<i style="--a:${i*36}deg;--d:${(i%3)*.08}s"></i>`).join('');
+  return `<div class="moment mo-boss" role="status"><div class="mo-stage"><div class="mo-sun"></div><div class="mo-spark">${sp}</div><div class="mo-ank">${anka('wow',190,undefined,'act-jump')}</div><div class="mo-fl">${fi('flame',62)}</div></div>
+    <span class="lbl bosstag">${L.queue.length===1?'SON SORU':'ZORLU SORU'}</span><h2 class="mo-h">BÜYÜK MEYDAN OKUMA</h2><p class="mo-p">${bossGem()?'İlk denemede bilirsen <b>+3 mozaik taşı</b> senin!':'Bütün öğrendiklerini topla. Hazır mısın?'}</p></div>`}
 function showMoment(k){
-  L.state='moment';$('#lbody').innerHTML=momentHtml(k,L);$('#lfoot').className='lfoot';$('#fb').innerHTML='';
+  L.state='moment';$('#lbody').innerHTML=k==='boss'?bossHtml():momentHtml(k,L);$('#lfoot').className='lfoot';$('#fb').innerHTML='';
   /* Duolingo'daki gibi: buton yok, kısa kutlama kendiliğinden geçer; ekrana dokununca hemen geçer */
   const b=$('#lbtn');b.disabled=true;b.style.visibility='hidden';
   const go=()=>{clearTimeout(L.momT);if(L&&L.state==='moment'){b.style.visibility='';showEx()}};
   const mo=$('#lbody .moment');if(mo)mo.addEventListener('click',go,{once:true});
-  sfx.win();haptic('heavy');clearTimeout(L.momT);L.momT=setTimeout(go,reduce?600:850)}
+  if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else sfx.win();haptic('heavy');clearTimeout(L.momT);L.momT=setTimeout(go,k==='boss'?(reduce?1200:1900):reduce?600:850)}
 $('#lbtn').addEventListener('click',mainBtn);
 document.addEventListener('keydown',e=>{
   if(!$('#modal').hidden){if(e.key==='Escape'&&!$('#mbox').dataset.lockbg)closeModal();return}
@@ -373,6 +402,9 @@ function heartsOut(inLesson){
 }
 
 /* ---------- Tur sonu ---------- */
+/* Ders sonunda ilgili laboratuvar oyunu (lesson.lab = EXPS kimliği); geçersizse düğme yok */
+function labBtn(){const id=L&&L.lesson&&L.lesson.lab,x=typeof id==='string'&&typeof EXPS!=='undefined'&&EXPS.find(e=>e.id===id);
+  return x?`<button class="b3 ghost labgo" type="button" id="goLab" data-lab="${esc(x.id)}">${ic(x.icon||'flask',20)} Laboratuvarda oyna: ${esc(x.title)}</button>`:''}
 function finish(){
   clearInterval(timerI);
   const m=L.mode,secs=Math.round((Date.now()-L.t0)/1000),acc=L.gradable?Math.round(Math.max(0,L.gradable-L.first.size)/L.gradable*100):100;
@@ -381,12 +413,15 @@ function finish(){
   let xp=0,gems=0,title='Ders tamamlandı!',sub='',mood='cheer',extra='';
   /* Düzenleyicideki önizleme: ödül, seri ve ilerleme yok */
   if(m==='preview'){L.state='end';renderHead();$('#lfoot').className='lfoot';$('#fb').innerHTML='';const btn=$('#lbtn');btn.className='b3';btn.textContent='Düzenleyiciye dön';btn.disabled=false;
-    $('#lbody').innerHTML=`<div class="done-screen">${anka('cheer',130)}<h1>Önizleme bitti</h1><p>Ders öğrencilere böyle görünecek. ${L.gradable} sorudan ${L.gradable-L.first.size} tanesini ilk denemede bildin.</p></div>`;
+    const g=L.lesson.gorev;
+    $('#lbody').innerHTML=`<div class="done-screen">${anka('cheer',130)}<h1>${g?'Görev tamamlandı!':'Önizleme bitti'}</h1>${g&&g.son?`<p>${icSafe(g.son)}</p>`:''}<p>Önizleme: ders öğrencilere böyle görünecek. ${L.gradable} sorudan ${L.gradable-L.first.size} tanesini ilk denemede bildin.${L.bonus?` Büyük meydan okuma bonusu: +${L.bonus} taş (önizlemede verilmez).`:''}</p>${labBtn()}</div>`;
+    const lb=$('#goLab');if(lb)lb.onclick=()=>toast('Öğrenciler bu düğmeyle laboratuvara geçer.');
     L.endStep=()=>closeLesson();return}
   if(m==='lesson'){const lid=L.lesson.id,store=S.done,first=!store[lid];xp=(first?10:5)+(perfect?5:0);store[lid]=(store[lid]||0)+1;S.lessons++;S.day.lessons++;
-    title=perfect?'Kusursuz ders!':'Ders tamamlandı!';sub=first?esc(L.lesson.title)+' dersini bitirdin.':'Tekrar yapmak bilgiyi güçlendirir.';sub+=' +1 kalp kazandın.';
+    title=perfect?'Kusursuz ders!':'Ders tamamlandı!';sub=first?esc(L.lesson.title)+' dersini bitirdin.':'Tekrar yapmak bilgiyi güçlendirir.';
+    const g=L.lesson.gorev;if(g){title='Görev tamamlandı!';if(g.son)sub=icSafe(g.son)}sub+=' +1 kalp kazandın.';
     S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;
-    gems=(first?5:2)+(perfect?2:0)}
+    gems=(first?5:2)+(perfect?2:0)+(L.bonus||0);extra=labBtn()}
   else if(m==='practice'){xp=5;S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;S.day.lessons++;title='Alıştırma bitti!';sub='+1 kalp kazandın.'}
   else if(m==='mistakes'){xp=5;S.day.lessons++;const left=Object.keys(S.wrong).length;title='Hatalarını düzelttin!';sub=left?`Defterinde ${left} soru kaldı.`:'Hata defterin tertemiz!'}
   else if(m==='daily'){const fresh=!S.dailyDone[today];if(fresh){xp=10;gems=15;S.dailyDone={[today]:1}}title='Günün bulmacası çözüldü!';sub=fresh?'Yarın yeni bir bulmaca gelecek.':'Bugünün ödülünü daha önce almıştın.'}
@@ -416,7 +451,9 @@ function finish(){
   qDone.forEach(q=>steps.push(()=>`<div class="done-screen"><div style="color:var(--ember)">${ic('chest',120)}</div><h1>Görev tamam!</h1><p>${esc(q.name)}</p><div class="stat gm" style="font-size:1.6rem">${fi('gem',32)} +${q.gems}</div></div>`));
   newB.forEach(id=>{const b=BADGES.find(x=>x.id===id);steps.push(()=>`<div class="done-screen"><div class="medal" style="width:120px;height:120px">${ic(b.icon,60)}</div><h1>Yeni rozet!</h1><h2>${b.name}</h2><p>${b.desc}</p></div>`)});
   let k=0;
-  const show=()=>{$('#lbody').innerHTML=steps[k]();sfx.win();countUp($('#lbody'));if(k===0&&mood!=='sad')confetti();const c=$('#openCertNow');if(c)c.onclick=()=>openCert(L.ui)};
+  const show=()=>{$('#lbody').innerHTML=steps[k]();sfx.win();countUp($('#lbody'));if(k===0&&mood!=='sad')confetti();const c=$('#openCertNow');if(c)c.onclick=()=>openCert(L.ui);
+    /* Laboratuvara geç: ödüller yukarıda kaydedildi; dersi kapat, ders sonu akışını (ankaAfterLesson) çalıştır, deneye git */
+    const lb=$('#goLab');if(lb)lb.onclick=()=>{const id=lb.dataset.lab;sfx.tap();closeLesson();location.hash='#lab-'+id;if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
   L.endStep=()=>{k++;if(k<steps.length)show();else{closeLesson();if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
   show();
 }

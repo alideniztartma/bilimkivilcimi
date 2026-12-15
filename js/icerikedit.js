@@ -4,7 +4,7 @@
    bütün uygulamalar bir sonraki açılışta onu kullanır (js/icerik.js). admin.js'ten SONRA yüklenir. */
 'use strict';
 const ICDKEY='bk-icerik-taslak';
-const IC_TYPES={info:'Bilgi kartı',mc:'Çoktan seçmeli',fill:'Boşluk doldurma',type:'Yazarak cevap',order:'Sıralama',line:'Hatalı satırı bul',match:'Eşleştirme',robot:'Robot bulmacası'};
+const IC_TYPES={info:'Bilgi kartı',mc:'Çoktan seçmeli',fill:'Boşluk doldurma',type:'Yazarak cevap',order:'Sıralama',line:'Hatalı satırı bul',match:'Eşleştirme',robot:'Robot bulmacası',devre:'Devre kur',kaydir:'Kaydırıcıyla deney',ayir:'Kutulara ayır',tahmin:'Tahmin et, gör'};
 const IC_NEW={
   info:()=>({t:'info',h:'Yeni bilgi',p:'Buraya anlatacağın şeyi yaz.'}),
   mc:()=>({t:'mc',q:'Sorunu yaz',opts:['Doğru cevap','Yanlış cevap','Başka yanlış cevap'],a:0,tip:''}),
@@ -21,17 +21,21 @@ let ICD=null,icSel={f:null,ui:null,li:0},icVers=null;
 function icDraftLoad(){
   try{ICD=JSON.parse(localStorage.getItem(ICDKEY))}catch(e){ICD=null}
   if(!ICD||!ICD.data){const pub=(ICV&&ICV.data)||{};ICD={base:ICV?ICV.v:0,data:{units:icClone(pub.units||{}),lessons:icClone(pub.lessons||{})},dirty:false}}
+  /* Yerleşik dersi yenilenmiş (rev değişmiş) kayıtların eski alıştırmaları bırakılır; başlık kalır */
+  const revOf={};U_ORIG.forEach(u=>u.lessons.forEach(l=>revOf[l.id]=icRev(l)));
+  Object.entries(ICD.data.lessons).forEach(([id,l])=>{if(!l||revOf[id]==null||icRev(l)===revOf[id])return;
+    delete l.ex;l.rev=revOf[id];if(!l.title)delete ICD.data.lessons[id]});
 }
 const icDraftSave=()=>{try{localStorage.setItem(ICDKEY,JSON.stringify(ICD))}catch(e){toast('Taslak kaydedilemedi.')}};
 let icSaveT;const icTouch=()=>{ICD.dirty=true;clearTimeout(icSaveT);icSaveT=setTimeout(()=>{icDraftSave();icStatus()},400)};
 const icOrigU=ui=>U_ORIG[ui];
 const icUnit=ui=>Object.assign({title:icOrigU(ui).title,desc:icOrigU(ui).desc},ICD.data.units[U[ui].id]||{});
 function icLesson(ui,li){const id=U[ui].lessons[li].id,d=ICD.data.lessons[id];const o=icOrigU(ui).lessons[li];
-  return{id,title:(d&&d.title)||o.title,ex:d&&Array.isArray(d.ex)?d.ex:icStrip(o.ex)}}
+  return{id,title:(d&&d.title)||o.title,ex:d&&Array.isArray(d.ex)&&icRev(d)===icRev(o)?d.ex:icStrip(o.ex)}}
 /* Dersi taslağa yaz; orijinalle aynıysa taslaktan çıkar */
 function icSetLesson(ui,li,les){const o=icOrigU(ui).lessons[li];
   const same=les.title===o.title&&JSON.stringify(les.ex)===JSON.stringify(icStrip(o.ex));
-  if(same)delete ICD.data.lessons[les.id];else ICD.data.lessons[les.id]={title:les.title,ex:les.ex};icTouch()}
+  if(same)delete ICD.data.lessons[les.id];else ICD.data.lessons[les.id]={title:les.title,rev:icRev(o),ex:les.ex};icTouch()}
 function icSetUnit(ui,un){const o=icOrigU(ui);
   if(un.title===o.title&&un.desc===o.desc)delete ICD.data.units[U[ui].id];else ICD.data.units[U[ui].id]={title:un.title,desc:un.desc};icTouch()}
 const icLChanged=(ui,li)=>!!ICD.data.lessons[U[ui].lessons[li].id];
@@ -87,7 +91,7 @@ function icCard(e,i,n){
   const figs=typeof FIG==='object'?Object.keys(FIG):[];
   let body='';
   switch(e.t){
-    case 'info':body=f('Başlık','h',e.h)+f('Metin','p',e.p,{rows:4,hint:'kalın için &lt;b&gt;kelime&lt;/b&gt;'})+f('Kod','code',e.code,{rows:3,mono:true,hint:'isteğe bağlı'})
+    case 'info':body=f('Başlık','h',e.h)+f('Metin','p',e.p,{rows:4,hint:'kalın için &lt;b&gt;kelime&lt;/b&gt;'})+f('Adım adım parçalar','adim',L(e.adim),{rows:3,hint:'isteğe bağlı; her satır bir parça, dokundukça tek tek açılır'})+f('Kod','code',e.code,{rows:3,mono:true,hint:'isteğe bağlı'})
       +(figs.length?`<label>Görsel<select data-k="fig"><option value="">Görsel yok</option>${figs.map(k=>`<option ${k===e.fig?'selected':''}>${esc(k)}</option>`).join('')}</select></label>`:'');break;
     case 'mc':body=f('Soru','q',e.q)+f('Kod','code',e.code,{rows:2,mono:true,hint:'isteğe bağlı'})+f('Seçenekler','opts',L(e.opts),{rows:4,hint:'her satıra bir seçenek'})+ans()+f('Açıklama','tip',e.tip,{rows:2,hint:'cevaptan sonra görünür'});break;
     case 'fill':body=f('Soru','q',e.q)+f('Kod','code',e.code,{rows:3,mono:true,hint:'boşluk yerine ___ yaz'})+f('Seçenekler','opts',L(e.opts),{rows:3,hint:'her satıra bir seçenek'})+ans()+f('Açıklama','tip',e.tip,{rows:2});break;
@@ -96,10 +100,10 @@ function icCard(e,i,n){
     case 'line':body=f('Soru','q',e.q)+f('Satırlar','lines',L(e.lines),{rows:5,hint:'ekranda göründüğü sırayla'})+f('Yanlış satırın numarası','a',(e.a||[]).map(x=>x+1).join(', '),{hint:'birden fazlaysa virgülle: 2, 4'})+f('Açıklama','tip',e.tip,{rows:2});break;
     case 'match':body=f('Soru','q',e.q)+f('Eşler','pairs',(e.pairs||[]).map(p=>p[0]+' | '+p[1]).join('\n'),{rows:4,hint:'her satıra: sol | sağ'});break;
     case 'robot':body=f('Soru','q',e.q)+`<p class="muted" style="font-size:.86rem;margin:0">Robot haritası buradan değiştirilemez.</p>`;break;
-    default:body=`<p class="muted">Bu alıştırma türü düzenlenemez.</p>`;
+    default:body=`<p class="icinter">${ic('play',16)} <b>Etkileşimli alıştırma</b> · buradan düzenlenemez, olduğu gibi korunur. Nasıl göründüğünü <b>Önizle</b> ile deneyebilirsin.</p>${e.q?`<p class="muted" style="margin:0">${esc(e.q)}</p>`:''}`;
   }
   const ok=!!icEx(e);
-  return `<div class="card icex${ok?'':' bad'}" data-i="${i}"><div class="icexh"><span class="ictag">${i+1}. ${IC_TYPES[e.t]||e.t}</span>
+  return `<div class="card icex${ok?'':' bad'}" data-i="${i}"><div class="icexh"><span class="ictag">${i+1}. ${esc(IC_TYPES[e.t]||String(e.t))}${e.boss?' · BÜYÜK MEYDAN OKUMA':''}</span>
     <span><button type="button" data-op="up" ${i?'':'disabled'} aria-label="Yukarı taşı">▲</button><button type="button" data-op="down" ${i<n-1?'':'disabled'} aria-label="Aşağı taşı">▼</button><button type="button" data-op="del" aria-label="Sil">${ic('trash',16)}</button></span></div>
     ${body}${ok?'':`<p class="icbadmsg">${ic('info',14)} Bu alıştırmada eksik var (en az 2 seçenek/adım, doğru cevap…). Böyle yayınlanamaz.</p>`}</div>`;
 }
@@ -108,6 +112,7 @@ function icRead(e,k,v){
   const lines=v.split('\n').map(s=>s.trim()).filter(Boolean);
   if(k==='opts'){e.opts=lines;if(e.a>=lines.length)e.a=0}
   else if(k==='items')e.items=lines;
+  else if(k==='adim'){if(lines.length)e.adim=lines;else delete e.adim}
   else if(k==='lines')e.lines=v.split('\n').map(s=>s.replace(/\s+$/,'')).filter(s=>s.trim());
   else if(k==='pairs')e.pairs=lines.map(s=>{const j=s.indexOf('|');return j<0?[s,'']:[s.slice(0,j).trim(),s.slice(j+1).trim()]});
   else if(k==='a'&&(e.t==='mc'||e.t==='fill'))e.a=+v;
@@ -143,7 +148,7 @@ function icBind(){
   $('#icAdd').onclick=()=>{les.ex.push(IC_NEW[$('#icNT').value]());save();icRender();const c=$$('#icExs .icex');c[c.length-1].scrollIntoView({behavior:'smooth',block:'center'})};
   $('#icRev').onclick=()=>{delete ICD.data.lessons[les.id];icTouch();icRender();toast('Ders orijinal hâline döndü.')};
   $('#icPrev').onclick=()=>{const ex=les.ex.map(icEx).filter(Boolean);if(!ex.length){toast('Önizlenecek alıştırma yok.');return}
-    ex.forEach((x,i)=>x.id='__onizleme-'+i);$('#icEd').hidden=true;startMode('preview',{lesson:{id:'__onizleme',title:les.title,ex}});
+    const o=icOrigU(ui).lessons[li];ex.forEach((x,i)=>x.id='__onizleme-'+i);$('#icEd').hidden=true;startMode('preview',{lesson:{id:'__onizleme',title:les.title,gorev:o.gorev,lab:o.lab,ex}});
     const lv=$('#lesson'),mo=new MutationObserver(()=>{if(lv.hidden){mo.disconnect();const el=$('#icEd');if(el){el.hidden=false;document.body.style.overflow='hidden'}}});mo.observe(lv,{attributes:true,attributeFilter:['hidden']})};
   $('#icDrop').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Emin misin? Tekrar bas';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='Taslağı sil'}},4000);return}
     try{localStorage.removeItem(ICDKEY)}catch(_){}ICD=null;icDraftLoad();icRender();toast('Taslak silindi. Yayındaki içerik yüklendi.')};

@@ -2,7 +2,9 @@
    Yöneticiler ders yazılarını uygulamadan düzenleyip yayınlar (js/icerikedit.js). Yayınlanan sürüm Supabase'teki
    bk_content tablosunda durur; burada önbellekten okunup derslerin üzerine uygulanır. Yeni APK gerekmez.
    temel-*.js dosyalarından SONRA, dersler.js'ten ÖNCE yüklenir. Biçim:
-   {units:{<ünite id>:{title,desc}}, lessons:{<ders id>:{title, ex:[alıştırmalar]}}} */
+   {units:{<ünite id>:{title,desc}}, lessons:{<ders id>:{title, rev, ex:[alıştırmalar]}}}
+   rev: yayınlanırken dersin yerleşik içerik sürümü (l.rev, yoksa 1). Yerleşik ders yenilenince (rev:2...) eski yayının
+   alıştırmaları onun üzerine yazılmaz; yalnızca başlık uygulanır. */
 'use strict';
 const ICKEY='bk-icerik';
 /* Değişmemiş içerik: düzenleyici "orijinale döndür" için kullanır */
@@ -16,6 +18,19 @@ const icQ=s=>typeof s==='string'?s.slice(0,600):'';
 const icPlain=s=>typeof s==='string'?s.slice(0,400).replace(/</g,'‹'):'';
 const icStrs=(a,max=12)=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,max).map(x=>x.slice(0,400)):[];
 const icCode=s=>typeof s==='string'?s.slice(0,3000):'';
+/* Nesne alanları (devre parçaları, hedefler, öğeler) için derin ama sınırlı kopya: yalnızca düz veri, en çok 4 kat;
+   metinlerde < işareti etkisizleşir, işlev/özel anahtar geçmez */
+function icObj(v,d=0){
+  if(typeof v==='string')return v.slice(0,400).replace(/</g,'‹');
+  if(typeof v==='number')return isFinite(v)?v:undefined;
+  if(typeof v==='boolean')return v;
+  if(!v||typeof v!=='object'||d>=4)return undefined;
+  if(Array.isArray(v))return v.slice(0,16).map(x=>icObj(x,d+1)).filter(x=>x!==undefined);
+  const o={};Object.keys(v).filter(k=>/^[a-zA-Z_]\w{0,23}$/.test(k)&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype').slice(0,24).forEach(k=>{const x=icObj(v[k],d+1);if(x!==undefined)o[k]=x});return o}
+const icFig=n=>typeof n==='string'&&n.length<=60&&(typeof FIG!=='object'||!!FIG[n]);
+const icNum=v=>typeof v==='number'&&isFinite(v);
+/* Etkileşimli türler (js/etkilesim.js) */
+const IC_NEWT=['devre','kaydir','ayir','tahmin'];
 
 /* Bir alıştırmayı denetle ve temizle. Bozuksa null döner (o alıştırma atlanır). */
 function icEx(e){
@@ -25,8 +40,13 @@ function icEx(e){
   if(typeof e.fig==='string'&&typeof FIG==='object'&&!FIG[e.fig])delete o.fig;
   if(e.code)o.code=icCode(e.code);
   if(e.tip)o.tip=icSafe(e.tip);
+  if(e.boss===true)o.boss=true;
+  /* Yeni ya da EXT'e kayıtlı türler: düz veriyi sınırlı kopyala, metin alanlarını ayrıca temizle, sonra türe göre denetle */
+  const ext=IC_NEWT.includes(e.t)||(typeof EXT==='object'&&EXT&&typeof e.t==='string'&&Object.prototype.hasOwnProperty.call(EXT,e.t)&&!['info','mc','fill','type','order','line','match','robot'].includes(e.t));
+  if(ext){const g=icObj(e)||{};['t','q','tip','neden','code','fig','id','ui','field'].forEach(k=>delete g[k]);Object.keys(g).forEach(k=>{if(!(k in o))o[k]=g[k]});
+    o.q=icQ(e.q);if(typeof e.neden==='string')o.neden=icSafe(e.neden)}
   switch(e.t){
-    case 'info':o.h=icSafe(e.h);o.p=icSafe(e.p);return o.h||o.p?o:null;
+    case 'info':o.h=icSafe(e.h);o.p=icSafe(e.p);if(Array.isArray(e.adim)){const a=icStrs(e.adim,8).map(icSafe);if(a.length)o.adim=a}return o.h||o.p||o.adim?o:null;
     case 'mc':case 'fill':{o.q=icQ(e.q);o.opts=icStrs(e.opts,8);o.a=e.a|0;
       if(o.opts.length<2||o.a<0||o.a>=o.opts.length)return null;
       if(e.t==='fill'&&!(o.code||'').includes('___'))return null;return o}
@@ -37,15 +57,38 @@ function icEx(e){
     case 'match':{o.q=icQ(e.q)||'Eşleri bul';o.pairs=(Array.isArray(e.pairs)?e.pairs:[]).filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&p[0].trim()&&p[1].trim()).slice(0,6).map(p=>[p[0].slice(0,200),p[1].slice(0,200)]);
       return o.pairs.length>=2?o:null}
     case 'robot':{if(!Array.isArray(e.map)||!e.map.every(r=>typeof r==='string'))return null;o.q=icQ(e.q);o.map=e.map.slice(0,12);o.dir=e.dir|0;o.max=Math.max(1,e.max|0);if(e.loop!=null)o.loop=e.loop;return o}
+    case 'devre':{o.yap=o.yap==='paralel'?'paralel':'seri';
+      const kol=a=>Array.isArray(a)&&a.length&&a.every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&typeof x.k==='string');
+      if(!Array.isArray(o.kollar)||!o.kollar.length||o.kollar.length>4||!o.kollar.every(kol))return null;
+      if(o.ana!=null&&!(Array.isArray(o.ana)&&(!o.ana.length||kol(o.ana))))return null;
+      if(o.tepsi!=null&&!(Array.isArray(o.tepsi)&&o.tepsi.every(x=>typeof x==='string')))return null;
+      if(o.pil!=null)o.pil=Math.max(1,Math.min(3,o.pil|0));
+      const h=o.hedef;if(!h||typeof h!=='object'||Array.isArray(h))return null;
+      for(const k of ['yanik','sonuk'])if(h[k]!=null&&!(Array.isArray(h[k])&&h[k].every(x=>typeof x==='string')))return null;
+      return o.q?o:null}
+    case 'kaydir':{if(typeof o.sahne!=='string'||!/^[a-z]{2,20}$/.test(o.sahne))return null;
+      if(!Array.isArray(o.hedef)||o.hedef.length!==2||!o.hedef.every(icNum)||o.hedef[0]>o.hedef[1])return null;
+      if(o.bas!=null&&!icNum(o.bas))delete o.bas;return o.q?o:null}
+    case 'ayir':{if(!Array.isArray(o.kutular)||o.kutular.length<2||o.kutular.length>3||!o.kutular.every(x=>typeof x==='string'&&x.trim()))return null;
+      if(!Array.isArray(o.ogeler)||o.ogeler.length<2||o.ogeler.length>8)return null;
+      if(!o.ogeler.every(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[0].trim()&&Number.isInteger(x[1])&&x[1]>=0&&x[1]<o.kutular.length))return null;
+      return o.q?o:null}
+    case 'tahmin':{if(!Array.isArray(o.opts)||o.opts.length<2||o.opts.length>6||!o.opts.every(x=>typeof x==='string'&&x.trim()))return null;
+      o.a=e.a|0;if(o.a<0||o.a>=o.opts.length)return null;
+      if(!icFig(o.once))delete o.once;if(!icFig(o.sonra))delete o.sonra;return o.q?o:null}
   }
+  /* etkilesim.js'e sonradan eklenen başka bir tür: en azından soru metni olmalı */
+  if(ext&&e.t!=='info')return o.q?o:null;
   return null;
 }
+const icRev=x=>Number.isInteger(x&&x.rev)&&x.rev>0?x.rev:1;
 function icApply(d){
   if(!d||typeof d!=='object')return;
   const us=d.units||{},ls=d.lessons||{};
   U.forEach(u=>{const x=us[u.id];if(x){if(x.title)u.title=icPlain(x.title);if(x.desc!=null)u.desc=icSafe(x.desc)}
     u.lessons.forEach(l=>{const y=ls[l.id];if(!y)return;if(y.title)l.title=icPlain(y.title);
-      if(Array.isArray(y.ex)){const ex=y.ex.map(icEx).filter(Boolean);if(ex.length)l.ex=ex}})});
+      /* Yayındaki alıştırmalar yalnızca aynı içerik sürümündeki derse uygulanır (rev yoksa 1 sayılır) */
+      if(Array.isArray(y.ex)&&icRev(y)===icRev(l)){const ex=y.ex.map(icEx).filter(Boolean);if(ex.length)l.ex=ex}})});
 }
 try{if(ICV&&ICV.data)icApply(ICV.data)}catch(e){console.warn('İçerik uygulanamadı',e)}
 
