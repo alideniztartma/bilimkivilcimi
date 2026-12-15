@@ -24,11 +24,25 @@ Duolingo'daki Duo gibi canlıdır: nefes alır, göz kırpar, etrafına bakar, k
 
 ### Kodlama yolu ("Yazılımın Duolingosu")
 - 5 ünite, 16 ders: algoritma, döngüler, koşullar, değişkenler, fonksiyonlar
-- 7 çeşit alıştırma: seçmeli soru, boşluk doldurma, blok dizme, eşleştirme, cevabı yazma, hatalı satırı bulma, robot yönetme
+- 11 çeşit alıştırma: seçmeli soru, boşluk doldurma, blok dizme, eşleştirme, cevabı yazma, hatalı satırı bulma, robot yönetme ve yeni etkileşimli türler (aşağıda)
 - DP, günlük seri, kalpler, mozaik taşları, sandıklar, kupalar, rozetler ve ünite sertifikaları
 - Karışık tekrar, hatalarımı çalış, hız turu, ünite sınavı ve günün robot bulmacası
 - Çizim atölyesi (kaplumbağa grafiği), kodlama sözlüğü, sesli okuma
 - Günlük görevler ve mağaza
+
+### Etkileşimli dersler: okuma değil, deneme
+Dersler "oku ve şık seç" diye değil, **dene, gör, öğren** diye ilerler. Her derste en az üç elle yapılan alıştırma vardır:
+
+| Tür | Ne yapar? | Örnek |
+|---|---|---|
+| **Devre kur** (`devre`) | Canlı devre simülasyonu: anahtara dokun, boşluğa malzeme koy, bozuk lambayı değiştir. Akım akar, lamba parlar, motor döner, kısa devrede kıvılcım çıkar. | Seri ve paralel devre, iletken testi |
+| **Kaydırıcıyla deney** (`kaydir`) | 8 hazır deney sahnesi: LED ve direnç, pil sayısı, dişli oranı, kaldıraç, termostat, mesafe sensörü, rampa, ışık sensörü | "LED parlasın ama yanmasın!" |
+| **Kutulara ayır** (`ayir`) | Dokun ve bırak ya da sürükle bırak | İletken mi, yalıtkan mı? |
+| **Önce tahmin et** (`tahmin`) | Tahmin et, "Görelim!" de, 3-2-1 sonra gerçeği gör | "Bir lamba bozulursa öteki yanar mı?" |
+
+Her ders bir **görevle** başlar (Anka'nın yuvasına ışık getirmek, Kıvılcım robotunu yarışmaya hazırlamak, Antakya mozaiğinin kayıp parçalarını toplamak) ve bir **Büyük Meydan Okuma** sorusuyla biter. İlk denemede bilen +3 mozaik taşı kazanır. Uzun bilgi ekranları dokundukça açılan küçük kartlara bölünmüştür. Konusu uyan derslerin sonunda **Laboratuvarda oyna** düğmesi ilgili deney oyununu açar.
+
+Yeni bir etkileşimli alıştırma türü eklemek için `js/etkilesim.js` içinde `EXT.<tür>={build(ex,c){...}}` tanımlamak yeterlidir. İçerik kuralları ve veri biçimi dosyanın başında anlatılır.
 
 ### Laboratuvar: 8 deney oyunu
 Her deney bir oyundur. Ayarlar oyun alanının hemen altındadır, telefonda da oyunla birlikte görünür.
@@ -82,6 +96,10 @@ Yeni ünite eklemek için `js/egitim.js` dosyasında `U.push(...)` ile `field` a
 - Siyah beyaz basılabilen A4 etkinlik kâğıtları
 - Sınıf takibi: öğrenciler profillerindeki ilerleme kodunu öğretmene gönderir, öğretmen kodları yapıştırıp ders, deney görevi ve DP tablosunu görür. Hiçbir veri sunucuya gönderilmez.
 
+## Google Play
+
+Mağaza metinleri, veri güvenliği ve Aileler politikası cevapları, görseller ve yayın adımları [`docs/play-store/`](docs/play-store/) klasöründedir. İmzalı paket **Actions › Google Play paketi** ile derlenir. Adımlar için [`release-checklist.md`](docs/play-store/release-checklist.md) dosyasına bakın.
+
 ## Kullanma
 
 **İnternetten:** GitHub Pages ile yayınlanır. Depo ayarlarında *Settings › Pages › Deploy from a branch › main / (root)* seçmek yeterlidir.
@@ -101,7 +119,8 @@ js/anka.js        Anka maskotu (SVG, ruh halleri, aksesuarlar)
 js/data.js        Dersler, bulmacalar, sözlük, mağaza, görevler
 js/core.js        Durum, ses, bildirim, ödüller
 js/sync.js        Otomatik, adsız istatistik gönderimi (Supabase)
-js/learn.js       Kodlama yolu, alıştırmalar, atölye, profil
+js/learn.js       Kodlama yolu, alıştırmalar, ders akışı (görev, büyük meydan okuma), atölye, profil
+js/etkilesim.js   Etkileşimli alıştırmalar: devre, kaydir (8 deney sahnesi), ayir, tahmin
 js/lab.js         8 deney oyunu (2B tuval), bölümler, deney defteri
 js/yuva.js        Anka'nın yuvası: besle, giydir, sev
 js/egitim.js      Alanlar (Yazılım, Mekanik, Elektronik) ve yeni üniteler
