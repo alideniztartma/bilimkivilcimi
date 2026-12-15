@@ -3,7 +3,7 @@
 ## 0. Kod tarafı (hazır)
 - [x] Hedef API 36 / compileSdk 36 (play.yml "Sürüm numarası ve hedef Android sürümü")
 - [x] versionCode her çalıştırmada artar: `GITHUB_RUN_NUMBER + 100`; versionName `1.0.<koşu>`
-- [x] Play sürümü: BK_STORE=true (kendi kendini güncelleme kapalı, yönetici paneli gizli, ebeveyn kapısı, adsız istatistik varsayılan kapalı)
+- [x] Play sürümü: BK_STORE=true (kendi kendini güncelleme kapalı, yönetici paneli gizli, ebeveyn kapısı, adsız istatistik varsayılan açık ve ayarlardan kapatılabilir)
 - [x] Gereksiz izinler ve AD_ID kaldırılır, `usesCleartextTraffic=false`
 - [x] 16 KB sayfa boyutu: uygulamada yerel (.so) kütüphane yok, Capacitor 7 + güncel AGP; play.yml derlemeden sonra .so varsa hizalamayı denetler
 - [x] Edge-to-edge: `adjustMarginsForEdgeToEdge: 'force'`, StatusBar overlay kapalı

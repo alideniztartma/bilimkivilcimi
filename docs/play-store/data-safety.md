@@ -5,14 +5,14 @@ Aşağıdakiler kod ve gizlilik politikasına göre hazırlanmış önerilerdir.
 ## Kod denetiminden özet
 - Reklam SDK'sı yok, analitik SDK'sı yok (Firebase, Google Analytics, Crashlytics, AdMob yok). Reklam kimliği (AD_ID) izni manifestten ayrıca kaldırılıyor (android/patch-manifest.js).
 - Tek dış sunucu: Supabase (adsız ilerleme gönderimi `bk_sync`, silme `bk_forget`, yayınlanmış ders metni okuma `bk_content`).
-- Play sürümünde (`BK_STORE=true`) adsız istatistik varsayılan KAPALI; açmak ebeveyn kapısı ister. Kapatmak serbest.
+- Adsız istatistik varsayılan AÇIK; Profil › Ayarlar › Anonim istatistik'ten tek dokunuşla kapatılır (kapatınca hiçbir şey gönderilmez). Reklam kimliği, cihaz donanım kimliği ya da kişisel bilgi gönderilmez; yalnızca uygulamanın ürettiği rastgele kimlik.
 - Hesap / giriş yok (yönetici paneli Play sürümünde gizli ve kapalı).
 - Uygulama kendini güncellemez (GitHub'dan güncelleme kodu BK_STORE ile kapalı).
 
 ## Sorular
 | Soru | Cevap |
 |---|---|
-| Uygulama kullanıcılardan veri topluyor mu / paylaşıyor mu? | Evet (isteğe bağlı, varsayılan kapalı adsız istatistik) |
+| Uygulama kullanıcılardan veri topluyor mu / paylaşıyor mu? | Evet (adsız istatistik; varsayılan açık, kullanıcı kapatabilir) |
 | Toplanan tüm veriler aktarım sırasında şifreleniyor mu? | Evet (HTTPS) |
 | Kullanıcılar veri silme isteyebilir mi? | Evet (uygulama içi "İlerlemeyi sıfırla" sunucudaki kaydı da siler; e-postayla da istenebilir) |
 | Veri silme isteği için web bağlantısı | Gizlilik politikası adresi + `#4` bölümü (silme yolları orada yazılı). Ayrı sayfa yoksa politika adresini yazın. DOĞRULANMALI |
@@ -26,12 +26,12 @@ Yalnızca aşağıdaki türler "toplanıyor" olarak işaretlenir. Diğer her şe
 ### 1. Uygulama etkinliği > Uygulama etkileşimleri
 - Toplanıyor: Evet (yalnızca kullanıcı adsız istatistiği açarsa)
 - Paylaşılıyor: Hayır (Supabase hizmet sağlayıcıdır; Play tanımına göre "hizmet sağlayıcıya aktarım" paylaşım sayılmaz)
-- İşleme: Zorunlu değil, kullanıcı isteğe bağlı açar → "Veri toplama isteğe bağlıdır"
+- İşleme: Kullanıcı ayarlardan kapatabilir → "Veri toplama isteğe bağlıdır" (Play, kullanıcının toplamayı kapatabildiği veriyi isteğe bağlı sayar; DOĞRULANMALI)
 - Amaç: Analitik
 - İçerik: bitirilen ders ve görev listesi, puan, seri, kupa ve rozet sayıları, son 60 günde hangi günler kullanıldığı, katılma ve son kullanım tarihi
 
 ### 2. Cihaz veya diğer kimlikler
-- Toplanıyor: Evet (isteğe bağlı, yalnızca adsız istatistik açıksa). Uygulamanın kendi ürettiği rastgele kimlik (`uid`) ve cihazda saklanan gizli anahtar. Cihaz donanım kimliği ya da reklam kimliği DEĞİLDİR.
+- Toplanıyor: Evet (adsız istatistik açıkken; varsayılan açık, kapatılabilir). Uygulamanın kendi ürettiği rastgele kimlik (`uid`) ve cihazda saklanan gizli anahtar. Cihaz donanım kimliği ya da reklam kimliği DEĞİLDİR.
 - Paylaşılıyor: Hayır
 - Amaç: Analitik
 - DOĞRULANMALI: Play bu rastgele uygulama kimliğini "Cihaz veya diğer kimlikler" altında sayabilir; ihtiyatlı davranıp işaretlemek önerilir.

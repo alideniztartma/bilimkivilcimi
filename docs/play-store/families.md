@@ -15,7 +15,7 @@
 | Çocuklardan kişisel/hassas veri toplanmıyor | Ad yalnızca cihazda; e-posta, konum vb. yok. KARŞILANIYOR |
 | Hassas izinler (konum, kamera, mikrofon, rehber, depolama) | Yok; olası kütüphane izinleri de kaldırılıyor. KARŞILANIYOR |
 | Sadece Families'e uygun SDK'lar | Analitik/reklam SDK'sı yok; Capacitor eklentileri (Haptics, StatusBar, SplashScreen, Share, TTS, Filesystem, App) yerel. KARŞILANIYOR |
-| Adsız istatistik çocuk uygulamasında | Play sürümünde varsayılan KAPALI, açmak ebeveyn kapısı ister (core.js `share:!window.BK_STORE`, main.js). KARŞILANIYOR. Not: Google Aileler politikası çocuk verilerinin analitik amaçlı toplanmasını kısıtlar; veri adsız ve isteğe bağlı olsa da politikaya uygunluk DOĞRULANMALI. En güvenli seçenek Play sürümünde bu özelliği tamamen kapatmaktır (js/sync.js başına `if(window.BK_STORE)return;` eklemek yeterli) |
+| Adsız istatistik çocuk uygulamasında | Varsayılan açık, ayarlardan kapatılır. SDK yok, reklam kimliği yok, cihaz kimliği yok; yalnızca uygulamanın ürettiği rastgele kimlik ve ders/deney sayıları, kendi Supabase sunucumuza HTTPS ile. Gizlilik politikası ve Veri güvenliği formunda açıkça beyan edilir. Aileler politikası, çocuklardan toplanan verinin açıklanmasını ve tanımlayıcı (AD_ID, IMEI, MAC, seri no vb.) gönderilmemesini ister; bu koşullar karşılanıyor. DOĞRULANMALI: inceleme sırasında Play'in ek onay isteyip istemediği. |
 | Dışarıya giden bağlantılar / uygulama dışına çıkış | Ebeveyn kapısı arkasında (main.js). KARŞILANIYOR |
 | Yönetici/giriş ekranları çocuk yüzeyinde yok | Play sürümünde bağlantılar gizli, `#yonetici` açılmıyor. KARŞILANIYOR |
 | Gizlilik politikası herkese açık URL'de, çocuk verisi bölümü var | gizlilik.html güncellendi. URL'yi yayınlamak KULLANICI görevi |

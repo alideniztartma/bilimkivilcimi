@@ -47,7 +47,7 @@ Günlük seri, günlük hedef, rozetler, kupalar ve ünite sertifikaları. İste
 Ebeveynler için
 - Reklam yok, uygulama içi satın alma yok, sohbet yok.
 - Ad, e-posta, telefon, konum, kamera ya da mikrofon gerekmez.
-- İlerleme çocuğun telefonunda saklanır. İsteğe bağlı adsız istatistik varsayılan olarak kapalıdır ve yalnızca yetişkin kapısından sonra açılabilir.
+- İlerleme çocuğun telefonunda saklanır. Adsız istatistik (ad ya da kimlik bilgisi içermez) ayarlardan tek dokunuşla kapatılabilir.
 - Dışarıya giden bağlantılar yetişkin kapısının arkasındadır.
 - Veri silme: Profil > Ayarlar > İlerlemeyi sıfırla.
 - Gizlilik politikası uygulamanın Profil sayfasında.

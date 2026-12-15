@@ -66,7 +66,7 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
    Profil'deki "Güncellemeleri denetle" düğmesi aynı denetimi elle yapar ve sonucu yazar. */
 (function(){
   const U=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorUpdater;
-  if(!U||window.BK_STORE)return;/* Play sürümü Play Store'dan güncellenir */
+  if(!U||window.BK_STORE||window.BK_TEST)return;/* Play sürümü Play Store'dan güncellenir; test APK'sı main'e geri dönmesin */
   window.BK_UPD=true;
   try{U.notifyAppReady()}catch(e){}
   let busy=false,last=0;
@@ -98,7 +98,7 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
   document.addEventListener('click',e=>{if(e.target.closest('#sUpd'))check(true)});
 })();
 
-/* Google Play (Aileler politikası): dışarıya giden bağlantılar ve adsız istatistiği açmak için basit ebeveyn kapısı.
+/* Google Play (Aileler politikası): dışarıya giden bağlantılar için basit ebeveyn kapısı.
    Yönetici paneli çocuk sürümünde kapalıdır. Yalnızca Play sürümünde (BK_STORE) çalışır. */
 (function(){if(!window.BK_STORE)return;
   const st=document.createElement('style');st.textContent='a[href="#yonetici"]{display:none!important}';document.head.appendChild(st);
@@ -113,9 +113,6 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
     const h=a.getAttribute('href')||'';if(!/^(https?:|mailto:|tel:|market:|intent:)/i.test(h))return;
     e.preventDefault();e.stopPropagation();gate(()=>{window.open(h,'_blank','noopener')})},true);
-  /* Adsız istatistiği açmak ebeveyn onayı ister (kapatmak serbest) */
-  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#sShare button[data-v="1"]');if(!b||S.share)return;
-    e.preventDefault();e.stopPropagation();gate(()=>{S.share=true;save();renderAll();toast('Anonim istatistik açıldı.')})},true);
 })();
 
 /* Android geri tuşu: önce açık olan pencereyi kapat, sonra bir önceki sayfaya dön; ana sayfadaysa uygulamayı arka plana al */

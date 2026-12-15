@@ -44,7 +44,7 @@ Daily streak, daily goal, badges, trophies and unit certificates. Optionally set
 For parents
 - No ads, no in-app purchases, no chat.
 - No name, email, phone, location, camera or microphone needed.
-- Progress stays on the child's phone. Optional anonymous statistics are off by default and can only be turned on behind a parental gate.
+- Progress stays on the child's phone. Anonymous usage statistics (no name or identifiers) can be turned off with one tap in Settings.
 - Links that leave the app are behind a parental gate.
 - Delete data: Profile > Settings > Reset progress.
 - The privacy policy is inside the app on the Profile page.
