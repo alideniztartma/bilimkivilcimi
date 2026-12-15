@@ -126,7 +126,9 @@ async function openChest(n){
 /* ================= ALIŞTIRMALAR ================= */
 const norm=s=>String(s).toLocaleLowerCase('tr').replace(/["'“”]/g,'').replace(/\s+/g,' ').trim();
 const mini=(m='happy')=>`<span class="mini">${anka(m,64,undefined,'act-enter')}</span>`;
-const qHead=(ex,extra='')=>`${extra}<div class="qh">${mini()}<h2>${esc(ex.q)}</h2>${spkBtn(ex.q)}</div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
+/* Boss sorusunda üstteki bant zaten "BÜYÜK MEYDAN OKUMA" diyor: soru başlığında tekrarlanmasın */
+const qTxt=ex=>String(ex.q==null?'':ex.q).replace(/^\s*BÜYÜK MEYDAN OKUMA\s*[:!.]\s*/,'');
+const qHead=(ex,extra='')=>`${extra}<div class="qh">${mini()}<h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
 const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 const CMD={f:['İleri git','arrowU'],l:['Sola dön','rotL'],r:['Sağa dön','rotR']};
 /* İpucu: soru başına 1 kez, ücretsiz; kupa sınavında yok */
@@ -167,7 +169,7 @@ function buildEx0(ex,ch){
       const sp=$('.bubble h3 .spk',el);if(sp)sp.dataset.say=strip([ex.h,ex.p].concat(ad.slice(0,n)).filter(Boolean).join('. '));
       if(S.tts&&canSpeak){stopSpeak();speak(ad[n-1])}
       return{more:true,btn:n>=ad.length?'Anladım':'Devam'}};return o}
-  o.speech=ex.q;
+  o.speech=qTxt(ex);
   if(ex.t==='mc'){
     const order=shuffle(ex.opts.map((t,i)=>i));let sel=-1;
     el.innerHTML=qHead(ex,top)+`<div class="opts">${order.map((i,k)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="false"><kbd>${k+1}</kbd>${ex.mono?`<pre>${hl(ex.opts[i])}</pre>`:`<span>${esc(ex.opts[i])}</span>`}</button>`).join('')}</div>`;
@@ -192,13 +194,13 @@ function buildEx0(ex,ch){
   if(ex.t==='fill'){
     let sel=-1;const order=shuffle(ex.opts.map((t,i)=>i));
     const codeH=()=>hl(ex.code).replace('___',`<span class="slot ${sel>=0?'filled':''}">${sel>=0?esc(ex.opts[sel]):'&nbsp;'}</span>`);
-    el.innerHTML=`${top}<div class="qh">${mini()}<h2>${esc(ex.q)}</h2>${spkBtn(ex.q)}</div><pre class="code">${codeH()}</pre><div class="chips">${order.map(i=>`<button class="chip mono" type="button" data-i="${i}">${esc(ex.opts[i])}</button>`).join('')}</div>`;
+    el.innerHTML=`${top}<div class="qh">${mini()}<h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div><pre class="code">${codeH()}</pre><div class="chips">${order.map(i=>`<button class="chip mono" type="button" data-i="${i}">${esc(ex.opts[i])}</button>`).join('')}</div>`;
     el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||o.done)return;sel=+b.dataset.i;$('.code',el).innerHTML=codeH();$$('.chip',el).forEach(c=>c.classList.toggle('ghost-spot',+c.dataset.i===sel));ch();autoCheck(o)});
     o.key=k=>{const n=+k;if(n>=1&&n<=order.length)$$('.chip',el)[n-1].click()};
     o.ready=()=>sel>=0;o.check=()=>{o.done=true;const sl=$('.slot',el);if(sl)sl.classList.add(sel===ex.a?'ok':'bad');return{ok:sel===ex.a,ans:ex.code.replace('___',ex.opts[ex.a]),mono:true,tip:ex.tip}};return o}
   if(ex.t==='match'){
     const Lc=shuffle(ex.pairs.map((p,i)=>i)),Rc=shuffle(ex.pairs.map((p,i)=>i));let sl=null,sr=null,left=ex.pairs.length;o.miss=0;
-    el.innerHTML=`${top}<div class="qh">${mini('wow')}<h2>${esc(ex.q)}</h2></div><div class="match"><div class="col">${Lc.map(i=>`<button class="mb ${ex.mono||ex.monoL?'mono':''}" type="button" data-s="l" data-i="${i}">${esc(ex.pairs[i][0])}</button>`).join('')}</div><div class="col">${Rc.map(i=>`<button class="mb" type="button" data-s="r" data-i="${i}">${esc(ex.pairs[i][1])}</button>`).join('')}</div></div>`;
+    el.innerHTML=`${top}<div class="qh">${mini('wow')}<h2>${esc(qTxt(ex))}</h2></div><div class="match"><div class="col">${Lc.map(i=>`<button class="mb ${ex.mono||ex.monoL?'mono':''}" type="button" data-s="l" data-i="${i}">${esc(ex.pairs[i][0])}</button>`).join('')}</div><div class="col">${Rc.map(i=>`<button class="mb" type="button" data-s="r" data-i="${i}">${esc(ex.pairs[i][1])}</button>`).join('')}</div></div>`;
     el.addEventListener('click',async e=>{const b=e.target.closest('.mb');if(!b||b.classList.contains('gone'))return;
       const s=b.dataset.s;$$(`.mb[data-s="${s}"]`,el).forEach(x=>x.setAttribute('aria-pressed','false'));
       if(s==='l')sl=b;else sr=b;b.setAttribute('aria-pressed','true');sfx.tap();
@@ -208,7 +210,7 @@ function buildEx0(ex,ch){
     o.ready=()=>!!o.done;o.check=()=>({ok:true,match:true});return o}
   if(ex.t==='line'){
     let sel=-1;
-    el.innerHTML=`${top}<div class="qh">${mini('think')}<h2>${esc(ex.q)}</h2>${spkBtn(ex.q)}</div><div class="lines-pick">${ex.lines.map((t,i)=>`<button class="lr ${ex.plain?'plain':''}" type="button" data-i="${i}" aria-pressed="false"><span>${i+1}</span>${ex.plain?esc(t):hl(t)}</button>`).join('')}</div>`;
+    el.innerHTML=`${top}<div class="qh">${mini('think')}<h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div><div class="lines-pick">${ex.lines.map((t,i)=>`<button class="lr ${ex.plain?'plain':''}" type="button" data-i="${i}" aria-pressed="false"><span>${i+1}</span>${ex.plain?esc(t):hl(t)}</button>`).join('')}</div>`;
     el.addEventListener('click',e=>{const b=e.target.closest('.lr');if(!b||o.done)return;sel=+b.dataset.i;$$('.lr',el).forEach(x=>x.setAttribute('aria-pressed',x===b));ch();autoCheck(o)});
     o.key=k=>{const n=+k;if(n>=1&&n<=ex.lines.length)$$('.lr',el)[n-1].click()};
     o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.lr',el).forEach(x=>{const i=+x.dataset.i;x.classList.toggle('ok',ex.a.includes(i));x.classList.toggle('bad',i===sel&&!ex.a.includes(i))});
@@ -221,7 +223,7 @@ function buildEx0(ex,ch){
   if(ex.t==='robot'){
     let prog=[],n=3;const loop=!!ex.loop;let walls=new Set(),stars=[],R0;
     ex.map.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='#')walls.add(x+','+y);if(c==='*')stars.push({x,y});if(c==='R')R0={x,y}}));
-    el.innerHTML=`${top}<div class="qh"><h2>${esc(ex.q)}</h2>${spkBtn(ex.q)}</div><div class="robo"><div class="rgrid">${ex.map.map((row,y)=>[...row].map((c,x)=>`<div class="rc5 ${c==='#'?'w':''}">${c==='*'?`<span class="rstar" data-s="${x},${y}">${fi('star',40)}</span>`:''}</div>`).join('')).join('')}
+    el.innerHTML=`${top}<div class="qh"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div><div class="robo"><div class="rgrid">${ex.map.map((row,y)=>[...row].map((c,x)=>`<div class="rc5 ${c==='#'?'w':''}">${c==='*'?`<span class="rstar" data-s="${x},${y}">${fi('star',40)}</span>`:''}</div>`).join('')).join('')}
       <div class="rbot" style="--x:${R0.x};--y:${R0.y};--r:${ex.dir*90}"><div>${botSVG()}</div></div></div>
       <div class="pbuild"><div class="pal">${Object.keys(CMD).map(k=>`<button class="pz ${k}" type="button" data-add="${k}">${ic(CMD[k][1],20)}${CMD[k][0]}</button>`).join('')}</div>
       <div class="prog"></div><div class="cnt"></div></div></div>`;

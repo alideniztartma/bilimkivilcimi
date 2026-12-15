@@ -19,7 +19,7 @@ const U=[
   {t:'order',q:'Antakya usulü çay demlemenin adımlarını sırala.',lines:true,plain:true,items:['Suyu kaynat','Çayı demliğe koy','Kaynar suyu üstüne dök','Demlenmesini bekle','Bardağa doldur'],tip:'Önce su kaynar, sonra çay demlenir. Bardağa doldurmak en sondadır.'},
   {t:'match',q:'Kavramları anlamlarıyla eşleştir.',pairs:[['Algoritma','Sıralı adımlar'],['Komut','Tek bir adım'],['Program','Bilgisayar için yazılmış adımlar'],['Robot','Komutu aynen yapar']]},
   {t:'fill',q:'Sandviç algoritmasında eksik adımı bul.',code:'1. Ekmeği ikiye kes\n2. ___\n3. Ekmeği kapat\n4. Sandviçi ye',opts:['Arasına peynir koy','Sandviçi ye','Tabağı yıka'],a:0,tip:'Ekmeği kapatmadan önce arasına bir şey koymak gerekir.'},
-  {t:'order',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım\'ı uyandıran algoritmayı doğru sırayla kur!',lines:true,plain:true,items:['Pili yuvasına tak','Anahtarı aç','Gözlerin yanmasını bekle','İlk komutu ver','Kıvılcım yürümeye başlar'],tip:'Önce pil, sonra anahtar. Gözler yanınca robot hazırdır, komutu ondan sonra veririz.'}
+  {t:'order',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım\'ı uyandıran algoritmayı doğru sırayla kur!',lines:true,plain:true,items:['Pili yuvasına tak','Güç düğmesine bas','Gözlerin yanmasını bekle','İlk komutu ver','Kıvılcım yürümeye başlar'],tip:'Önce pil, sonra güç düğmesi. Gözler yanınca robot hazırdır, komutu ondan sonra veririz.'}
  ]},
  {id:'u1l2',rev:2,title:'Robota komut ver',desc:'İleri git, sola dön, sağa dön.',
   gorev:{h:'Kıvılcım\'ın ilk yürüyüşü',p:'Kıvılcım ilk kez yürüyecek! Antakya\'daki mozaiğin kayıp parçaları ızgaranın üstünde yıldız olarak duruyor. Komutlarla ona yolu göster.',son:'Kıvılcım kayıp mozaik parçalarını topladı!'},
@@ -139,7 +139,7 @@ const U=[
   {t:'type',q:'Sayı 10. Ekrana ne yazılır? (Evet ya da Hayır)',code:'Eğer sayı >= 10:\n    "Evet" yaz\nDeğilse:\n    "Hayır" yaz',a:['evet'],tip:'10 >= 10 doğru, çünkü 10 eşittir 10. "Evet" yazılır.'},
   {t:'line',q:'Ali 12 yaşında ama program "Küçük çocuk" yazıyor. Hangi satır hatalı?',lines:['yaş = 12','Eğer yaş < 10:','    "Büyük çocuk" yaz','Değilse:','    "Küçük çocuk" yaz'],a:[1],tip:'Büyük çocuk yazılması için koşul yaş >= 10 olmalı. 12 < 10 yanlış olduğu için program yanlış yola gidiyor.'},
   {t:'fill',q:'Puan 50\'den büyükse kazanalım.',code:'Eğer puan ___ 50:\n    "Kazandın" yaz',opts:['>','<','=='],a:0,tip:'"Büyükse" için > kullanılır.'},
-  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: "Eğer sıcaklık > eşik: Fanı aç". Oda 20 °C\'den 38 °C\'ye ısınıyor. Fan ne çok erken, ne çok geç açılsın!',sahne:'termostat',bas:40,hedef:[26,30],tip:'Eşik 26-30 °C arasında olunca oda ısındığında fan çalışır ama boşuna erken açılmaz.'}
+  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kural: "Eğer sıcaklık >= eşik: Fanı aç". Fan, oda 28 °C ya da daha sıcak olunca açılsın. Eşiği ayarla!',sahne:'termostat',bas:40,hedef:[28,28],tip:'>= "büyük ya da eşit" demektir. Eşik 28 olunca oda tam 28 °C\'ye ulaştığında da fan açılır.'}
  ]}
 ]},
 {id:'u4',title:'Değişkenler',desc:'Bilgiyi kutularda sakla.',deco:'happy',

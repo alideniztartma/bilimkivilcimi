@@ -42,9 +42,9 @@ U.push(
   {t:'kaydir',q:'Kıvılcım duvara çarpmadan dursun! Durma mesafesini ayarla.',sahne:'mesafe',bas:5,hedef:[20,40],tip:'Çok küçük mesafede robot duvara çarpar. Çok büyükte gereksiz yere erkenden durur.'},
   {t:'mc',q:'Mesafe sensörü 10 cm gösteriyor. Programda "Eğer mesafe < 20 ise dur" yazıyor. Robot ne yapar?',opts:['Durur','Gitmeye devam eder','Geri döner'],a:0,tip:'10, 20\'den küçüktür. Koşul doğru, robot durur.'},
   {t:'order',q:'Çizgi izleyen robotun programını sırala.',lines:true,items:['Sürekli tekrarla:','    Işık sensörünü oku','    Eğer çizgi soldaysa:','        Sola dön','    Değilse:','        Sağa dön'],tip:'En dışta sürekli tekrar; içinde önce oku, sonra karar ver, sonra dön.'},
-  {t:'kaydir',q:'Kıvılcım\'ın ışık sensörü sokak lambasını yönetiyor. Hava kararınca lamba yansın! Eşiği ayarla.',sahne:'isik',bas:5,hedef:[20,50],tip:'Eşik çok düşükse lamba iyice kararınca yanar. Çok yüksekse gün ortasında yanar.'},
+  {t:'kaydir',q:'Kıvılcım\'ın ışık sensörü sokak lambasını yönetiyor. Kural: "Eğer ışık < eşik: Lambayı yak". Işık %30\'un altına inince lamba yansın!',sahne:'isik',bas:5,hedef:[30,30],tip:'Eşik 30 olunca ışık %30\'un altına düştüğü an koşul doğru olur ve lamba yanar.'},
   {t:'type',q:'Robotun döngüsü saniyede 50 kez çalışıyor. 2 saniyede kaç kez çalışır?',a:['100','yüz'],tip:'Her saniye 50 tur var. 2 saniye × 50 tur = 100 tur.'},
-  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım\'ın kontrol kutusu ısınıyor (20 °C\'den 38 °C\'ye). "Eğer sıcaklık > eşik: Fanı aç". Eşiği çok erken ya da çok geç koyma!',sahne:'termostat',bas:40,hedef:[26,30],tip:'Eşik 26-30 °C arasında olunca kutu ısındığında fan çalışır ama boşuna erken açılmaz.'}
+  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım\'ın kontrol kutusu ısınıyor (20 °C\'den 38 °C\'ye). "Eğer sıcaklık >= eşik: Fanı aç". Eşiği çok erken ya da çok geç koyma!',sahne:'termostat',bas:40,hedef:[26,30],tip:'Eşik 26-30 °C arasında olunca kutu ısındığında fan çalışır ama boşuna erken açılmaz.'}
  ]}]},
 /* ===== MEKANİK (FRC) ===== */
 MEK[2],MEK[3],MEK[4],

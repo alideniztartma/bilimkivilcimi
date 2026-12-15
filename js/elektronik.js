@@ -48,7 +48,7 @@ function ekParalel(br,cap,capc){
   <path class="gflow" d="${a}" fill="none" stroke="${GK.yellow}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13"/>
   ${br?'':`<path class="gflow" d="${b}" fill="none" stroke="${GK.yellow}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13"/>`}
   ${ekBat(50,92)}${ekLamp(170,94,true,false)}${ekLamp(290,94,!br,br)}
-  ${gt(200,98,'1',{s:13,a:'start'})}${br?gt(290,64,'Bozuk!',{s:13,c:GK.red}):gt(320,98,'2',{s:13,a:'start'})}${gt(16,96,'Pil',{s:12,a:'end'})}
+  ${gt(200,98,'1',{s:13,a:'start'})}${br?gt(300,70,'Bozuk!',{s:13,c:GK.red,a:'start'}):gt(320,98,'2',{s:13,a:'start'})}${gt(16,96,'Pil',{s:12,a:'end'})}
   ${gt(180,184,cap,{s:13,c:capc||GK.terra})}</svg>`;
 }
 /* Direnç gövdesi: renkli halkalar */
@@ -293,7 +293,7 @@ const ELK=[
   {t:'info',fig:'ekYuk',h:'Minik yükler',p:'Her şey <b>atomlardan</b> oluşur. Atomun içinde minik yükler vardır.',adim:['Ortada artı (+) yüklü <b>protonlar</b>, etrafında eksi (−) yüklü <b>elektronlar</b> döner.','<b>Zıt yükler çeker</b>, aynı yükler iter. Mıknatıs gibi!','Elektronlar yer değiştirince elektrik olayları başlar.']},
   {t:'ayir',q:'Çeker mi, iter mi? Ayır.',kutular:['Çeker','İter'],ogeler:[['Artı ve eksi',0],['Eksi ve artı',0],['Artı ve artı',1],['Eksi ve eksi',1],['Proton ve elektron',0],['İki elektron',1]],tip:'Zıt yükler çeker, aynı yükler iter.'},
   {t:'mc',q:'Balonu saçına sürtüp kaldırınca saçların balona doğru dikilir. Neden?',opts:['Balon ve saç zıt yüklendi, birbirini çekiyor','Saçlar korktu','Balon ağırlaştı'],a:0,tip:'Sürtünce elektronlar saçtan balona geçer. Balon eksi, saç artı olur. Zıtlar çeker!'},
-  {t:'info',fig:'ekAkim',h:'Akım, gerilim ve enerji',p:'Elektronlar kabloda yürüyünce <b>elektrik akımı</b> oluşur, tıpkı borudaki su gibi.',adim:['Pil elektronları iter. Bu itme gücüne <b>gerilim</b> denir. Birimi <b>volt</b> (V).','Elektronların akışına <b>akım</b> denir. Birimi <b>amper</b> (A).','Akan elektrik lambayı yakar, motoru döndürür. Buna <b>enerji</b> denir.']},
+  {t:'info',fig:'ekAkim',h:'Akım, gerilim ve enerji',p:'Elektronlar kabloda yürüyünce <b>elektrik akımı</b> oluşur, tıpkı borudaki su gibi.',adim:['Pil elektronları iter. Bu itme gücüne <b>gerilim</b> denir. Birimi <b>volt</b> (V).','Elektronların akışına <b>akım</b> denir. Birimi <b>amper</b> (A).','Akım, pildeki <b>enerjiyi</b> taşır. Bu enerjiyle lamba ışık saçar, motor döner.']},
   {t:'match',q:'Su benzetmesini elektrikle eşleştir.',pairs:[['Su kulesinin yüksekliği','Gerilim'],['Borudaki su akışı','Akım'],['Suyla dönen çark','Enerjiyle iş yapmak'],['Su borusu','Kablo']]},
   {t:'order',q:'Enerjinin yolculuğunu sırala.',lines:true,plain:true,items:['Pil enerjiyi saklar','Pil elektronları iter','Akım kablodan geçer','Lamba ışık verir']},
   {t:'fill',q:'Boşluğu doldur.',code:'Gerilimin birimi ___',opts:['volt','metre','kilogram'],a:0},
@@ -353,7 +353,7 @@ const ELK=[
   {t:'tahmin',once:'ekSeri',sonra:'ekSeriBozuk',q:'Seri bağlı lambalardan biri bozulursa diğeri yanar mı?',opts:['Söner','Yanmaya devam eder'],a:0,neden:'Seri devrede tek yol vardır. Yol kopunca elektrik ilerleyemez, hepsi söner.',tip:'Tek yol kopunca hepsi söner.'},
   {t:'info',fig:'ekSeri',h:'Tren vagonları gibi',p:'<b>Seri devrede</b> elemanlar tren vagonları gibi <b>art arda</b> dizilir.',adim:['Elektriğin gidebileceği <b>tek bir yol</b> vardır.','Elektrik önce birinci lambadan, sonra ikinciden geçer.','Bir eleman bozulursa yol kopar ve <b>hepsi</b> durur.']},
   {t:'devre',q:'İki lambayı da yak!',yap:'seri',kollar:[[{k:'anahtar',acik:true},{k:'lamba',id:'L1'},{k:'lamba',id:'L2'}]],hedef:{yanik:['L1','L2']},tip:'Tek yol var. Anahtarı kapatınca iki lamba da yanar.'},
-  {t:'tahmin',once:'ekSeri',sonra:'ekSeri3',q:'Aynı pile bir lamba daha eklersek (seri) lambalar nasıl yanar?',opts:['Daha sönük','Daha parlak'],a:0,neden:'Pilin gücü lambalar arasında paylaşılır. Pizzayı çok kişiye bölersen dilimler küçülür!',tip:'Seride lamba çoğaldıkça ışık azalır.'},
+  {t:'tahmin',once:'ekSeri',sonra:'ekSeri3',q:'Aynı pile bir lamba daha eklersek (seri) lambalar nasıl yanar?',opts:['Daha sönük','Daha parlak'],a:0,neden:'Pilin itme gücü (gerilimi) iki lamba arasında paylaşılır. Pizzayı çok kişiye bölersen dilimler küçülür!',tip:'Seride lamba çoğaldıkça ışık azalır.'},
   {t:'devre',q:'Yılbaşı ışıklarından biri bozuk! Onarıp hepsini yak.',yap:'seri',kollar:[[{k:'lamba',id:'L1'},{k:'bozuk',id:'L2'},{k:'lamba',id:'L3'}]],tepsi:['lamba','plastik'],hedef:{yanik:['L1','L2','L3']},tip:'Bozuk ampulü değiştirince halka tamamlanır, bütün ışıklar yanar.'},
   {t:'ayir',q:'Biri bozulunca ya da anahtar açılınca ne olur? Ayır.',kutular:['Hepsi söner','Diğerleri yanar'],ogeler:[['Seri: 1 lamba bozuldu',0],['Paralel: 1 lamba bozuldu',1],['Seri devrede anahtar açıldı',0],['Evdeki lambalardan biri bozuldu',1],['Seri 4 lambadan biri bozuldu',0],['Paralel 4 lambadan biri bozuldu',1]],tip:'Seride tek yol vardır, o yol kopunca hepsi söner. Evdeki lambalar paralel bağlıdır.'},
   {t:'type',q:'Seri bağlı 4 lambadan biri bozuldu. Kaç lamba yanar? (sadece sayıyı yaz)',a:['0','sıfır','sifir','hiç','hiçbiri','hic'],tip:'Tek yol koptu. Hiçbiri yanmaz.'},
@@ -370,7 +370,7 @@ const ELK=[
   {t:'tahmin',once:'ekParalel',sonra:'ekParalel3',q:'Paralel devreye üçüncü bir lamba eklersek diğer lambalar sönükleşir mi?',opts:['Hayır, hepsi tam parlak','Evet, hepsi sönükleşir'],a:0,neden:'Her lamba pilin tüm itme gücünü alır. Ama pil daha çabuk biter.',tip:'Paralelde her lamba tam parlak yanar.'},
   {t:'ayir',q:'Seri mi, paralel mi? Ayır.',kutular:['Seri devre','Paralel devre'],ogeler:[['Tek şeritli yol',0],['Çok kollu kaydırak',1],['Eski yılbaşı ışıkları',0],['Evdeki lambalar',1],['Biri bozulunca hepsi söner',0],['Her lambanın kendi yolu var',1]],tip:'Seri: tek yol. Paralel: her elemanın kendi yolu.'},
   {t:'type',q:'Paralel bağlı 3 lambadan 1 tanesi bozuldu. Kaç lamba yanar? (sadece sayıyı yaz)',a:['2','iki'],tip:'Her lambanın kendi yolu var. Bozuk olan dışındakiler yanar: 3 − 1 = 2.'},
-  {t:'match',q:'Eşleştir.',pairs:[['Tek şeritli yol','Seri devre'],['Çok kollu kaydırak','Paralel devre'],['Eski yılbaşı ışıkları','Biri sönünce hepsi söner'],['Evdeki lambalar','Biri sönünce diğerleri yanar']]},
+  {t:'match',q:'Eşleştir.',pairs:[['Tek şeritli yol','Seri devre'],['Çok kollu kaydırak','Paralel devre'],['Seride bir lamba bozulursa','Hepsi söner'],['Paralelde bir lamba bozulursa','Diğerleri yanmaya devam eder']]},
   {t:'mc',q:'Bir robotun 4 tekerlek motoru var. Biri bozulsa bile diğerleri çalışsın istiyoruz. Nasıl bağlarız?',opts:['Paralel','Seri','Hiç bağlamayız'],a:0,tip:'Paralelde her motorun kendi yolu var. Biri dursa öbürleri döner.'},
   {t:'devre',boss:true,q:'BÜYÜK MEYDAN OKUMA: Salon (L1) ve yatak odası (L2) yansın! Bozuk lambayı değiştir ama boş koldaki kısa devre tuzağına düşme.',yap:'paralel',ana:[{k:'anahtar',acik:true}],kollar:[[{k:'lamba',id:'L1'}],[{k:'bozuk',id:'L2'}],[{k:'bosluk'}]],tepsi:['lamba','bakir','plastik'],hedef:{yanik:['L1','L2']},tip:'Bozuk lambayı yenisiyle değiştir ve ana anahtarı kapat. Boş kola bakır koyma: lambasız iletken kol kısa devre yapar!'}
  ]}
@@ -406,7 +406,7 @@ const ELK=[
   {t:'match',q:'Eşleştir.',pairs:[['Direnç','Akımı azaltır'],['Kondansatör','Elektriği biriktirip bırakır'],['Ohm (Ω)','Direncin birimi'],['Renkli halkalar','Direncin değerini söyler']]},
   {t:'fill',q:'Boşluğu doldur.',code:'LED bozulmasın diye\nyanına bir ___ koyarız.',opts:['direnç','mıknatıs','sünger'],a:0},
   {t:'mc',fig:'ekKondansator',q:'Fotoğraf makinesinin flaşında hangi parça elektriği biriktirir?',opts:['Kondansatör','Direnç','Kablo'],a:0},
-  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: LED\'i olabildiğince parlak yak ama yanmasın! Direnci 100 ile 200 Ω arasında tut.',sahne:'led',bas:600,hedef:[100,200],tip:'Çok küçük direnç LED\'i yakar. Çok büyük direnç sönük bırakır. 100–200 Ω arası hem parlak hem güvenlidir.'}
+  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: LED\'i olabildiğince parlak yak ama ısınmasın! Akım en fazla 20 mA olmalı. Ekrandaki akıma bak.',sahne:'led',bas:600,hedef:[150,200],tip:'Direnç küçüldükçe akım artar. 150 Ω\'da akım 20 mA: en parlak güvenli ayar. 150 Ω\'dan küçükte LED ısınır.'}
  ]},
  {id:'ek08',rev:2,title:'LED ve Diyot',desc:'Tek yönlü kapı diyot ve ışık veren diyot LED.',
   gorev:{h:'Kıvılcım\'ın gözlerini yak',p:'Robotun iki gözü LED. Ama LED\'in yönü önemli. Doğru yöne takıp yakalım!',son:'Kıvılcım gözlerini açtı! İki göz de parlıyor.'},ex:[
@@ -479,7 +479,7 @@ const ELK=[
   {t:'type',q:'Duvar 10 cm uzakta. Ses duvara gidip geri döndü. Ses toplam kaç cm yol aldı? (sadece sayıyı yaz)',a:['20','yirmi'],tip:'Gidiş 10 + dönüş 10 = 20 cm.'},
   {t:'match',q:'Ne ölçtüğünü birimiyle eşleştir.',pairs:[['Sıcaklık','Santigrat derece (°C)'],['Mesafe','Santimetre (cm)'],['Gerilim','Volt (V)'],['Akım','Amper (A)']]},
   {t:'mc',q:'Robotun mesafe sensörü sırayla 50, 30, 10 cm gösteriyor. Ne oluyor?',opts:['Robot duvara yaklaşıyor','Robot duvardan uzaklaşıyor','Robot duruyor'],a:0,tip:'Sayı küçülüyorsa engel yaklaşıyor!'},
-  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım duvara çarpmadan dursun! Durma mesafesini ayarla.',sahne:'mesafe',bas:5,hedef:[20,40],tip:'Çok küçük mesafede robot duvara çarpar. Çok büyükte gereksiz yere erkenden durur.'}
+  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım fren yapınca 8 cm daha kayar. Duvara tam 12 cm kala dursun! Durma mesafesini hesapla ve ayarla.',sahne:'mesafe',bas:5,hedef:[20,20],tip:'Sensör eşiği görünce fren başlar, robot 8 cm daha kayar. 12 + 8 = 20 cm.'}
  ]},
  {id:'ek12',rev:2,title:'Elektronik Kontrol Sistemleri',desc:'Sensör verisine göre LED ya da motor kontrol etmek.',
   gorev:{h:'Kıvılcım karar veriyor',p:'Kıvılcım hissediyor ama ne yapacağını bilmiyor. Ona kural verelim: "Eğer ... ise ...".',son:'Kıvılcım kendi kararlarını veriyor. Robotun beyni çalışıyor!'},ex:[
@@ -491,7 +491,7 @@ const ELK=[
   {t:'type',q:'Robot ne yapar? (durur ya da ilerler yaz)',code:'mesafe = 15\neğer mesafe < 20 ise:\n    motoru durdur\ndeğilse:\n    ilerle',a:['durur','dur','durdurur','motoru durdurur'],tip:'15, 20\'den küçük. Yani engel yakın: dur!'},
   {t:'order',q:'Akıllı vantilatör nasıl çalışır? Sırala.',lines:true,plain:true,items:['Sıcaklık sensörü 30 °C ölçer','Beyin kuralı kontrol eder: 28\'den büyük mü?','Beyin "aç" kararı verir','Motor döner, vantilatör çalışır']},
   {t:'mc',q:'Kontrol sistemi sensörü neden sürekli tekrar tekrar okur?',opts:['Çevre her an değişebilir','Sensör unutkan olduğu için','Pili bitirmek için'],a:0,tip:'Hava kararabilir, biri yaklaşabilir. Sistem hep tetikte olmalı.'},
-  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım 26 ile 28 °C arasında rahat eder. Fanın açılma eşiğini bu aralığa ayarla!',sahne:'termostat',bas:40,hedef:[26,28],tip:'Eşik 26–28 °C olunca oda bunaltıcı olmadan fan çalışır. Hassas ayar gerekiyor!'}
+  {t:'kaydir',boss:true,q:'BÜYÜK MEYDAN OKUMA: Kıvılcım\'ın kutusu 28 °C\'yi geçerse ısınır. Ama fan 26 °C\'den önce boşuna da çalışmasın. Fanın açılma eşiğini ayarla!',sahne:'termostat',bas:40,hedef:[26,28],tip:'Eşik 26–28 °C olunca oda bunaltıcı olmadan fan çalışır. Hassas ayar gerekiyor!'}
  ]}
 ],
  kupa:[
@@ -549,7 +549,7 @@ const ELK=[
   {t:'devre',q:'Lamba yanmıyor! İki kopukluğu bul: boşluklara bakır koy ve anahtarı kapat.',yap:'seri',kollar:[[{k:'anahtar',acik:true},{k:'lamba',id:'L1'},{k:'bosluk'},{k:'bosluk'}]],tepsi:['bakir','bakir','plastik'],hedef:{yanik:['L1']},tip:'Seride her halka çalışmalı. İki boşluğu da bakırla kapat.'},
   {t:'match',q:'Sorunu çözümüyle eşleştir.',pairs:[['LED yanmıyor','LED\'i ters çevirip dene'],['Lamba çok sönük','Pili yenile'],['Motor ters dönüyor','Kablolarının yerini değiştir'],['Pil ısınıyor','Kısa devre var, hemen ayır']]},
   {t:'devre',q:'Pil ısınıyor! Kısa devre var. Bul, kes ve lambayı yak.',yap:'paralel',ana:[{k:'anahtar',acik:false}],kollar:[[{k:'lamba',id:'L1'}],[{k:'anahtar',acik:false},{k:'tel'}]],hedef:{yanik:['L1']},tip:'Lambasız tel kolu kısa devre yapar. O kolun anahtarını açınca elektrik lambaya gider.'},
-  {t:'info',fig:'ekDongu',h:'Bir tur daha!',p:'<b>Tasarla, kur, test et, geliştir.</b> Mühendisler ilk denemede mükemmel olmayı beklemez.',adim:['Edison ampulü bulana kadar binlerce malzeme denedi.','Her hata sana yeni bir şey öğretir!']},
+  {t:'info',fig:'ekDongu',h:'Bir tur daha!',p:'<b>Tasarla, kur, test et, geliştir.</b> Mühendisler ilk denemede mükemmel olmayı beklemez.',adim:['Edison, uzun süre yanan bir ampul yapana kadar binlerce malzeme denedi.','Her hata sana yeni bir şey öğretir!']},
   {t:'ayir',q:'Hangi arıza hangi gruba girer?',kutular:['Yol kopuk (yanmaz)','Kısa devre (pil ısınır)'],ogeler:[['Kablo çıkmış',0],['Lamba bozuk',0],['Anahtar açık',0],['Pilin iki ucu telle birleşti',1],['Paralelde lambasız tel kolu',1],['Seride kopuk boşluk',0]],tip:'Kopuk yolda akım hiç akmaz. Kısa devrede akım kestirme yoldan akar ve pil ısınır.'},
   {t:'type',q:'Akıllı saksı 5 testten 4\'ünde doğru çalıştı. Kaç testte hata yaptı? (sadece sayıyı yaz)',a:['1','bir'],tip:'5 − 4 = 1. O bir hatayı bulup düzeltmek senin görevin!'},
   {t:'devre',boss:true,q:'BÜYÜK MEYDAN OKUMA: Final testi! L1 ve L2 yansın. Kopuk yol, kısa devre ve bozuk lamba var. Hepsini düzelt!',yap:'paralel',ana:[{k:'anahtar',acik:true}],kollar:[[{k:'lamba',id:'L1'},{k:'bosluk'}],[{k:'anahtar',acik:false},{k:'tel'}],[{k:'bozuk',id:'L2'}]],tepsi:['bakir','plastik','lamba'],hedef:{yanik:['L1','L2']},tip:'Ana anahtarı kapat, boşluğa bakır koy, kısa devre kolunun anahtarını aç, bozuk lambayı değiştir.'}

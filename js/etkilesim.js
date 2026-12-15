@@ -98,10 +98,10 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 .xk-chip small{display:block;font-weight:700;font-size:.75rem;opacity:.9}
 .xk-drag{position:fixed;z-index:200;pointer-events:none;margin:0;transform:rotate(-3deg) scale(1.06);box-shadow:0 12px 24px rgba(0,0,0,.25);opacity:.96;border-color:var(--terra)}
 .xk-bins{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
-.xk-bin{display:grid;grid-template-rows:auto 1fr;min-height:150px;border:2px solid var(--line);border-radius:12px;background:var(--raised);overflow:hidden;cursor:pointer;transition:border-color .15s,background-color .15s,transform .15s}
-.xk-binh{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 8px;border:0;border-bottom:2px solid var(--line);background:var(--bc);color:#FBF6EA;font:800 1.05rem/1.15 var(--body);letter-spacing:.01em;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.xk-bin{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);min-height:150px;border:2px solid var(--line);border-radius:12px;background:var(--raised);overflow:hidden;cursor:pointer;transition:border-color .15s,background-color .15s,transform .15s}
+.xk-binh{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 8px;border:0;border-bottom:2px solid var(--line);background:var(--bc);color:var(--bt,#FBF6EA);font:800 1.05rem/1.15 var(--body);letter-spacing:.01em;text-align:center;cursor:pointer;overflow-wrap:anywhere}
 .xk-binin{display:flex;flex-direction:column;gap:6px;padding:8px 6px}
-.xk-binin .xk-chip{width:100%;min-height:44px;padding:6px 9px;font-size:.88rem;justify-content:center;text-align:center}
+.xk-binin .xk-chip{width:100%;min-height:44px;padding:6px 9px;font-size:.88rem;justify-content:center;text-align:center;overflow-wrap:anywhere;hyphens:auto}
 .xk-bins.xk-arm .xk-bin{border-style:dashed;border-color:var(--terra);animation:xkArm 1.2s ease-in-out infinite}
 .xk-bin.xk-over{border-color:var(--terra);border-style:solid;background:var(--terra-soft);transform:scale(1.03)}
 .xk-bin.xk-got{animation:xkGot .35s ease}
@@ -115,7 +115,7 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 .xk-tf.xk-tense .xk-q{animation:xkBeat .2s ease-in-out infinite alternate}
 .xk-tf.xk-tense::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 30%,rgba(47,46,36,.45));animation:xkIn .8s ease both;pointer-events:none}
 .xk-tf.xk-rev{animation:xkRev .7s cubic-bezier(.2,1.3,.4,1) both;border-color:var(--ember)}
-.xk-tf.xk-rev::before{content:"";position:absolute;inset:0;background:#fff;animation:xkFlash .6s ease-out both;pointer-events:none;z-index:2}
+.xk-tf.xk-rev::before{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:xkFlash .6s ease-out both;pointer-events:none;z-index:2}
 .xk-tf .xk-gr{position:absolute;left:10px;top:10px;padding:6px 12px;border-radius:16px;background:var(--olive);color:#FBF6EA;font:800 .78rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
 .xk-say{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:end;animation:xkUp .5s .15s cubic-bezier(.2,1.2,.4,1) both}
 .xk-say .anka{width:78px;height:auto}
@@ -160,7 +160,8 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 @keyframes xkBeat{to{transform:scale(1.25)}}
 @keyframes xkRev{0%{transform:scale(.9);clip-path:circle(0% at 50% 50%)}100%{transform:scale(1);clip-path:circle(75% at 50% 50%)}}
 @keyframes xkFlash{0%{opacity:.85}100%{opacity:0}}
-@media (max-width:400px){.xk-binh{font-size:.98rem}.xk-chip{font-size:.9rem;padding:8px 11px}.xk-val b{font-size:1.35rem}}
+@media (max-width:400px){.xk-binh{font-size:.98rem}.xk-chip{font-size:.9rem;padding:8px 11px}.xk-val b{font-size:1.35rem}.xk-rd{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}.xk-m{padding:7px 8px 8px}.xk-m b{font-size:.95rem;overflow-wrap:normal}.xk-bins[style*="--n:3"] .xk-binin{padding:6px 4px}.xk-bins[style*="--n:3"] .xk-binin .xk-chip{padding:6px 5px;font-size:.82rem}}
+@media (max-width:640px){.xk-bins.xk-stick{position:sticky;bottom:0;z-index:3;padding:10px 0 6px;background:linear-gradient(transparent,var(--tessera) 12px)}.xk-bins.xk-stick .xk-bin{min-height:104px}}
 @media (prefers-reduced-motion:reduce){.xk-w *,.xk-w *::before,.xk-w *::after,.xk-drag{animation:none!important;transition:none!important}}
 `;document.head.appendChild(st)})();
 
@@ -498,7 +499,7 @@ const SAHNE={
    s+=`<text data-a="tt" x="338" y="44" font-size="24" font-weight="800" fill="${C.ink}" text-anchor="end" font-family="Manrope,system-ui,sans-serif">20 °C</text>${gt(338,60,'oda',{s:10,a:'end',c:MUT})}`;
    s+=`<path d="M258 148V182M238 184H278" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/><circle cx="258" cy="112" r="40" fill="#fff" stroke="${C.ink}" stroke-width="3"/><g data-a="fan">${[0,120,240].map(a=>`<ellipse cx="258" cy="91" rx="10" ry="20" fill="${C.steel}" stroke="${C.ink}" stroke-width="2" transform="rotate(${a} 258 112)"/>`).join('')}</g><circle cx="258" cy="112" r="7" fill="${C.cream}" stroke="${C.ink}" stroke-width="2"/>`;
    s+=`<g data-a="wind" opacity="0">${[96,112,128].map(yy=>`<path class="xk-wind" d="M212 ${yy}h-58" stroke="#7FB3D5" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 14"/>`).join('')}</g>`;
-   s+=`<text data-a="fs" x="338" y="80" font-size="12" font-weight="800" fill="${C.ink}" text-anchor="middle" font-family="Manrope,system-ui,sans-serif">FAN KAPALI</text>`;
+   s+=`<text data-a="fs" x="344" y="80" font-size="11" font-weight="800" fill="${C.ink}" text-anchor="end" font-family="Manrope,system-ui,sans-serif">FAN KAPALI</text>`;
    return s},
   anim(svg,v,dt,mem){const q=n=>svg.querySelector(`[data-a="${n}"]`);if(!q('fan'))return;
    mem.t=(mem.t||0)+dt;const tt=RM()?Math.floor(mem.t):mem.t,T=29-9*Math.cos(2*Math.PI*tt/14),on=T>=v,y=150-(T-10)*3;
@@ -623,7 +624,7 @@ EXT.kaydir={btn:'Kontrol et',
    3) AYIR — kutulara ayır (dokun-seç-dokun-bırak + sürükle-bırak)
    ===================================================================== */
 const AYS=new WeakMap();
-const BINC=['var(--olive)','var(--terra)','var(--rust)'];
+const BINC=['var(--olive)','var(--terra)','var(--rust)'],BINT=['var(--on-olive,#FBF6EA)','var(--on-terra,#FBF6EA)','#FBF6EA'];
 EXT.ayir={btn:'Kontrol et',
  hint(ex){const st=AYS.get(ex),K=ex.kutular||[],G=ex.ogeler||[];
   let i=-1;if(st){i=G.findIndex((g,j)=>st.at[j]!=null&&st.at[j]!==g[1]);if(i<0)i=G.findIndex((g,j)=>st.at[j]==null)}
@@ -633,10 +634,10 @@ EXT.ayir={btn:'Kontrol et',
   const at=G.map(()=>null),st={at};AYS.set(ex,st);let sel=-1,drag=null,quiet=0;
   el.innerHTML=c.qHead(ex,c.top)+`<div class="xk-w xk-ay">
    <div class="xk-pool" aria-label="Yerleştirilecekler">${shuffle(G.map((g,i)=>i)).map(i=>`<button class="xk-chip" type="button" data-i="${i}" aria-pressed="false">${esc(G[i][0])}</button>`).join('')}<span class="xk-emp" hidden>Hepsini yerleştirdin!</span></div>
-   <div class="xk-bins" style="--n:${K.length}">${K.map((k,b)=>`<div class="xk-bin" data-b="${b}" style="--bc:${BINC[b%3]}"><button class="xk-binh" type="button" data-bh="${b}" aria-label="${esc(k)} kutusuna koy">${esc(k)}</button><div class="xk-binin"></div></div>`).join('')}</div></div>`;
+   <div class="xk-bins" style="--n:${K.length}">${K.map((k,b)=>`<div class="xk-bin" data-b="${b}" style="--bc:${BINC[b%3]};--bt:${BINT[b%3]}"><button class="xk-binh" type="button" data-bh="${b}" aria-label="${esc(k)} kutusuna koy">${esc(k)}</button><div class="xk-binin"></div></div>`).join('')}</div></div>`;
   const pool=$('.xk-pool',el),bins=$('.xk-bins',el),emp=$('.xk-emp',pool);
   const chip=i=>$(`.xk-chip[data-i="${i}"]`,el);
-  const upd=()=>{emp.hidden=at.some(a=>a==null);bins.classList.toggle('xk-arm',sel>=0);$$('.xk-chip',el).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===sel)));
+  const upd=()=>{emp.hidden=at.some(a=>a==null);bins.classList.toggle('xk-stick',!o.done&&at.some(a=>a==null)&&bins.offsetHeight<innerHeight*.42);bins.classList.toggle('xk-arm',sel>=0);$$('.xk-chip',el).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===sel)));
    $$('.xk-chip',el).forEach(b=>{const i=+b.dataset.i;b.setAttribute('aria-label',at[i]==null?G[i][0]:`${G[i][0]}, ${K[at[i]]} kutusunda. Geri almak için dokun.`)});c.ch()};
   const move=(i,b)=>{const n=chip(i);if(!n)return;const r0=n.getBoundingClientRect();
    if(b==null){pool.insertBefore(n,emp);at[i]=null}else{$(`.xk-bin[data-b="${b}"] .xk-binin`,el).appendChild(n);at[i]=b;const bx=$(`.xk-bin[data-b="${b}"]`,el);bx.classList.remove('xk-got');void bx.offsetWidth;bx.classList.add('xk-got')}
@@ -662,9 +663,9 @@ EXT.ayir={btn:'Kontrol et',
   el.addEventListener('pointerup',e=>end(e,false));el.addEventListener('pointercancel',e=>end(e,true));
   upd();
   o.ready=()=>G.length>0&&at.every(a=>a!=null);
-  o.check=()=>{o.done=true;sel=-1;bins.classList.remove('xk-arm');$$('.xk-chip,.xk-binh',el).forEach(b=>b.disabled=true);
+  o.check=()=>{o.done=true;sel=-1;bins.classList.remove('xk-arm','xk-stick');$$('.xk-chip,.xk-binh',el).forEach(b=>b.disabled=true);
    const wr=[];G.forEach((g,i)=>{const n=chip(i),ok=at[i]===g[1];n.classList.add(ok?'ok':'bad');if(!ok){wr.push(`${g[0]} (${K[g[1]]})`);n.insertAdjacentHTML('beforeend',`<small>→ ${esc(K[g[1]])}</small>`)}});
-   return {ok:!wr.length,ans:wr.length?'Yanlış yerdekiler: '+wr.join(', '):'',tip:ex.tip}};
+   return {ok:!wr.length,ans:wr.length?'Yanlış yerdekiler: '+wr.slice(0,3).join(', ')+(wr.length>3?` ve ${wr.length-3} tane daha. Kırmızı olanların altında doğru kutu yazıyor.`:''):'',tip:ex.tip}};
  }};
 
 /* =====================================================================
@@ -682,7 +683,7 @@ EXT.tahmin={btn:'Görelim!',
   const pick=i=>{if(o.done||i<0||i>=opts.length)return;sel=i;$$('.opt',el).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));snd('pick');c.ch()};
   el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i)});
   o.key=k=>pick(+k-1);
-  o.speech=ex.q+'. '+opts.join('. ');
+  o.speech=(typeof qTxt==='function'?qTxt(ex):ex.q)+'. '+opts.join('. ');
   o.ready=()=>sel>=0;
   o.check=async()=>{o.done=true;$$('.opt',el).forEach(b=>b.disabled=true);const tf=$('.xk-tf',el),ok=sel===ex.a;$('.xk-tq',el).textContent='Tahminin ve gerçek';
    if(tf){tf.classList.add('xk-tense');const q=$('.xk-q',tf);if(q)q.textContent='3';

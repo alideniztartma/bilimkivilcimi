@@ -262,3 +262,13 @@
 .done-screen .labgo{display:inline-flex;align-items:center;gap:8px;justify-content:center;max-width:100%}
 @media (prefers-reduced-motion:reduce){.gorev,.gv-ank,.gv-card,.adim li.on,.adim li.on::before,.bossband,.bosstag,.mo-boss .mo-stage,.fb p.bossbonus{animation:none!important}.dpfly{display:none}}
 .icinter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;padding:8px 10px;border-radius:6px;background:var(--olive-soft);color:var(--olive-ts);font-size:.9rem}
+
+/* Son cila: dar ekranda adım kartı (Anka üstte, metin tam genişlik), boss anındaki güneş yatay kaydırma yapmasın */
+@media (max-width:480px){
+  .say:has(.adim){grid-template-columns:1fr;gap:2px}
+  .say:has(.adim) .anka{width:72px;height:auto;justify-self:start;margin-left:6px}
+  .say:has(.adim) .bubble{padding:14px}
+  .say:has(.adim) .bubble::before{left:34px;top:-8px;bottom:auto;transform:rotate(135deg)}
+  .adim li{gap:8px;padding:9px 9px 9px 7px}
+}
+.moment{overflow:hidden}
