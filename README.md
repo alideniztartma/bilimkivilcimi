@@ -23,8 +23,9 @@ Duolingo'daki Duo gibi canlıdır: nefes alır, göz kırpar, etrafına bakar, k
 ## Neler var?
 
 ### Kodlama yolu ("Yazılımın Duolingosu")
-- 5 ünite, 16 ders: algoritma, döngüler, koşullar, değişkenler, fonksiyonlar
-- 7 çeşit alıştırma: seçmeli soru, boşluk doldurma, blok dizme, eşleştirme, cevabı yazma, hatalı satırı bulma, robot yönetme
+- 3 alan, 20 ünite, 81 ders, 800'den fazla alıştırma. Her ünitenin son dersi hikâyeli bir **Görev**
+- Dersler Duolingo gibi kademeli: kısa bilgi kartı, tanıma, hatırlama, uygulama ve biraz zor bir son soru
+- 8 çeşit alıştırma: seçmeli soru, boşluk doldurma, blok dizme, eşleştirme, cevabı yazma, hatalı satırı bulma, robot yönetme, resme dokunma
 - DP, günlük seri, kalpler, mozaik taşları, sandıklar, kupalar, rozetler ve ünite sertifikaları
 - Karışık tekrar, hatalarımı çalış, hız turu, ünite sınavı ve günün robot bulmacası
 - Çizim atölyesi (kaplumbağa grafiği), kodlama sözlüğü, sesli okuma
@@ -53,17 +54,17 @@ Her oyunda:
 **Deney defterim** sayfası bütün ölçümleri tablo ve grafik olarak toplar, yazdırılabilir.
 
 ### Alanlar: Yazılım, Mekanik, Elektronik
-Mekanik ve Elektronik alanları doğrudan FRC robotları üzerine kuruludur: şasi ve montaj, dişli oranı ve sürüş sistemleri, mekanizmalar ve pnömatik; güç dağıtımı, roboRIO ve CAN hattı, sensörler, kablolama ve arıza bulma.
+Mekanik ve Elektronik alanları sıfırdan başlar ve FRC robotlarına kadar uzanır: kuvvet, basit makineler, dişliler ve robotun mekanik sistemleri; akım, devreler, devre elemanları, sensörler ve Arduino ile kodlama.
 
 Öğrenci ilk açılışta hangi alanı öğrenmek istediğini seçer. Sonra üst çubuktaki küçük alan düğmesiyle (Duolingo'daki dil bayrağı gibi) istediği zaman geçebilir. Her alan, kodlama yolundaki gibi ünitelerden, derslerden, sandıklardan ve kupa sınavından oluşan bir yol haritasıdır. Yolun sonunda sıradaki üniteler "Yakında" olarak görünür.
 
 | Alan | Üniteler |
 |---|---|
-| Yazılım | Algoritma · Döngüler · Koşullar · Değişkenler · İlk Python kodum · Robot yazılımı |
-| Mekanik (FRC) | Robotun iskeleti · Hareket ve güç aktarımı · Mekanizmalar (pnömatik dahil) |
-| Elektronik (FRC) | Robotun güç sistemi · Motorlar ve sensörler · Güvenli kablolama ve arıza bulma |
+| Yazılım | Algoritma · Döngüler · Koşullar · Değişkenler · İlk Python kodum · Robot yazılımı · Fonksiyonlar · Listeler |
+| Mekanik | Mekaniği Tanıyalım · Kuvvet ve Basit Makineler · Dişliler ve Hareket Aktarımı · Mekanik Parçalar ve Yapılar · Tasarım ve Mühendislik · Robotun Mekanik Sistemleri |
+| Elektronik | Elektroniği Tanıyalım · Elektrik Devrelerinin Temelleri · Elektronik Devre Elemanları · Sensörler ve Elektronik Kontrol · Elektronik Tasarım ve Uygulamalar · Arduino ile Kodlama |
 
-Yeni ünite eklemek için `js/egitim.js` dosyasında `U.push(...)` ile `field` alanı verilmiş bir ünite ekleyin; "Yakında" listesi aynı dosyadaki `FIELDS` içindedir.
+Yeni ünite eklemek için `js/egitim.js` dosyasının **sonuna** `U.push(...)` ile `field` ve sıralama için `ord` alanı verilmiş bir ünite ekleyin (kupa kayıtları ünite sırasına bağlı olduğu için araya eklemeyin); "Yakında" listesi aynı dosyadaki `FIELDS` içindedir.
 
 ### Yönetici istatistik paneli (canlı)
 `#yonetici` adresinde (menüde **Yönetici paneli**). Toplam kayıtlı kullanıcı, son 7 ve 30 günde aktif kullanıcı, yeni kayıtlar, ders bazında tamamlama sayıları, alan ve deney bazında kullanım, son 14 günün günlük aktif öğrenci grafiği ve öğrenci listesi. Veriler her dakika kendiliğinden yenilenir.
@@ -98,7 +99,10 @@ lab.html          Eski bağlantılar için yönlendirme
 css/style.css     Mozaik tasarım sistemi (açık ve koyu tema)
 js/icons.js       Yardımcılar, simgeler, kod renklendirme
 js/anka.js        Anka maskotu (SVG, ruh halleri, aksesuarlar)
-js/data.js        Dersler, bulmacalar, sözlük, mağaza, görevler
+js/yazilim.js     Yazılım dersleri (u1-u8)
+js/mekanik.js     Mekanik dersleri ve görselleri
+js/elektronik.js  Elektronik dersleri ve görselleri
+js/data.js        Bulmacalar, sözlük, mağaza, görevler
 js/core.js        Durum, ses, bildirim, ödüller
 js/sync.js        Otomatik, adsız istatistik gönderimi (Supabase)
 js/learn.js       Kodlama yolu, alıştırmalar, atölye, profil

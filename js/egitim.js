@@ -5,9 +5,9 @@
 'use strict';
 
 const FIELDS=[
- {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, robot yazılımına kadar.',soon:['Oyun programlama','Yapay zekâya giriş']},
- {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden kendi tasarımına.',soon:['CAD ile robot tasarımı','Atölyede şasi yapımı']},
- {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, LED ve sensörlerden kendi elektronik sistemine.',soon:['Lehim ve konnektörler','Motor sürücüler']}
+ {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, fonksiyonlardan listelere kadar.',soon:['Oyun programlama','Yapay zekâya giriş']},
+ {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden robotun mekanik sistemlerine.',soon:['CAD ile robot tasarımı','Atölyede şasi yapımı']},
+ {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, sensörlerden Arduino ile kodlamaya.',soon:['Lehim ve konnektörler','Motor sürücüler']}
 ];
 U.forEach(u=>{if(!u.field)u.field='yazilim'});
 U.forEach((u,i)=>{if(!u.badge)u.badge=['Algoritmacı','Döngü Ustası','Karar Verici','Kutu Bekçisi','Pythoncu'][i]});
