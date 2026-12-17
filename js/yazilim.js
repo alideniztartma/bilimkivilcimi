@@ -86,10 +86,10 @@ const YAZ=[
   {t:'info',h:'Robota döngü',p:'Turuncu çerçeve bir döngüdür. Tekrar sayısını <b>−</b> ve <b>+</b> ile seç, komutları çerçevenin içine yerleştir.'},
   {t:'robot',q:'Robotu yıldıza götür. Tek komut yeter: İleri git. Kaç kez tekrarlanmalı?',map:['.....','.....','R...*','.....','.....'],dir:1,max:1,loop:true},
   {t:'type',q:'Robot 4 kare ilerleyecek. Döngüdeki sayı kaç olmalı?',code:'___ kez tekrarla:\n    İleri git',a:['4','dört'],tip:'Her tur bir kare. 4 kare için 4 tur.'},
-  {t:'robot',q:'Merdivenden aşağı in! Döngüye dört komut koy: ileri, sağa dön, ileri, sola dön.',map:['R....','.....','.....','.....','....*'],dir:1,max:4,loop:true},
   {t:'type',q:'Bu program kaç kez alkışlar?',code:'3 kez tekrarla:\n    Alkışla\n    Zıpla',a:['3','üç'],tip:'Döngü 3 tur döner, her turda bir kez alkışlanır.'},
   {t:'robot',q:'Küçük merdiven! Dört komut tekrarlanıyor: ileri, sola dön, ileri, sağa dön.',map:['..*..','.....','R....','.....','.....'],dir:1,max:4,loop:true},
   {t:'mc',q:'Merdiven programında her turda robot kaç kare ilerler?',code:'İleri git\nSola dön\nİleri git\nSağa dön',opts:['2','4','1'],a:0,tip:'İki tane "İleri git" var. Dönüşler ilerletmez.'},
+  {t:'robot',q:'Merdivenden aşağı in! Döngüye dört komut koy: ileri, sağa dön, ileri, sola dön.',map:['R....','.....','.....','.....','....*'],dir:1,max:4,loop:true},
   {t:'robot',q:'Büyük merdiveni çık! Aynı dört komut, ama daha çok tekrar.',map:['...#*','..#..','.#...','#....','R....'],dir:1,max:4,loop:true},
   {t:'robot',q:'Üç yıldızı da topla. Karenin bütün kenarları eşit.',map:['R..*.','.....','.....','*..*.','.....'],dir:1,max:4,loop:true}
  ]},
@@ -106,7 +106,7 @@ const YAZ=[
  ]},
  {id:'u2l4',title:'Görev: Halay zamanı',ex:[
   {t:'info',h:'Düğün var!',p:'Antakya\'da bir düğün var ve robotlar halay çekecek! Halay figürleri hep tekrar eder. Döngülerle onlara dansı öğretelim.'},
-  {t:'order',q:'Halayın bir turunu sırala: önce sağa adım, sonra sağa adım, sonra sol ayak vuruş, en son omuz salla.',lines:true,plain:true,items:['Sağa adım at','Sağa adım at','Sol ayakla vur','Omuz salla']},
+  {t:'order',q:'Halay başı anlatıyor: "İki kez sağa adım atarız, sol ayakla vururuz, sonra omuz sallarız." Figürü sırala.',lines:true,plain:true,items:['Sağa adım at','Sağa adım at','Sol ayakla vur','Omuz salla']},
   {t:'mc',q:'Bu figür 8 kez tekrarlanacak. En kısa program hangisi?',mono:true,opts:['8 kez tekrarla:\n    Sağa adım at\n    Sağa adım at\n    Sol ayakla vur\n    Omuz salla','Sağa adım at\nSağa adım at\nSol ayakla vur\nOmuz salla','4 kez tekrarla:\n    Sağa adım at'],a:0,tip:'Bütün figür döngünün içinde olmalı ve 8 kez dönmeli.'},
   {t:'type',q:'Halayda toplam kaç kez sağa adım atılır?',code:'8 kez tekrarla:\n    Sağa adım at\n    Sağa adım at\n    Sol ayakla vur',a:['16','on altı','onaltı'],tip:'Her turda 2 adım: 8 × 2 = 16.'},
   {t:'robot',q:'Robot pistin köşelerindeki üç yıldızı topluyor. Her köşede aynı hareket!',map:['.....','.R.*.','.....','.*.*.','.....'],dir:1,max:3,loop:true},
@@ -164,7 +164,7 @@ const YAZ=[
   {t:'info',h:'Şehrin trafiği karıştı!',p:'Antakya\'nın yeni akıllı trafik ışığını sen programlayacaksın. Arabalar ve yayalar senin koşullarına güveniyor!'},
   {t:'match',q:'Işığın rengini arabanın yapacağı şeyle eşleştir.',pairs:[['Kırmızı','Dur'],['Sarı','Yavaşla'],['Yeşil','Geç']]},
   {t:'mc',q:'Işık sarı. Araba ne yapar?',code:'Eğer ışık == "kırmızı":\n    Dur\nDeğilse:\n    Geç',opts:['Geçer','Durur','Hiçbir şey yapmaz'],a:0,tip:'Sarı, kırmızıya eşit değil. Koşul yanlış, "Değilse" çalışır. Bu programda bir eksik var gibi, değil mi?'},
-  {t:'order',q:'Yaya düğmesi programını sırala.',lines:true,items:['Eğer düğmeye basıldıysa:','    Arabalara kırmızı yak','    Yayalara yeşil yak','Değilse:','    Arabalara yeşil yak']},
+  {t:'order',q:'Yaya düğmesi programını sırala.',lines:true,items:['Eğer düğmeye basıldıysa:','    Yayalara yeşil yak','Değilse:','    Arabalara yeşil yak']},
   {t:'fill',q:'Hız 50\'den büyükse uyarı versin.',code:'Eğer hız ___ 50:\n    "Yavaşla!" yaz',opts:['>','<','=='],a:0},
   {t:'type',q:'Kavşakta 12 araba bekliyor. Ekrana ne yazılır? (Tek kelime)',code:'Eğer araba > 10:\n    "Kalabalık" yaz\nDeğilse:\n    "Sakin" yaz',a:['kalabalık','kalabalik'],tip:'12 > 10 doğru.'},
   {t:'line',q:'Ambulans gelince bütün ışıklar kırmızı olmalı. Hangi satır hatalı?',lines:['Eğer ambulans geliyorsa:','    Bütün ışıkları yeşil yak','Değilse:','    Normal çalış'],a:[1],tip:'Ambulansa yol açmak için diğer araçlar durmalı: kırmızı yak.'},
@@ -188,7 +188,7 @@ const YAZ=[
   {t:'info',h:'Yazı da konur',p:'Kutuya yazı da koyabiliriz. Yazıyı <b>tırnak</b> içine alırız. Tırnak "bu bir yazı" demektir.',code:'isim = "Ela"'},
   {t:'mc',q:'isim kutusunda ne var?',code:'isim = "Ela"',opts:['Ela','isim','Hiçbir şey'],a:0,tip:'Kutunun adı isim, içindeki yazı Ela.'},
   {t:'match',q:'Eşleri bul',mono:true,pairs:[['yaş = 10','yaş kutusunda 10'],['can = 3','can kutusunda 3'],['renk = "mavi"','renk kutusunda mavi']]},
-  {t:'line',q:'Şehir adını kutuya koymak istiyoruz. Hangi satır hatalı?',lines:['şehir = "Hatay"','renk = "turuncu"','hayvan = kedi'],a:[2],tip:'Yazılar tırnak içinde olmalı: hayvan = "kedi"'},
+  {t:'line',q:'Kutulara yazı koyuyoruz. Hangi satır hatalı?',lines:['şehir = "Hatay"','renk = "turuncu"','hayvan = kedi'],a:[2],tip:'Yazılar tırnak içinde olmalı: hayvan = "kedi"'},
   {t:'type',q:'Bu programda kaç tane kutu (değişken) var?',code:'isim = "Can"\nyaş = 11\nşehir = "Antakya"',a:['3','üç'],tip:'isim, yaş ve şehir: üç kutu.'},
   {t:'fill',q:'Anka\'nın en sevdiği tatlıyı kutuya koy.',code:'tatlı = ___',opts:['"künefe"','künefe','(künefe)'],a:0,tip:'Yazı tırnak içinde olmalı.'}
  ]},
@@ -222,7 +222,7 @@ const YAZ=[
   {t:'type',q:'Oyuncu 2 kez tuzağa düştü. Kaç canı kaldı?',code:'can = 3\ncan = can - 1\ncan = can - 1',a:['1','bir'],tip:'3 − 1 − 1 = 1.'},
   {t:'fill',q:'Can bitince oyun bitsin.',code:'Eğer can ___ 0:\n    "Oyun bitti" yaz',opts:['==','+','='],a:0,tip:'Karşılaştırmada == kullanırız. Tek = kutuya koymaktır.'},
   {t:'type',q:'Her yıldız 10 puan. Sonunda puan kaç?',code:'puan = 0\n5 kez tekrarla:\n    puan = puan + 10',a:['50','elli'],tip:'5 × 10 = 50.'},
-  {t:'order',q:'Oyunun başlangıcını sırala.',lines:true,items:['can = 3','puan = 0','4 kez tekrarla:','    Yıldız topla','    puan = puan + 10']},
+  {t:'order',q:'Oyunun başlangıcını sırala.',lines:true,items:['puan = 0','4 kez tekrarla:','    Yıldız topla','    puan = puan + 10']},
   {t:'mc',q:'Ekrana ne yazılır?',code:'puan = 70\nEğer puan >= 50:\n    "Yeni seviye!" yaz\nDeğilse:\n    "Tekrar dene" yaz',opts:['Yeni seviye!','Tekrar dene'],a:0,tip:'70, 50\'den büyük.'},
   {t:'line',q:'Süre her saniye 1 azalmalı ama artıyor. Hangi satır hatalı?',lines:['süre = 60','60 kez tekrarla:','    süre = süre + 1'],a:[2],tip:'Azalması için süre = süre - 1 olmalı.'},
   {t:'type',q:'Bonus turu! Sonunda puan kaç?',code:'puan = 20\n2 kez tekrarla:\n    puan = puan * 2\npuan = puan + 5',a:['85','seksen beş','seksenbeş'],tip:'20 → 40 → 80, sonra +5 = 85.'}
