@@ -5,7 +5,7 @@
 'use strict';
 
 const FIELDS=[
- {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, robot yazılımına kadar.',soon:['Değişkenler ve veri tipleri','Robotu otonom sürmek']},
+ {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, robot yazılımına kadar.',soon:['Listeler ve veri','Oyun programlama']},
  {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden kendi tasarımına.',soon:['CAD ile robot tasarımı','Atölyede şasi yapımı']},
  {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, LED ve sensörlerden kendi elektronik sistemine.',soon:['Lehim ve konnektörler','Arduino ile kodlama']}
 ];
@@ -24,5 +24,8 @@ U.push(MEK[0],MEK[1]);
 
 /* Elektronik 1. ve 2. üniteler: eski temel ünitelerin (te1, te2) yerinde. */
 U.push(ELK[0],ELK[1]);
+
+/* Yazılım 7. ünite (Fonksiyonlar): yeni üniteler hep sona eklenir. */
+U.push(YAZ7);
 
 /* Ders listeleri, sözlük ve kimlikler js/dersler.js içinde kurulur. */

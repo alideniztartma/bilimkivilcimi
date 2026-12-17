@@ -351,3 +351,74 @@ const YAZ=[
  ]}
 ]}
 ];
+
+/* ===================== 7. ÜNİTE: FONKSİYONLAR =====================
+   U dizisinin sonuna eklenir (egitim.js): kupa kayıtları ünite sırasına bağlı olduğu için araya girmez. */
+const YAZ7={id:'u7',field:'yazilim',ord:5.5,icon:'puzzle',title:'Fonksiyonlar',desc:'Kendi komutlarını yarat.',badge:'Fonksiyon Ustası',deco:'wow',
+ guide:[{h:'Fonksiyon nedir?',p:'Bir işi yapan komutları tek bir isim altında topladığımız pakete fonksiyon denir. Bir kez yazar, istediğimiz kadar kullanırız.',code:'def selamla():\n    print("Merhaba!")\n\nselamla()'},
+        {h:'Tanımla ve çağır',p:'def ile fonksiyonu tanımlarız. Adını ve parantezleri yazınca fonksiyon çalışır. Buna çağırmak denir.'},
+        {h:'Parametre ve return',p:'Parantez içine verdiğimiz bilgiye parametre denir. return, fonksiyonun bulduğu sonucu geri verir.',code:'def iki_kat(x):\n    return x * 2'}],
+ gloss:[
+  ['Fonksiyon','Bir işi yapan, adı olan komut paketi.','def selamla():'],
+  ['Tanımlamak','Fonksiyonu def ile yazmak. Henüz çalışmaz.'],
+  ['Çağırmak','Fonksiyonun adını parantezle yazıp çalıştırmak.','selamla()'],
+  ['Parametre','Fonksiyona verilen bilgi.','selamla("Ela")'],
+  ['return','Fonksiyonun bulduğu sonucu geri vermesi.','return x * 2']],
+ lessons:[
+ {id:'u7l1',title:'Kendi komutun',ex:[
+  {t:'info',h:'Komut paketi',p:'Halay figürünü her seferinde baştan anlatmak yerine ona bir ad verelim: "halay". Komutları bir ad altında toplamaya <b>fonksiyon</b> denir.',code:'def halay():\n    print("Sağa adım")\n    print("Omuz salla")'},
+  {t:'mc',q:'Fonksiyon neye benzer?',opts:['Adı olan bir komut paketine','Bir sayıya','Bir renge'],a:0},
+  {t:'mc',q:'Python\'da fonksiyon hangi kelimeyle tanımlanır?',opts:['def','for','print','if'],a:0,tip:'def, "define" yani "tanımla" kelimesinden gelir.'},
+  {t:'fill',q:'Fonksiyonu tanımla.',code:'___ zipla():\n    print("Hop!")',opts:['def','for','if'],a:0},
+  {t:'info',h:'Çağırmak',p:'Tanımlamak fonksiyonu sadece <b>öğretir</b>. Çalıştırmak için adını ve parantezleri yazarız. Buna <b>çağırmak</b> denir.',code:'def zipla():\n    print("Hop!")\n\nzipla()   # Hop!\nzipla()   # Hop!'},
+  {t:'type',q:'"Hop!" kaç kez yazılır?',code:'def zipla():\n    print("Hop!")\n\nzipla()\nzipla()\nzipla()',a:['3','üç','uc'],tip:'Fonksiyon 3 kez çağrılmış.'},
+  {t:'type',q:'Peki bu kez kaç kez yazılır?',code:'def zipla():\n    print("Hop!")',a:['0','sıfır','sifir','hiç','hic'],tip:'Fonksiyon tanımlandı ama hiç çağrılmadı!'},
+  {t:'line',q:'Hangi satır fonksiyonu ÇAĞIRIYOR?',lines:['def selamla():','    print("Merhaba")','selamla()'],a:[2]},
+  {t:'match',q:'Eşleştir.',mono:true,pairs:[['def dans():','Fonksiyonu tanımlar'],['dans()','Fonksiyonu çağırır'],['    print("Dön")','Fonksiyonun içindeki komut']]},
+  {t:'type',q:'Toplam kaç satır yazılır?',code:'def alkis():\n    print("Şak")\n    print("Şak")\n\nalkis()\nalkis()',a:['4','dört','dort'],tip:'Her çağrıda 2 satır, 2 çağrı: 4.'}
+ ]},
+ {id:'u7l2',title:'Parametre',ex:[
+  {t:'info',h:'Fonksiyona bilgi ver',p:'Fonksiyona parantez içinde bilgi verebiliriz. Bu bilgiye <b>parametre</b> denir. Aynı fonksiyon her seferinde başka biri için çalışır.',code:'def selamla(isim):\n    print("Merhaba", isim)\n\nselamla("Ela")   # Merhaba Ela'},
+  {t:'mc',q:'Ekranda ne görünür?',code:'def selamla(isim):\n    print("Merhaba", isim)\n\nselamla("Can")',opts:['Merhaba Can','Merhaba isim','Can'],a:0},
+  {t:'mc',q:'Bu fonksiyonun parametresi hangisi?',code:'def kare(kenar):\n    print(kenar * kenar)',opts:['kenar','kare','print'],a:0,tip:'Parantez içindeki ad parametredir.'},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'def kare(kenar):\n    print(kenar * kenar)\n\nkare(5)',a:['25','yirmi beş','yirmibeş'],tip:'5 × 5 = 25.'},
+  {t:'fill',q:'Anka\'yı selamla.',code:'def selamla(isim):\n    print("Selam", isim)\n\nselamla(___)',opts:['"Anka"','Anka','isim'],a:0,tip:'Yazı tırnak içinde verilir.'},
+  {t:'info',h:'Birden çok parametre',p:'Virgülle ayırarak birden çok parametre verebiliriz. Sıra önemlidir!',code:'def topla(a, b):\n    print(a + b)\n\ntopla(3, 4)   # 7'},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'def topla(a, b):\n    print(a + b)\n\ntopla(10, 6)',a:['16','on altı','onaltı'],tip:'10 + 6 = 16.'},
+  {t:'mc',q:'Ekranda hangi sayı görünür?',code:'def fark(a, b):\n    print(a - b)\n\nfark(2, 9)',opts:['-7','7','11'],a:0,tip:'Sıra önemli: a = 2, b = 9. 2 − 9 = −7.'},
+  {t:'line',q:'Hangi çağrı hata verir?',lines:['topla(1, 2)','topla(5, 5)','topla(3)'],a:[2],tip:'topla iki parametre bekliyor, burada bir tane var.'},
+  {t:'type',q:'Kaç kez "Kıvılcım" yazılır?',code:'def tekrar(n):\n    for i in range(n):\n        print("Kıvılcım")\n\ntekrar(3)\ntekrar(2)',a:['5','beş','bes'],tip:'3 + 2 = 5.'}
+ ]},
+ {id:'u7l3',title:'Sonuç döndür',ex:[
+  {t:'info',h:'return',p:'Bazen fonksiyonun ekrana yazmasını değil, bulduğu sonucu <b>geri vermesini</b> isteriz. Bunu <code>return</code> yapar. Sonucu bir kutuya koyabiliriz.',code:'def iki_kat(x):\n    return x * 2\n\nsonuc = iki_kat(5)   # 10'},
+  {t:'mc',q:'return ne yapar?',opts:['Sonucu fonksiyonu çağırana geri verir','Programı kapatır','Ekranı temizler'],a:0},
+  {t:'type',q:'sonuc kutusunda ne var?',code:'def iki_kat(x):\n    return x * 2\n\nsonuc = iki_kat(7)',a:['14','on dört','ondört'],tip:'7 × 2 = 14.'},
+  {t:'fill',q:'Fonksiyon üç katını geri versin.',code:'def uc_kat(x):\n    ___ x * 3',opts:['return','print','def'],a:0},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'def topla(a, b):\n    return a + b\n\nprint(topla(2, 3) + 1)',a:['6','altı','alti'],tip:'topla(2, 3) = 5. Sonra 5 + 1 = 6.'},
+  {t:'match',q:'Eşleştir.',mono:true,pairs:[['print(x)','Ekrana yazar'],['return x','Sonucu geri verir'],['def f(x):','Fonksiyonu tanımlar']]},
+  {t:'info',h:'Neden fonksiyon?',p:'Fonksiyonlar programı <b>kısaltır</b>, okunur yapar ve hatayı tek yerde düzeltmemizi sağlar. Robot kodlarında her parça (sür, topla, at) ayrı bir fonksiyondur.'},
+  {t:'mc',q:'Bir hesap 10 yerde kullanılıyor ve içinde hata çıktı. Fonksiyon kullandıysak kaç yerde düzeltiriz?',opts:['1 yerde','10 yerde','Hiçbir yerde'],a:0,tip:'Hesap tek bir fonksiyonda yazılı. Orayı düzeltmek yeter.'},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'def kare(x):\n    return x * x\n\na = kare(3)\nb = kare(a)\nprint(b)',a:['81','seksen bir','seksenbir'],tip:'kare(3) = 9, kare(9) = 81.'},
+  {t:'mc',q:'Ekranda ne görünür?',code:'def buyuk_mu(x):\n    if x > 10:\n        return "Evet"\n    return "Hayır"\n\nprint(buyuk_mu(4))',opts:['Hayır','Evet','4'],a:0,tip:'4, 10\'dan büyük değil. İlk return çalışmaz, "Hayır" döner.'}
+ ]},
+ {id:'u7l4',title:'Görev: Robot kumandası',ex:[
+  {t:'info',h:'Kumanda tasarımı',p:'Takım robotu için bir yazılım kumandası yazıyoruz. Her düğme bir fonksiyon çağıracak: ileri, dön, topla ve at!'},
+  {t:'match',q:'Düğmeyi çağıracağı fonksiyonla eşleştir.',mono:true,monoR:true,pairs:[['İleri düğmesi','ileri(1)'],['Dön düğmesi','don(90)'],['Topla düğmesi','topla()'],['At düğmesi','at()']]},
+  {t:'order',q:'ileri fonksiyonunu yaz.',lines:true,items:['def ileri(metre):','    for i in range(metre):','        motor_calistir()']},
+  {t:'type',q:'motor_calistir() kaç kez çalışır?',code:'def ileri(metre):\n    for i in range(metre):\n        motor_calistir()\n\nileri(3)\nileri(2)',a:['5','beş','bes'],tip:'3 + 2 = 5.'},
+  {t:'fill',q:'Robot topu görünce toplasın.',code:'def kontrol(top_var):\n    if top_var:\n        ___()',opts:['topla','def','return'],a:0},
+  {t:'type',q:'Robot kaç derece döner?',code:'def don(derece):\n    print("Dönüş:", derece)\n\nfor i in range(4):\n    don(90)\n# toplam derece?',a:['360','üç yüz altmış','üçyüzaltmış'],tip:'4 × 90 = 360: tam bir tur!'},
+  {t:'line',q:'Bu kod hata verir. Hangi satır?',lines:['def at():','    print("Atış!")','at'],a:[2],tip:'Çağırmak için parantez gerekir: at()'},
+  {t:'type',q:'Puan fonksiyonu kaç döndürür?',code:'def puan(top_sayisi):\n    return top_sayisi * 4\n\nprint(puan(5))',a:['20','yirmi'],tip:'5 × 4 = 20.'},
+  {t:'mc',q:'Neden her düğme için ayrı fonksiyon yazdık?',opts:['Kod düzenli olsun, her parça tek yerde düzeltilsin','Kod uzasın','Bilgisayar yorulmasın'],a:0},
+  {t:'type',q:'Son soru! Ekranda hangi sayı görünür?',code:'def hiz(seviye):\n    return seviye * 10\n\nh = hiz(2) + hiz(3)\nprint(h)',a:['50','elli'],tip:'20 + 30 = 50.'}
+ ]}
+],
+ kupa:[
+  {t:'mc',q:'Python\'da fonksiyon hangi kelimeyle tanımlanır?',opts:['def','func','for','print'],a:0},
+  {t:'mc',q:'Tanımlanan ama hiç çağrılmayan fonksiyon ne yapar?',opts:['Hiçbir şey','İki kez çalışır','Hata verir','Kendi kendine çalışır'],a:0},
+  {t:'mc',q:'Parametre nedir?',opts:['Fonksiyona verilen bilgi','Fonksiyonun adı','Bir döngü','Bir hata'],a:0},
+  {t:'mc',q:'return ne işe yarar?',opts:['Sonucu geri verir','Fonksiyonu tanımlar','Ekrana yazar','Döngüyü başlatır'],a:0},
+  {t:'type',q:'Ekranda ne görünür?',code:'def f(x):\n    return x + 1\n\nprint(f(9))',a:['10','on']},
+  {t:'type',q:'Kaç kez "Hey" yazılır?',code:'def hey():\n    print("Hey")\n\nfor i in range(3):\n    hey()',a:['3','üç','uc']}
+ ]};

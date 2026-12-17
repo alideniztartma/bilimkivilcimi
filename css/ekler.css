@@ -235,3 +235,5 @@
 .recap small{display:block;font:800 .7rem/1 var(--body);letter-spacing:.14em;color:var(--muted);margin-bottom:8px;text-align:center}
 .recap div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .recap span{display:inline-flex;align-items:center;gap:5px;background:var(--olive-soft);color:var(--olive-ts);border-radius:999px;padding:6px 11px;font:700 .85rem/1.2 var(--body)}
+
+:root{--u17:#2F6FB0;--u17d:#1D4570}
