@@ -294,5 +294,60 @@ const YAZ=[
   {t:'mc',q:'Ekranda ne görünür?',code:'isim = "Deniz"\nprint("Aferin", isim, "!")',opts:['Aferin Deniz !','Aferin isim !','Aferin, Deniz'],a:0,tip:'Virgüller yan yana basar, aralarına boşluk koyar.'},
   {t:'type',q:'Son soru! Ekranda hangi sayı görünür?',code:'toplam = 0\nfor i in range(4):\n    toplam = toplam + i\nprint(toplam)',a:['6','altı','alti'],tip:'i sırayla 0, 1, 2, 3 olur: 0 + 1 + 2 + 3 = 6.'}
  ]}
+]},
+/* ===================== 6. ÜNİTE: ROBOT YAZILIMI ===================== */
+{id:'u6',field:'yazilim',title:'Robot yazılımı',desc:'Girdi, çıktı ve sensörle karar veren robotlar.',badge:'Robot Yazılımcısı',
+ guide:[{h:'Girdi, işlem, çıktı',p:'Her program girdi alır, işler ve çıktı verir. Robotta girdi sensörlerden gelir, çıktı motorlara gider.'},
+        {h:'Algıla, karar ver, hareket et',p:'Robot programı bu üç işi durmadan tekrarlar. FRC robotları bunu saniyede 50 kez yapar.'},
+        {h:'Otonom',p:'Robotun kimse kumanda etmeden, kendi programıyla çalışmasına otonom denir.'}],
+ lessons:[
+ {id:'yz1',title:'Program nasıl çalışır?',desc:'Girdi, işlem ve çıktı.',ex:[
+  {t:'info',fig:'gio',h:'Girdi, işlem, çıktı',p:'Her program <b>girdi</b> alır, <b>işlem</b> yapar, <b>çıktı</b> verir. Hesap makinesinde bastığın tuşlar girdi, toplama işlem, ekrandaki sonuç çıktıdır.'},
+  {t:'mc',q:'Marketin kapısı biri yaklaşınca açılıyor. Kapının açılması nedir?',opts:['Çıktı','Girdi','İşlem'],a:0,tip:'Yaklaşan kişi girdidir. Kapının açılması programın sonucudur, yani çıktı.'},
+  {t:'mc',q:'Robotun kamerası bir top gördü. Bu bilgi program için nedir?',opts:['Girdi','Çıktı','İşlem'],a:0,tip:'Programa dışarıdan gelen her bilgi girdidir.'},
+  {t:'match',q:'Kavramları örnekleriyle eşleştir.',pairs:[['Girdi','Klavyeden yazılan sayı'],['İşlem','Sayıları toplamak'],['Çıktı','Ekranda görünen sonuç']]},
+  {t:'order',q:'Hesap makinesi programının adımlarını sırala.',lines:true,plain:true,items:['İki sayıyı al','Sayıları topla','Sonucu ekrana yaz'],tip:'Önce girdi, sonra işlem, en son çıktı.'},
+  {t:'line',q:'Hangisi bir ÇIKTI değildir?',lines:['Hoparlörden çıkan ses','Ekrandaki resim','Klavyeye basmak','Yanan LED'],a:[2],plain:true,tip:'Klavyeye basmak bilgisayara bilgi verir: girdi.'},
+  {t:'info',h:'Kodu satır satır oku',p:'Bilgisayar satırları <b>yukarıdan aşağıya</b> sırayla okur. <code>yaz</code> komutu kutudakini ekrana yazar.',code:'sayı = 4\nsayı = sayı + 3\nyaz(sayı)   # 7'},
+  {t:'type',q:'Bu program ekrana ne yazar?',code:'sayı = 4\nsayı = sayı + 3\nyaz(sayı)',a:['7','yedi'],tip:'Kutuda 4 vardı, 3 eklendi: 7.'},
+  {t:'line',q:'Program 10 yazmalı ama 2 yazıyor. Hangi satır hatalı?',lines:['a = 6','b = 4','toplam = a - b','yaz(toplam)'],a:[2],tip:'6 − 4 = 2 eder. 10 bulmak için eksi yerine artı kullanılmalı.'},
+  {t:'mc',q:'Bir programa aynı girdiyi iki kez verirsen ne olur?',opts:['İki seferde de aynı çıktıyı verir','Her seferinde başka bir şey yapar','İkinci seferde çalışmaz'],a:0,tip:'Bilgisayarın keyfi yoktur; her seferinde aynı adımları aynı sırayla yapar.'}
+ ]},
+ {id:'yz2',title:'Algıla, karar ver, hareket et',desc:'Sensörle karar veren robot.',ex:[
+  {t:'info',fig:'sdh',h:'Robotun üç işi',p:'Robot programı üç işi durmadan tekrarlar: <b>algılar</b>, <b>karar verir</b>, <b>hareket eder</b>. FRC robotları bunu saniyede 50 kez yapar!'},
+  {t:'match',q:'Robotun parçalarını görevleriyle eşleştir.',pairs:[['Sensör','Çevreyi ölçer'],['Motor','Robotu hareket ettirir'],['Eğer','Karar verir'],['Döngü','İşi sürekli tekrarlar']]},
+  {t:'order',q:'Robotun bir turunu sırala.',lines:true,plain:true,items:['Sensörü oku','Karar ver','Motoru çalıştır']},
+  {t:'info',h:'Mesafe sensörü',p:'Mesafe sensörü, önündeki engelin kaç santimetre uzakta olduğunu söyler. <code>mesafe &lt; 20</code>, "engel 20 cm\'den yakın" demektir.',code:'Eğer mesafe < 20:\n    Motoru durdur'},
+  {t:'mc',q:'Sensör 50 cm gösteriyor. Robot ne yapar?',code:'Eğer mesafe < 20:\n    Motoru durdur',opts:['Gitmeye devam eder','Durur','Geri döner'],a:0,tip:'50, 20\'den küçük değil. Koşul yanlış, robot durmaz.'},
+  {t:'mc',q:'Şimdi sensör 10 cm gösteriyor. Robot ne yapar?',code:'Eğer mesafe < 20:\n    Motoru durdur',opts:['Durur','Gitmeye devam eder','Geri döner'],a:0,tip:'10, 20\'den küçüktür. Koşul doğru, robot durur.'},
+  {t:'fill',q:'Engel yakınsa robot durmalı. Boşluğu doldur.',code:'Sürekli tekrarla:\n    mesafe = sensörü oku\n    ___ mesafe < 20:\n        Motoru durdur',opts:['Eğer','Tekrarla','Yaz'],a:0,tip:'Karar vermek için "Eğer" kullanırız.'},
+  {t:'mc',q:'Sensör okuma satırı neden döngünün İÇİNDE?',opts:['Engel her an yaklaşabilir, sürekli bakmak gerek','Sensör yorulmasın diye','Hiç fark etmez'],a:0,tip:'Bir kez bakıp unutan robot, sonradan gelen engeli göremez.'},
+  {t:'order',q:'Çizgi izleyen robotun programını sırala.',lines:true,items:['Sürekli tekrarla:','    Işık sensörünü oku','    Eğer çizgi soldaysa:','        Sola dön','    Değilse:','        Sağa dön'],tip:'En dışta sürekli tekrar; içinde önce oku, sonra karar ver, sonra dön.'},
+  {t:'type',q:'Robotun döngüsü saniyede 50 kez çalışıyor. 2 saniyede kaç kez çalışır?',a:['100','yüz','yuz'],tip:'2 saniye × 50 tur = 100 tur.'}
+ ]},
+ {id:'yz3',title:'Otonom robot',desc:'Kimse kumanda etmeden çalışan robot.',ex:[
+  {t:'info',h:'Kendi başına!',p:'FRC maçlarının ilk 15 saniyesinde kimse robota dokunamaz. Robot sadece kendi programıyla çalışır. Buna <b>otonom</b> denir.'},
+  {t:'mc',q:'Otonom robot nasıl çalışır?',opts:['Kendi programı ve sensörleriyle','Kumandayla','Rastgele'],a:0},
+  {t:'mc',q:'Hangisi otonom çalışır?',opts:['Kendi kendine yolu temizleyen robot süpürge','Kumandalı oyuncak araba','Pedallı bisiklet'],a:0,tip:'Robot süpürge sensörleriyle yolunu kendi bulur.'},
+  {t:'info',h:'Zamanla hareket',p:'Otonomda robot sık sık <b>süreye</b> göre hareket eder: "2 saniye ileri git" gibi. Hız ve süre birlikte gidilen yolu belirler.',code:'Motor hızı = 1 m/s\n2 saniye ileri git\n# 2 metre gider'},
+  {t:'type',q:'Robot saniyede 2 metre gidiyor. 3 saniyede kaç metre gider?',a:['6','altı','alti'],tip:'2 × 3 = 6 metre.'},
+  {t:'order',q:'Otonom görevini sırala: robot topu alıp kaleye atacak.',lines:true,plain:true,items:['Topa doğru ileri git','Toplayıcıyı çalıştır','Kaleye dön','Atıcıyı çalıştır']},
+  {t:'fill',q:'Robot topu görünce toplayıcıyı çalıştırsın.',code:'Sürekli tekrarla:\n    Eğer kamera topu görüyorsa:\n        Toplayıcıyı ___',opts:['çalıştır','durdur','sil'],a:0},
+  {t:'mc',q:'Otonom başladı ama robot duvara çarptı. Önce neye bakarsın?',opts:['Süreler ve dönüşler doğru mu','Robotun rengi','Seyircilerin sayısı'],a:0,tip:'Hata avcısı gibi: programı adım adım izle.'},
+  {t:'line',q:'Robot 1 m/s hızla 3 metre gidip durmalı. Hangi satır hatalı?',lines:['Motor hızı = 1 m/s','5 saniye ileri git','Dur'],a:[1],tip:'3 metre için 3 saniye yeter.'},
+  {t:'type',q:'Robot 15 saniyelik otonomda her 5 saniyede bir top atıyor. Kaç top atar?',a:['3','üç','uc'],tip:'15 ÷ 5 = 3.'}
+ ]},
+ {id:'yz4',title:'Görev: Robot maçı',desc:'Öğrendiklerinle robotu yarıştır.',ex:[
+  {t:'info',h:'Maç günü!',p:'Antioch Rising robotu sahada! Önce otonom, sonra sürücü kontrollü kısım başlayacak. Robotun yazılımı senden sorulur.'},
+  {t:'match',q:'Robotun bilgilerini türüyle eşleştir.',pairs:[['Kameranın gördüğü top','Girdi'],['Atıcının dönmesi','Çıktı'],['"Top var mı?" kararı','İşlem']]},
+  {t:'mc',q:'Sensör 8 cm gösteriyor. Robot ne yapar?',code:'Eğer mesafe < 10:\n    Dur\nDeğilse:\n    İleri git',opts:['Durur','İleri gider','Geri gider'],a:0,tip:'8 < 10 doğru.'},
+  {t:'order',q:'Robotun ana döngüsünü sırala.',lines:true,items:['Sürekli tekrarla:','    Sensörleri oku','    Eğer top varsa:','        Topu al','    Motorları güncelle']},
+  {t:'type',q:'Robot 3 top aldı. Her top 4 puan. Sonunda puan kaç?',code:'puan = 0\n3 kez tekrarla:\n    puan = puan + 4',a:['12','on iki','oniki'],tip:'3 × 4 = 12.'},
+  {t:'fill',q:'Pil 20\'nin altına düşerse uyarı versin.',code:'Eğer pil ___ 20:\n    "Pil az!" yaz',opts:['<','>','=='],a:0},
+  {t:'mc',q:'Otonomda robotu kim kontrol eder?',opts:['Kendi programı','Sürücü','Hakem'],a:0},
+  {t:'line',q:'Robot topu görünce DURMALI ama hızlanıyor. Hangi satır hatalı?',lines:['Eğer top görünüyorsa:','    Motor hızı = 1','Değilse:','    Motor hızı = 0.5'],a:[1],tip:'Durmak için hız 0 olmalı.'},
+  {t:'type',q:'Döngü saniyede 50 kez dönüyor. 15 saniyelik otonomda kaç kez döner?',a:['750','yedi yüz elli','yediyüzelli'],tip:'50 × 15 = 750.'},
+  {t:'mc',q:'Maçtan sonra robot bir hata yaptı. Takım ne yapar?',opts:['Hatayı bulup programı geliştirir','Robotu atar','Bir daha yarışmaz'],a:0,tip:'Her hata, bir sonraki maç için bir derstir.'}
+ ]}
 ]}
 ];
