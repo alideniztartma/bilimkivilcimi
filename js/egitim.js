@@ -29,5 +29,7 @@ U.push(ELK[0],ELK[1]);
 U.push(YAZ7);
 /* Yazılım 8. ünite (Listeler) ve Elektronik 6. ünite (Arduino) */
 U.push(YAZ8,ELK6);
+/* Mekanik 6. ünite (Robotun mekanik sistemleri) */
+U.push(MEK6);
 
 /* Ders listeleri, sözlük ve kimlikler js/dersler.js içinde kurulur. */

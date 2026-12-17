@@ -495,3 +495,91 @@ const MEK=[
   {t:'mc',q:'Neden önce kartondan model yaparız?',opts:['Ucuz ve hızlı denemek için','Daha sağlam olduğu için','Zorunlu olduğu için','Güzel göründüğü için'],a:0}
  ]}
 ];
+
+/* ===================== 6. ÜNİTE: ROBOTUN MEKANİK SİSTEMLERİ =====================
+   U dizisinin sonuna eklenir (egitim.js). */
+Object.assign(FIG,{
+ /* Tank sürüşü: üstten robot, sol ve sağ tekerlek grupları */
+ mkTank:`<svg viewBox="0 0 360 200">
+  <rect x="120" y="40" width="120" height="120" rx="10" fill="${GK.sand}" stroke="${GK.ink}" stroke-width="3"/>
+  ${[[100,58],[100,118],[240,58],[240,118]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="34" rx="5" fill="${GK.ink}"/>`).join('')}
+  <path d="M180 70V50M172 58L180 48L188 58" stroke="${GK.terra}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${gt(180,108,'Ön',{s:13})}
+  ${mkArrowU(70,150,60,GK.olive)}${gt(70,176,'Sol taraf',{s:12,c:GK.olive})}
+  ${mkArrowU(290,150,60,GK.blue)}${gt(290,176,'Sağ taraf',{s:12,c:GK.blue})}
+  ${gt(180,190,'İki taraf aynı hızda: düz gider',{s:12,c:GK.terra})}</svg>`,
+ /* Toplayıcı: iki silindir topu içeri çeker */
+ mkIntake:`<svg viewBox="0 0 360 190">
+  <rect x="200" y="30" width="140" height="130" rx="10" fill="${GK.sand}" stroke="${GK.ink}" stroke-width="3"/>${gt(290,140,'Robot',{s:14})}
+  <g class="gspin" style="transform-origin:190px 60px;animation-duration:.9s"><circle cx="190" cy="60" r="22" fill="${GK.olive}" stroke="${GK.ink}" stroke-width="3"/><path d="M190 40V80M170 60H210" stroke="${GK.cream}" stroke-width="3"/></g>
+  <g class="gspinr" style="transform-origin:190px 130px;animation-duration:.9s"><circle cx="190" cy="130" r="22" fill="${GK.olive}" stroke="${GK.ink}" stroke-width="3"/><path d="M190 110V150M170 130H210" stroke="${GK.cream}" stroke-width="3"/></g>
+  <g class="ekRun" style="animation-duration:1.6s"><circle cx="88" cy="95" r="22" fill="${GK.ember}" stroke="${GK.ink}" stroke-width="3"/></g>
+  ${gt(190,24,'Saat yönünde',{s:11})}${gt(190,176,'Ters yönde',{s:11})}${gt(70,150,'Top içeri çekilir',{s:12,c:GK.terra})}</svg>`
+});
+const MEK6={id:'mk6',field:'mekanik',icon:'robot',ord:8.5,title:'Robotun Mekanik Sistemleri',desc:'Sürüş, toplayıcı, kol ve asansör.',badge:'Robot Mühendisi',
+ guide:[{h:'Robotun sistemleri',p:'Bir yarışma robotu birkaç mekanik sistemden oluşur: sürüş sistemi, toplayıcı, kol ve asansör. Hepsi öğrendiğin basit makineleri kullanır.'},
+        {h:'Tank sürüşü',p:'Sol ve sağ tekerlekler ayrı motorlarla döner. İkisi aynı hızdaysa robot düz gider, farklıysa döner.'},
+        {h:'Toplayıcı',p:'Dönen silindirler sürtünmeyle topu içeri çeker. İki silindir zıt yönde döner.'}],
+ gloss:[
+  ['Sürüş sistemi','Robotu hareket ettiren tekerlekler, motorlar ve dişli kutuları.'],
+  ['Tank sürüşü','Sol ve sağ tekerleklerin ayrı motorlarla döndüğü sürüş.'],
+  ['Toplayıcı (intake)','Oyun parçasını robota çeken mekanizma.'],
+  ['Asansör','Bir parçayı dikey olarak yukarı taşıyan mekanizma.'],
+  ['Karşı ağırlık','Kolu dengelemek için diğer tarafa konan ağırlık.']],
+ lessons:[
+ {id:'mkr1',title:'Sürüş Sistemi',ex:[
+  {t:'info',fig:'mkTank',h:'Tank gibi sür!',p:'Çoğu yarışma robotu <b>tank sürüşü</b> kullanır. Sol ve sağ tekerlekler ayrı motorlarla döner. İki taraf <b>aynı hızda</b> ileri dönerse robot <b>düz</b> gider.'},
+  {t:'mc',q:'Sol ve sağ taraf aynı hızda ileri dönüyor. Robot ne yapar?',opts:['Düz ileri gider','Sağa döner','Yerinde döner'],a:0},
+  {t:'info',h:'Nasıl döner?',p:'Sol taraf sağdan <b>hızlı</b> dönerse robot <b>sağa</b> kıvrılır. Sol ileri, sağ <b>geri</b> dönerse robot <b>yerinde</b> döner, tıpkı tank gibi!'},
+  {t:'mc',q:'Sol taraf hızlı, sağ taraf yavaş. Robot hangi yöne kıvrılır?',opts:['Sağa','Sola','Düz gider'],a:0,tip:'Hızlı olan taraf yavaş tarafın etrafında döner.'},
+  {t:'mc',q:'Sol taraf geri, sağ taraf ileri dönüyor. Ne olur?',opts:['Robot yerinde sola döner','Robot düz geri gider','Robot durur'],a:0},
+  {t:'match',q:'Tekerlek hareketini robotun hareketiyle eşleştir.',pairs:[['İkisi de ileri, aynı hız','Düz ileri'],['İkisi de geri, aynı hız','Düz geri'],['Sol ileri, sağ geri','Yerinde sağa döner'],['Sol yavaş, sağ hızlı','Sola kıvrılır']]},
+  {t:'type',q:'Tekerleğin çevresi 30 cm. Tekerlek 4 tur atarsa robot kaç cm gider?',a:['120','yüz yirmi','yüzyirmi'],tip:'Her tur bir çevre kadar: 4 × 30 = 120.'},
+  {t:'mc',q:'Robot rampayı çıkamıyor, tekerlekler dönüyor ama kayıyor. Ne yaparsın?',opts:['Daha tutunan (sürtünmesi yüksek) tekerlek takarım','Tekerlekleri yağlarım','Robotu hafifçe boyarım'],a:0,tip:'Burada sürtünme işimize yarar!'},
+  {t:'fill',q:'Robot daha güçlü ama yavaş gitsin.',code:'Dişli oranını ___',opts:['büyüt','küçült','sil'],a:0,tip:'Büyük oran: yavaş ama güçlü.'},
+  {t:'line',q:'Hangisi sürüş sisteminin parçası DEĞİLDİR?',lines:['Tekerlek','Motor','Dişli kutusu','Kamera'],a:[3],plain:true}
+ ]},
+ {id:'mkr2',title:'Toplayıcı',ex:[
+  {t:'info',fig:'mkIntake',h:'Topu yut!',p:'<b>Toplayıcı</b> (intake), oyun parçasını robota çeker. İki <b>silindir</b> zıt yönde dönerek topu <b>sürtünmeyle</b> içeri çeker.'},
+  {t:'mc',q:'Toplayıcı topu neyle içeri çeker?',opts:['Dönen silindirlerin sürtünmesiyle','Mıknatısla','Rüzgârla'],a:0},
+  {t:'mc',q:'İki silindir AYNI yöne dönerse ne olur?',opts:['Top içeri girmez, yana kayar','Top daha hızlı girer','Hiçbir şey değişmez'],a:0,tip:'Biri topu içeri çekerken diğeri dışarı iter.'},
+  {t:'spot',q:'Topu içeri çeken parçalardan birine dokun.',img:'mkIntake',spots:[[112,95,'Top'],[190,60,'Silindir'],[290,70,'Robot gövdesi']],a:1},
+  {t:'info',h:'Kavrama',p:'Silindirlerin üzeri genelde <b>lastik</b> ya da tırtıklı kaplanır. Böylece sürtünme artar ve top kaymaz.'},
+  {t:'mc',q:'Top silindirde kayıp içeri girmiyor. Ne yaparsın?',opts:['Silindiri lastikle kaplarım','Silindiri yağlarım','Silindiri çıkarırım'],a:0},
+  {t:'type',q:'Silindir motoru dakikada 3000 tur dönüyor, oran 5. Silindir dakikada kaç tur döner?',a:['600','altı yüz','altıyüz'],tip:'3000 ÷ 5 = 600.'},
+  {t:'order',q:'Topu toplama sırasını sırala.',lines:true,plain:true,items:['Robot topa yaklaşır','Silindirler döner','Top içeri çekilir','Sensör topu algılar, silindirler durur']},
+  {t:'match',q:'Parçayı göreviyle eşleştir.',pairs:[['Silindir','Topu çeker'],['Lastik kaplama','Sürtünmeyi artırır'],['Motor','Silindiri döndürür']]},
+  {t:'mc',q:'Toplayıcı topu çok hızlı fırlatıp geri tükürüyor. En iyi çözüm?',opts:['Silindir hızını azaltmak','Daha çok silindir eklemek','Topu ağırlaştırmak'],a:0}
+ ]},
+ {id:'mkr3',title:'Kol ve Asansör',ex:[
+  {t:'info',h:'Robot kolu',p:'Robot kolu bir <b>kaldıraçtır</b>: bir milin etrafında döner. Uzun kolun ucundaki yükü kaldırmak çok <b>tork</b> ister. Bu yüzden kola <b>büyük dişli oranı</b> konur.'},
+  {t:'mc',q:'Robot kolu hangi basit makineye benzer?',opts:['Kaldıraç','Vida','Eğik düzlem'],a:0},
+  {t:'mc',q:'Kol ağır yükü kaldıramıyor. Ne yaparsın?',opts:['Dişli oranını büyütürüm','Kolu uzatırım','Motoru söker'],a:0,tip:'Büyük oran = daha çok güç (tork).'},
+  {t:'info',h:'Karşı ağırlık ve yay',p:'Kolun motoru yormaması için arkasına <b>karşı ağırlık</b> ya da <b>yay</b> koyarız. Tahterevalli gibi dengelenir!'},
+  {t:'mc',q:'Karşı ağırlık neden kullanılır?',opts:['Kolu dengeleyip motora yardım etmek için','Robotu süslemek için','Kolu ağırlaştırmak için'],a:0},
+  {t:'info',h:'Asansör',p:'<b>Asansör</b>, parçayı dikey olarak yukarı taşır. Genelde <b>makara ve ip</b> ya da <b>zincir</b> kullanılır. Hareketli makara gibi sistemler kuvveti azaltır.'},
+  {t:'match',q:'Robot sistemini basit makineyle eşleştir.',pairs:[['Kol','Kaldıraç'],['Asansör','Makara ve zincir'],['Sürüş','Dişli oranı'],['Toplayıcı','Sürtünme']]},
+  {t:'type',q:'Asansör hareketli makarayla 40 N yükü kaldırıyor. Kaç N kuvvet gerekir?',a:['20','yirmi'],tip:'Hareketli makara kuvveti yarıya indirir.'},
+  {t:'mc',q:'Kol yükü kaldırınca robot öne devrilmeye çalışıyor. Ne yaparsın?',opts:['Ağır parçaları şasinin altına koyarım','Kolu daha da uzatırım','Tekerlekleri çıkarırım'],a:0},
+  {t:'type',q:'Kolun dişli oranı 50. Motor 1000 tur atarsa kol mili kaç tur atar?',a:['20','yirmi'],tip:'1000 ÷ 50 = 20.'}
+ ]},
+ {id:'mkrg',title:'Görev: Maç robotu',ex:[
+  {t:'info',h:'Sezon başladı!',p:'Bu sezonun oyunu: sahadaki topları toplayıp yüksek bir sepete atmak. Antioch Rising\'in mekanik ekibine sen liderlik edeceksin!'},
+  {t:'match',q:'Görevi doğru sistemle eşleştir.',pairs:[['Sahada hareket etmek','Sürüş sistemi'],['Topları almak','Toplayıcı'],['Topu yukarı taşımak','Asansör'],['Sepete uzanmak','Kol']]},
+  {t:'mc',q:'Robot yerinde dönmeli. Tekerlekler nasıl dönmeli?',opts:['Bir taraf ileri, diğeri geri','İkisi de ileri','İkisi de durur'],a:0},
+  {t:'mc',q:'Sepet çok yüksek ve kol ağır kalıyor. Hangisi yardım eder?',opts:['Karşı ağırlık ya da yay','Daha küçük dişli oranı','Daha kaygan tekerlek'],a:0},
+  {t:'type',q:'Robotun ağırlık sınırı 55 kg. Şasi 20, sürüş 15, kol 12 kg. Kaç kg hakkımız kaldı?',a:['8','sekiz'],tip:'55 − (20 + 15 + 12) = 8.'},
+  {t:'line',q:'Hangisi iyi bir test hedefidir?',lines:['Robot güzel olsun','Robot 10 saniyede 3 top toplasın','Robot hızlı olsun'],a:[1],plain:true},
+  {t:'mc',q:'Şasi maçta yamuldu. Nasıl güçlendirirsin?',opts:['Köşelere çapraz destekle üçgenler eklerim','Şasiyi boyarım','Cıvataları sökerim'],a:0},
+  {t:'order',q:'Robot tasarım sürecini sırala.',lines:true,plain:true,items:['Oyun kurallarını oku','Robotun ne yapacağına karar ver','Taslak ve CAD çiz','Prototip yap ve test et','Geliştir']},
+  {t:'type',q:'Robot saniyede 3 metre gidiyor. Saha 15 metre. Bir uçtan öbür uca kaç saniyede gider?',a:['5','beş','bes'],tip:'15 ÷ 3 = 5.'},
+  {t:'mc',q:'Maç bitti, robot iyi oynadı ama asansör yavaştı. Takım ne yapar?',opts:['Asansörün dişli oranını hız için değiştirip test eder','Asansörü söker atar','Hiçbir şey yapmaz'],a:0}
+ ]}
+],
+ kupa:[
+  {t:'mc',q:'Tank sürüşünde robot nasıl düz gider?',opts:['İki taraf aynı hızda döner','Sadece sol taraf döner','Bir taraf ileri, diğeri geri','Tekerlekler durur'],a:0},
+  {t:'mc',q:'Toplayıcının silindirleri nasıl dönmeli?',opts:['Zıt yönlerde','Aynı yönde','Hiç dönmemeli','Rastgele'],a:0},
+  {t:'mc',q:'Robot kolu hangi basit makinedir?',opts:['Kaldıraç','Vida','Eğik düzlem','Makara'],a:0},
+  {t:'mc',q:'Ağır kol için nasıl bir dişli oranı seçilir?',opts:['Büyük (yavaş ama güçlü)','Küçük (hızlı ama zayıf)','Oran fark etmez','Dişli kullanılmaz'],a:0},
+  {t:'mc',q:'Asansörde genelde ne kullanılır?',opts:['Makara ve zincir','Mıknatıs','Su','Lastik bant'],a:0},
+  {t:'type',q:'Tekerlek çevresi 25 cm. 4 tur atarsa kaç cm gider?',a:['100','yüz','yuz']}
+ ]};
