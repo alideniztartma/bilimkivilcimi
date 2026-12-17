@@ -280,7 +280,7 @@ const YAZ=[
   {t:'order',q:'Programı sırala: sayı 0\'dan büyükse Büyük yazsın.',lines:true,items:['sayi = 5','if sayi > 0:','    print("Büyük")'],tip:'Önce kutu, sonra if satırı, en son içeriden başlayan print.'},
   {t:'type',q:'Ekranda ne görünür?',code:'a = 4\nif a == 4:\n    print("Evet")\nelse:\n    print("Hayır")',a:['evet'],tip:'a, 4\'e eşit. Koşul doğru, "Evet" yazılır.'},
   {t:'fill',q:'Yaş 12\'den küçükse "Çocuk bileti" yazsın.',code:'if yas ___ 12:\n    print("Çocuk bileti")',opts:['<','>','=='],a:0},
-  {t:'type',q:'Kaç kez "Çift" yazılır?',code:'for i in range(4):\n    if i % 2 == 0:\n        print("Çift")\n# % kalanı verir: 0,1,2,3 içinde\n# 2\'ye tam bölünenler: 0 ve 2',a:['2','iki'],tip:'0 ve 2 çift: 2 kez.'}
+  {t:'type',q:'Kaç kez "Büyük" yazılır?',code:'for i in range(4):\n    if i > 1:\n        print("Büyük")',a:['2','iki'],tip:'i sırayla 0, 1, 2, 3 olur. Sadece 2 ve 3, 1\'den büyük: 2 kez.'}
  ]},
  {id:'u5l5',title:'Görev: Hesap makinesi',ex:[
   {t:'info',h:'Kendi uygulamanı yaz!',p:'Bütün Python bilgini birleştirip küçük bir <b>harçlık hesaplayıcı</b> yazacağız. Kutular, print, for ve if: hepsi lazım!'},
