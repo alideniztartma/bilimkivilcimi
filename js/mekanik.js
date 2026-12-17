@@ -153,32 +153,61 @@ const MEK=[
  {id:'mk01',title:'Mekanik Nedir?',desc:'Mekaniğin ne olduğunu ve günlük hayattaki örneklerini.',ex:[
   {t:'info',fig:'tmMakine',h:'Mekanik nedir?',p:'<b>Mekanik</b>, cisimlerin <b>hareketini</b> ve onları hareket ettiren <b>kuvvetleri</b> inceleyen bilim dalıdır. Bir top neden yuvarlanır? Kapı neden açılır? Mekanik bu soruları cevaplar.'},
   {t:'mc',q:'Mekanik neyi inceler?',opts:['Hareketi ve kuvvetleri','Bitkilerin büyümesini','Yıldızların rengini'],a:0},
+  {t:'mc',q:'Bir topa vurunca neden yuvarlanır?',opts:['Ona bir kuvvet uyguladığımız için','Top üşüdüğü için','Top kendi karar verdiği için'],a:0,tip:'Cisimler kendiliğinden hareket etmez. Bir kuvvet gerekir.'},
   {t:'info',h:'Etrafımız mekanik dolu',p:'Kapı kolu, makas, bisiklet, oyuncak araba, salıncak... Hepsi mekanik prensiplerle çalışır. Robotların kolları ve tekerlekleri de öyle!'},
   {t:'line',q:'Hangisi mekanik bir sistem DEĞİL?',lines:['Bisiklet','Kapı kolu','Oyuncak araba','Bir şiir'],a:[3],plain:true,tip:'Şiirde dönen, itilen ya da çekilen bir parça yoktur.'},
   {t:'match',q:'Mekanik sistemleri ne yaptıklarıyla eşleştir.',pairs:[['Bisiklet','Pedalı tekerleğe aktarır'],['Makas','Kâğıdı keser'],['Kapı kolu','Kilidi açar'],['Salıncak','İleri geri sallanır']]},
   {t:'mc',q:'Bir robotun kolunun nasıl kalkacağını hesaplayan kişi hangi bilgiyi kullanır?',opts:['Mekanik','Müzik','Coğrafya'],a:0,tip:'Kol bir kuvvetle hareket eder. Bu mekaniğin konusudur.'},
-  {t:'type',q:'Bir oyuncak arabanın 4 tekerleği var. 3 araba kaç tekerlek eder? (sadece sayıyı yaz)',a:['12','on iki','oniki'],tip:'3 × 4 = 12'}
+  {t:'type',q:'Bir oyuncak arabanın 4 tekerleği var. 3 araba kaç tekerlek eder? (sadece sayıyı yaz)',a:['12','on iki','oniki'],tip:'3 × 4 = 12'},
+  {t:'type',q:'Bilmece: Hareketi ve kuvvetleri inceleyen bilim dalının adı ne?',a:['mekanik'],tip:'Bu ünitenin adında saklı!'},
+  {t:'order',q:'Bisiklette hareket nasıl ilerler? Sırala.',lines:true,plain:true,items:['Pedala basarsın','Zincir döner','Arka tekerlek döner','Bisiklet ilerler']}
  ]},
  {id:'mk02',title:'Kuvvet Nedir?',desc:'İtme, çekme ve kuvvetin cisimlere etkisini.',ex:[
   {t:'info',fig:'tmKuvvet',h:'İtmek ve çekmek',p:'<b>Kuvvet</b>, bir cismi itmek ya da çekmektir. Kapıyı iterken, çekmeceyi çekerken kuvvet uygularsın. Kuvvet <b>newton</b> (N) ile ölçülür.'},
   {t:'mc',q:'Çekmeceyi açarken hangi kuvveti uygularız?',opts:['Çekme','İtme','Hiçbiri'],a:0},
+  {t:'line',q:'Hangisi bir ÇEKME kuvvetidir?',lines:['Kapıyı itmek','Halatı çekmek','Topa vurmak','Düğmeye basmak'],a:[1],plain:true},
   {t:'info',h:'Kuvvet ne yapar?',p:'Kuvvet bir cismi <b>harekete geçirir</b>, <b>durdurur</b>, <b>yönünü</b> ya da <b>şeklini</b> değiştirir. Topa vurunca top fırlar. Kaleci tutunca durur. Hamuru sıkınca şekli değişir.'},
   {t:'match',q:'Olayları kuvvetin etkisiyle eşleştir.',pairs:[['Duran topa vurmak','Harekete geçirir'],['Kalecinin topu tutması','Durdurur'],['Topa kafa vurmak','Yönünü değiştirir'],['Hamuru sıkmak','Şeklini değiştirir']]},
   {t:'mc',q:'Yerçekimi de bir kuvvettir. Elindeki top bırakınca ne olur?',opts:['Yere düşer','Havada kalır','Yukarı uçar'],a:0,tip:'Dünya her şeyi kendine doğru çeker. Buna yerçekimi denir.'},
   {t:'mc',q:'Aynı kutuyu iki kişi aynı yöne itiyor. Ne olur?',opts:['Kuvvetler toplanır, kutu daha kolay gider','Kutu hiç gitmez','Kutu geri gider'],a:0,tip:'Aynı yöndeki kuvvetler birbirine eklenir.'},
   {t:'mc',q:'İki kişi kutuyu eşit kuvvetle ZIT yönlere itiyor. Kutu ne yapar?',opts:['Yerinde kalır','Hızla kayar','Havaya kalkar'],a:0,tip:'Eşit ve zıt kuvvetler birbirini götürür.'},
-  {t:'type',q:'Biri 30 N, diğeri 20 N ile kutuyu aynı yöne itiyor. Toplam kuvvet kaç N? (sadece sayıyı yaz)',a:['50','elli'],tip:'Aynı yöndeki kuvvetler toplanır: 30 + 20 = 50.'}
+  {t:'type',q:'Biri 30 N, diğeri 20 N ile kutuyu aynı yöne itiyor. Toplam kuvvet kaç N? (sadece sayıyı yaz)',a:['50','elli'],tip:'Aynı yöndeki kuvvetler toplanır: 30 + 20 = 50.'},
+  {t:'fill',q:'Boşluğu doldur.',code:'Kuvvetin birimi ___ (N)',opts:['newton','metre','kilogram'],a:0},
+  {t:'type',q:'Halat çekmede sağ takım 60 N, sol takım 45 N çekiyor. Sağ takım kaç N fazla çekiyor?',a:['15','on beş','onbeş'],tip:'Zıt yöndeki kuvvetlerin farkı alınır: 60 − 45 = 15. Kazanan sağ takım!'}
  ]},
  {id:'mk03',title:'Hareket ve Denge',desc:'Hareket, durma, hız ve dengede olma kavramlarını.',ex:[
   {t:'info',fig:'mkHareket',h:'Hareket ve hız',p:'Bir cismin yeri değişiyorsa <b>hareket</b> ediyordur. Yeri değişmiyorsa <b>duruyordur</b>. <b>Hız</b>, belli bir sürede ne kadar yol gidildiğidir. Hız = yol ÷ zaman.'},
   {t:'mc',q:'Hangisi hareket ediyor?',opts:['Yuvarlanan top','Masadaki kitap','Duvardaki tablo'],a:0},
   {t:'type',q:'Bir robot 10 saniyede 50 metre gidiyor. Saniyede kaç metre gider? (sadece sayıyı yaz)',a:['5','beş'],tip:'Hız = yol ÷ zaman = 50 ÷ 10 = 5.'},
   {t:'mc',q:'İki koşucu aynı yolu koşuyor. Ali 20 saniyede, Ece 25 saniyede bitiriyor. Kim daha hızlı?',opts:['Ali','Ece','İkisi eşit'],a:0,tip:'Aynı yolu daha kısa sürede giden daha hızlıdır.'},
+  {t:'fill',q:'Hızın formülünü tamamla.',code:'hız = yol ÷ ___',opts:['zaman','ağırlık','renk'],a:0},
   {t:'info',h:'Denge',p:'Bir cismin üzerindeki kuvvetler birbirini dengelerse cisim <b>dengede</b> kalır, devrilmez. Tahterevallide eşit ağırlıktaki iki çocuk dengede durur. Geniş ve alçak duran cisimler daha zor devrilir.'},
   {t:'mc',q:'Hangi robot daha zor devrilir?',opts:['Geniş ve alçak gövdeli robot','Dar ve çok uzun robot','Tek tekerlekli robot'],a:0,tip:'Ağırlık merkezi alçak ve tabanı geniş olan cisim dengede kalır.'},
-  {t:'mc',q:'Tahterevallinin bir ucunda 30 kg, diğerinde 30 kg çocuk var. Ne olur?',opts:['Dengede kalır','Ağır taraf iner','İkisi birden kalkar'],a:0}
+  {t:'mc',q:'Tahterevallinin bir ucunda 30 kg, diğerinde 30 kg çocuk var. Ne olur?',opts:['Dengede kalır','Ağır taraf iner','İkisi birden kalkar'],a:0},
+  {t:'match',q:'Eşleştir.',pairs:[['Yeri değişen cisim','Hareket ediyor'],['Yeri değişmeyen cisim','Duruyor'],['Devrilmeyen cisim','Dengede'],['Yol ÷ zaman','Hız']]},
+  {t:'type',q:'Tahterevallinin bir ucunda 25 kg Ece, diğerinde 40 kg Can var. Dengelemek için Ece\'nin yanına kaç kg eklemeliyiz?',a:['15','on beş','onbeş'],tip:'40 − 25 = 15 kg.'},
+  {t:'mc',q:'Robot yüksek bir kolu kaldırınca öne devrilmeye başladı. En iyi çözüm hangisi?',opts:['Ağır parçaları aşağı, şasiye yerleştirmek','Robotu daha da uzatmak','Tekerlekleri çıkarmak'],a:0,tip:'Ağırlık merkezi alçalınca robot daha zor devrilir.'}
+ ]},
+ {id:'mkg1',title:'Görev: Oyun parkı',desc:'Parktaki her şey mekanik!',ex:[
+  {t:'info',h:'Parka gidiyoruz!',p:'Bugün Anka ile Hatay\'daki oyun parkındayız. Salıncaktan kaydırağa her şey mekanik! Gözlerini dört aç.'},
+  {t:'match',q:'Oyuncağı içindeki mekanikle eşleştir.',pairs:[['Salıncak','İleri geri hareket'],['Tahterevalli','Denge'],['Kaydırak','Yerçekimi ile kayma'],['Dönme dolap','Dönme hareketi']]},
+  {t:'mc',q:'Salıncakta seni ileri iten nedir?',opts:['Bir kuvvet (itme)','Rüzgârın rengi','Hiçbir şey'],a:0},
+  {t:'type',q:'Kaydıraktan 4 metreyi 2 saniyede kaydın. Hızın saniyede kaç metre?',a:['2','iki'],tip:'4 ÷ 2 = 2.'},
+  {t:'mc',q:'Tahterevallide 30 kg ve 30 kg iki çocuk eşit uzaklıkta oturuyor. Ne olur?',opts:['Dengede kalır','Biri yere çakılır','İkisi de havaya uçar'],a:0},
+  {t:'line',q:'Topa hangi durumda kuvvet uygulanmıyor?',lines:['Topa vurmak','Topu tutmak','Topa sadece bakmak','Topu fırlatmak'],a:[2],plain:true},
+  {t:'mc',q:'Halat çekmede iki takım da 50 N çekiyor. Halat ne olur?',opts:['Yerinde kalır','Sağa gider','Sola gider'],a:0,tip:'Eşit ve zıt kuvvetler birbirini götürür.'},
+  {t:'mc',q:'Hangi oyuncak daha zor devrilir?',opts:['Geniş tabanlı kum kovası','Tek ayaklı uzun direk'],a:0},
+  {t:'order',q:'Salıncakta sallanmayı sırala.',lines:true,plain:true,items:['Salıncağa otur','Ayaklarınla geriye it','Bacaklarını ileri uzat','Salıncak ileri gider']}
  ]}
-]},
+],
+ kupa:[
+  {t:'mc',q:'Hangisi bir kuvvet örneğidir?',opts:['Kapıyı itmek','Kitap okumak','Şarkı dinlemek','Uyumak'],a:0},
+  {t:'mc',q:'Kuvvetin birimi nedir?',opts:['Newton','Metre','Saniye','Litre'],a:0},
+  {t:'mc',q:'Bir araba 100 metreyi 20 saniyede gidiyor. Hızı saniyede kaç metre?',opts:['5','20','100','2000'],a:0},
+  {t:'mc',q:'Topu yere düşüren kuvvet hangisi?',opts:['Yerçekimi','Rüzgâr','Mıknatıs','Sürtünme'],a:0},
+  {t:'mc',q:'Hangi masa daha zor devrilir?',opts:['Geniş ve alçak masa','Dar ve yüksek masa','Tek ayaklı masa','Hepsi aynı'],a:0},
+  {t:'type',q:'Aynı yöne 25 N ve 15 N itiliyor. Toplam kaç N?',a:['40','kırk','kirk']}
+ ]},
 /* ===== 2. ÜNİTE ===== */
 {id:'mk2',field:'mekanik',icon:'lever',ord:5.2,title:'Kuvvet ve Basit Makineler',desc:'Kuvveti nasıl daha etkili kullanırız?',badge:'Kuvvet Ustası',
  guide:[{h:'Basit makineler',p:'İnsanlar ağır cisimleri kaldırmak veya taşımak için basit makinelerden yararlanır. Basit makineler kuvvetin yönünü veya büyüklüğünü değiştirebilir.'},
@@ -196,31 +225,60 @@ const MEK=[
  {id:'mk04',title:'Kaldıraçlar',desc:'Destek noktası, kuvvet kolu ve yük kolu.',ex:[
   {t:'info',fig:'mkKaldirac',h:'Kaldıraç',p:'<b>Kaldıraç</b>, bir nokta etrafında dönen çubuktur. Döndüğü noktaya <b>destek noktası</b> denir. Kuvvet ile destek arası <b>kuvvet kolu</b>, yük ile destek arası <b>yük kolu</b>dur.'},
   {t:'match',q:'Kaldıracın parçalarını eşleştir.',pairs:[['Destek noktası','Çubuğun döndüğü yer'],['Kuvvet kolu','Kuvvet ile destek arası'],['Yük kolu','Yük ile destek arası']]},
+  {t:'line',q:'Tahterevallide destek noktası nerededir?',lines:['Sol uçta','Ortada','Sağ uçta'],a:[1],plain:true},
   {t:'info',h:'Uzun kol, az kuvvet',p:'Kuvvet kolu <b>uzunsa</b> az kuvvetle büyük yük kalkar. Kural: <b>kuvvet × kuvvet kolu = yük × yük kolu</b>. Kuvvet kolu yük kolunun 2 katıysa, yükün yarısı kadar kuvvet yeter.'},
   {t:'mc',q:'Ağır bir taşı kaldıraçla kaldırmak istiyorsun. En kolayı hangisi?',opts:['Destek noktasını taşa yaklaştırmak','Destek noktasını sana yaklaştırmak','Çubuğu kısaltmak'],a:0,tip:'Destek taşa yaklaşınca senin kolun uzar. Uzun kol daha az kuvvet ister.'},
   {t:'fill',q:'Yük 100 N, yük kolu 1 m, kuvvet kolu 4 m. Kaç N kuvvet gerekir?',code:'kuvvet × 4 = 100 × 1\nkuvvet = ___',opts:['25','400','100'],a:0,tip:'100 ÷ 4 = 25 N.'},
+  {t:'type',q:'Yük 60 N, yük kolu 1 m, kuvvet kolu 3 m. Kaç N kuvvet gerekir?',a:['20','yirmi'],tip:'kuvvet × 3 = 60 × 1. Yani 60 ÷ 3 = 20 N.'},
   {t:'match',q:'Kaldıraç örneklerini eşleştir.',pairs:[['Tahterevalli','Destek ortada'],['El arabası','Yük ortada'],['Makas','İki kaldıraç bir arada'],['Kerpeten','Teli sıkıca tutar']]},
-  {t:'mc',q:'Kaldıraç az kuvvetle iş yaptırıyor. Karşılığında ne kaybederiz?',opts:['Elimizi daha uzun yol hareket ettiririz','Hiçbir şey kaybetmeyiz','Yük ağırlaşır'],a:0,tip:'Basit makineler enerjiden bedava kazanç sağlamaz. Kuvvetten kazanırsın, yoldan kaybedersin.'}
+  {t:'mc',q:'Kaldıraç az kuvvetle iş yaptırıyor. Karşılığında ne kaybederiz?',opts:['Elimizi daha uzun yol hareket ettiririz','Hiçbir şey kaybetmeyiz','Yük ağırlaşır'],a:0,tip:'Basit makineler enerjiden bedava kazanç sağlamaz. Kuvvetten kazanırsın, yoldan kaybedersin.'},
+  {t:'mc',q:'Tahterevallide 40 kg baban destekten 1 m uzakta. 20 kg sen ne kadar uzağa oturmalısın?',opts:['2 m','1 m','4 m'],a:0,tip:'40 × 1 = 20 × ? → ? = 2 m. Hafif olan uzağa oturur.'}
  ]},
  {id:'mk05',title:'Makaralar',desc:'Sabit ve hareketli makara sistemleri.',ex:[
   {t:'info',fig:'mkMakara',h:'Makara',p:'<b>Makara</b>, üzerinden ip geçen dönen bir tekerlektir. <b>Sabit makara</b> bir yere asılıdır, yerinden kıpırdamaz. Kuvvetin <b>yönünü</b> değiştirir: aşağı çekersin, yük yukarı çıkar.'},
   {t:'mc',q:'Bayrak direğinde ipi aşağı çekince bayrak yukarı çıkar. Burada hangi makara var?',opts:['Sabit makara','Hareketli makara','Makara yok'],a:0},
   {t:'mc',q:'Sabit makara kuvvetten kazandırır mı?',opts:['Hayır, sadece yönü değiştirir','Evet, kuvveti yarıya indirir','Evet, kuvveti 10 kat azaltır'],a:0,tip:'Sabit makarada 10 N yük için 10 N çekersin. Ama aşağı çekmek daha rahattır.'},
+  {t:'fill',q:'Sabit makarayla 30 N yük kaldırıyorsun. Kaç N çekersin?',code:'kuvvet = ___ N',opts:['30','15','60'],a:0,tip:'Sabit makara kuvveti azaltmaz.'},
   {t:'info',h:'Hareketli makara',p:'<b>Hareketli makara</b> yükle birlikte yukarı çıkar. Yükü iki ip taşır, bu yüzden kuvvet <b>yarıya</b> iner. Ama ipi yükün çıktığı yolun <b>2 katı</b> çekersin.'},
   {t:'type',q:'Hareketli makarayla 80 N yük kaldırıyorsun. Kaç N kuvvet gerekir? (sadece sayıyı yaz)',a:['40','kırk'],tip:'Hareketli makara kuvveti yarıya indirir: 80 ÷ 2 = 40.'},
   {t:'mc',q:'Hareketli makarayla yükü 1 metre kaldırmak için ipi ne kadar çekersin?',opts:['2 metre','1 metre','Yarım metre'],a:0,tip:'Kuvvetten kazanç, yoldan kayıp: kuvvet yarıya iner, yol 2 katına çıkar.'},
-  {t:'match',q:'Makara türlerini özellikleriyle eşleştir.',pairs:[['Sabit makara','Yönü değiştirir'],['Hareketli makara','Kuvveti yarıya indirir'],['Palanga','Çok makaralı sistem, kuvveti çok azaltır']]}
+  {t:'match',q:'Makara türlerini özellikleriyle eşleştir.',pairs:[['Sabit makara','Yönü değiştirir'],['Hareketli makara','Kuvveti yarıya indirir'],['Palanga','Çok makaralı sistem, kuvveti çok azaltır']]},
+  {t:'line',q:'Hangisi YANLIŞ?',lines:['Sabit makara yönü değiştirir','Hareketli makara kuvveti yarıya indirir','Sabit makara kuvveti yarıya indirir'],a:[2],plain:true,tip:'Sabit makara sadece yönü değiştirir.'},
+  {t:'type',q:'İki hareketli makaralı bir palanga kuvveti 4\'e böler. 200 N yük için kaç N gerekir?',a:['50','elli'],tip:'200 ÷ 4 = 50 N.'}
  ]},
  {id:'mk06',title:'Eğik Düzlem ve Diğer Basit Makineler',desc:'Eğik düzlem, çıkrık ve vida mantığı.',ex:[
   {t:'info',fig:'mkEgik',h:'Eğik düzlem',p:'<b>Eğik düzlem</b> bir rampadır. Ağır bir kutuyu dik kaldırmak yerine rampadan iterek çıkarırsın. Rampa ne kadar <b>uzun</b> ve <b>yatıksa</b> o kadar az kuvvet gerekir, ama yol uzar.'},
   {t:'mc',q:'Hangi rampada kutuyu itmek daha kolaydır?',opts:['Uzun ve yatık rampa','Kısa ve dik rampa','İkisi aynı'],a:0},
   {t:'mc',q:'Engelli rampası, merdivenin yanında neden uzun ve yatıktır?',opts:['Tekerlekli sandalyeyi az kuvvetle çıkarmak için','Daha çok yer kaplamak için','Süs olsun diye'],a:0},
+  {t:'line',q:'Hangisi bir eğik düzlem örneğidir?',lines:['Kaydırak','Makas','Bayrak direği','Kova'],a:[0],plain:true,tip:'Kaydırak eğimli bir yüzeydir.'},
   {t:'info',fig:'mkCikrik',h:'Çıkrık',p:'<b>Çıkrık</b>, büyük bir kolu küçük bir silindire bağlar. Kolu çevirince silindire ip sarılır. Kol büyük daire çizdiği için az kuvvet yeter. Kuyudan kova çekmek böyle kolaylaşır.'},
   {t:'info',fig:'tmVida',h:'Vida',p:'<b>Vida</b>, bir silindirin etrafına sarılmış eğik düzlemdir. Vidayı çevirdikçe yavaş yavaş ilerler ve parçaları güçlü bir şekilde sıkar. Kavanoz kapağı da bir vidadır!'},
+  {t:'mc',q:'Vidayı tahtaya batırmak için ne yaparsın?',opts:['Çevirirsin','Çekiçle vurursun','Üzerine bastırırsın'],a:0,tip:'Vida, çevrildikçe ilerleyen sarmal bir eğik düzlemdir.'},
   {t:'match',q:'Basit makineleri örnekleriyle eşleştir.',pairs:[['Eğik düzlem','Rampa'],['Çıkrık','Kuyu kovası'],['Vida','Kavanoz kapağı'],['Kaldıraç','Tahterevalli']]},
-  {t:'mc',q:'Basit makineler için hangisi DOĞRU?',opts:['Kuvvetten kazandırırlar ama yoldan kaybettirirler','Enerjiyi bedavaya çoğaltırlar','Hiçbir işe yaramazlar'],a:0,tip:'Basit makineler işi kolaylaştırır ama enerjiden bedava kazanç sağlamaz.'}
+  {t:'mc',q:'Basit makineler için hangisi DOĞRU?',opts:['Kuvvetten kazandırırlar ama yoldan kaybettirirler','Enerjiyi bedavaya çoğaltırlar','Hiçbir işe yaramazlar'],a:0,tip:'Basit makineler işi kolaylaştırır ama enerjiden bedava kazanç sağlamaz.'},
+  {t:'mc',q:'Hangisi çıkrığa örnektir?',opts:['Kuyudan kova çeken kollu silindir','Kaydırak','Makas'],a:0},
+  {t:'type',q:'Eğik düzlemle kutuyu 1 metre yükseğe çıkarmak için 4 metre ittin. Yol kaç kat uzadı?',a:['4','dört','dort'],tip:'4 ÷ 1 = 4 kat. Kuvvetten kazanç, yoldan kayıp!'}
+ ]},
+ {id:'mkg2',title:'Görev: Taşınma günü',desc:'Basit makinelerle ağır eşyaları taşı.',ex:[
+  {t:'info',h:'Ağır işler!',p:'Komşumuz taşınıyor ve eşyalar çok ağır. Basit makineler sayesinde süper güçlerimiz olacak!'},
+  {t:'match',q:'İşi doğru basit makineyle eşleştir.',pairs:[['Kamyona koli çıkarmak','Eğik düzlem'],['Bayrağı direğe çekmek','Sabit makara'],['Taşı yerinden oynatmak','Kaldıraç'],['Kuyudan su çekmek','Çıkrık']]},
+  {t:'type',q:'Hareketli makarayla 120 N\'lik koliyi kaldırıyorsun. Kaç N çekersin?',a:['60','altmış','altmis'],tip:'120 ÷ 2 = 60.'},
+  {t:'mc',q:'Rampanın uzunluğunu iki katına çıkardık. Ne olur?',opts:['Daha az kuvvet gerekir, yol uzar','Daha çok kuvvet gerekir','Hiçbir şey değişmez'],a:0},
+  {t:'fill',q:'Kaldıraçla 200 N\'lik dolabı kaldır. Yük kolu 1 m, kuvvet kolu 4 m.',code:'kuvvet × 4 = 200 × 1\nkuvvet = ___ N',opts:['50','800','200'],a:0},
+  {t:'line',q:'Hangi bilgi YANLIŞ?',lines:['Basit makineler işi kolaylaştırır','Kuvvetten kazanırsak yoldan kaybederiz','Basit makineler enerjiyi bedavaya çoğaltır'],a:[2],plain:true},
+  {t:'mc',q:'El arabasında yük nerededir?',opts:['Tekerlek ile kollar arasında','Tekerleğin önünde','Kolların ucunda'],a:0,tip:'El arabasında destek tekerlektir, yük ortada durur.'},
+  {t:'type',q:'Palanga kuvveti 4\'e bölüyor. 400 N\'lik piyano için kaç N gerekir?',a:['100','yüz','yuz'],tip:'400 ÷ 4 = 100.'},
+  {t:'mc',q:'Son koli! Hepsini düşününce basit makinelerin en büyük faydası ne?',opts:['Az kuvvetle büyük işleri yapabilmek','İşi daha uzun sürdürmek','Eşyaları hafifletmek'],a:0}
  ]}
-]},
+],
+ kupa:[
+  {t:'mc',q:'Kaldıracın döndüğü noktaya ne denir?',opts:['Destek noktası','Yük kolu','Makara','Kasnak'],a:0},
+  {t:'mc',q:'Sabit makara ne işe yarar?',opts:['Kuvvetin yönünü değiştirir','Kuvveti yarıya indirir','Yükü hafifletir','Yolu kısaltır'],a:0},
+  {t:'mc',q:'Hangi rampa daha az kuvvet ister?',opts:['Uzun ve yatık','Kısa ve dik','Dikey','İkisi aynı'],a:0},
+  {t:'mc',q:'Kavanoz kapağı hangi basit makinedir?',opts:['Vida','Kaldıraç','Makara','Çıkrık'],a:0},
+  {t:'mc',q:'Hareketli makarayla 1 m kaldırmak için ipi kaç m çekersin?',opts:['2','1','0,5','4'],a:0},
+  {t:'type',q:'Yük 90 N, yük kolu 1 m, kuvvet kolu 3 m. Kaç N kuvvet gerekir?',a:['30','otuz']}
+ ]},
 /* ===== 3. ÜNİTE ===== */
 {id:'mk3',field:'mekanik',icon:'gear',title:'Dişliler ve Hareket Aktarımı',desc:'Hareket bir parçadan diğerine nasıl aktarılır?',badge:'Dişli Ustası',
  guide:[{h:'Hareketi aktarmak',p:'Makinelerde bir parçanın hareketi başka parçalara aktarılabilir. Dişliler, kayışlar, kasnaklar ve zincirler bu aktarımı sağlar.'},
@@ -238,31 +296,60 @@ const MEK=[
  {id:'mk07',title:'Dişlileri Tanıyalım',desc:'Dişli nedir, nasıl çalışır ve nasıl birbirine bağlanır?',ex:[
   {t:'info',fig:'tmDisliEs',h:'Dişli nedir?',p:'<b>Dişli</b>, kenarında dişler olan bir çarktır. İki dişlinin dişleri birbirine geçer. Biri dönünce diğerini de çevirir. Dişler sayesinde kaymazlar.'},
   {t:'mc',q:'Birbirine geçmiş iki dişliden biri saat yönünde dönüyor. Diğeri nasıl döner?',opts:['Saatin tersi yönünde','Saat yönünde','Hiç dönmez'],a:0,tip:'Birbirine dokunan dişliler hep ters yönde döner.'},
+  {t:'line',q:'Hangisinde dişli YOKTUR?',lines:['Mekanik saat','Bisiklet','El mikseri','Kaşık'],a:[3],plain:true},
   {t:'info',fig:'mkAraDisli',h:'Ara dişli',p:'Üç dişliyi yan yana dizersek ortadaki <b>ara dişli</b> olur. 1. dişli saat yönünde dönerse 2. ters, 3. yine saat yönünde döner. Ara dişli yönü düzeltir.'},
   {t:'mc',q:'Yan yana 3 dişli var. Birincisi saat yönünde dönüyor. Üçüncüsü nasıl döner?',opts:['Saat yönünde','Saatin tersi yönünde','Durur'],a:0},
   {t:'mc',q:'Yan yana 4 dişli var. Birincisi saat yönünde dönüyor. Dördüncüsü nasıl döner?',opts:['Saatin tersi yönünde','Saat yönünde','Durur'],a:0,tip:'Yön her dişlide değişir: saat, ters, saat, ters.'},
+  {t:'mc',q:'Yan yana 5 dişli var. Birincisi saat yönünde dönüyor. Beşincisi nasıl döner?',opts:['Saat yönünde','Saat yönünün tersine'],a:0,tip:'Tek sıradakiler (1, 3, 5) aynı yönde döner.'},
   {t:'match',q:'Dişli örneklerini eşleştir.',pairs:[['Bisiklet','Pedal dişlisi'],['Mekanik saat','Akrep ve yelkovanı döndürür'],['Mikser','Çırpıcıları çevirir'],['Robot','Motoru tekerleğe bağlar']]},
-  {t:'mc',q:'Dişlilerin dişleri neden vardır?',opts:['Birbirini kaymadan çevirsinler diye','Süs olsun diye','Hafif olsunlar diye'],a:0}
+  {t:'mc',q:'Dişlilerin dişleri neden vardır?',opts:['Birbirini kaymadan çevirsinler diye','Süs olsun diye','Hafif olsunlar diye'],a:0},
+  {t:'fill',q:'Kuralı tamamla.',code:'Birbirine geçen iki dişli\n___ yönlere döner.',opts:['zıt','aynı','rastgele'],a:0}
  ]},
  {id:'mk08',title:'Dişli Oranı',desc:'Büyük ve küçük dişlilerin hız ve tork ilişkisi.',ex:[
   {t:'info',fig:'tmDisliBK',h:'Büyük ve küçük dişli',p:'Küçük dişli büyük dişliyi çevirirse büyük dişli <b>yavaş</b> ama <b>güçlü</b> döner. Büyük dişli küçüğü çevirirse küçük dişli <b>hızlı</b> ama <b>güçsüz</b> döner. Döndürme gücüne <b>tork</b> denir.'},
   {t:'mc',q:'Küçük dişli büyük dişliyi çeviriyor. Büyük dişli nasıl döner?',opts:['Yavaş ama güçlü','Hızlı ama güçsüz','Aynı hızda'],a:0},
+  {t:'mc',q:'Büyük dişli küçük dişliyi çeviriyor. Küçük dişli nasıl döner?',opts:['Daha hızlı','Daha yavaş','Aynı hızda'],a:0,tip:'Küçük dişli bir turda daha az diş geçirir, bu yüzden daha çok tur atar.'},
   {t:'info',fig:'disli',h:'Oranı hesaplamak',p:'<b>Oran = çevrilen dişlinin dişi ÷ çeviren dişlinin dişi.</b> Çeviren dişli 12, çevrilen 36 diş ise oran 36 ÷ 12 = <b>3</b>. Çevrilen dişli 3 kat yavaş, ama 3 kat güçlü döner.'},
   {t:'fill',q:'Çeviren dişli 10 diş, çevrilen dişli 40 diş. Oran kaçtır?',code:'40 ÷ 10 = ___',opts:['4','30','50'],a:0},
   {t:'type',q:'Motor dakikada 300 tur dönüyor. Oran 3 ise tekerlek dakikada kaç tur döner? (sadece sayıyı yaz)',a:['100','yüz'],tip:'Oran 3 demek 3 kat yavaş demek: 300 ÷ 3 = 100.'},
+  {t:'type',q:'Çeviren dişli 8 diş, çevrilen 40 diş. Oran kaç?',a:['5','beş','bes'],tip:'40 ÷ 8 = 5.'},
   {t:'mc',q:'Robot ağır bir kolu kaldıracak. Hangi oran daha iyi?',opts:['Büyük oran: yavaş ama güçlü','Küçük oran: hızlı ama güçsüz','Fark etmez'],a:0,tip:'Ağır iş için tork gerekir. Büyük oran torku artırır.'},
-  {t:'mc',q:'Bisiklette yokuş çıkarken hangi vites seçilir?',opts:['Arkada büyük dişli: hafif ve güçlü','Arkada küçük dişli: ağır ve hızlı','Vites değişmez'],a:0,tip:'Arkadaki büyük dişli oranı büyütür. Pedal hafifler, bisiklet yavaş ama güçlü gider.'}
+  {t:'mc',q:'Bisiklette yokuş çıkarken hangi vites seçilir?',opts:['Arkada büyük dişli: hafif ve güçlü','Arkada küçük dişli: ağır ve hızlı','Vites değişmez'],a:0,tip:'Arkadaki büyük dişli oranı büyütür. Pedal hafifler, bisiklet yavaş ama güçlü gider.'},
+  {t:'match',q:'Eşleştir.',pairs:[['Küçük dişli büyüğü çevirir','Yavaş ama güçlü'],['Büyük dişli küçüğü çevirir','Hızlı ama zayıf'],['Eşit dişliler','Hız değişmez']]},
+  {t:'type',q:'Robotun motoru dakikada 5000 tur dönüyor. Dişli kutusunun oranı 10. Tekerlek dakikada kaç tur döner?',a:['500','beş yüz','beşyüz'],tip:'5000 ÷ 10 = 500.'}
  ]},
  {id:'mk09',title:'Kayış, Kasnak ve Zincir Sistemleri',desc:'Hareketin farklı yöntemlerle aktarılması.',ex:[
   {t:'info',fig:'tmKasnak',h:'Kayış ve kasnak',p:'Bazen iki dönen parça birbirinden uzaktır. O zaman <b>kasnak</b> denen tekerleklere <b>kayış</b> geçiririz. Biri dönünce kayış diğerini de çevirir. Dişlilerdeki gibi küçük kasnak hızlı, büyük kasnak yavaş döner.'},
   {t:'info',fig:'mkKayis',h:'Düz ve çapraz kayış',p:'<b>Düz</b> kayışta iki kasnak <b>aynı yöne</b> döner. Kayışı <b>çapraz</b> takarsak kasnaklar <b>ters yöne</b> döner.'},
   {t:'mc',q:'İki kasnak düz kayışla bağlı. Biri saat yönünde dönüyor. Diğeri?',opts:['Saat yönünde','Saatin tersi yönünde','Durur'],a:0,tip:'Dişlilerin aksine, düz kayışla bağlı kasnaklar aynı yöne döner.'},
+  {t:'mc',q:'İki kasnak ÇAPRAZ kayışla bağlı. Biri saat yönünde dönüyor. Diğeri?',opts:['Ters yönde','Aynı yönde','Hiç dönmez'],a:0,tip:'Çapraz kayış yönü değiştirir.'},
   {t:'info',fig:'tmZincir',h:'Zincir',p:'<b>Zincir</b>, dişlileri uzaktan birbirine bağlar. Kayış kayabilir ama zincir dişlere geçtiği için <b>kaymaz</b>. Bisikletin pedalı tekerleği zincirle çevirir.'},
   {t:'match',q:'Aktarma yollarını özellikleriyle eşleştir.',pairs:[['Dişli','Birbirine dokunur, yön değişir'],['Düz kayış','Uzağa taşır, aynı yön'],['Çapraz kayış','Uzağa taşır, ters yön'],['Zincir','Uzağa taşır, kaymaz']]},
   {t:'mc',q:'Zincir neden gevşek bırakılmamalı?',opts:['Dişliden atlayıp çıkabilir','Daha hızlı döner','Daha güçlü olur'],a:0},
-  {t:'type',q:'Pedal dişlisi 40, arka dişli 20 diş. Pedal 1 tur dönünce arka tekerlek kaç tur döner? (sadece sayıyı yaz)',a:['2','iki'],tip:'Arka dişli yarı büyüklükte, 2 kat hızlı döner: 40 ÷ 20 = 2.'}
+  {t:'line',q:'Hangisinde zincir kullanılır?',lines:['Bisiklet','Kapı kolu','Makas','Tahterevalli'],a:[0],plain:true},
+  {t:'type',q:'Pedal dişlisi 40, arka dişli 20 diş. Pedal 1 tur dönünce arka tekerlek kaç tur döner? (sadece sayıyı yaz)',a:['2','iki'],tip:'Arka dişli yarı büyüklükte, 2 kat hızlı döner: 40 ÷ 20 = 2.'},
+  {t:'mc',q:'Uzaktaki iki mili bağlayıp kaymadan güç aktarmak istiyorsun. En iyisi hangisi?',opts:['Zincir ve dişli','Düz kayış','Lastik bant'],a:0,tip:'Zincir dişlere geçer, kaymaz.'}
+ ]},
+ {id:'mkg3',title:'Görev: Saat ustası',desc:'Bozuk saati dişlilerle onar.',ex:[
+  {t:'info',h:'Saat durdu!',p:'Antakya\'daki eski saat kulesi durdu! İçindeki dişlileri ve zinciri sen onaracaksın.'},
+  {t:'mc',q:'Saatte iki dişli birbirine geçmiş. Biri saat yönünde dönüyor. Diğeri?',opts:['Ters yönde','Saat yönünde','Durur'],a:0},
+  {t:'type',q:'Çeviren dişli 10, çevrilen 60 diş. Oran kaç?',a:['6','altı','alti'],tip:'60 ÷ 10 = 6.'},
+  {t:'mc',q:'Yelkovan akrepten 12 kat hızlı döner. Hangi dişli yelkovanı çevirir?',opts:['Daha küçük dişli','Daha büyük dişli'],a:0,tip:'Küçük dişliyle bağlı olan daha hızlı döner.'},
+  {t:'mc',q:'Yan yana 6 dişli var. Birincisi saat yönünde. Altıncısı nasıl döner?',opts:['Saat yönünün tersine','Saat yönünde'],a:0,tip:'Çift sıradakiler (2, 4, 6) ters döner.'},
+  {t:'match',q:'Aktarma yolunu en iyi özelliğiyle eşleştir.',pairs:[['Dişli','Yakın millere, kaymadan'],['Kayış','Uzak millere, sessiz'],['Zincir','Uzak millere, kaymadan']]},
+  {t:'fill',q:'Zincir gevşek olursa ne olur?',code:'Gevşek zincir dişliden ___',opts:['çıkabilir','güçlenir','kısalır'],a:0},
+  {t:'type',q:'Kulede büyük dişli 1 tur dönünce küçük dişli 4 tur dönüyor. Büyük dişli 5 tur dönerse küçük kaç tur döner?',a:['20','yirmi'],tip:'5 × 4 = 20.'},
+  {t:'mc',q:'Saat yeniden çalıştı! Saatte dişliler neden kullanılır?',opts:['Hareketi farklı hızlarda aktarmak için','Süs olsun diye','Saati ağırlaştırmak için'],a:0}
  ]}
-]},
+],
+ kupa:[
+  {t:'mc',q:'Birbirine geçen iki dişli nasıl döner?',opts:['Zıt yönlerde','Aynı yönde','Biri durur','Rastgele'],a:0},
+  {t:'mc',q:'Küçük dişli büyük dişliyi çevirirse büyük dişli nasıl döner?',opts:['Yavaş ama güçlü','Hızlı ama zayıf','Aynı hızda','Hiç dönmez'],a:0},
+  {t:'mc',q:'Çapraz kayış ne yapar?',opts:['Dönme yönünü değiştirir','Hızı ikiye katlar','Hareketi durdurur','Hiçbir şey'],a:0},
+  {t:'mc',q:'Bisiklette pedal ile arka tekerleği ne bağlar?',opts:['Zincir','Kayış','Halat','Mil'],a:0},
+  {t:'mc',q:'Yan yana 3 dişlide birinci saat yönünde dönüyor. Üçüncü?',opts:['Saat yönünde','Ters yönde','Durur','Bilinemez'],a:0},
+  {t:'type',q:'Çeviren dişli 15, çevrilen 45 diş. Oran kaç?',a:['3','üç','uc']}
+ ]},
 /* ===== 4. ÜNİTE ===== */
 {id:'mk4',field:'mekanik',icon:'tools',title:'Mekanik Parçalar ve Yapılar',desc:'Bir makine hangi parçalardan oluşur?',badge:'Yapı Ustası',
  guide:[{h:'Sadece hareket eden parçalar değil',p:'Bir mekanik sistem yalnızca hareket eden parçalardan oluşmaz. Miller, yataklar, bağlantı elemanları ve taşıyıcı yapılar da vardır.'},
@@ -281,30 +368,59 @@ const MEK=[
   {t:'info',fig:'mkRulman',h:'Mil',p:'<b>Mil</b>, dişlileri ve tekerlekleri taşıyan, dönmeyi bir yerden ötekine ileten çubuktur. Motor mili döndürür, mil de üzerindeki dişliyi ya da tekerleği çevirir.'},
   {t:'mc',q:'Milin görevi nedir?',opts:['Dönmeyi taşımak','Işık vermek','Ses çıkarmak'],a:0},
   {t:'info',h:'Sürtünme',p:'İki yüzey birbirine sürtünürse hareket zorlaşır ve ısı çıkar. Buna <b>sürtünme</b> denir. Ellerini birbirine sürtünce ısındığını hissedersin.'},
+  {t:'line',q:'Hangisinde mil vardır?',lines:['Tekerlek ekseni','Taş','Kâğıt','Cetvel'],a:[0],plain:true},
   {t:'info',h:'Rulman',p:'<b>Rulman</b>ın içinde küçük <b>bilyeler</b> vardır. Mil dönerken bilyeler yuvarlanır. Kaymak yerine yuvarlanmak sürtünmeyi çok azaltır. Kaykay ve paten tekerleklerinde de rulman vardır.'},
+  {t:'mc',q:'Sürtünme her zaman kötü müdür?',opts:['Hayır, yürürken kaymamamızı sağlar','Evet, hep zararlıdır','Sürtünme diye bir şey yoktur'],a:0,tip:'Ayakkabının tabanı yere sürtündüğü için kaymayız.'},
   {t:'mc',q:'Rulman neyi azaltır?',opts:['Sürtünmeyi','Hızı','Ağırlığı'],a:0},
   {t:'mc',q:'Ağır bir dolabı taşırken altına yuvarlak borular koymak neden işe yarar?',opts:['Kaymak yerine yuvarlanır, sürtünme azalır','Dolap hafifler','Dolap daha sağlam olur'],a:0,tip:'Rulmanın içindeki bilyeler de aynı fikirle çalışır.'},
-  {t:'match',q:'Parçaları görevleriyle eşleştir.',pairs:[['Mil','Dönmeyi taşır'],['Rulman','Milin kolay dönmesini sağlar'],['Yağ','Sürtünmeyi azaltır'],['Motor','Mili döndürür']]}
+  {t:'match',q:'Parçaları görevleriyle eşleştir.',pairs:[['Mil','Dönmeyi taşır'],['Rulman','Milin kolay dönmesini sağlar'],['Yağ','Sürtünmeyi azaltır'],['Motor','Mili döndürür']]},
+  {t:'fill',q:'Rulmanın içinde ne vardır?',code:'Rulmanın içinde küçük çelik ___ vardır.',opts:['bilyeler','yaylar','mıknatıslar'],a:0,tip:'Bilyeler yuvarlanır, kaymaz. Bu yüzden sürtünme azalır.'},
+  {t:'mc',q:'Robotun tekerleği zor dönüyor ve ısınıyor. Muhtemel sorun?',opts:['Rulman bozuk, sürtünme arttı','Tekerlek çok hafif','Pil fazla dolu'],a:0}
  ]},
  {id:'mk11',title:'Bağlantı Elemanları',desc:'Vida, somun, cıvata ve bağlantı yöntemleri.',ex:[
   {t:'info',fig:'montaj',h:'Parçaları birleştirmek',p:'Parçalar <b>cıvata ve somunla</b> birleşir. İstersen sonra sökersin. <b>Vida</b> doğrudan malzemeye girer. <b>Perçin</b> ve <b>kaynak</b> ise kalıcıdır, sökülmez.'},
   {t:'match',q:'Bağlantı elemanlarını özellikleriyle eşleştir.',pairs:[['Cıvata ve somun','Sökülüp takılabilir'],['Perçin','Kalıcı, sökülmez'],['Kaynak','Metalleri eriterek birleştirir'],['Rondela','Cıvatanın altına konan pul']]},
   {t:'mc',q:'Robotun parçasını sık sık söküp değiştireceksin. Hangisini kullanırsın?',opts:['Cıvata ve somun','Kaynak','Perçin'],a:0,tip:'Cıvata ve somun sökülebilir. Kaynak ve perçin kalıcıdır.'},
   {t:'mc',q:'Robot sarsılırken somun gevşemesin. Ne kullanırız?',opts:['Kilitli somun (içinde plastik halka var)','Daha kısa cıvata','Bant'],a:0},
+  {t:'line',q:'Hangisi kalıcıdır, sökülemez?',lines:['Cıvata ve somun','Perçin','Vida'],a:[1],plain:true},
   {t:'info',h:'Sağa sıkı, sola gevşek',p:'Çoğu cıvata <b>saat yönünde</b> çevrilince sıkılır, <b>tersine</b> çevrilince gevşer. Akılda kalsın: <b>sağa sıkı, sola gevşek</b>.'},
   {t:'mc',q:'Cıvatayı gevşetmek için anahtarı hangi yöne çevirirsin?',opts:['Saatin tersi yönüne','Saat yönüne','Yukarı'],a:0},
-  {t:'order',q:'İki parçayı cıvatayla birleştirmenin adımlarını sırala.',lines:true,plain:true,items:['Delikleri hizala','Cıvatayı deliklerden geçir','Rondelayı tak','Somunu tak ve sık']}
+  {t:'type',q:'Kural: sağa sıkı, sola ___ (tek kelime yaz)',a:['gevşek','gevsek'],tip:'Saat yönünde sıkar, tersi gevşetir.'},
+  {t:'order',q:'İki parçayı cıvatayla birleştirmenin adımlarını sırala.',lines:true,plain:true,items:['Delikleri hizala','Cıvatayı deliklerden geçir','Rondelayı tak','Somunu tak ve sık']},
+  {t:'mc',q:'Cıvatayı sıktın ama parça hâlâ oynuyor. İlk ne denersin?',opts:['Biraz daha sıkar, rondela eklerim','Parçayı yapıştırırım','Robotu boyarım'],a:0}
  ]},
  {id:'mk12',title:'Mekanik Yapılar ve Dayanıklılık',desc:'Taşıyıcı yapılar, yük ve dayanıklılık.',ex:[
   {t:'info',fig:'sasi',h:'Taşıyıcı yapı',p:'Her makinenin bir <b>iskeleti</b> vardır. Robotta buna <b>şasi</b> denir. Motorlar, tekerlekler ve kollar şasiye bağlanır. İskelet <b>yükü</b> taşır ve parçaları yerinde tutar.'},
   {t:'info',fig:'mkUcgen',h:'Üçgen sağlamdır',p:'Kare bir çerçeveye köşesinden bastırırsan <b>yamulur</b>. Üçgen ise şeklini <b>korur</b>. Köprüler, vinçler ve elektrik direkleri bu yüzden üçgenlerden yapılır. Buna <b>kafes yapı</b> denir.'},
   {t:'mc',q:'Hangi şekil bastırınca yamulmaz?',opts:['Üçgen','Kare','Dikdörtgen'],a:0},
   {t:'mc',q:'Kare bir çerçeveyi sağlamlaştırmak için ne yaparız?',opts:['Köşeden köşeye çapraz bir çubuk ekleriz','Rengini değiştiririz','Bir kenarını çıkarırız'],a:0,tip:'Çapraz çubuk kareyi iki üçgene böler.'},
+  {t:'line',q:'Hangi şekil bastırınca kolayca yamulur?',lines:['Üçgen','Kare','Çapraz destekli kare'],a:[1],plain:true,tip:'Karenin köşeleri dönebilir. Çapraz destek onu üçgenlere böler.'},
   {t:'info',h:'Hafif ama sağlam',p:'Robotlarda <b>içi boş alüminyum borular</b> kullanılır. Hem hafif hem sağlamdır. Malzeme seçerken yüke ve ağırlığa bakılır. Çok ağır yapı yavaş, çok zayıf yapı kırılgandır.'},
   {t:'match',q:'Malzemeleri özellikleriyle eşleştir.',pairs:[['Alüminyum','Hafif ve sağlam metal'],['Çelik','Çok sağlam ama ağır'],['Ahşap','Kolay işlenir, nemden bozulur'],['Plastik','Hafif, kolay şekil alır']]},
-  {t:'mc',q:'Bir rafa çok fazla kitap koyduk ve raf ortasından eğildi. Ne olmuş?',opts:['Yük, rafın dayanabileceğinden fazla','Kitaplar çok hafif','Raf çok kalın'],a:0,tip:'Her yapı belli bir yüke kadar dayanır. Mühendisler bu sınırı hesaplar.'}
+  {t:'mc',q:'Bir rafa çok fazla kitap koyduk ve raf ortasından eğildi. Ne olmuş?',opts:['Yük, rafın dayanabileceğinden fazla','Kitaplar çok hafif','Raf çok kalın'],a:0,tip:'Her yapı belli bir yüke kadar dayanır. Mühendisler bu sınırı hesaplar.'},
+  {t:'mc',q:'Köprülerde neden çok sayıda üçgen görürüz?',opts:['Üçgen yük altında şeklini korur','Üçgen ucuzdur','Süs için'],a:0},
+  {t:'mc',q:'Robot çok ağır geldi, yavaş gidiyor. Hangisi en iyi çözüm?',opts:['Dolu çelik yerine içi boş alüminyum kullanmak','Daha çok çelik eklemek','Tekerlekleri küçültmek'],a:0}
+ ]},
+ {id:'mkg4',title:'Görev: Köprü kuruyoruz',desc:'Sağlam ve hafif bir köprü yap.',ex:[
+  {t:'info',h:'Asi Nehri\'ne köprü!',p:'Asi Nehri üzerine bir yaya köprüsü modeli kuracağız. Hem hafif hem sağlam olmalı!'},
+  {t:'mc',q:'Köprünün iskeleti için hangi şekli kullanırsın?',opts:['Üçgenler','Kareler','Daireler'],a:0},
+  {t:'match',q:'İş için doğru malzemeyi seç.',pairs:[['Hafif ve sağlam iskelet','Alüminyum'],['Çok ağır yük taşıyan kiriş','Çelik'],['Hızlı bir model','Ahşap çubuk']]},
+  {t:'order',q:'Parçaları cıvatayla birleştir.',lines:true,plain:true,items:['Delikleri hizala','Cıvatayı geçir','Rondelayı tak','Somunu sağa çevirerek sık']},
+  {t:'mc',q:'Köprüde yürürken titreşimle somunlar gevşiyor. Ne kullanırız?',opts:['Kilitli somun','Daha kısa cıvata','Yapıştırıcı'],a:0},
+  {t:'line',q:'Hangisi sökülemez bir bağlantıdır?',lines:['Cıvata','Perçin','Vida'],a:[1],plain:true},
+  {t:'mc',q:'Köprünün açılır kapağı zor dönüyor. Menteşe yerine ne kullanırsın?',opts:['Rulmanlı mil','Bant','İp'],a:0},
+  {t:'type',q:'Köprüde 4 bölme var, her bölmede 2 üçgen. Kaç üçgen var?',a:['8','sekiz'],tip:'4 × 2 = 8.'},
+  {t:'mc',q:'Test günü: köprü ortasından eğildi. Ne yaparız?',opts:['Ortaya çapraz destek ekleriz','Köprüyü boyarız','Yükü artırırız'],a:0}
  ]}
-]},
+],
+ kupa:[
+  {t:'mc',q:'Rulman neyi azaltır?',opts:['Sürtünmeyi','Ağırlığı','Hızı','Rengi'],a:0},
+  {t:'mc',q:'Cıvatayı gevşetmek için hangi yöne çevirirsin?',opts:['Sola (saatin tersine)','Sağa (saat yönüne)','Yukarı','Fark etmez'],a:0},
+  {t:'mc',q:'Hangi şekil yük altında şeklini en iyi korur?',opts:['Üçgen','Kare','Beşgen','Daire'],a:0},
+  {t:'mc',q:'Robotlarda neden alüminyum kullanılır?',opts:['Hafif ve sağlam olduğu için','En ağır metal olduğu için','Mıknatıs olduğu için','Kırmızı olduğu için'],a:0},
+  {t:'mc',q:'Hangisi kalıcı bir bağlantıdır?',opts:['Perçin','Cıvata','Vida','Kelepçe'],a:0},
+  {t:'mc',q:'Tekerleğin etrafında döndüğü çubuğa ne denir?',opts:['Mil','Somun','Rondela','Kayış'],a:0}
+ ]},
 /* ===== 5. ÜNİTE ===== */
 {id:'mk5',field:'mekanik',icon:'pen',title:'Tasarım ve Mühendislik Uygulamaları',desc:'Öğrendiklerimizi nasıl kullanırız?',badge:'Genç Mühendis',
  guide:[{h:'Mühendis gibi',p:'Mühendisler bir problemi çözmek için önce ihtiyacı belirler, sonra tasarım yapar, prototip oluşturur ve sonuçları test eder.'},
@@ -320,29 +436,57 @@ const MEK=[
  {id:'mk13',title:'Mekanik Tasarıma Giriş',desc:'Problem belirleme, taslak çizme ve parça seçimi.',ex:[
   {t:'info',fig:'mkDongu',h:'Mühendis döngüsü',p:'Mühendisler hep aynı yolu izler: <b>problemi belirle</b>, fikir bul ve <b>çiz</b>, <b>prototip</b> yap, <b>test et</b>, <b>geliştir</b>. Sonra döngü yeniden başlar.'},
   {t:'order',q:'Mühendislik döngüsünün adımlarını sırala.',lines:true,plain:true,items:['Problemi belirle','Fikir bul ve taslak çiz','Prototip yap','Test et','Geliştir']},
+  {t:'mc',q:'Mühendis bir işe nereden başlar?',opts:['Problemi anlamaktan','Hemen parça almaktan','Boyamaktan'],a:0},
   {t:'info',h:'Önce problem',p:'İyi bir tasarım doğru soruyla başlar. <b>Ne</b> yapmalı? <b>Kim</b> kullanacak? <b>Sınırlar</b> neler: boyut, ağırlık, para, zaman? Bunları yazmadan çizime başlanmaz.'},
   {t:'mc',q:'Sınıfa bitki sulama makinesi yapacaksın. İlk adım hangisi?',opts:['Makinenin ne yapması gerektiğini yazmak','Hemen kesip yapıştırmak','Boyamak'],a:0},
+  {t:'line',q:'Hangisi iyi tanımlanmış bir problemdir?',lines:['Bir şey yap','Sınıftaki 5 saksıyı her gün sulayan makine','Güzel bir robot'],a:[1],plain:true,tip:'İyi problem açık ve ölçülebilirdir.'},
   {t:'info',h:'Taslak ve parça seçimi',p:'<b>Taslak</b>, fikri anlatan hızlı bir çizimdir. Ölçüler ve parçalar üzerine yazılır. Sonra her iş için doğru <b>parça</b> seçilir: ağır yük için kaldıraç ya da büyük dişli oranı, uzağa güç taşımak için zincir.'},
   {t:'match',q:'İhtiyaca uygun parçayı seç.',pairs:[['Ağır yükü kaldırmak','Büyük dişli oranı'],['Dönmeyi uzağa taşımak','Zincir veya kayış'],['Yükü yukarı itmek','Eğik düzlem'],['Milin kolay dönmesi','Rulman']]},
-  {t:'mc',q:'Taslağa neden ölçüler yazılır?',opts:['Parçalar doğru boyutta yapılsın diye','Çizim güzel görünsün diye','Hiçbir sebebi yok'],a:0}
+  {t:'mc',q:'Taslağa neden ölçüler yazılır?',opts:['Parçalar doğru boyutta yapılsın diye','Çizim güzel görünsün diye','Hiçbir sebebi yok'],a:0},
+  {t:'fill',q:'Boşluğu doldur.',code:'Tasarımın ilk deneme modeline\n___ denir.',opts:['prototip','pano','vites'],a:0}
  ]},
  {id:'mk14',title:'Mekanik Sistem Tasarlama',desc:'Basit bir mekanizmayı tasarlama ve birleştirme.',ex:[
   {t:'info',fig:'mekanizma',h:'Parçalar birleşince',p:'Bir <b>mekanizma</b>, birlikte çalışan parçalardır. Örneğin bir vinç: motor <b>mili</b> çevirir, <b>dişliler</b> hızı azaltıp gücü artırır, <b>çıkrık</b> ipi sarar, <b>makara</b> yükü kaldırır.'},
   {t:'order',q:'Oyuncak vincin hareket yolunu sırala.',lines:true,plain:true,items:['Motor döner','Küçük dişli büyük dişliyi çevirir','Mil çıkrığı döndürür','İp sarılır','Yük yukarı kalkar']},
   {t:'mc',q:'Vinç ağır yükü kaldıramıyor. Hangisi en iyi çözüm?',opts:['Dişli oranını büyütmek','Motoru daha hızlı yapmak','İpi kısaltmak'],a:0,tip:'Büyük oran yavaş ama güçlü döndürür.'},
+  {t:'line',q:'Vinçte hangi parça yükü yukarı çeker?',lines:['Kanca','Çıkrık ve ip','Taban'],a:[1],plain:true},
   {t:'info',fig:'tmRobot',h:'Robot da bir mekanizmadır',p:'Bir robotta hepsi bir aradadır: <b>şasi</b> iskeleti taşır, <b>tekerlek ve mil</b> yürütür, <b>dişliler</b> güç verir, <b>kol</b> bir kaldıraç gibi kalkar, <b>cıvatalar</b> her şeyi bir arada tutar.'},
   {t:'match',q:'Robot parçalarını öğrendiğin konularla eşleştir.',pairs:[['Robot kolu','Kaldıraç'],['Tekerlek dişli kutusu','Dişli oranı'],['Şasi','Taşıyıcı yapı'],['Tekerlek ekseni','Mil ve rulman']]},
   {t:'mc',q:'Kapıyı otomatik açan bir mekanizmada motor kapıdan uzakta. Hareketi nasıl taşırsın?',opts:['Zincir ya da kayışla','Bantla yapıştırarak','Taşıyamazsın'],a:0},
-  {t:'mc',q:'Parçaları birleştirirken neden önce kartondan deneriz?',opts:['Ucuz ve hızlı olduğu için hatayı erken görürüz','Karton metalden sağlam olduğu için','Kural olduğu için'],a:0}
+  {t:'mc',q:'Parçaları birleştirirken neden önce kartondan deneriz?',opts:['Ucuz ve hızlı olduğu için hatayı erken görürüz','Karton metalden sağlam olduğu için','Kural olduğu için'],a:0},
+  {t:'type',q:'Vincin dişli oranı 2. Motor 100 tur atınca çıkrık kaç tur atar?',a:['50','elli'],tip:'100 ÷ 2 = 50.'},
+  {t:'mc',q:'Mekanizmada hareket bir parçadan diğerine geçerken kaybolmaması için ne önemlidir?',opts:['Parçaların sıkı ve doğru hizada olması','Parçaların renkli olması','Mümkün olduğunca çok parça kullanmak'],a:0}
  ]},
  {id:'mk15',title:'Test Etme ve Geliştirme',desc:'Tasarımı test etme, hataları bulma ve iyileştirme.',ex:[
   {t:'info',h:'Test et',p:'<b>Test</b>, tasarımın istenen işi yapıp yapmadığını denemektir. Ölçülebilir bir hedef koy: "Vinç 500 gramı 30 cm kaldırmalı." Sonra dene ve sonucu yaz.'},
   {t:'mc',q:'Hangisi iyi bir test hedefidir?',opts:['Araba 2 metreyi 5 saniyede gitmeli','Araba güzel olmalı','Araba iyi çalışmalı'],a:0,tip:'İyi hedef ölçülebilir. Sayılarla kontrol edebilirsin.'},
   {t:'info',h:'Hata öğretir',p:'İlk deneme nadiren mükemmel olur. Bir şey bozulursa <b>neden</b> bozulduğunu bul. Her seferinde <b>tek bir şeyi</b> değiştir ve yeniden dene. Böylece neyin işe yaradığını anlarsın.'},
+  {t:'line',q:'Hangisi ÖLÇÜLEBİLİR bir test hedefidir?',lines:['Araba iyi gitsin','Araba 2 metreyi 5 saniyede gitsin','Araba güzel olsun'],a:[1],plain:true},
   {t:'mc',q:'Arabanın tekerleği takılıyor. Ne yaparsın?',opts:['Sebebini bulup tek bir şeyi değiştirir, yeniden denerim','Hepsini çöpe atarım','Hiç denemem'],a:0},
   {t:'match',q:'Sorunları çözümleriyle eşleştir.',pairs:[['Kol yükü kaldıramıyor','Dişli oranını büyüt'],['Çerçeve yamuluyor','Çapraz çubukla üçgen yap'],['Cıvata gevşiyor','Kilitli somun kullan'],['Mil zor dönüyor','Rulman ekle']]},
   {t:'order',q:'Bir sorunu çözmenin adımlarını sırala.',lines:true,plain:true,items:['Test et ve sonucu yaz','Sorunun sebebini bul','Tek bir şeyi değiştir','Yeniden test et']},
-  {t:'mc',q:'Tasarımın hedefi tutturdu. Şimdi ne yaparsın?',opts:['Notlarını kaydeder, sonucu takımla paylaşırım','Notları silerim','Hiç kimseye göstermem'],a:0,tip:'Notlar bir sonraki tasarımda zaman kazandırır. Mühendisler öğrendiklerini paylaşır.'}
+  {t:'mc',q:'Tasarımın hedefi tutturdu. Şimdi ne yaparsın?',opts:['Notlarını kaydeder, sonucu takımla paylaşırım','Notları silerim','Hiç kimseye göstermem'],a:0,tip:'Notlar bir sonraki tasarımda zaman kazandırır. Mühendisler öğrendiklerini paylaşır.'},
+  {t:'type',q:'Vinç 5 denemenin 3\'ünde yükü kaldırdı. Kaç denemede başarısız oldu?',a:['2','iki'],tip:'5 − 3 = 2.'},
+  {t:'mc',q:'Bir şeyi değiştirdikten sonra ne yaparsın?',opts:['Tekrar test ederim','Hemen yarışmaya giderim','Not almadan unuturum'],a:0,tip:'Değişikliğin işe yarayıp yaramadığını ancak test gösterir.'}
+ ]},
+ {id:'mkg5',title:'Görev: Mini mancınık',desc:'Mühendis gibi tasarla, test et, geliştir.',ex:[
+  {t:'info',h:'Mancınık yarışması!',p:'Okulda mini mancınık yarışması var! Hedef: pinpon topunu 3 metreye atmak. Mühendislik döngüsünü sen yöneteceksin.'},
+  {t:'order',q:'Mühendislik döngüsünü sırala.',lines:true,plain:true,items:['Problemi belirle','Taslak çiz','Prototip yap','Test et','Geliştir']},
+  {t:'line',q:'Hangisi ölçülebilir bir hedeftir?',lines:['Uzağa atsın','Topu 3 metreye atsın','Havalı görünsün'],a:[1],plain:true},
+  {t:'mc',q:'Mancınığın kolu hangi basit makinedir?',opts:['Kaldıraç','Vida','Eğik düzlem'],a:0},
+  {t:'mc',q:'Top çok kısa mesafeye gidiyor. Kolu nasıl değiştirirsin?',opts:['Kolu uzatırım, ucu daha hızlı hareket eder','Kolu kısaltırım','Topu ağırlaştırırım'],a:0,tip:'Uzun kolun ucu aynı dönüşte daha uzun yol gider, yani daha hızlıdır.'},
+  {t:'type',q:'Üç atış: 2 m, 3 m, 4 m. Ortalama kaç metre?',a:['3','üç','uc'],tip:'(2 + 3 + 4) ÷ 3 = 3.'},
+  {t:'match',q:'Sorunu çözümle eşleştir.',pairs:[['Mancınık atarken devriliyor','Tabanı genişlet'],['Kol eğiliyor','Daha sağlam malzeme kullan'],['Mil zor dönüyor','Rulman ekle']]},
+  {t:'mc',q:'Bir değişiklik yaptın. Sonra?',opts:['Tekrar test edip sonucu yazarım','Hemen yarışırım','Değişikliği unuturum'],a:0},
+  {t:'mc',q:'Mancınık hedefi tuttu! Gerçek mühendisler bu noktada ne yapar?',opts:['Daha iyisi için döngüye yeniden başlar','Hiçbir şeyi değiştirmez','Projeyi saklar'],a:0}
  ]}
-]}
+],
+ kupa:[
+  {t:'mc',q:'Mühendislik döngüsü hangi adımla başlar?',opts:['Problemi belirlemek','Test etmek','Boyamak','Satmak'],a:0},
+  {t:'mc',q:'Tasarımın ilk deneme modeline ne denir?',opts:['Prototip','Şasi','Rulman','Palanga'],a:0},
+  {t:'mc',q:'Hangisi iyi bir test hedefidir?',opts:['1 kg\'ı 20 cm kaldırsın','İyi çalışsın','Güzel olsun','Hızlı olsun'],a:0},
+  {t:'mc',q:'Taslağa neden ölçü yazılır?',opts:['Parçalar doğru boyutta yapılsın','Kâğıt dolsun','Renkli olsun','Gerek yok'],a:0},
+  {t:'mc',q:'Test başarısız oldu. Ne yapmalı?',opts:['Sebebi bulup geliştirmek','Projeyi bırakmak','Sonucu saklamak','Aynı şeyi tekrar etmek'],a:0},
+  {t:'mc',q:'Neden önce kartondan model yaparız?',opts:['Ucuz ve hızlı denemek için','Daha sağlam olduğu için','Zorunlu olduğu için','Güzel göründüğü için'],a:0}
+ ]}
 ];

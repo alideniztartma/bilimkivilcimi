@@ -167,7 +167,7 @@ function buildEx0(ex,ch){
     o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.opt',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a)});
       return{ok:sel===ex.a,ans:ex.opts[ex.a],mono:ex.mono,tip:ex.tip}};return o}
   if(ex.t==='order'){
-    const pool=shuffle(ex.items.concat(ex.extra||[]).map((t,i)=>({t,i})));const ans=[];
+    let pool=shuffle(ex.items.concat(ex.extra||[]).map((t,i)=>({t,i})));for(let k=0;k<12&&ex.items.length>1&&pool.filter(p=>p.i<ex.items.length).every((p,j,arr)=>!j||arr[j-1].i<p.i);k++)pool=shuffle(pool);const ans=[];
     const lines=!!ex.lines,mono=ex.mono||(lines&&!ex.plain);
     el.innerHTML=qHead(ex,top)+`<div class="ans ${lines?'lines':''}"></div><div class="${lines?'bank lines':'chips bank'}"></div>`;
     const A=$('.ans',el),B=$('.bank',el);
