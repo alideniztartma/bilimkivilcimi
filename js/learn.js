@@ -197,6 +197,15 @@ function buildEx0(ex,ch){
         if(a.dataset.i===c.dataset.i){a.classList.add('ok');c.classList.add('ok');sfx.ok();await sleep(350);a.classList.replace('ok','gone');c.classList.replace('ok','gone');if(--left===0){o.done=true;ch(true)}}
         else{o.miss++;a.classList.add('no');c.classList.add('no');sfx.bad();await sleep(420);a.classList.remove('no');c.classList.remove('no')}}});
     o.ready=()=>!!o.done;o.check=()=>({ok:true,match:true});return o}
+  if(ex.t==='spot'){
+    /* Resme dokun: görselin üzerindeki numaralı noktalardan doğru olanı seç */
+    const svg=FIG[ex.img]||'',vb=((svg.match(/viewBox="([^"]+)"/)||[])[1]||'0 0 360 200').split(/[\s,]+/).map(Number),W=vb[2]||360,H=vb[3]||200;let sel=-1;
+    el.innerHTML=qHead(ex,top)+`<figure class="lfig spotf"><div class="spotbox">${svg}${ex.spots.map((p,i)=>`<button class="spot" type="button" data-i="${i}" aria-pressed="false" style="left:${(p[0]-vb[0])/W*100}%;top:${(p[1]-vb[1])/H*100}%" aria-label="${esc(p[2]||'Nokta '+(i+1))}"><span>${i+1}</span></button>`).join('')}</div></figure>`;
+    const pick=i=>{if(o.done)return;sel=i;$$('.spot',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));sfx.tap();ch();autoCheck(o)};
+    el.addEventListener('click',e=>{const b=e.target.closest('.spot');if(b)pick(+b.dataset.i)});
+    o.key=k=>{const n=+k;if(n>=1&&n<=ex.spots.length)pick(n-1)};
+    o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.spot',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a)});
+      return{ok:sel===ex.a,ans:ex.spots[ex.a][2]||(ex.a+1)+'. nokta',tip:ex.tip}};return o}
   if(ex.t==='line'){
     let sel=-1;
     el.innerHTML=`${top}<div class="qh">${mini('think')}<h2>${esc(ex.q)}</h2>${spkBtn(ex.q)}</div><div class="lines-pick">${ex.lines.map((t,i)=>`<button class="lr ${ex.plain?'plain':''}" type="button" data-i="${i}" aria-pressed="false"><span>${i+1}</span>${ex.plain?esc(t):hl(t)}</button>`).join('')}</div>`;

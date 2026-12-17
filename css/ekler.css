@@ -237,3 +237,18 @@
 .recap span{display:inline-flex;align-items:center;gap:5px;background:var(--olive-soft);color:var(--olive-ts);border-radius:999px;padding:6px 11px;font:700 .85rem/1.2 var(--body)}
 
 :root{--u17:#2F6FB0;--u17d:#1D4570}
+
+/* Resme dokun (spot) alıştırması */
+.spotf{padding:10px}
+.spotbox{position:relative;width:100%;max-width:520px}
+.spotbox svg{width:100%;height:auto;display:block}
+.spot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px dashed var(--ember);background:color-mix(in srgb,var(--raised) 22%,transparent);display:grid;place-items:center;cursor:pointer;padding:0;animation:spotPulse 1.8s ease-in-out infinite;transition:transform .15s}
+.spot span{position:absolute;top:-9px;right:-9px;font:800 .8rem/1 var(--body);color:var(--on-terra);background:var(--terra);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.spot.ok span{background:var(--olive)}
+.spot.bad span{background:var(--garnet)}
+.spot:hover{transform:scale(1.08)}
+.spot[aria-pressed="true"]{border-style:solid;background:color-mix(in srgb,var(--ember) 35%,transparent);animation:none}
+.spot.ok{border:4px solid var(--olive);background:color-mix(in srgb,var(--olive) 35%,transparent);animation:none}
+.spot.bad{border:4px solid var(--garnet);background:color-mix(in srgb,var(--garnet) 30%,transparent);animation:none}
+@keyframes spotPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ember) 45%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.spot{animation:none}}

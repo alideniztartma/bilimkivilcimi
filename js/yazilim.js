@@ -306,6 +306,7 @@ const YAZ=[
   {t:'mc',q:'Marketin kapısı biri yaklaşınca açılıyor. Kapının açılması nedir?',opts:['Çıktı','Girdi','İşlem'],a:0,tip:'Yaklaşan kişi girdidir. Kapının açılması programın sonucudur, yani çıktı.'},
   {t:'mc',q:'Robotun kamerası bir top gördü. Bu bilgi program için nedir?',opts:['Girdi','Çıktı','İşlem'],a:0,tip:'Programa dışarıdan gelen her bilgi girdidir.'},
   {t:'match',q:'Kavramları örnekleriyle eşleştir.',pairs:[['Girdi','Klavyeden yazılan sayı'],['İşlem','Sayıları toplamak'],['Çıktı','Ekranda görünen sonuç']]},
+  {t:'spot',q:'Sonucun göründüğü bölüme dokun.',img:'gio',spots:[[65,75,'Girdi'],[180,75,'İşlem'],[295,75,'Çıktı']],a:2},
   {t:'order',q:'Hesap makinesi programının adımlarını sırala.',lines:true,plain:true,items:['İki sayıyı al','Sayıları topla','Sonucu ekrana yaz'],tip:'Önce girdi, sonra işlem, en son çıktı.'},
   {t:'line',q:'Hangisi bir ÇIKTI değildir?',lines:['Hoparlörden çıkan ses','Ekrandaki resim','Klavyeye basmak','Yanan LED'],a:[2],plain:true,tip:'Klavyeye basmak bilgisayara bilgi verir: girdi.'},
   {t:'info',h:'Kodu satır satır oku',p:'Bilgisayar satırları <b>yukarıdan aşağıya</b> sırayla okur. <code>yaz</code> komutu kutudakini ekrana yazar.',code:'sayı = 4\nsayı = sayı + 3\nyaz(sayı)   # 7'},

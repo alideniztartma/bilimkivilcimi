@@ -226,6 +226,7 @@ const MEK=[
   {t:'info',fig:'mkKaldirac',h:'Kaldıraç',p:'<b>Kaldıraç</b>, bir nokta etrafında dönen çubuktur. Döndüğü noktaya <b>destek noktası</b> denir. Kuvvet ile destek arası <b>kuvvet kolu</b>, yük ile destek arası <b>yük kolu</b>dur.'},
   {t:'match',q:'Kaldıracın parçalarını eşleştir.',pairs:[['Destek noktası','Çubuğun döndüğü yer'],['Kuvvet kolu','Kuvvet ile destek arası'],['Yük kolu','Yük ile destek arası']]},
   {t:'line',q:'Tahterevallide destek noktası nerededir?',lines:['Sol uçta','Ortada','Sağ uçta'],a:[1],plain:true},
+  {t:'spot',q:'Kaldıracın destek noktasına dokun.',img:'mkKaldirac',spots:[[60,100,'Yük'],[120,150,'Destek noktası'],[312,92,'Kuvvet']],a:1,tip:'Çubuğun üzerinde döndüğü üçgen.'},
   {t:'info',h:'Uzun kol, az kuvvet',p:'Kuvvet kolu <b>uzunsa</b> az kuvvetle büyük yük kalkar. Kural: <b>kuvvet × kuvvet kolu = yük × yük kolu</b>. Kuvvet kolu yük kolunun 2 katıysa, yükün yarısı kadar kuvvet yeter.'},
   {t:'mc',q:'Ağır bir taşı kaldıraçla kaldırmak istiyorsun. En kolayı hangisi?',opts:['Destek noktasını taşa yaklaştırmak','Destek noktasını sana yaklaştırmak','Çubuğu kısaltmak'],a:0,tip:'Destek taşa yaklaşınca senin kolun uzar. Uzun kol daha az kuvvet ister.'},
   {t:'fill',q:'Yük 100 N, yük kolu 1 m, kuvvet kolu 4 m. Kaç N kuvvet gerekir?',code:'kuvvet × 4 = 100 × 1\nkuvvet = ___',opts:['25','400','100'],a:0,tip:'100 ÷ 4 = 25 N.'},
@@ -241,6 +242,7 @@ const MEK=[
   {t:'fill',q:'Sabit makarayla 30 N yük kaldırıyorsun. Kaç N çekersin?',code:'kuvvet = ___ N',opts:['30','15','60'],a:0,tip:'Sabit makara kuvveti azaltmaz.'},
   {t:'info',h:'Hareketli makara',p:'<b>Hareketli makara</b> yükle birlikte yukarı çıkar. Yükü iki ip taşır, bu yüzden kuvvet <b>yarıya</b> iner. Ama ipi yükün çıktığı yolun <b>2 katı</b> çekersin.'},
   {t:'type',q:'Hareketli makarayla 80 N yük kaldırıyorsun. Kaç N kuvvet gerekir? (sadece sayıyı yaz)',a:['40','kırk'],tip:'Hareketli makara kuvveti yarıya indirir: 80 ÷ 2 = 40.'},
+  {t:'spot',q:'Kuvveti yarıya indiren makaraya dokun.',img:'mkMakara',spots:[[90,78,'Sabit makara'],[270,120,'Hareketli makara']],a:1,tip:'Yükle birlikte yukarı çıkan makara.'},
   {t:'mc',q:'Hareketli makarayla yükü 1 metre kaldırmak için ipi ne kadar çekersin?',opts:['2 metre','1 metre','Yarım metre'],a:0,tip:'Kuvvetten kazanç, yoldan kayıp: kuvvet yarıya iner, yol 2 katına çıkar.'},
   {t:'match',q:'Makara türlerini özellikleriyle eşleştir.',pairs:[['Sabit makara','Yönü değiştirir'],['Hareketli makara','Kuvveti yarıya indirir'],['Palanga','Çok makaralı sistem, kuvveti çok azaltır']]},
   {t:'line',q:'Hangisi YANLIŞ?',lines:['Sabit makara yönü değiştirir','Hareketli makara kuvveti yarıya indirir','Sabit makara kuvveti yarıya indirir'],a:[2],plain:true,tip:'Sabit makara sadece yönü değiştirir.'},
@@ -308,6 +310,7 @@ const MEK=[
  {id:'mk08',title:'Dişli Oranı',desc:'Büyük ve küçük dişlilerin hız ve tork ilişkisi.',ex:[
   {t:'info',fig:'tmDisliBK',h:'Büyük ve küçük dişli',p:'Küçük dişli büyük dişliyi çevirirse büyük dişli <b>yavaş</b> ama <b>güçlü</b> döner. Büyük dişli küçüğü çevirirse küçük dişli <b>hızlı</b> ama <b>güçsüz</b> döner. Döndürme gücüne <b>tork</b> denir.'},
   {t:'mc',q:'Küçük dişli büyük dişliyi çeviriyor. Büyük dişli nasıl döner?',opts:['Yavaş ama güçlü','Hızlı ama güçsüz','Aynı hızda'],a:0},
+  {t:'spot',q:'Hangi dişli daha hızlı döner? Dokun.',img:'tmDisliBK',spots:[[100,95,'Küçük dişli'],[186,95,'Büyük dişli']],a:0,tip:'Küçük dişli bir turda daha az diş geçirir, daha çok tur atar.'},
   {t:'mc',q:'Büyük dişli küçük dişliyi çeviriyor. Küçük dişli nasıl döner?',opts:['Daha hızlı','Daha yavaş','Aynı hızda'],a:0,tip:'Küçük dişli bir turda daha az diş geçirir, bu yüzden daha çok tur atar.'},
   {t:'info',fig:'disli',h:'Oranı hesaplamak',p:'<b>Oran = çevrilen dişlinin dişi ÷ çeviren dişlinin dişi.</b> Çeviren dişli 12, çevrilen 36 diş ise oran 36 ÷ 12 = <b>3</b>. Çevrilen dişli 3 kat yavaş, ama 3 kat güçlü döner.'},
   {t:'fill',q:'Çeviren dişli 10 diş, çevrilen dişli 40 diş. Oran kaçtır?',code:'40 ÷ 10 = ___',opts:['4','30','50'],a:0},

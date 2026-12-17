@@ -331,6 +331,7 @@ const ELK=[
   {t:'match',q:'Devre elemanını göreviyle eşleştir.',pairs:[['Pil','Enerji verir'],['Kablo','Elektriği taşır'],['Anahtar','Yolu açar ya da kapatır'],['Lamba','Elektriği ışığa çevirir']]},
   {t:'info',fig:'teAnahtarAcik',h:'Anahtar: pistin bariyeri',p:'<b>Anahtar</b> pistteki bariyer gibidir. Anahtar <b>açıksa</b> yolda boşluk vardır, lamba söner. Anahtar <b>kapalıysa</b> yol tamamlanır, lamba yanar. Odandaki ışık düğmesi tam olarak budur!'},
   {t:'mc',fig:'teAnahtarKapali',q:'Anahtar kapalı. Lambaya ne olur?',opts:['Yanar','Söner','Patlar'],a:0,tip:'Kapalı anahtar yolu tamamlar.'},
+  {t:'spot',q:'Bu devrede yolu açıp kapatan parçaya dokun.',img:'teAnahtarKapali',spots:[[76,92,'Pil'],[174,34,'Anahtar'],[272,90,'Lamba']],a:1},
   {t:'info',fig:'teMotor',h:'Alıcılar: işi yapanlar',p:'Elektriği kullanıp iş yapan parçalara <b>alıcı</b> denir. <b>Lamba</b> ışık, <b>motor</b> hareket, <b>zil</b> ses, <b>ısıtıcı</b> sıcaklık verir.'},
   {t:'line',q:'Hangisi bir alıcı DEĞİLDİR?',lines:['Lamba','Zil','Motor','Anahtar'],a:[3],plain:true,tip:'Anahtar iş yapmaz, sadece yolu açıp kapatır.'},
   {t:'order',q:'Bir lamba devresi kur. Adımları sırala.',lines:true,plain:true,items:['Pilin artı (+) ucuna kablo bağla','Kabloyu lambaya bağla','Lambadan pilin eksi (−) ucuna kablo çek','Anahtarı kapat, lamba yansın']},
@@ -340,6 +341,7 @@ const ELK=[
  {id:'ek05',title:'Seri Devreler',desc:'Elemanların tek yol üzerinde art arda bağlanması.',ex:[
   {t:'info',fig:'ekSeri',h:'Tren vagonları gibi',p:'<b>Seri devrede</b> elemanlar tren vagonları gibi <b>art arda</b> dizilir. Elektriğin gidebileceği <b>tek bir yol</b> vardır. Elektrik önce birinci lambadan, sonra ikinci lambadan geçer.'},
   {t:'mc',fig:'ekSeri',q:'Seri devrede elektrik kaç farklı yoldan gidebilir?',opts:['Tek yoldan','İki yoldan','Sayısız yoldan'],a:0},
+  {t:'spot',q:'Pilin artı (+) ucu üstte. Elektrik önce hangi lambadan geçer? Dokun.',img:'ekSeri',spots:[[150,36,'1. lamba'],[240,36,'2. lamba']],a:0,tip:'Elektrik pilin üstündeki artı uçtan çıkıp kablo boyunca sağa gider.'},
   {t:'info',h:'Lamba eklersen ışık azalır',p:'Seri devreye lamba ekledikçe pilin itme gücü lambalar arasında <b>paylaşılır</b>. Bu yüzden her lamba biraz daha <b>sönük</b> yanar. Bir pizzayı ne kadar çok kişiye bölersen dilimler o kadar küçülür!'},
   {t:'mc',q:'Aynı pille hangi seri devredeki lambalar daha parlak yanar?',opts:['1 lambalı devre','3 lambalı devre','5 lambalı devre'],a:0,tip:'Az lamba, büyük dilim: daha parlak ışık.'},
   {t:'info',fig:'ekSeriBozuk',h:'Biri giderse hepsi gider',p:'Seri devrede bir lamba <b>bozulursa</b> yol kopar. Elektrik ilerleyemez ve <b>bütün lambalar söner</b>. Eski yılbaşı ışıklarında tek bir ampul yüzünden bütün dizi kararırdı.'},
@@ -413,6 +415,7 @@ const ELK=[
   {t:'info',fig:'ekLed',h:'Diyot: tek yönlü turnike',p:'<b>Diyot</b>, metro girişindeki turnike gibidir. Elektriği sadece <b>tek yönde</b> geçirir. Ters yönden gelen elektrik geçemez. Böylece cihazları yanlış takılan pillerden korur.'},
   {t:'mc',q:'Diyot elektriği nasıl geçirir?',opts:['Sadece tek yönde','İki yönde de','Hiç geçirmez'],a:0},
   {t:'line',q:'Hangisi tek yönlü bir kapıya benzer?',lines:['Direnç','Diyot','Kablo'],a:[1],plain:true},
+  {t:'spot',q:'Hangisi ışık verir ama ters takılırsa yanmaz? Dokun.',img:'ekLed',spots:[[80,62,'LED'],[264,70,'Diyot sembolü']],a:0,tip:'LED, ışık veren bir diyottur.'},
   {t:'info',h:'LED: ışık saçan diyot',p:'<b>LED</b>, ışık veren bir diyottur. <b>Uzun bacağı</b> pilin artı (+) ucuna, <b>kısa bacağı</b> eksi (−) ucuna bağlanır. Ters takarsan yanmaz. Normal lambadan çok daha <b>az enerji</b> harcar.'},
   {t:'match',q:'Eşleştir.',pairs:[['Uzun bacak','Artı (+) uç'],['Kısa bacak','Eksi (−) uç'],['Diyot','Tek yönlü kapı'],['LED','Işık veren diyot']]},
   {t:'mc',fig:'ekLed',q:'LED\'i taktın ama yanmıyor. Önce ne denersin?',opts:['LED\'i ters çevirip takarım','LED\'i boyarım','Kabloyu keserim'],a:0,tip:'LED tek yönlüdür. Ters takılınca yanmaz.'},
@@ -473,6 +476,7 @@ const ELK=[
   {t:'match',q:'Duyu organımızı benzediği sensörle eşleştir.',pairs:[['Göz','Işık sensörü'],['Kulak','Mikrofon'],['Derimizdeki sıcaklık hissi','Sıcaklık sensörü'],['Parmak ucu','Dokunma sensörü']]},
   {t:'mc',fig:'teSensor',q:'Market kapısı sen yaklaşınca açılıyor. Kapıda ne var?',opts:['Hareket sensörü','Hoparlör','Pil kutusu'],a:0},
   {t:'line',q:'Hangisi sensör DEĞİLDİR?',lines:['Işık sensörü','Mikrofon','Mesafe sensörü','Hoparlör'],a:[3],plain:true,tip:'Hoparlör bir şey hissetmez, ses çıkarır. O bir çıkıştır.'},
+  {t:'spot',q:'Robotun duvara çarpmasını hangi sensör önler? Dokun.',img:'ekSensorler',spots:[[50,80,'Işık sensörü'],[140,80,'Sıcaklık sensörü'],[230,80,'Mesafe sensörü'],[315,96,'Dokunma sensörü']],a:2},
   {t:'type',q:'Sensör ölçtüğü şeyi neye çevirir? (... sinyali)',a:['elektrik','elektrik sinyali','elektrik sinyaline','elektrik sinyal'],tip:'Beynin anlayacağı dile: elektrik sinyaline!'},
   {t:'mc',q:'Telefonla konuşurken ekran yüzüne yaklaşınca kararır. Hangi sensör?',opts:['Yakınlık sensörü','Sıcaklık sensörü','Nem sensörü'],a:0,tip:'Yakınlık sensörü yüzünün yaklaştığını anlar, yanlışlıkla tuşa basmanı önler.'},
   {t:'mc',q:'Akıllı saat kalbinin kaç kez attığını nasıl bilir?',opts:['Nabız sensörüyle','Tahminle','Pilinin rengiyle'],a:0},
@@ -496,6 +500,7 @@ const ELK=[
  {id:'ek12',title:'Elektronik Kontrol Sistemleri',desc:'Sensör verisine göre LED ya da motor kontrol etmek.',ex:[
   {t:'info',fig:'ekKontrol',h:'Giriş, işlem, çıkış',p:'Her akıllı sistem üç parçadan oluşur. <b>Giriş</b>: sensör ölçer. <b>İşlem</b>: beyin (mikrodenetleyici) karar verir. <b>Çıkış</b>: LED yanar ya da motor döner. Sıcak bir şeye dokununca elini çekmen de aynısı: deri hisseder, beyin karar verir, kas çeker!'},
   {t:'match',q:'Eşleştir.',pairs:[['Giriş','Sensör'],['İşlem','Mikrodenetleyici (beyin)'],['Çıkış','LED ya da motor'],['Karar kuralı','Eğer ... ise ...']]},
+  {t:'spot',q:'Sistemde KARAR veren parçaya dokun.',img:'ekKontrol',spots:[[60,78,'Giriş: sensör'],[180,78,'İşlem: beyin'],[300,78,'Çıkış: LED ve motor']],a:1},
   {t:'mc',fig:'ekIsik',q:'Gece lambası yapıyoruz. Hangi kural doğru?',opts:['Eğer ışık azsa LED\'i yak','Eğer ışık çoksa LED\'i yak','LED hep yansın'],a:0},
   {t:'fill',q:'Gece lambasının kodunu tamamla.',code:'eğer ışık < 30 ise:\n    LED\'i ___',opts:['yak','söndür','boya'],a:0},
   {t:'type',q:'Robot ne yapar? (durur ya da ilerler yaz)',code:'mesafe = 15\neğer mesafe < 20 ise:\n    motoru durdur\ndeğilse:\n    ilerle',a:['durur','dur','durdurur','motoru durdurur'],tip:'15, 20\'den küçük. Yani engel yakın: dur!'},
@@ -555,6 +560,7 @@ const ELK=[
  {id:'ek14',title:'Elektronik Sistem Oluşturma',desc:'Parçaları birleştirip akıllı bir sistem kurmak.',ex:[
   {t:'info',fig:'ekSaksi',h:'Proje: Akıllı Saksı!',p:'Hadi bir sistem kuralım. <b>Nem sensörü</b> toprağın kuruluğunu ölçer. <b>Beyin</b> (mikrodenetleyici) "toprak kuru mu?" diye bakar. Kuruysa <b>pompayı</b> çalıştırır ve çiçek sulanır. Tatilde bile çiçeğin susuz kalmaz!'},
   {t:'match',q:'Akıllı saksının parçalarını göreviyle eşleştir.',pairs:[['Nem sensörü','Toprağın kuruluğunu ölçer'],['Mikrodenetleyici','Karar verir'],['Su pompası','Saksıyı sular'],['Pil','Sisteme enerji verir']]},
+  {t:'spot',q:'Toprağın kuruluğunu ölçen parçaya dokun.',img:'ekSaksi',spots:[[112,107,'Nem sensörü'],[200,104,'Beyin'],[290,104,'Pompa']],a:0},
   {t:'fill',q:'Akıllı saksının kodunu tamamla.',code:'eğer nem < 40 ise:\n    pompayı ___',opts:['çalıştır','durdur','boya'],a:0},
   {t:'order',q:'Akıllı saksı çalışırken olanları sırala.',lines:true,plain:true,items:['Toprak kurur','Nem sensörü düşük değer ölçer','Beyin pompayı açar','Toprak ıslanır, beyin pompayı kapatır']},
   {t:'mc',q:'Pompa ne zaman DURMALI?',opts:['Toprak yeterince ıslanınca','Hiç durmamalı','Toprak kuruyunca'],a:0,tip:'Yoksa saksı su içinde boğulur!'},
@@ -568,6 +574,7 @@ const ELK=[
  {id:'ek15',title:'Test Etme ve Geliştirme',desc:'Ölç, arızayı bul, daha iyisini yap.',ex:[
   {t:'info',fig:'ekMultimetre',h:'Elektronikçinin büyüteci',p:'<b>Multimetre</b>, elektronikçinin dedektif büyütecidir. Pilin <b>voltunu</b> ölçer, kablonun kopuk olup olmadığını <b>"bip"</b> sesiyle söyler. Gözle göremediğimiz elektriği görmemizi sağlar.'},
   {t:'mc',fig:'ekMultimetre',q:'1,5 voltluk pili ölçtün, multimetre 0,3 V gösteriyor. Ne anlarsın?',opts:['Pil bitmiş','Pil çok dolu','Multimetre bozuk olmalı'],a:0},
+  {t:'spot',q:'Ölçülen voltu gösteren yere dokun.',img:'ekMultimetre',spots:[[94,56,'Ekran'],[94,122,'Seçme düğmesi'],[260,114,'Pil']],a:0},
   {t:'info',h:'Arıza dedektifliği',p:'Devre çalışmıyorsa panik yok! Dedektif gibi <b>en basit sebepten</b> başla: Pil dolu mu? Kablolar sıkı mı? LED doğru yönde mi? Her seferinde <b>tek bir şeyi</b> değiştir ve tekrar dene.'},
   {t:'order',q:'Arıza dedektifliğinin adımlarını sırala.',lines:true,plain:true,items:['Sorunu gözle ve not al','En basit sebepten başla','Tek bir şeyi değiştir','Tekrar test et']},
   {t:'line',q:'Multimetreyle hangisini ÖLÇEMEYİZ?',lines:['Pilin voltunu','Kablonun kopuk olup olmadığını','Kablonun rengini'],a:[2],plain:true},

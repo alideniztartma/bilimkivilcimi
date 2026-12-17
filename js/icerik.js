@@ -36,6 +36,9 @@ function icEx(e){
       return o.lines.length>=2&&o.a.length?o:null}
     case 'match':{o.q=icQ(e.q)||'Eşleri bul';o.pairs=(Array.isArray(e.pairs)?e.pairs:[]).filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&p[0].trim()&&p[1].trim()).slice(0,6).map(p=>[p[0].slice(0,200),p[1].slice(0,200)]);
       return o.pairs.length>=2?o:null}
+    case 'spot':{if(typeof e.img!=='string'||typeof FIG!=='object'||!FIG[e.img]||!Array.isArray(e.spots))return null;o.q=icQ(e.q);o.img=e.img;
+      o.spots=e.spots.filter(p=>Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1])).slice(0,6).map(p=>[+p[0],+p[1],icPlain(String(p[2]||''))]);o.a=e.a|0;
+      return o.spots.length>=2&&o.a>=0&&o.a<o.spots.length?o:null}
     case 'robot':{if(!Array.isArray(e.map)||!e.map.every(r=>typeof r==='string'))return null;o.q=icQ(e.q);o.map=e.map.slice(0,12);o.dir=e.dir|0;o.max=Math.max(1,e.max|0);if(e.loop!=null)o.loop=e.loop;return o}
   }
   return null;
