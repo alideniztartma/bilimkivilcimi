@@ -21,7 +21,7 @@ const icCode=s=>typeof s==='string'?s.slice(0,3000):'';
 function icEx(e){
   if(!e||typeof e!=='object')return null;
   const o={t:e.t};
-  ['fig','mono','monoL','plain','lines','loop'].forEach(k=>{if(e[k]!=null&&typeof e[k]!=='object')o[k]=e[k]});
+  ['fig','mono','monoL','monoR','plain','lines','loop'].forEach(k=>{if(e[k]!=null&&typeof e[k]!=='object')o[k]=e[k]});
   if(typeof e.fig==='string'&&typeof FIG==='object'&&!FIG[e.fig])delete o.fig;
   if(e.code)o.code=icCode(e.code);
   if(e.tip)o.tip=icSafe(e.tip);
