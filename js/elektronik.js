@@ -401,7 +401,7 @@ const ELK=[
  {id:'ek07',title:'Direnç ve Kondansatör',desc:'Akımı azaltan ve elektriği biriktiren parçalar.',ex:[
   {t:'info',fig:'ekDirenc',h:'Direnç: "Yavaş ol!" tabelası',p:'<b>Direnç</b>, elektriğin önüne konan dar bir boru gibidir. Akımı <b>azaltır</b>. Üzerindeki <b>renkli halkalar</b> ne kadar güçlü olduğunu söyler. Birimi <b>ohm</b> (Ω) dur.'},
   {t:'mc',fig:'ekDirenc',q:'Direnç akıma ne yapar?',opts:['Azaltır','Artırır','Renklendirir'],a:0},
-  {t:'info',h:'LED\'in koruması',p:'LED\'i doğrudan pile bağlarsan çok akım geçer ve LED <b>yanıp bozulur</b>. Araya bir direnç koyarız. Direnç, LED\'in <b>emniyet kemeri</b> gibidir.'},
+  {t:'info',h:'LED\'in koruması',p:'<b>LED</b>, oyuncaklarda gördüğün minik ışıktır. Onu doğrudan pile bağlarsan çok akım geçer ve LED <b>yanıp bozulur</b>. Araya bir direnç koyarız. Direnç, LED\'in <b>emniyet kemeri</b> gibidir.'},
   {t:'mc',q:'Direnci büyütürsek LED nasıl yanar?',opts:['Daha sönük','Daha parlak','Kırmızıdan maviye döner'],a:0,tip:'Büyük direnç = daha dar boru = daha az akım.'},
   {t:'type',q:'Direncin birimi Ω işaretiyle gösterilir. Bu işaretin okunuşu nedir?',a:['ohm','om'],tip:'O-h-m: ohm.'},
   {t:'info',fig:'ekKondansator',h:'Kondansatör: elektrik kovası',p:'<b>Kondansatör</b>, elektriği bir kova gibi <b>biriktirir</b> ve sonra <b>bir anda bırakır</b>. Fotoğraf makinesinin <b>flaşı</b> böyle çalışır: kova yavaşça dolar, sonra şimşek gibi boşalır!'},
@@ -606,3 +606,89 @@ const ELK=[
   {t:'mc',q:'Bir projenin ilk deneme modeline ne denir?',opts:['Prototip','Sigorta','Kondansatör','Şema'],a:0}
  ]}
 ];
+
+/* ===================== 6. ÜNİTE: ARDUINO İLE KODLAMA =====================
+   U dizisinin sonuna eklenir (egitim.js). */
+Object.assign(FIG,{
+ ekArduino:`<svg viewBox="0 0 360 200">
+  <rect x="40" y="36" width="270" height="140" rx="10" fill="#1F7A8C" stroke="${GK.ink}" stroke-width="3"/>
+  <rect x="20" y="62" width="44" height="34" rx="3" fill="${GK.steel}" stroke="${GK.ink}" stroke-width="2.5"/>${gt(84,84,'USB',{s:11,c:GK.cream})}
+  <rect x="24" y="126" width="34" height="34" rx="3" fill="${GK.ink}"/>${gt(84,148,'Güç',{s:11,c:GK.cream})}
+  <rect x="140" y="92" width="110" height="34" rx="3" fill="${GK.ink}"/>${Array.from({length:8},(_,i)=>`<path d="M${148+i*13} 92V86M${148+i*13} 126V132" stroke="${GK.steel}" stroke-width="3"/>`).join('')}${gt(195,114,'BEYİN',{s:12,c:GK.cream})}
+  <rect x="120" y="40" width="180" height="16" rx="2" fill="${GK.ink}"/>${Array.from({length:12},(_,i)=>`<rect x="${125+i*14.5}" y="44" width="7" height="8" fill="#555"/>`).join('')}
+  ${gt(287,68,'13',{s:11,c:GK.cream})}
+  <circle class="ekGlow" cx="270" cy="78" r="14" fill="${GK.yellow}"/><rect x="264" y="72" width="12" height="12" rx="2" fill="${GK.yellow}" stroke="${GK.ink}" stroke-width="1.5"/>${gt(244,82,'L',{s:11,c:GK.cream})}
+  <rect x="120" y="152" width="180" height="16" rx="2" fill="${GK.ink}"/>${Array.from({length:12},(_,i)=>`<rect x="${125+i*14.5}" y="156" width="7" height="8" fill="#555"/>`).join('')}
+  ${gt(210,30,'Dijital pinler',{s:11})}${gt(210,190,'Analog pinler (A0...)',{s:11})}</svg>`,
+ ekBlink:`<svg viewBox="0 0 360 150">
+  ${[[60,'HIGH',true],[180,'LOW',false],[300,'HIGH',true]].map(([x,t,on])=>`${on?`<circle class="ekGlow" cx="${x}" cy="52" r="30" fill="${GK.red}"/>`:''}<path d="M${x-14} 74V48A14 14 0 0 1 ${x+14} 48V74Z" fill="${on?'#E25A48':GK.sand}" stroke="${GK.ink}" stroke-width="2.5"/>${gt(x,102,t,{s:14,c:on?GK.terra:GK.steelD})}${gt(x,122,'1 saniye',{s:11,w:600,c:'#6B604A'})}`).join('')}
+  ${ekArrow(90,148,60)}${ekArrow(210,268,60)}${gt(180,144,'Sonsuza kadar tekrar: loop()',{s:12,c:GK.terra})}</svg>`
+});
+const ELK6={id:'ek6',field:'elektronik',icon:'code',ord:11.5,title:'Arduino ile Kodlama',desc:'Elektroniği kodla yönet.',badge:'Arduino Ustası',
+ guide:[{h:'Arduino nedir?',p:'Arduino, kod yazarak LED, motor ve sensörleri yönetebildiğimiz küçük bir bilgisayar kartıdır.'},
+        {h:'setup ve loop',p:'setup() bir kez, en başta çalışır. loop() ise sonsuza kadar tekrar tekrar çalışır.',code:'void setup() {\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(13, HIGH);\n}'},
+        {h:'Pinler',p:'Pinler kartın bacaklarıdır. Dijital pinler açık/kapalı (HIGH/LOW), analog pinler 0 ile 1023 arasında değer okur.'}],
+ gloss:[
+  ['Arduino','Kodla elektronik parçaları yöneten küçük bilgisayar kartı.'],
+  ['Pin','Kartın parçalara bağlandığı bacakları.','13 numaralı pin'],
+  ['HIGH / LOW','Pini aç (5 volt) / kapat (0 volt).'],
+  ['delay','Bekle. Milisaniye cinsinden: 1000 = 1 saniye.','delay(500)'],
+  ['loop','Sonsuza kadar tekrar eden ana döngü.']],
+ lessons:[
+ {id:'eka1',title:'Arduino ile Tanış',ex:[
+  {t:'info',fig:'ekArduino',h:'Cebe sığan beyin',p:'<b>Arduino</b>, kod yazarak LED\'leri, motorları ve sensörleri yönettiğimiz küçük bir bilgisayar kartıdır. Kodu bilgisayarda yazar, USB kablosuyla karta göndeririz.'},
+  {t:'mc',q:'Arduino ne işe yarar?',opts:['Kodla elektronik parçaları yönetir','Sadece ışık verir','Pil gibi enerji depolar'],a:0},
+  {t:'spot',q:'Kodu karta gönderdiğimiz kablonun takıldığı yere dokun.',img:'ekArduino',spots:[[42,79,'USB girişi'],[195,109,'Beyin (çip)'],[270,78,'13. pindeki LED']],a:0},
+  {t:'info',h:'Pinler: kartın bacakları',p:'Kartın kenarındaki deliklere <b>pin</b> denir. LED\'i, motoru ya da sensörü bu pinlere bağlarız. Her pinin bir <b>numarası</b> vardır.'},
+  {t:'mc',q:'LED\'i Arduino\'nun neresine bağlarız?',opts:['Bir pine','Ekrana','Hoparlöre'],a:0},
+  {t:'info',h:'setup ve loop',p:'Arduino kodunun iki bölümü vardır. <code>setup()</code> en başta <b>bir kez</b> çalışır. <code>loop()</code> ise <b>sonsuza kadar</b> tekrar eder.',code:'void setup() {\n  // bir kez çalışır\n}\nvoid loop() {\n  // hep tekrar eder\n}'},
+  {t:'match',q:'Eşleştir.',mono:true,pairs:[['setup()','En başta bir kez çalışır'],['loop()','Sonsuza kadar tekrar eder'],['pin','Parçaların bağlandığı bacak']]},
+  {t:'mc',q:'Robot açıldığında sensörü sürekli okumalı. Bu kod nereye yazılır?',opts:['loop() içine','setup() içine','Hiçbir yere'],a:0,tip:'Sürekli yapılacak işler loop\'ta.'},
+  {t:'order',q:'Arduino\'yu çalıştırmanın adımlarını sırala.',lines:true,plain:true,items:['Bilgisayarda kodu yaz','USB kablosunu tak','Kodu karta yükle','Kart kodu çalıştırır']},
+  {t:'type',q:'loop() 1 saniyede 1000 kez dönüyor. 3 saniyede kaç kez döner?',a:['3000','üç bin','üçbin','ucbin'],tip:'1000 × 3 = 3000.'}
+ ]},
+ {id:'eka2',title:'LED\'i Kodla Yak',ex:[
+  {t:'info',h:'HIGH ve LOW',p:'<code>digitalWrite(13, HIGH)</code> 13. pini <b>açar</b>, LED yanar. <code>LOW</code> ise <b>kapatır</b>. Önce setup\'ta pini çıkış (OUTPUT) yaparız.',code:'void setup() {\n  pinMode(13, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(13, HIGH);\n}'},
+  {t:'mc',q:'LED\'i yakmak için hangisi?',mono:true,opts:['digitalWrite(13, HIGH);','digitalWrite(13, LOW);','delay(13);'],a:0},
+  {t:'fill',q:'LED\'i söndür.',code:'digitalWrite(13, ___);',opts:['LOW','HIGH','OUTPUT'],a:0},
+  {t:'info',fig:'ekBlink',h:'delay: bekle!',p:'<code>delay(1000)</code> 1000 milisaniye, yani <b>1 saniye</b> bekletir. Yak, bekle, söndür, bekle: LED yanıp söner! Buna <b>Blink</b> denir.',code:'void loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}'},
+  {t:'type',q:'delay(500) kaç milisaniye bekletir?',a:['500','beş yüz','beşyüz'],tip:'Parantezin içindeki sayı kadar milisaniye.'},
+  {t:'mc',q:'delay(2000) kaç saniyedir?',opts:['2 saniye','2000 saniye','20 saniye'],a:0,tip:'1000 milisaniye = 1 saniye.'},
+  {t:'order',q:'Blink kodunu sırala.',lines:true,items:['digitalWrite(13, HIGH);','delay(1000);','digitalWrite(13, LOW);','delay(1000);']},
+  {t:'line',q:'LED hiç sönmüyor gibi görünüyor. Hangi satır eksik bekliyor?',lines:['digitalWrite(13, HIGH);','delay(1000);','digitalWrite(13, LOW);'],a:[2],tip:'Söndükten hemen sonra loop başa döner ve LED yine yanar. LOW\'dan sonra da delay gerekir.'},
+  {t:'type',q:'LED 1 saniye yanıp 1 saniye sönüyor. 10 saniyede kaç kez yanar?',a:['5','beş','bes'],tip:'Her yanıp sönme 2 saniye: 10 ÷ 2 = 5.'},
+  {t:'fill',q:'LED daha hızlı yanıp sönsün.',code:'digitalWrite(13, HIGH);\ndelay(___);',opts:['200','2000','5000'],a:0,tip:'Daha kısa bekleme = daha hızlı yanıp sönme.'}
+ ]},
+ {id:'eka3',title:'Sensörü Oku',ex:[
+  {t:'info',h:'Düğmeyi oku',p:'<code>digitalRead(2)</code> 2. pindeki düğmeye basılıp basılmadığını okur: basılıysa <b>HIGH</b>, değilse <b>LOW</b>.',code:'if (digitalRead(2) == HIGH) {\n  digitalWrite(13, HIGH);\n}'},
+  {t:'mc',q:'digitalRead ne yapar?',opts:['Pindeki durumu okur','LED\'i yakar','Bekler'],a:0},
+  {t:'mc',q:'Düğmeye basıldı. LED ne olur?',code:'if (digitalRead(2) == HIGH) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}',opts:['Yanar','Söner','Yanıp söner'],a:0},
+  {t:'info',h:'Analog okuma',p:'Işık sensörü gibi parçalar "biraz" değer verir. <code>analogRead(A0)</code> <b>0 ile 1023</b> arasında bir sayı okur. Karanlıkta küçük, aydınlıkta büyük.',code:'int isik = analogRead(A0);\nif (isik < 300) {\n  digitalWrite(13, HIGH);\n}'},
+  {t:'mc',q:'analogRead hangi aralıkta sayı verir?',opts:['0 ile 1023','0 ile 1','1 ile 10'],a:0},
+  {t:'mc',q:'isik = 150. LED ne olur?',code:'if (isik < 300) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}',opts:['Yanar','Söner'],a:0,tip:'150, 300\'den küçük: karanlık, LED yanar.'},
+  {t:'type',q:'isik = 800 olursa LED yanar mı? (evet ya da hayır)',code:'if (isik < 300) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}',a:['hayır','hayir'],tip:'800, 300\'den küçük değil.'},
+  {t:'match',q:'Eşleştir.',mono:true,pairs:[['digitalRead(2)','Düğme basılı mı?'],['analogRead(A0)','Işık ne kadar?'],['digitalWrite(13, HIGH)','LED\'i yak']]},
+  {t:'fill',q:'Hava kararınca LED yansın.',code:'if (analogRead(A0) ___ 300) {\n  digitalWrite(13, HIGH);\n}',opts:['<','>','=='],a:0},
+  {t:'type',q:'analogRead en fazla kaç verebilir?',a:['1023','bin yirmi üç','binyirmiüç'],tip:'0 ile 1023 arası.'}
+ ]},
+ {id:'ekag',title:'Görev: Trafik lambası',ex:[
+  {t:'info',h:'Kavşak senin!',p:'Okulun önüne Arduino ile bir trafik lambası yapıyoruz. Kırmızı LED 11., sarı 12., yeşil 13. pinde. Kodları sen yazacaksın!'},
+  {t:'match',q:'Rengi pinle eşleştir.',pairs:[['Kırmızı LED','11. pin'],['Sarı LED','12. pin'],['Yeşil LED','13. pin']]},
+  {t:'fill',q:'Yeşil ışığı yak.',code:'digitalWrite(___, HIGH);',opts:['13','11','12'],a:0},
+  {t:'order',q:'Yeşili yak, 5 saniye bekle, yeşili söndür, sonra sarıyı yak. Kodu sırala.',lines:true,items:['digitalWrite(13, HIGH);','delay(5000);','digitalWrite(13, LOW);','digitalWrite(12, HIGH);']},
+  {t:'type',q:'Yeşil kaç saniye yanar?',code:'digitalWrite(13, HIGH);\ndelay(5000);\ndigitalWrite(13, LOW);',a:['5','beş','bes'],tip:'5000 milisaniye = 5 saniye.'},
+  {t:'mc',q:'Bu kod setup\'a mı loop\'a mı yazılmalı?',opts:['loop: lamba sürekli dönsün','setup: bir kez yeter'],a:0},
+  {t:'line',q:'Sarı ışık hiç sönmüyor. Hangi satır eksik ya da yanlış?',lines:['digitalWrite(12, HIGH);','delay(2000);','digitalWrite(12, HIGH);'],a:[2],tip:'Söndürmek için LOW yazılmalı.'},
+  {t:'mc',q:'Yaya düğmesine basılınca kırmızı yansın. Hangi kod doğru?',mono:true,opts:['if (digitalRead(2) == HIGH) {\n  digitalWrite(11, HIGH);\n}','if (digitalRead(11) == HIGH) {\n  digitalWrite(2, HIGH);\n}'],a:0,tip:'Düğme 2. pinde okunur, kırmızı LED 11. pinde yakılır.'},
+  {t:'type',q:'Bir tur: yeşil 5 s, sarı 2 s, kırmızı 5 s. Bir tur kaç saniye sürer?',a:['12','on iki','oniki'],tip:'5 + 2 + 5 = 12.'},
+  {t:'mc',q:'Lamba çalıştı! Gerçek trafik lambalarında neyi geliştirebiliriz?',opts:['Araç sayısına göre süreyi değiştiren sensör eklemek','LED\'leri sökmek','Kodu silmek'],a:0}
+ ]}
+],
+ kupa:[
+  {t:'mc',q:'Arduino kodunda sürekli tekrar eden bölüm hangisi?',opts:['loop()','setup()','pinMode()','delay()'],a:0},
+  {t:'mc',q:'delay(1000) kaç saniye bekletir?',opts:['1','1000','10','100'],a:0},
+  {t:'mc',q:'LED\'i söndürmek için hangisi?',opts:['digitalWrite(13, LOW);','digitalWrite(13, HIGH);','analogRead(13);','delay(0);'],a:0},
+  {t:'mc',q:'Işık sensörünü okumak için hangisi?',opts:['analogRead(A0)','digitalWrite(A0)','pinMode(A0)','delay(A0)'],a:0},
+  {t:'mc',q:'Kodu karta neyle gönderiyoruz?',opts:['USB kablosu','Hoparlör','Pil','Mıknatıs'],a:0},
+  {t:'type',q:'delay(3000) kaç saniyedir?',a:['3','üç','uc']}
+ ]};

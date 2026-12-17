@@ -5,9 +5,9 @@
 'use strict';
 
 const FIELDS=[
- {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, robot yazılımına kadar.',soon:['Listeler ve veri','Oyun programlama']},
+ {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, robot yazılımına kadar.',soon:['Oyun programlama','Yapay zekâya giriş']},
  {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden kendi tasarımına.',soon:['CAD ile robot tasarımı','Atölyede şasi yapımı']},
- {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, LED ve sensörlerden kendi elektronik sistemine.',soon:['Lehim ve konnektörler','Arduino ile kodlama']}
+ {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, LED ve sensörlerden kendi elektronik sistemine.',soon:['Lehim ve konnektörler','Motor sürücüler']}
 ];
 U.forEach(u=>{if(!u.field)u.field='yazilim'});
 U.forEach((u,i)=>{if(!u.badge)u.badge=['Algoritmacı','Döngü Ustası','Karar Verici','Kutu Bekçisi','Pythoncu'][i]});
@@ -27,5 +27,7 @@ U.push(ELK[0],ELK[1]);
 
 /* Yazılım 7. ünite (Fonksiyonlar): yeni üniteler hep sona eklenir. */
 U.push(YAZ7);
+/* Yazılım 8. ünite (Listeler) ve Elektronik 6. ünite (Arduino) */
+U.push(YAZ8,ELK6);
 
 /* Ders listeleri, sözlük ve kimlikler js/dersler.js içinde kurulur. */

@@ -253,3 +253,4 @@
 @keyframes spotPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ember) 45%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
 @media (prefers-reduced-motion:reduce){.spot{animation:none}}
 .gvtag.l{left:auto;right:calc(50% + 50px)}
+:root{--u18:#6A4C93;--u18d:#3F2C5A;--u19:#1F7A8C;--u19d:#124A55}

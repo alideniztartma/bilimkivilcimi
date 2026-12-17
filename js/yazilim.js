@@ -423,3 +423,73 @@ const YAZ7={id:'u7',field:'yazilim',ord:5.5,icon:'puzzle',title:'Fonksiyonlar',d
   {t:'type',q:'Ekranda ne görünür?',code:'def f(x):\n    return x + 1\n\nprint(f(9))',a:['10','on']},
   {t:'type',q:'Kaç kez "Hey" yazılır?',code:'def hey():\n    print("Hey")\n\nfor i in range(3):\n    hey()',a:['3','üç','uc']}
  ]};
+
+/* ===================== 8. ÜNİTE: LİSTELER ===================== */
+const YAZ8={id:'u8',field:'yazilim',ord:5.6,icon:'notebook',title:'Listeler',desc:'Birçok bilgiyi tek kutuda sakla.',badge:'Liste Kaşifi',deco:'happy',
+ guide:[{h:'Liste nedir?',p:'Liste, birçok bilgiyi sırayla tutan bir kutudur. Köşeli parantezle yazılır.',code:'meyveler = ["elma", "nar", "incir"]'},
+        {h:'Sıra numarası 0\'dan başlar',p:'Listenin ilk elemanı 0. sıradadır. meyveler[0] elmayı verir.'},
+        {h:'Listeyle döngü',p:'for ile listedeki her elemana tek tek bakabiliriz.',code:'for m in meyveler:\n    print(m)'}],
+ gloss:[
+  ['Liste','Birçok bilgiyi sırayla tutan kutu.','["elma", "nar"]'],
+  ['Eleman','Listenin içindeki her bir bilgi.'],
+  ['İndeks','Elemanın sıra numarası. 0\'dan başlar.','meyveler[0]'],
+  ['len','Listede kaç eleman olduğunu verir.','len(meyveler)'],
+  ['append','Listenin sonuna eleman ekler.','meyveler.append("kiraz")']],
+ lessons:[
+ {id:'u8l1',title:'Liste nedir?',ex:[
+  {t:'info',h:'Bir kutuda çok bilgi',p:'Sınıftaki 30 öğrencinin adı için 30 kutu mu açacağız? Hayır! <b>Liste</b> birçok bilgiyi tek kutuda, <b>sırayla</b> tutar. Köşeli parantezle yazılır.',code:'meyveler = ["elma", "nar", "incir"]'},
+  {t:'mc',q:'Bu listede kaç eleman var?',code:'renkler = ["mavi", "yeşil", "sarı", "mor"]',opts:['4','3','1'],a:0},
+  {t:'mc',q:'Hangisi doğru yazılmış bir listedir?',mono:true,opts:['sayilar = [3, 5, 8]','sayilar = (3 5 8)','sayilar = 3, 5, 8]'],a:0,tip:'Liste köşeli parantezle açılıp kapanır, elemanlar virgülle ayrılır.'},
+  {t:'fill',q:'Listeyi tamamla.',code:'hayvanlar = ["kedi", "köpek"___',opts:[']',')','}'],a:0},
+  {t:'info',h:'Sıra numarası 0\'dan başlar',p:'Listedeki her elemanın bir sıra numarası (<b>indeks</b>) vardır. Python saymaya <b>0</b>\'dan başlar! İlk eleman 0, ikinci eleman 1.',code:'meyveler = ["elma", "nar", "incir"]\nprint(meyveler[0])   # elma\nprint(meyveler[2])   # incir'},
+  {t:'mc',q:'Ekranda ne görünür?',code:'meyveler = ["elma", "nar", "incir"]\nprint(meyveler[1])',opts:['nar','elma','incir'],a:0,tip:'0 elma, 1 nar, 2 incir.'},
+  {t:'type',q:'Ekranda ne görünür?',code:'sehirler = ["Antakya", "Adana", "Mersin"]\nprint(sehirler[0])',a:['antakya'],tip:'İndeks 0 ilk eleman demektir.'},
+  {t:'match',q:'gunler = ["Pzt", "Sal", "Çar"]. İndeksi elemanla eşleştir.',mono:true,pairs:[['gunler[0]','Pzt'],['gunler[1]','Sal'],['gunler[2]','Çar']]},
+  {t:'line',q:'Listede 3 eleman var. Hangi satır hata verir?',lines:['print(liste[0])','print(liste[2])','print(liste[3])'],a:[2],tip:'3 elemanlı listede indeksler 0, 1 ve 2\'dir. 3 yoktur!'},
+  {t:'type',q:'5 elemanlı bir listede son elemanın indeksi kaçtır?',a:['4','dört','dort'],tip:'0, 1, 2, 3, 4: son indeks 4.'}
+ ]},
+ {id:'u8l2',title:'Listeyi değiştir',ex:[
+  {t:'info',h:'Sona ekle',p:'<code>append</code> listenin <b>sonuna</b> yeni bir eleman ekler. <code>len</code> ise listede kaç eleman olduğunu söyler.',code:'canta = ["kalem", "defter"]\ncanta.append("silgi")\nprint(len(canta))   # 3'},
+  {t:'mc',q:'Listenin sonuna eleman eklemek için ne kullanılır?',opts:['append','print','len'],a:0},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'canta = ["kalem", "defter"]\ncanta.append("silgi")\ncanta.append("cetvel")\nprint(len(canta))',a:['4','dört','dort'],tip:'2 eleman vardı, 2 eklendi: 4.'},
+  {t:'mc',q:'Şimdi listenin son elemanı hangisi?',code:'takim = ["Ali", "Ece"]\ntakim.append("Can")',opts:['Can','Ece','Ali'],a:0,tip:'append sona ekler.'},
+  {t:'fill',q:'Listeye nar ekle.',code:'meyveler = ["elma"]\nmeyveler.___("nar")',opts:['append','print','len'],a:0},
+  {t:'info',h:'Elemanı değiştir',p:'İndeksi kullanarak bir elemanı değiştirebiliriz. Değişkendeki gibi, yeni değer eskisinin yerine geçer.',code:'renkler = ["mavi", "yeşil"]\nrenkler[0] = "kırmızı"\n# ["kırmızı", "yeşil"]'},
+  {t:'mc',q:'Sonunda liste nasıl olur?',code:'puanlar = [5, 8, 3]\npuanlar[2] = 10',opts:['[5, 8, 10]','[10, 8, 3]','[5, 10, 3]'],a:0,mono:true,tip:'İndeks 2, üçüncü eleman: 3 yerine 10 gelir.'},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'x = [4, 7, 1]\nx[0] = x[0] + 5\nprint(x[0])',a:['9','dokuz'],tip:'x[0] 4\'tü. 4 + 5 = 9.'},
+  {t:'line',q:'Listeye "kiraz" eklemek istiyoruz. Hangi satır yanlış?',lines:['meyveler = ["elma"]','meyveler.append(kiraz)','print(meyveler)'],a:[1],tip:'Yazı tırnak içinde olmalı: append("kiraz")'},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'liste = []\nfor i in range(5):\n    liste.append(i)\nprint(len(liste))',a:['5','beş','bes'],tip:'Boş listeye 5 kez eleman eklendi.'}
+ ]},
+ {id:'u8l3',title:'Listeyle döngü',ex:[
+  {t:'info',h:'Her elemana tek tek bak',p:'<code>for</code> ile listedeki her elemanı sırayla alabiliriz. Döngünün her turunda <code>m</code> bir sonraki eleman olur.',code:'meyveler = ["elma", "nar"]\nfor m in meyveler:\n    print(m)\n# elma\n# nar'},
+  {t:'type',q:'Kaç satır yazılır?',code:'renkler = ["mavi", "yeşil", "sarı"]\nfor r in renkler:\n    print(r)',a:['3','üç','uc'],tip:'Listede 3 eleman var, döngü 3 tur döner.'},
+  {t:'mc',q:'Ekranda en son ne görünür?',code:'isimler = ["Ali", "Ece", "Can"]\nfor i in isimler:\n    print("Merhaba", i)',opts:['Merhaba Can','Merhaba Ali','Merhaba i'],a:0},
+  {t:'info',h:'Listeyi topla',p:'Bir toplam kutusu açıp döngüde her elemanı ekleyerek listenin toplamını buluruz. Sayaçtaki gibi!',code:'puanlar = [3, 5, 2]\ntoplam = 0\nfor p in puanlar:\n    toplam = toplam + p\nprint(toplam)   # 10'},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'sayilar = [4, 6, 10]\ntoplam = 0\nfor s in sayilar:\n    toplam = toplam + s\nprint(toplam)',a:['20','yirmi'],tip:'4 + 6 + 10 = 20.'},
+  {t:'order',q:'Listenin toplamını bulan kodu sırala.',lines:true,items:['toplam = 0','for x in liste:','    toplam = toplam + x','print(toplam)']},
+  {t:'info',h:'İçinde var mı?',p:'<code>in</code> bir elemanın listede olup olmadığını sorar. Cevap doğru ya da yanlıştır.',code:'meyveler = ["elma", "nar"]\nif "nar" in meyveler:\n    print("Nar var!")'},
+  {t:'mc',q:'Ekranda ne görünür?',code:'canta = ["kalem", "silgi"]\nif "cetvel" in canta:\n    print("Hazırım")\nelse:\n    print("Cetvel eksik")',opts:['Cetvel eksik','Hazırım'],a:0},
+  {t:'type',q:'Kaç kez "Büyük" yazılır?',code:'notlar = [45, 80, 92, 30]\nfor n in notlar:\n    if n > 50:\n        print("Büyük")',a:['2','iki'],tip:'Sadece 80 ve 92, 50\'den büyük.'},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'adimlar = [2, 3, 5]\nsayac = 0\nfor a in adimlar:\n    sayac = sayac + 1\nprint(sayac)',a:['3','üç','uc'],tip:'Her turda 1 artar: listede 3 eleman var.'}
+ ]},
+ {id:'u8l4',title:'Görev: Robot envanteri',ex:[
+  {t:'info',h:'Atölye envanteri',p:'Takımın atölyesinde parça listesi karıştı! Listelerle hangi parçalardan kaç tane olduğunu bulacağız.'},
+  {t:'mc',q:'Ekranda ne görünür?',code:'parcalar = ["motor", "tekerlek", "sensör"]\nprint(parcalar[2])',opts:['sensör','tekerlek','motor'],a:0},
+  {t:'fill',q:'Listeye "pil" ekle.',code:'parcalar.___("pil")',opts:['append','len','in'],a:0},
+  {t:'type',q:'Kaç parça var?',code:'parcalar = ["motor", "tekerlek", "sensör"]\nparcalar.append("pil")\nprint(len(parcalar))',a:['4','dört','dort']},
+  {t:'type',q:'Toplam kaç vida var?',code:'vidalar = [12, 8, 20]\ntoplam = 0\nfor v in vidalar:\n    toplam = toplam + v\nprint(toplam)',a:['40','kırk','kirk'],tip:'12 + 8 + 20 = 40.'},
+  {t:'mc',q:'Ekranda ne görünür?',code:'parcalar = ["motor", "pil"]\nif "kamera" in parcalar:\n    print("Kamera hazır")\nelse:\n    print("Kamera sipariş et")',opts:['Kamera sipariş et','Kamera hazır'],a:0},
+  {t:'line',q:'Bu kod hata verir. Hangi satır?',lines:['motorlar = [1, 2, 3, 4]','print(motorlar[4])'],a:[1],tip:'4 elemanlı listede son indeks 3\'tür.'},
+  {t:'type',q:'Kaç motor sıcak? (40\'tan büyük)',code:'sicaklik = [35, 48, 52, 39]\nsicak = 0\nfor s in sicaklik:\n    if s > 40:\n        sicak = sicak + 1\nprint(sicak)',a:['2','iki'],tip:'48 ve 52: 2 motor.'},
+  {t:'mc',q:'Sonunda liste nasıl olur?',mono:true,code:'pil = [100, 80, 60]\npil[0] = pil[0] - 30',opts:['[70, 80, 60]','[100, 50, 60]','[30, 80, 60]'],a:0},
+  {t:'type',q:'Son soru! Ekranda hangi sayı görünür?',code:'tekerler = [4, 4, 6]\ntoplam = 0\nfor t in tekerler:\n    toplam = toplam + t\nprint(toplam - len(tekerler))',a:['11','on bir','onbir'],tip:'Toplam 14, eleman sayısı 3: 14 − 3 = 11.'}
+ ]}
+],
+ kupa:[
+  {t:'mc',q:'Listenin ilk elemanının indeksi kaçtır?',opts:['0','1','-1','Fark etmez'],a:0},
+  {t:'mc',q:'len ne verir?',opts:['Listedeki eleman sayısını','İlk elemanı','Son elemanı','Toplamı'],a:0},
+  {t:'type',q:'Ekranda ne görünür?',code:'x = ["a", "b", "c"]\nprint(x[1])',a:['b']},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'x = [1, 2]\nx.append(3)\nprint(len(x))',a:['3','üç','uc']},
+  {t:'mc',q:'"in" ne sorar?',opts:['Eleman listede var mı?','Liste kaç elemanlı?','Liste boş mu?','İlk eleman ne?'],a:0},
+  {t:'type',q:'Ekranda hangi sayı görünür?',code:'t = 0\nfor s in [1, 2, 3, 4]:\n    t = t + s\nprint(t)',a:['10','on']}
+ ]};
