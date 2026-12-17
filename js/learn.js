@@ -58,12 +58,13 @@ function renderPath(){if(typeof petTick==='function')petTick();
     un.forEach((n,i)=>{
       const st=nodeState(n),dx=OFF[i%8]*(k%2?1:-1);
       let inner,lbl;
-      if(n.k==='lesson'){inner=st==='done'?ic('check',30):st==='cur'?(n.l.ex.some(e=>e.t==='robot')?ic('robot',30):fi('star',30)):ic('lock',24);lbl=n.l.title}
+      const gv=n.k==='lesson'&&/^Görev/.test(n.l.title);
+      if(n.k==='lesson'){inner=st==='done'?ic('check',30):st==='cur'?(gv?ic('flag',30):n.l.ex.some(e=>e.t==='robot')?ic('robot',30):fi('star',30)):ic(gv?'flag':'lock',24);lbl=n.l.title}
       else if(n.k==='chest'){inner=ic('chest',54);lbl='Hazine sandığı'}
       else{inner=ic('trophy',54);lbl=k+'. ünite kupası'}
       h+=`<div class="nw" style="--dx:${dx}px;--i:${gi++}" data-node="${n.id}">
-        ${st==='cur'?'<span class="tipstart">BAŞLA</span>':''}${n.k==='trophy'&&st==='ready'?'<span class="tipstart">KUPA SINAVI</span>':''}
-        <button class="node k-${n.k} ${st}" type="button" aria-label="${esc(lbl)}"><span>${inner}</span></button>
+        ${st==='cur'?'<span class="tipstart">BAŞLA</span>':''}${n.k==='trophy'&&st==='ready'?'<span class="tipstart">KUPA SINAVI</span>':''}${gv&&st!=='cur'?'<span class="gvtag">GÖREV</span>':''}
+        <button class="node k-${n.k} ${st}${gv?' gv':''}" type="button" aria-label="${esc(lbl)}"><span>${inner}</span></button>
         ${st==='cur'&&n.k==='lesson'?`<div class="buddy" style="--side:${dx>=0?-1:1}">${anka(S.pet&&S.pet.food<25?'sad':S.lessons?'happy':'wave',100)}<span class="bb">${esc(S.pet&&S.pet.food<25?'Acıktım! Bana dokun, yuvama gidelim.':BUDDY_LINE)}</span></div>`:i===2&&!un.some(m=>nodeState(m)==='cur'&&m.k==='lesson')?`<div class="udeco" style="--side:${dx>=0?-1:1}">${ic(U[ui].icon||UDECO[ui]||'star',96)}</div>`:''}
       </div>`;
     });
@@ -381,10 +382,11 @@ function finish(){
   if(m==='preview'){L.state='end';renderHead();$('#lfoot').className='lfoot';$('#fb').innerHTML='';const btn=$('#lbtn');btn.className='b3';btn.textContent='Düzenleyiciye dön';btn.disabled=false;
     $('#lbody').innerHTML=`<div class="done-screen">${anka('cheer',130)}<h1>Önizleme bitti</h1><p>Ders öğrencilere böyle görünecek. ${L.gradable} sorudan ${L.gradable-L.first.size} tanesini ilk denemede bildin.</p></div>`;
     L.endStep=()=>closeLesson();return}
-  if(m==='lesson'){const lid=L.lesson.id,store=S.done,first=!store[lid];xp=(first?10:5)+(perfect?5:0);store[lid]=(store[lid]||0)+1;S.lessons++;S.day.lessons++;
-    title=perfect?'Kusursuz ders!':'Ders tamamlandı!';sub=first?esc(L.lesson.title)+' dersini bitirdin.':'Tekrar yapmak bilgiyi güçlendirir.';sub+=' +1 kalp kazandın.';
+  if(m==='lesson'){const lid=L.lesson.id,store=S.done,first=!store[lid],gv=/^Görev/.test(L.lesson.title);xp=(first?10:5)+(perfect?5:0)+(gv&&first?10:0);store[lid]=(store[lid]||0)+1;S.lessons++;S.day.lessons++;
+    title=gv?(perfect?'Kusursuz görev!':'Görev tamamlandı!'):perfect?'Kusursuz ders!':'Ders tamamlandı!';sub=first?(gv?esc(L.lesson.title.replace(/^Görev:\s*/,''))+' görevini başardın. Görev bonusu: +10 DP!':esc(L.lesson.title)+' dersini bitirdin.'):'Tekrar yapmak bilgiyi güçlendirir.';sub+=' +1 kalp kazandın.';
     S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;
-    gems=(first?5:2)+(perfect?2:0)}
+    gems=(first?5:2)+(perfect?2:0)+(gv&&first?10:0);
+    const heads=L.lesson.ex.filter(e=>e.t==='info'&&e.h&&!/^Görev|başlıyor|!$/.test(e.h)).map(e=>e.h).slice(0,3);if(heads.length)extra=`<div class="recap"><small>BU DERSTE ÖĞRENDİKLERİN</small><div>${heads.map(h=>`<span>${ic('check',16)} ${esc(h)}</span>`).join('')}</div></div>`}
   else if(m==='practice'){xp=5;S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;S.day.lessons++;title='Alıştırma bitti!';sub='+1 kalp kazandın.'}
   else if(m==='mistakes'){xp=5;S.day.lessons++;const left=Object.keys(S.wrong).length;title='Hatalarını düzelttin!';sub=left?`Defterinde ${left} soru kaldı.`:'Hata defterin tertemiz!'}
   else if(m==='daily'){const fresh=!S.dailyDone[today];if(fresh){xp=10;gems=15;S.dailyDone={[today]:1}}title='Günün bulmacası çözüldü!';sub=fresh?'Yarın yeni bir bulmaca gelecek.':'Bugünün ödülünü daha önce almıştın.'}

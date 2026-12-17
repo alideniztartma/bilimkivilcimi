@@ -39,6 +39,7 @@ const IS={
  split:'<path d="M12 21v-7M12 14 6 8M12 14l6-6M4 4h4v4M16 4h4v4"/>',
  bug:'<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7v13M7 12H3M21 12h-4M7 17l-3 2M17 17l3 2M8 7 6 4M16 7l2-3"/>',
  target2:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ flag:'<path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/>',
  arrowU:'<path d="M12 19V5M6 11l6-6 6 6"/>',
  rotL:'<path d="M9 14 4 9l5-5M4 9h9a6 6 0 0 1 0 12h-2"/>',
  rotR:'<path d="m15 14 5-5-5-5M20 9h-9a6 6 0 0 0 0 12h2"/>',

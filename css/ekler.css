@@ -224,3 +224,14 @@
 
 /* Kodda == gibi bitişik harfler (ligatür) çocukları şaşırtmasın */
 *{font-variant-ligatures:no-contextual}
+
+/* Görev dersleri: yolda altın renkli, hedef simgeli düğüm */
+.node.gv:not(.done):not(.lock){background:#C8902A;box-shadow:5px 5px 0 #8F5314}
+.node.gv.lock{background:color-mix(in srgb,#C8902A 35%,var(--sand))}
+.gvtag{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);font:800 .68rem/1 var(--body);letter-spacing:.14em;color:#8F5314;background:var(--raised);border:2px solid #C8902A;padding:4px 8px;border-radius:4px;white-space:nowrap;pointer-events:none}
+
+/* Ders sonu: bu derste öğrendiklerin */
+.recap{margin:14px auto 0;max-width:340px;text-align:left}
+.recap small{display:block;font:800 .7rem/1 var(--body);letter-spacing:.14em;color:var(--muted);margin-bottom:8px;text-align:center}
+.recap div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.recap span{display:inline-flex;align-items:center;gap:5px;background:var(--olive-soft);color:var(--olive-ts);border-radius:999px;padding:6px 11px;font:700 .85rem/1.2 var(--body)}
