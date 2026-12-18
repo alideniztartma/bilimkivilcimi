@@ -105,3 +105,62 @@ const PLAY_T={
     const need=L1/m2;return{ok:L1===R1,ans:need+'. delik',tip:ex.tip||`Denge için ağırlık × uzaklık iki tarafta eşit olmalı: ${m1} × ${d1} = ${m2} × ${need}.`}};
   return o}
 };
+
+/* ===================== Boss savaşı: kupa sınavı =====================
+   Her doğru cevap Bozuk Robot'a vurur (6 can), her yanlış Anka'yı yorar (3 can).
+   Robotun 6 canı biterse kupa senin; Anka'nın 3 canı biterse sınav erken biter. */
+const BOSS={
+ yazilim:{ad:'Böcek-9',renk:'#4F6D3A',not:'Kodları karıştıran hata böceği!'},
+ mekanik:{ad:'Paslı Pala',renk:'#8F5314',not:'Dişlileri kilitleyen paslı dev!'},
+ elektronik:{ad:'Kısa Devre',renk:'#2F6FB0',not:'Bütün sigortaları attıran kıvılcım canavarı!'}
+};
+const BOSS_HP=6,ANKA_HP=3;
+function bossOf(ui){const f=(U[ui]&&U[ui].field)||'yazilim';return Object.assign({f},BOSS[f]||BOSS.yazilim)}
+function bossSvg(b,cls=''){
+  const c=b.renk,I=GK.ink;
+  const extra=b.f==='yazilim'?`<path d="M44 18Q38 6 30 8M76 18Q82 6 90 8" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="8" r="4" fill="${GK.red}"/><circle cx="90" cy="8" r="4" fill="${GK.red}"/>`
+   :b.f==='mekanik'?`<circle cx="44" cy="40" r="5" fill="#B5652B" opacity=".8"/><circle cx="82" cy="70" r="7" fill="#B5652B" opacity=".8"/><path d="M60 14V6M54 8H66" stroke="${I}" stroke-width="3"/>`
+   :`<path d="M62 2L52 18H62L56 30" fill="none" stroke="${GK.yellow}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  return `<svg class="bossbot ${cls}" viewBox="0 0 120 120" aria-hidden="true"><g class="bb-body">
+   <rect x="34" y="18" width="52" height="38" rx="9" fill="${c}" stroke="${I}" stroke-width="3"/>
+   <rect x="42" y="27" width="36" height="16" rx="5" fill="${I}"/><circle class="bb-eye" cx="52" cy="35" r="5" fill="${GK.red}"/><circle class="bb-eye" cx="68" cy="35" r="5" fill="${GK.red}"/>
+   <path d="M48 50H72" stroke="${I}" stroke-width="3" stroke-dasharray="4 3"/>
+   <rect x="30" y="60" width="60" height="40" rx="8" fill="${c}" stroke="${I}" stroke-width="3"/><circle cx="60" cy="80" r="8" fill="${GK.cream}" stroke="${I}" stroke-width="2.5"/><path d="M56 80H64" stroke="${I}" stroke-width="2.5"/>
+   <path class="bb-armL" d="M30 66L14 84" stroke="${I}" stroke-width="7" stroke-linecap="round"/><path class="bb-armR" d="M90 66L106 84" stroke="${I}" stroke-width="7" stroke-linecap="round"/>
+   <path d="M44 100V114M76 100V114" stroke="${I}" stroke-width="7" stroke-linecap="round"/>${extra}</g>
+   <g class="bb-boom"><path d="M60 40L66 54L80 50L70 62L82 72L66 70L60 84L54 70L38 72L50 62L40 50L54 54Z" fill="${GK.yellow}" stroke="${GK.ember}" stroke-width="3" stroke-linejoin="round"/></g></svg>`}
+function bossArena(){
+  const b=bossOf(L.ui),hits=Math.max(0,L.done-L.misses),bh=Math.max(0,BOSS_HP-hits),ah=Math.max(0,ANKA_HP-L.misses);
+  return `<div class="arena" style="--bc:${b.renk}">
+   <div class="ar-side"><div class="ar-anka">${anka(ah>=2?'happy':'sad',54)}</div><div class="ar-hp a">${Array.from({length:ANKA_HP},(_,i)=>`<i class="${i<ah?'on':''}">${fi('heart',14)}</i>`).join('')}</div><b>Anka</b></div>
+   <div class="ar-vs">VS<small>${L.done+1} / ${L.total}</small></div>
+   <div class="ar-side r"><div class="ar-boss">${bossSvg(b)}</div><div class="ar-hp b">${Array.from({length:BOSS_HP},(_,i)=>`<i class="${i<bh?'on':''}"></i>`).join('')}</div><b>${esc(b.ad)}</b></div></div>`}
+function bossHit(ok){
+  const a=$('#lbody .arena');if(!a)return;
+  if(ok){const hits=L.done-L.misses+1,bh=BOSS_HP-hits;const segs=$$('.ar-hp.b i',a);if(segs[bh])segs[bh].classList.remove('on');
+    const bot=$('.bossbot',a);bot.classList.remove('hit');void bot.getBoundingClientRect();bot.classList.add(bh<=0?'down':'hit');
+    a.insertAdjacentHTML('beforeend',`<span class="ar-dmg">${bh<=0?'YENİLDİ!':'−1'}</span>`)}
+  else{const ah=ANKA_HP-L.misses;const segs=$$('.ar-hp.a i',a);if(segs[ah])segs[ah].classList.remove('on');
+    const an=$('.ar-anka',a);an.classList.remove('hurt');void an.getBoundingClientRect();an.classList.add('hurt');
+    $('.bossbot',a).classList.add('laugh')}}
+
+
+/* ===================== Mizah =====================
+   Seçmeli sorulara ara sıra saçma bir şık eklenir (asla doğru değildir), doğru cevaptan sonra
+   Anka bazen bir espri ya da şaşırtıcı bir bilgi söyler. */
+const SILLY={
+ yazilim:['Bilgisayar çay molası verdi','Robot dans etmeye başladı','Ekran gülümsedi','Fare peynir istedi','Klavye hapşırdı'],
+ mekanik:['Dişli uykuya daldı','Kaldıraç tatile çıktı','Makara şarkı söyledi','Vida kendi kendine kaçtı','Tekerlek üşüdü'],
+ elektronik:['Pil acıktı','Elektronlar halay çekti','LED göz kırptı','Kablo düğüm oldu, gülmekten','Lamba utancından kızardı']
+};
+const FUN={
+ yazilim:['Bilgi: İlk bilgisayar "böceği" gerçek bir güveydi! 1947\'de bir bilgisayarın içinden çıktı.','Bilgi: Python adını yılandan değil, bir komedi programından almış!','Espri: Programcı neden denize girmez? Çünkü "hata" ayıklamaktan vakit bulamaz!','Bilgi: Bir robot saniyede 50 kez karar verebilir. Sen de az değilsin!'],
+ mekanik:['Bilgi: Arşimet, uzun bir kaldıraçla dünyayı bile yerinden oynatabileceğini söylemiş!','Bilgi: Bir bisiklette yüzlerce parça var ama hepsi birkaç basit makineden oluşur.','Espri: Dişliler neden hiç kavga etmez? Çünkü hep birbirine uyum sağlar!','Bilgi: Eski saat kulelerindeki dişliler yüzlerce yıl boyunca dönebilir!'],
+ elektronik:['Bilgi: Elektrikli yılan balığı 600 volta kadar elektrik üretebilir!','Bilgi: Telefonunun içinde milyarlarca minik transistör var!','Espri: Pil neden hiç üzülmez? Çünkü hep artı tarafından bakar!','Bilgi: Anahtara basınca lamba hemen yanar, çünkü elektrik sinyali neredeyse ışık hızında yayılır!']
+};
+function fieldNow(){try{return (L&&L.lesson&&L.lesson.field)||(L&&L.ui!=null&&U[L.ui]&&U[L.ui].field)||S.field||'yazilim'}catch(e){return 'yazilim'}}
+function sillyEx(ex){
+  if(ex.t!=='mc'||ex.mono||!L||L.mode!=='lesson'||ex.opts.length>3||ex.opts.some(o=>/^(Doğru|Yanlış|Evet|Hayır)$/.test(o))||Math.random()>.3)return ex;
+  const f=fieldNow(),pool=(SILLY[f]||SILLY.yazilim).filter(x=>!ex.opts.includes(x));
+  return Object.assign({},ex,{opts:ex.opts.concat(pool[Math.random()*pool.length|0])})}
+function funLine(){if(!L||L.mode!=='lesson'||Math.random()>.18)return '';const f=fieldNow(),a=FUN[f]||FUN.yazilim;return `<p class="fun">${ic('bulb',16)} ${esc(a[Math.random()*a.length|0])}</p>`}

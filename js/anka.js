@@ -116,8 +116,8 @@ function anka(mood='happy',size=100,acc,cls){
 /* Anka'nın sözleri */
 const ANKA={
   hello:['Merhaba! Hazır mısın?','Hadi biraz kod yazalım!','Bugün neler öğreneceğiz?','Kanatlarımı açtım, başlayalım!'],
-  ok:['Harika!','Süpersin!','Aynen öyle!','Mükemmel!','Ateş gibisin!','Bravo!','Çok iyi!','İşte bu!'],
-  bad:['Sorun değil, tekrar deneriz.','Anka kuşları hep yeniden kalkar!','Hata yapmak öğrenmenin parçası.','Bir dahakine olacak!','Az kaldı, pes etmek yok!'],
+  ok:['Harika!','Süpersin!','Aynen öyle!','Mükemmel!','Ateş gibisin!','Bravo!','Çok iyi!','İşte bu!','Tüylerim diken diken oldu!','Beynin kıvılcım saçıyor!','Bunu robotlar bile bilmiyordu!','Kanatlarım alkışlıyor!','Profesör gibisin!'],
+  bad:['Sorun değil, tekrar deneriz.','Anka kuşları hep yeniden kalkar!','Hata yapmak öğrenmenin parçası.','Bir dahakine olacak!','Az kaldı, pes etmek yok!','Hop! Ben de bunu ilk seferde karıştırmıştım.','Tüylerim biraz karıştı ama sorun yok!','Bu soru çok sinsiydi, haklısın!'],
   combo3:'3 doğru üst üste! Alev aldın!',combo5:'5 doğru üst üste! Durdurulamıyorsun!',combo8:'8 doğru! Gerçek bir anka gibi uçuyorsun!',
   path:['Sıradaki ders seni bekliyor!','Hadi, bir ders daha!','Kıvılcımı büyütelim!','Birlikte yükselelim!','Bunu yapabilirsin!'],
   lab:['Önce tahmin et, sonra dene. Bilim insanları böyle çalışır!','Deney yaparken hata diye bir şey yok, sadece yeni bilgi var.','Ölçümünü kaydetmeyi unutma!'],
