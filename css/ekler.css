@@ -321,3 +321,17 @@
 @media (prefers-reduced-motion:reduce){.bossbot *,.ar-anka,.ar-dmg{animation:none!important}}
 .fun{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font:600 .9rem/1.35 var(--body);color:var(--ink);opacity:.85}
 .fun svg{flex:none;margin-top:2px;color:var(--ember)}
+
+/* ===== Robotunu kur ===== */
+.rbt{width:100%;height:auto;display:block}
+.rb-ghost{color:color-mix(in srgb,var(--ink) 28%,transparent)}
+.rb-new{animation:rbNew 1.1s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes rbNew{0%{opacity:0;transform:translateY(-30px) scale(1.4)}60%{opacity:1}100%{transform:none}}
+.rbcard{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.rbcard b{font:700 1.05rem/1.2 var(--display)}
+.rbcard p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.rbnew{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;max-width:320px;margin:12px auto 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold, #C8902A) 16%,var(--raised));border:2px solid #C8902A;text-align:left}
+.rbnew small{display:block;font:800 .68rem/1 var(--body);letter-spacing:.14em;color:#8F5314}
+.rbnew b{display:block;font:700 1.15rem/1.2 var(--display);margin:4px 0 2px}
+.rbnew span{color:var(--muted);font:700 .8rem/1 var(--body)}
+@media (prefers-reduced-motion:reduce){.rb-new{animation:none}}

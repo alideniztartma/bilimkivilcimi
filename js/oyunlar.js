@@ -164,3 +164,28 @@ function sillyEx(ex){
   const f=fieldNow(),pool=(SILLY[f]||SILLY.yazilim).filter(x=>!ex.opts.includes(x));
   return Object.assign({},ex,{opts:ex.opts.concat(pool[Math.random()*pool.length|0])})}
 function funLine(){if(!L||L.mode!=='lesson'||Math.random()>.18)return '';const f=fieldNow(),a=FUN[f]||FUN.yazilim;return `<p class="fun">${ic('bulb',16)} ${esc(a[Math.random()*a.length|0])}</p>`}
+
+/* ===================== Robotunu kur =====================
+   Her Görev dersi ilk kez bitince robotuna bir parça eklenir. İlerleme S.done'dan hesaplanır, ek kayıt gerekmez. */
+const ROBOT_PARTS=[
+ {id:'sasi',ad:'Şasi',d:`<rect x="50" y="110" width="100" height="70" rx="12" fill="#C8902A" stroke="#2F2E24" stroke-width="4"/>`},
+ {id:'tekL',ad:'Sol tekerlek',d:`<circle cx="62" cy="186" r="18" fill="#2F2E24"/><circle cx="62" cy="186" r="7" fill="#9AA3A8"/>`},
+ {id:'tekR',ad:'Sağ tekerlek',d:`<circle cx="138" cy="186" r="18" fill="#2F2E24"/><circle cx="138" cy="186" r="7" fill="#9AA3A8"/>`},
+ {id:'pil',ad:'Pil',d:`<rect x="62" y="124" width="22" height="34" rx="4" fill="#2F2E24"/><rect x="68" y="119" width="10" height="6" rx="1" fill="#B23A2A"/>`},
+ {id:'beyin',ad:'Beyin',d:`<rect x="96" y="124" width="42" height="34" rx="4" fill="#4F6D3A" stroke="#2F2E24" stroke-width="3"/><path d="M104 132H130M104 141H126M104 150H130" stroke="#E3B53A" stroke-width="2.5"/>`},
+ {id:'kafa',ad:'Kafa',d:`<rect x="62" y="48" width="76" height="56" rx="14" fill="#D9822B" stroke="#2F2E24" stroke-width="4"/><rect x="92" y="102" width="16" height="10" fill="#9AA3A8" stroke="#2F2E24" stroke-width="2"/>`},
+ {id:'goz',ad:'Kamera gözler',d:`<circle cx="84" cy="74" r="11" fill="#FBF6EA" stroke="#2F2E24" stroke-width="3"/><circle cx="116" cy="74" r="11" fill="#FBF6EA" stroke="#2F2E24" stroke-width="3"/><circle cx="86" cy="75" r="5" fill="#2F6FB0"/><circle cx="118" cy="75" r="5" fill="#2F6FB0"/>`},
+ {id:'anten',ad:'Anten',d:`<path d="M100 48V26" stroke="#2F2E24" stroke-width="4"/><circle cx="100" cy="22" r="7" fill="#B23A2A" stroke="#2F2E24" stroke-width="2.5"/>`},
+ {id:'kolL',ad:'Sol kol',d:`<path d="M50 124L26 150L34 160" fill="none" stroke="#2F2E24" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`},
+ {id:'kolR',ad:'Sağ kol',d:`<path d="M150 124L174 104L184 112" fill="none" stroke="#2F2E24" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`},
+ {id:'led',ad:'LED ışık',d:`<circle cx="100" cy="94" r="0"/><circle cx="74" cy="168" r="6" fill="#E3B53A" stroke="#2F2E24" stroke-width="2"/><circle cx="126" cy="168" r="6" fill="#B23A2A" stroke="#2F2E24" stroke-width="2"/>`},
+ {id:'bayrak',ad:'Takım bayrağı',d:`<path d="M184 112V60" stroke="#2F2E24" stroke-width="4"/><path d="M184 60H214L206 72L214 84H184Z" fill="#B23A2A" stroke="#2F2E24" stroke-width="3" stroke-linejoin="round"/>`}
+];
+function gorevDone(){return ALL_LESSONS.filter(l=>/^Görev/.test(l.title)&&S.done[l.id]).length}
+function robotSvg(n,newIdx=-1){
+  const ghost=d=>d.replace(/fill="[^"]*"/g,'fill="none"').replace(/stroke="[^"]*"/g,'stroke="currentColor"').replace(/stroke-width="[^"]*"/g,'stroke-width="2" stroke-dasharray="5 4"');
+  return `<svg class="rbt" viewBox="0 0 230 214" aria-label="Robotun: ${Math.min(n,ROBOT_PARTS.length)} / ${ROBOT_PARTS.length} parça">${ROBOT_PARTS.map((p,i)=>i<n?`<g class="${i===newIdx?'rb-new':''}">${p.d}</g>`:`<g class="rb-ghost">${ghost(p.d)}</g>`).join('')}</svg>`}
+function robotCard(){const n=Math.min(gorevDone(),ROBOT_PARTS.length);
+  return `<div class="card rbcard">${robotSvg(n)}<div><b>${n>=ROBOT_PARTS.length?'Robotun tamamlandı!':ROBOT_PARTS.length-n+' parça kaldı'}</b><p>Her <b>Görev</b> dersini bitirince robotuna yeni bir parça eklenir.${n<ROBOT_PARTS.length?' Sıradaki: '+ROBOT_PARTS[n].ad+'.':''}</p></div></div>`}
+function robotNewPart(){const n=gorevDone();if(n<1||n>ROBOT_PARTS.length)return '';
+  return `<div class="rbnew">${robotSvg(n,n-1)}<div><small>YENİ ROBOT PARÇASI</small><b>${esc(ROBOT_PARTS[n-1].ad)}</b><span>${n} / ${ROBOT_PARTS.length}</span></div></div>`}

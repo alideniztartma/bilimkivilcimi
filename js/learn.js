@@ -398,7 +398,8 @@ function finish(){
     title=gv?(perfect?'Kusursuz görev!':'Görev tamamlandı!'):perfect?'Kusursuz ders!':'Ders tamamlandı!';sub=first?(gv?esc(L.lesson.title.replace(/^Görev:\s*/,''))+' görevini başardın. Görev bonusu: +10 DP!':esc(L.lesson.title)+' dersini bitirdin.'):'Tekrar yapmak bilgiyi güçlendirir.';sub+=' +1 kalp kazandın.';
     S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;
     gems=(first?5:2)+(perfect?2:0)+(gv&&first?10:0);
-    const heads=L.lesson.ex.filter(e=>e.t==='info'&&e.h&&!/^Görev|başlıyor|!$/.test(e.h)).map(e=>e.h).slice(0,3);if(heads.length)extra=`<div class="recap"><small>BU DERSTE ÖĞRENDİKLERİN</small><div>${heads.map(h=>`<span>${ic('check',16)} ${esc(h)}</span>`).join('')}</div></div>`}
+    const heads=L.lesson.ex.filter(e=>e.t==='info'&&e.h&&!/^Görev|başlıyor|!$/.test(e.h)).map(e=>e.h).slice(0,3);if(heads.length)extra=`<div class="recap"><small>BU DERSTE ÖĞRENDİKLERİN</small><div>${heads.map(h=>`<span>${ic('check',16)} ${esc(h)}</span>`).join('')}</div></div>`;
+    if(gv&&first&&typeof robotNewPart==='function')extra=robotNewPart()+extra}
   else if(m==='practice'){xp=5;S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;S.day.lessons++;title='Alıştırma bitti!';sub='+1 kalp kazandın.'}
   else if(m==='mistakes'){xp=5;S.day.lessons++;const left=Object.keys(S.wrong).length;title='Hatalarını düzelttin!';sub=left?`Defterinde ${left} soru kaldı.`:'Hata defterin tertemiz!'}
   else if(m==='daily'){const fresh=!S.dailyDone[today];if(fresh){xp=10;gems=15;S.dailyDone={[today]:1}}title='Günün bulmacası çözüldü!';sub=fresh?'Yarın yeni bir bulmaca gelecek.':'Bugünün ödülünü daha önce almıştın.'}
@@ -656,6 +657,7 @@ function renderProfile(){
     <div class="card tile"><span style="color:var(--olive)">${ic('flask',30)}</span><div><b>${labDoneCount()}/${labTotal()}</b><span>Deney bölümü</span></div></div>
     <div class="card tile"><span style="color:var(--ember)">${ic('pen',30)}</span><div><b>${CHAL.filter(c=>S.draw[c.id]).length}/${CHAL.length}</b><span>Çizim</span></div></div>
   </div>
+  ${typeof robotCard==='function'?`<div class="sec-h">Robotum <small>${Math.min(gorevDone(),ROBOT_PARTS.length)} / ${ROBOT_PARTS.length}</small></div>${robotCard()}`:''}
   <div class="sec-h">Sertifikalarım</div>
   <div class="certs">${certs||`<div class="card"><p style="color:var(--muted)">Bir ünitenin bütün derslerini bitir, yolun sonundaki kupa sınavını geç. Sertifikan burada çıkar.</p></div>`}</div>
   <div class="sec-h">Rozetler <small>${have} / ${BADGES.length}</small></div>
