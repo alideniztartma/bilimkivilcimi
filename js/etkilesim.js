@@ -509,7 +509,7 @@ const SAHNE={
   read(v){const I=ledI(v),bt=I>30,ok=I>=5&&I<=20;
    return [{l:'Akım',v:I===Infinity?'300+ mA':nf(I,I<10?1:0)+' mA',p:cl(I/40,0,1),c:bt?'bad':I>20||I<5?'warn':''},
            {l:'Parlaklık',v:bt?'Yandı':I>20?'Çok parlak':I>=5?(I>=10?'Parlak':'Orta'):I>=3.75?'Sönük':'Çok sönük',p:bt?0:cl(I/20,0,1),c:bt?'bad':ok?'':'warn'}]},
-  msg(v){const I=ledI(v);return I>30?['bad','Çok akım! LED dayanamadı ve yandı.']:I>20?['warn','Çok parlak: LED ısınıyor, ömrü kısalır.']:I>=5?['ok','LED güzel ve güvenle parlıyor.']:I>=3.75?['warn','LED sönük: akım az.']:['warn','LED çok sönük: direnç akımı çok azaltıyor.']},
+  msg(v){const I=ledI(v);return I>30?['bad','Çok akım! LED dayanamadı ve yandı.']:I>20?['warn','Çok parlak: LED ısınıyor, çabuk bozulur.']:I>=5?['ok','LED güzel ve güvenle parlıyor.']:I>=3.75?['warn','LED sönük: akım az.']:['warn','LED çok sönük: direnç akımı çok azaltıyor.']},
   ev(a,b){const x=ledI(a)>30,y=ledI(b)>30;if(!x&&y)SND.pop();else if(x&&!y){SND.on()}}},
 
  pil:{min:1,max:6,step:1,bas:1,ad:'Pil sayısı',fmt:v=>v+' pil',H:224,
@@ -529,7 +529,7 @@ const SAHNE={
    s+=`<rect x="169" y="${Tp+20}" width="22" height="10" rx="2" fill="${C.steel}" stroke="${C.ink}" stroke-width="2"/>`;
    return s},
   read(v){const V=v*1.5;return [{l:'Gerilim',v:nf(V)+' V',p:V/9,c:v>=5?'bad':v===4?'warn':v===3?'':'warn'},{l:'Parlaklık',v:['','Çok sönük','Sönük','Tam parlak','Aşırı parlak','Patladı','Patladı'][v],p:v>=5?0:cl(pilB(v)/1.8,0,1),c:v>=5?'bad':v===3?'':'warn'}]},
-  msg(v){return v>=5?['bad','Fazla gerilim! Lambanın teli dayanamadı ve koptu.']:v===4?['warn','Çok parlak! Lamba ısınıyor, ömrü kısalır.']:v===3?['ok','Tam 4,5 V: lamba tam parlaklıkta!']:v===2?['warn','Lamba sönük yanıyor: gerilim az.']:['warn','Gerilim çok az: lamba zar zor kızarıyor.']},
+  msg(v){return v>=5?['bad','Çok fazla pil! Lambanın teli koptu.']:v===4?['warn','Çok parlak! Lamba ısınıyor, çabuk bozulur.']:v===3?['ok','Tam 4,5 V: lamba tam parlaklıkta!']:v===2?['warn','Lamba sönük yanıyor: pil az.']:['warn','Pil çok az: lamba zor yanıyor.']},
   ev(a,b){if(a<5&&b>=5)SND.pop();else if(b===3&&a!==3)SND.on()}},
 
  disli:{min:8,max:60,step:4,bas:20,ad:'Çıkış dişlisi',fmt:v=>v+' diş',H:250,
@@ -544,7 +544,7 @@ const SAHNE={
   anim(svg,v,dt,mem){const g1=svg.querySelector('[data-a="g1"]'),g2=svg.querySelector('[data-a="g2"]');if(!g1)return;
    if(!RM())mem.th=(mem.th||0)+dt*2*Math.PI*(100/60)*.35;const th=mem.th||0,{cx1,cx2,cy}=this.gx(v);
    const ph=Math.PI/v-th*20/v;g1.setAttribute('transform',`rotate(${(th*180/Math.PI).toFixed(2)} ${cx1} ${cy})`);g2.setAttribute('transform',`rotate(${(ph*180/Math.PI).toFixed(2)} ${cx2} ${cy})`)},
-  read(v){const sp=100*20/v,tq=v/20;return [{l:'Çıkış hızı',v:nf(sp,0)+' tur/dk',p:sp/250,c:''},{l:'Güç (tork)',v:'× '+nf(tq,2),p:tq/3,c:''},{l:'Oran',v:'20 : '+v,p:v/60,c:''}]},
+  read(v){const sp=100*20/v,tq=v/20;return [{l:'Çıkış hızı',v:nf(sp,0)+' tur/dk',p:sp/250,c:''},{l:'Güç',v:'× '+nf(tq,2),p:tq/3,c:''},{l:'Oran',v:'20 : '+v,p:v/60,c:''}]},
   msg(v){return v<20?['','Küçük çıkış dişlisi: hızlı döner ama gücü az.']:v===20?['','Eşit dişliler: hız da güç de aynı kalır.']:['','Büyük çıkış dişlisi: yavaş döner ama güçlüdür.']}},
 
  kaldirac:{min:1,max:8,step:1,bas:2,ad:'1 kg\'ın uzaklığı',fmt:v=>v+' birim',H:196,
@@ -567,7 +567,7 @@ const SAHNE={
   ev(a,b){if(b===8&&a!==8)SND.balance();else snd('thud')}},
 
  termostat:{min:15,max:45,step:1,bas:40,ad:'Fan açılma sıcaklığı',fmt:v=>v+' °C',H:212,
-  ip:'Fan, oda sıcaklığı eşiğe ulaşınca açılır. Oda gün içinde 20 °C ile 38 °C arasında değişiyor.',
+  ip:'Fan, oda sıcaklığı seçtiğin dereceye gelince açılır. Oda gün içinde 20 °C ile 38 °C arasında değişiyor.',
   draw(v){const y=T=>150-(T-10)*3;
    let s=`<rect x="46" y="22" width="20" height="140" rx="10" fill="#fff" stroke="${C.ink}" stroke-width="2.5"/><rect data-a="hg" x="51" y="90" width="10" height="80" fill="${C.red}"/><circle cx="56" cy="172" r="15" fill="${C.red}" stroke="${C.ink}" stroke-width="2.5"/>`;
    for(let T=10;T<=50;T+=10)s+=`<path d="M46 ${y(T)}H54" stroke="${C.ink}" stroke-width="1.5"/>`+gt(40,y(T)+4,String(T),{s:10,a:'end',c:MUT});
@@ -585,11 +585,11 @@ const SAHNE={
    mem.w=lerp(mem.w||0,on?1:0,Math.min(1,dt*2.5));if(!RM())mem.fa=((mem.fa||0)+mem.w*dt*900)%360;
    q('fan').setAttribute('transform',`rotate(${(mem.fa||0).toFixed(1)} 258 112)`);q('wind').setAttribute('opacity',RM()?(on?1:0):mem.w.toFixed(2));
    const fs=q('fs');fs.textContent=on?'FAN AÇIK':'FAN KAPALI';fs.setAttribute('fill',on?C.olive:MUT)},
-  read(v){return [{l:'Eşik',v:v+' °C',p:(v-15)/30,c:''},{l:'Oda sıcaklığı',v:'20 – 38 °C',p:null,c:''}]},
-  msg(v){return v<=20?['warn','Eşik çok düşük: fan hep açık, enerji boşa gider.']:v>38?['warn','Oda en fazla 38 °C oluyor: fan hiç açılmaz!']:['',`Oda ${v} °C olunca fan açılır.`]}},
+  read(v){return [{l:'Sınır',v:v+' °C',p:(v-15)/30,c:''},{l:'Oda sıcaklığı',v:'20 – 38 °C',p:null,c:''}]},
+  msg(v){return v<=20?['warn','Sınır çok düşük: fan hep açık kalır.']:v>38?['warn','Oda en fazla 38 °C oluyor: fan hiç açılmaz!']:['',`Oda ${v} °C olunca fan açılır.`]}},
 
  mesafe:{min:5,max:100,step:5,bas:50,ad:'Durma mesafesi',fmt:v=>v+' cm',H:176,
-  ip:'Robot fren yapınca 8 cm daha kayar. Eşik çok küçükse fren yetişmez ve robot çarpar.',
+  ip:'Robot fren yapınca 8 cm daha kayar. Sınır çok küçükse robot duvara çarpar.',
   draw(v,mem){const k=2.4,wx=332,tx=wx-v*k;
    let s=`<rect x="0" y="146" width="${W}" height="30" fill="#E3D3B0"/><rect x="${wx}" y="40" width="28" height="106" fill="#B4532A"/>`;
    for(let r=0;r<9;r++)s+=`<path d="M${wx} ${40+r*12}H${wx+28}" stroke="#7A3518" stroke-width="1.5"/><path d="M${wx+(r%2?8:20)} ${40+r*12}V${52+r*12}" stroke="#7A3518" stroke-width="1.5"/>`;
@@ -609,8 +609,8 @@ const SAHNE={
    q('bam').setAttribute('opacity',mem.ph==='crash'?1:0);
    mem.wt=(mem.wt||0)+dt;const fx=wx-mem.d*k+2,ws=svg.querySelectorAll('[data-w]');
    ws.forEach((w,i)=>{if(RM()||mem.ph==='crash'){w.setAttribute('opacity',0);return}const p=((mem.wt*1.6+i/3)%1),x=fx+p*(wx-fx);w.setAttribute('transform',`translate(${x.toFixed(1)} 119) scale(${(.6+p*.8).toFixed(2)})`);w.setAttribute('opacity',(1-p).toFixed(2))})},
-  read(v){const f=v-BRK;return [{l:'Durma eşiği',v:v+' cm',p:v/100,c:''},{l:'Fren yolu',v:BRK+' cm',p:BRK/100,c:''},{l:'Duvara kalan',v:f<=0?'Çarpar!':f+' cm',p:cl(f/100,0,1),c:f<=0?'bad':f<8?'warn':''}]},
-  msg(v){const f=v-BRK;return f<=0?['bad','Fren yetişmiyor: robot duvara çarpıyor!']:f<8?['warn',`Kıl payı! Robot duvara ${f} cm kala duruyor.`]:f>=60?['',`Robot duvardan çok uzakta duruyor (${f} cm).`]:['ok',`Robot duvara ${f} cm kala güvenle duruyor.`]},
+  read(v){const f=v-BRK;return [{l:'Durma yeri',v:v+' cm',p:v/100,c:''},{l:'Fren yolu',v:BRK+' cm',p:BRK/100,c:''},{l:'Duvara kalan',v:f<=0?'Çarpar!':f+' cm',p:cl(f/100,0,1),c:f<=0?'bad':f<8?'warn':''}]},
+  msg(v){const f=v-BRK;return f<=0?['bad','Fren yetişmiyor: robot duvara çarpıyor!']:f<8?['warn',`Az kalsın! Robot duvara ${f} cm kala duruyor.`]:f>=60?['',`Robot duvardan çok uzakta duruyor (${f} cm).`]:['ok',`Robot duvara ${f} cm kala güvenle duruyor.`]},
   ev(a,b,mem){mem.user=1;mem.bang=0}},
 
  rampa:{min:5,max:60,step:5,bas:60,ad:'Rampa açısı',fmt:v=>v+'°',H:206,
@@ -623,7 +623,7 @@ const SAHNE={
    const mx=(x0+PX)/2,my=G-h/2;s+=`<text x="${(mx-10*Math.sin(g.th)).toFixed(1)}" y="${(my-14*Math.cos(g.th)).toFixed(1)}" font-size="11" font-weight="800" fill="${C.ink}" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" transform="rotate(${(-v).toFixed(1)} ${(mx-10*Math.sin(g.th)).toFixed(1)} ${(my-14*Math.cos(g.th)).toFixed(1)})">yol ${nf(g.Lm)} m</text>`;
    const bs=cl(.35*g.s,16,30),al=14+60*g.F/100;
    s+=`<g data-a="box"><rect x="${-bs/2}" y="${-bs}" width="${bs}" height="${bs}" rx="3" fill="${C.ember}" stroke="${C.ink}" stroke-width="2"/><path d="M${bs/2} ${-bs/2}H${bs/2+al}" stroke="${C.red}" stroke-width="4" stroke-linecap="round"/><path d="M${bs/2+al-2} ${-bs/2-7}L${bs/2+al+8} ${-bs/2}L${bs/2+al-2} ${-bs/2+7}Z" fill="${C.red}"/></g>`;
-   s+=gt(12,22,'Kutu 10 kg (ağırlığı ≈100 N) · sürtünme yok',{s:11,c:MUT,a:'start'});
+   s+=gt(12,22,'Kutu 10 kg · sürtünme yok',{s:11,c:MUT,a:'start'});
    return s},
   anim(svg,v,dt,mem){const b=svg.querySelector('[data-a="box"]');if(!b)return;const g=this.geo(v);
    if(mem.v0!==v){mem.v0=v;mem.p=0;mem.h=0}
@@ -632,8 +632,8 @@ const SAHNE={
   read(v){const th=v*Math.PI/180,F=100*Math.sin(th),Lm=1/Math.sin(th);return [{l:'Kuvvet',v:nf(F,0)+' N',p:F/100,c:''},{l:'Yol',v:nf(Lm)+' m',p:Lm/11.5,c:''},{l:'İş',v:'100 J',p:1,c:''}]},
   msg(v){const th=v*Math.PI/180;return ['',`Kutuyu ${nf(100*Math.sin(th),0)} N ile ${nf(1/Math.sin(th))} m çekersin. İş hep 100 J.`]}},
 
- isik:{min:0,max:100,step:5,bas:0,ad:'Işık eşiği',fmt:v=>'%'+v,H:206,
-  ip:'Sensör ortamdaki ışığı ölçer. Işık eşiğin altına inince lamba yanar.',
+ isik:{min:0,max:100,step:5,bas:0,ad:'Işık sınırı',fmt:v=>'%'+v,H:206,
+  ip:'Sensör ortamdaki ışığı ölçer. Işık sınırın altına inince lamba yanar.',
   draw(v){let s=`<rect data-a="sky" x="0" y="0" width="${W}" height="172" fill="#9CC9E6"/><g data-a="stars" opacity="0">${[[40,30],[96,58],[150,22],[212,48],[300,26],[330,70],[120,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join('')}</g><circle data-a="sun" cx="110" cy="40" r="17" fill="${C.yellow}"/>`;
    s+=`<g transform="translate(40 0)"><path d="M0 172V128L26 110L52 128V172ZM58 172V120H112V172ZM120 172V136L150 116L180 136V172Z" fill="#5E5545"/><g data-a="win" opacity="0"><rect x="70" y="132" width="10" height="12" fill="#F5D37A"/><rect x="92" y="132" width="10" height="12" fill="#F5D37A"/><rect x="144" y="144" width="12" height="12" fill="#F5D37A"/><rect x="20" y="138" width="10" height="12" fill="#F5D37A"/></g></g>`;
    s+=`<rect x="0" y="172" width="${W}" height="34" fill="#4B5A3A"/><path d="M200 190H360" stroke="#E9DCC0" stroke-width="3" stroke-dasharray="14 10"/>`;
@@ -647,8 +647,8 @@ const SAHNE={
    q('sun').setAttribute('cy',(190-150*a).toFixed(1));q('stars').setAttribute('opacity',cl((.35-a)*3,0,1).toFixed(2));q('win').setAttribute('opacity',a<.35?1:0);
    q('lv').textContent='%'+pc;q('lbar').setAttribute('y',(25+126*(1-a)).toFixed(1));q('lbar').setAttribute('height',(126*a).toFixed(1));
    q('cone').setAttribute('opacity',on?.55:0);q('bulb').setAttribute('fill',on?'#FFF3C4':C.sand)},
-  read(v){return [{l:'Eşik',v:'%'+v,p:v/100,c:''},{l:'Lamba yanar',v:v?'ışık < %'+v:'hiçbir zaman',p:v/100,c:v?'':'warn'}]},
-  msg(v){return v===0?['warn','Işık %0\'dan aşağı inemez: lamba hiç yanmaz!']:v>=90?['warn','Lamba gündüz bile yanıyor: enerji boşa gider.']:v<=10?['warn','Lamba ancak zifiri karanlıkta yanar.']:['',`Işık eşiğin (%${v}) altına inince lamba yanar.`]}}
+  read(v){return [{l:'Sınır',v:'%'+v,p:v/100,c:''},{l:'Lamba yanar',v:v?'ışık %'+v+' altında':'hiçbir zaman',p:v/100,c:v?'':'warn'}]},
+  msg(v){return v===0?['warn','Işık %0\'dan aşağı inemez: lamba hiç yanmaz!']:v>=90?['warn','Lamba gündüz bile yanıyor.']:v<=10?['warn','Lamba sadece çok karanlıkta yanar.']:['',`Işık %${v} altına inince lamba yanar.`]}}
 };
 const KS=new WeakMap();
 /* hedef: [a,b] (uçlar dahil); tek sayı ya da [a] de kabul edilir */
@@ -937,7 +937,7 @@ CSAHNE.cay={H:222,ad:'Antakya usulü çay',
   tuz:{m:'Çaya tuz attım! Anka bir yudum aldı: "Iyy, deniz suyu gibi!" Tuz bu tarifte yok.',mood:'wow'},
   buzdolabi:{m:'Bardak buzdolabına girdi, çay buz kesti! Brr! Antakya usulü çay sıcacık içilir.',mood:'sad'},
   buz:{m:'Çaya buz attım: çay soğudu, Anka titredi! Bu adım tarifte yok.',mood:'sad'}},
- son:'Tavşan kanı çay hazır! Anka mis gibi çayını yudumluyor. Program harfiyen çalıştı!',
+ son:'Tavşan kanı çay hazır! Anka mis gibi çayını yudumluyor. Program tam dediğin gibi çalıştı!',
  erken:e=>`Program bitti ama çay daha hazır değil! Eksik adım: «${e}».`,
  draw(st){const h=st.has,c=st.cur,f=st.fail;
   const fire=h('kaynat')||c==='kaynat',lv=h('demlik')||c==='demlik',su=h('dok')||c==='dok',brew=c==='bekle'&&!f,dark=h('bekle');
@@ -992,7 +992,7 @@ CSAHNE.kivilcim={H:208,ad:'Kıvılcım\'ı uyandır',
   tersPil:{m:'Pili ters taktım: artı ile eksi yer değiştirdi! Kıvılcım çalışmadı, bir de çıtırtı çıktı. Pilin + ucu yuvadaki + işaretine gelmeli.',mood:'wow'},
   bagir:{m:'"UYAN!" diye bağırdım ama Kıvılcım\'ın kulağı yok! Kapalı robot ses duymaz; onu güç düğmesi açar.',mood:'wow'},
   salla:{m:'Robotu salladım: vida tıngırdadı, Kıvılcım hâlâ kapalı! Robotlar sallanarak değil, düğmeyle açılır.',mood:'sad'}},
- son:'Kıvılcım gözlerini açtı, el salladı ve yürümeye başladı! Algoritman harfiyen çalıştı.',
+ son:'Kıvılcım gözlerini açtı, el salladı ve yürümeye başladı! Programın tam dediğin gibi çalıştı.',
  erken:e=>`Program bitti ama Kıvılcım hâlâ yürümüyor! Eksik adım: «${e}».`,
  draw(st){const h=st.has,c=st.cur,f=st.fail;
   const pil=h('pil')||c==='pil',on=pil&&(h('guc')||c==='guc'&&!f),ready=on&&(h('bekle')),booting=on&&!ready;
@@ -1040,7 +1040,7 @@ CSAHNE.sandvic={H:200,ad:'Sandviç',
   domatesYok:{m:'Anka bir ısırık aldı: "Domates nerede?" Domatesi koymayı unuttuk!',mood:'think'},
   dusur:{m:'Ekmeği kapatmadan kaldırdım: peynir de domates de yere döküldü! Önce ekmeği kapatmalıydık.',mood:'sad'},
   yika:{m:'Ekmeği suyla yıkadım: hamur gibi oldu, şıp şıp damlıyor! Ekmek yıkanmaz.',mood:'sad'}},
- son:'Mis gibi sandviç! Anka afiyetle yedi. Program harfiyen çalıştı!',
+ son:'Mis gibi sandviç! Anka afiyetle yedi. Program tam dediğin gibi çalıştı!',
  erken:e=>`Program bitti ama sandviç yenmedi! Eksik adım: «${e}».`,
  draw(st){const h=st.has,c=st.cur,f=st.fail;
   const cut=h('kes')||c==='kes',pey=h('peynir')||c==='peynir'&&!f,dom=h('domates')||c==='domates'&&!f,kap=h('kapat')||c==='kapat'&&!f,eaten=(h('ye')||c==='ye')&&!f||f==='bosEkmek'||f==='peynirYok'||f==='domatesYok'||f==='butun';
@@ -1108,7 +1108,7 @@ CSAHNE.giyin={H:212,ad:'Okula hazırlan',
   corapsiz:{m:'Anka çorapsız ayakkabı giydi; yolda ayakları vurdu, "Ah, ah!" Önce çoraplarını giymeliydi.',mood:'sad'},
   cantasiz:{m:'Anka okula vardı ama çantası evde kaldı! Ne kalem var ne defter. Çantasını almalıydı.',mood:'sad'},
   tv:{m:'Anka çizgi filme daldı, zaman uçup gitti! Okula hazırlanırken bu adım yok.',mood:'love'}},
- son:'Anka zamanında okulda! Zil çaldı, gün başladı. Program harfiyen çalıştı!',
+ son:'Anka zamanında okulda! Zil çaldı, gün başladı. Program tam dediğin gibi çalıştı!',
  erken:e=>`Program bitti ama Anka daha hazır değil! Eksik adım: «${e}».`,
  draw(st){const h=st.has,c=st.cur,f=st.fail;
   const up=h('uyan')||c==='uyan',gy=h('giyin')||c==='giyin'&&!f,cr=h('corap')||c==='corap'&&!f,ayk=h('ayakkabi')||c==='ayakkabi'&&!f,ct=h('canta')||c==='canta'&&!f;
@@ -1162,7 +1162,7 @@ CSAHNE.dis={H:210,ad:'Diş fırçalama',
   erkenCalkala:{m:'Daha fırçalamadan ağzımı çalkaladım. Su tek başına lekeleri çıkarmaz! Önce fırçalamalıydık.'},
   macunye:{m:'Macunu yedim! Iyy, nane nane... Diş macunu yenmez; fırçaladıktan sonra tükürülür.'},
   sakla:{m:'Islak fırçayı kapalı çekmeceye attım: fırça kokmaya başladı, iyy! Fırça açıkta kurumalı. Bu adım burada yok.'}},
- son:'Pırıl pırıl dişler! Gülümseme parlıyor. Program harfiyen çalıştı!',
+ son:'Pırıl pırıl dişler! Gülümseme parlıyor. Program tam dediğin gibi çalıştı!',
  erken:e=>`Program bitti ama dişler daha hazır değil! Eksik adım: «${e}».`,
  draw(st){const h=st.has,c=st.cur,f=st.fail;
   const fr=h('firca')||c==='firca',mc=h('macun')||c==='macun'&&!f,brushing=c==='fircala'&&!f,brushed=h('fircala'),rinse=c==='calkala'||f==='erkenCalkala',rinsed=h('calkala');
@@ -1228,7 +1228,7 @@ function genelSahne(ex,steps,faz){
     if(kim==='akim')return akimSvg(x,y,{x:mood==='sad'});
     return kvBot(x,y,.44,{eyes:mood==='sad'?'x':'on',on:true,pil:true,arm:mood==='cheer'?'wave':null,m:mood==='sad'?'o':null})};
   return {H:206,ad:'Algoritma yolu',adim,genel:true,
-   son:typeof ex.son==='string'&&ex.son.trim()?ex.son.trim():'Bütün adımlar doğru sırayla çalıştı. Program harfiyen çalıştı!',
+   son:typeof ex.son==='string'&&ex.son.trim()?ex.son.trim():'Bütün adımlar doğru sırayla yapıldı. Program tam dediğin gibi çalıştı!',
    erken:e=>`Program bitti ama iş tamamlanmadı! Eksik adım: «${e}».`,
    msg(f,cx){const d=adim[f.id];if(d&&d.hata)return d.hata;
      return f.key==='fazla'?`«${cx.T}» bu işin adımı değil! Program şaşırdı, iş yarım kaldı.`:cx.need?`«${cx.need}» olmadan «${cx.T}» olmaz! Önce o adım gelmeli.`:`«${cx.T}» için daha erken!`},
@@ -1308,7 +1308,7 @@ EXT.canli={btn:'Çalıştır',hintFirst:true,
   if(r.miss.length)return `Buraya kadar iyi! Sıradaki adım: «${T[r.miss[0]]}».`;
   return 'Program doğru görünüyor. Çalıştır ve izle!'},
  build(ex,c){const {el,o}=c,N=cnNorm(ex),S=N.S,T=N.T;
-  if(N.req.length<2){el.innerHTML=c.qHead(ex,c.top)+`<p class="xk-st warn">Bu canlı algoritmanın adımları eksik.</p>`;o.ready=()=>true;o.check=()=>({ok:true,tip:''});return}
+  if(N.req.length<2){el.innerHTML=c.qHead(ex,c.top)+`<p class="xk-st warn">Bu alıştırmanın adımları eksik.</p>`;o.ready=()=>true;o.check=()=>({ok:true,tip:''});return}
   let prog=N.haz?N.haz.slice():[],running=false,demoDone=!N.haz;CNS.set(ex,{prog:()=>prog});
   const iconOf=id=>(S.adim[id]&&S.adim[id].i)||'play';
   el.innerHTML=c.qHead(ex,c.top)+`<div class="xk-w xk-cn">
@@ -1329,7 +1329,7 @@ EXT.canli={btn:'Çalıştır',hintFirst:true,
    if(locked())$$('.xk-pr button',el).forEach(b=>b.disabled=true);
    $$('.xk-cc',el).forEach(b=>{b.disabled=prog.includes(b.dataset.id)||locked()});
    if(!keep)draw(idle());c.ch()};
-  const edited=()=>{if(demoDone&&N.haz)nar('happy','Düzeltiyorsun!','Programı istediğin gibi düzenle, sonra yeniden Çalıştır.','');else if(!N.haz&&!prog.length)nar('happy','Hazırım!','Adımlara dokunup programı kur, sonra Çalıştır\'a bas. Ne yazarsan harfiyen onu yaparım!','')};
+  const edited=()=>{if(demoDone&&N.haz)nar('happy','Düzeltiyorsun!','Programı istediğin gibi düzenle, sonra yeniden Çalıştır.','');else if(!N.haz&&!prog.length)nar('happy','Hazırım!','Adımlara dokunup programı kur, sonra Çalıştır\'a bas. Ne yazarsan onu aynen yaparım!','')};
   el.addEventListener('click',e=>{if(locked())return;
    const cc=e.target.closest('.xk-cc'),rm=e.target.closest('[data-rm]'),up=e.target.closest('[data-up]'),dn=e.target.closest('[data-dn]');
    if(cc){const id=cc.dataset.id;if(prog.includes(id))return;prog.push(id);SND.click();snd('tap');drawProg();edited();
@@ -1356,7 +1356,7 @@ EXT.canli={btn:'Çalıştır',hintFirst:true,
    const r=cnSim(N,prog),rows=$$('.xk-pr',P),done=new Set();
    const vs={has:id=>done.has(id),cur:null,fail:null,failAt:null,prog:prog.slice(),idx:-1,ph:'rest',win:false,mv:false};
    try{stage.scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})}catch(_){}
-   nar('think','Çalışıyor...','Programı adım adım, harfiyen çalıştırıyorum.','run');draw(vs);await sleep(320);
+   nar('think','Çalışıyor...','Programı adım adım çalıştırıyorum.','run');draw(vs);await sleep(320);
    const nRun=r.fail?r.fail.i+1:prog.length;
    for(let i=0;i<nRun;i++){if(!el.isConnected)return r;
     const id=prog[i],f=r.fail&&r.fail.i===i?r.fail:null;
@@ -1382,7 +1382,7 @@ EXT.canli={btn:'Çalıştır',hintFirst:true,
    const r=await run();running=false;o.done=true;el.classList.remove('xk-busy');$$('.xk-cc,.xk-pr button',el).forEach(b=>b.disabled=true);
    return {ok:r.ok,ans:r.ok?'':'Doğru sıra: '+N.req.map((id,i)=>`${i+1}) ${T[id]}`).join('  '),tip:ex.tip}};
   if(N.haz)nar('think','Hata avı!','Bu program hazır geldi ama içinde bir hata var. Önce Çalıştır\'a bas ve ne olduğunu izle!','');
-  else nar('happy','Hazırım!','Adımlara dokunup programı kur, sonra Çalıştır\'a bas. Ne yazarsan harfiyen onu yaparım!','');
+  else nar('happy','Hazırım!','Adımlara dokunup programı kur, sonra Çalıştır\'a bas. Ne yazarsan onu aynen yaparım!','');
   drawProg();
  }};
 

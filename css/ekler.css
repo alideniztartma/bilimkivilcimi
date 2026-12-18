@@ -272,3 +272,128 @@
   .adim li{gap:8px;padding:9px 9px 9px 7px}
 }
 .moment{overflow:hidden}
+
+/* Kodda == gibi bitişik harfler (ligatür) çocukları şaşırtmasın */
+*{font-variant-ligatures:no-contextual}
+
+/* Görev dersleri: yolda altın renkli, hedef simgeli düğüm */
+.node.gv:not(.done):not(.lock){background:#C8902A;box-shadow:5px 5px 0 #8F5314}
+.node.gv.lock{background:color-mix(in srgb,#C8902A 35%,var(--sand))}
+.gvtag{position:absolute;top:50%;left:calc(50% + 50px);transform:translateY(-50%);font:800 .68rem/1 var(--body);letter-spacing:.14em;color:#8F5314;background:var(--raised);border:2px solid #C8902A;padding:4px 8px;border-radius:4px;white-space:nowrap;pointer-events:none}
+
+/* Ders sonu: bu derste öğrendiklerin */
+.recap{margin:14px auto 0;max-width:340px;text-align:left}
+.recap small{display:block;font:800 .7rem/1 var(--body);letter-spacing:.14em;color:var(--muted);margin-bottom:8px;text-align:center}
+.recap div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.recap span{display:inline-flex;align-items:center;gap:5px;background:var(--olive-soft);color:var(--olive-ts);border-radius:999px;padding:6px 11px;font:700 .85rem/1.2 var(--body)}
+
+:root{--u17:#2F6FB0;--u17d:#1D4570}
+
+/* Resme dokun (spot) alıştırması */
+.spotf{padding:10px}
+.spotbox{position:relative;width:100%;max-width:520px}
+.spotbox svg{width:100%;height:auto;display:block}
+.spot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px dashed var(--ember);background:color-mix(in srgb,var(--raised) 22%,transparent);display:grid;place-items:center;cursor:pointer;padding:0;animation:spotPulse 1.8s ease-in-out infinite;transition:transform .15s}
+.spot span{position:absolute;top:-9px;right:-9px;font:800 .8rem/1 var(--body);color:var(--on-terra);background:var(--terra);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.spot.ok span{background:var(--olive)}
+.spot.bad span{background:var(--garnet)}
+.spot:hover{transform:scale(1.08)}
+.spot[aria-pressed="true"]{border-style:solid;background:color-mix(in srgb,var(--ember) 35%,transparent);animation:none}
+.spot.ok{border:4px solid var(--olive);background:color-mix(in srgb,var(--olive) 35%,transparent);animation:none}
+.spot.bad{border:4px solid var(--garnet);background:color-mix(in srgb,var(--garnet) 30%,transparent);animation:none}
+@keyframes spotPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ember) 45%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.spot{animation:none}}
+.gvtag.l{left:auto;right:calc(50% + 50px)}
+:root{--u18:#6A4C93;--u18d:#3F2C5A;--u19:#1F7A8C;--u19d:#124A55}
+:root{--u20:#8F5314;--u20d:#5A330B}
+
+/* ===== Oynanan sorular ===== */
+.cfig svg{width:100%;height:auto;display:block}
+.cslot{cursor:pointer}
+.cslot-bg{fill:var(--raised);stroke:var(--ember);stroke-width:3;stroke-dasharray:6 5}
+.cslot.full .cslot-bg{stroke:var(--line);stroke-dasharray:none}
+.cslot.sel .cslot-bg{stroke:var(--terra);stroke-width:4;stroke-dasharray:none}
+.cslot.ok .cslot-bg{stroke:var(--olive);stroke-width:4;stroke-dasharray:none}
+.cslot.bad .cslot-bg{stroke:var(--garnet);stroke-width:4;stroke-dasharray:none}
+.cq{font:800 26px var(--body);fill:var(--ember)}
+.cflow{opacity:0}
+.cfig.lit .cflow{opacity:1;animation:gFlow .5s linear infinite}
+.pt-glow{opacity:0;transition:opacity .4s}
+.cfig.lit .pt-glow{opacity:.45;animation:ekGlow 1.2s ease-in-out infinite}
+.cfig.lit .pt-bulb{fill:#F2C14E}
+.cfig.lit .pt-spin{animation:gSpin .6s linear infinite;transform-box:fill-box;transform-origin:center}
+.cfig.lit .pt-ring{animation:ptRing .25s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes ptRing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.ctray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;min-height:84px}
+.pt{width:64px;height:80px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--raised);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px;color:var(--ink);font:700 .72rem/1.1 var(--body)}
+.pt svg{width:42px;height:42px}
+.pt:active{transform:translateY(2px);border-bottom-width:2px}
+.pt.ghost{border-style:dashed;background:transparent;cursor:default}
+.gearf svg{width:100%;height:auto;display:block}
+.gdir .opt{display:flex;align-items:center;gap:10px;justify-content:center}
+.gd{font-size:1.6rem;line-height:1}
+.lvfig svg{width:100%;height:auto;display:block}
+.lvbeam{transition:transform .9s cubic-bezier(.3,1.6,.5,1)}
+.lvpeg{cursor:pointer}
+.lvhit{fill:color-mix(in srgb,var(--ember) 18%,transparent);stroke:var(--ember);stroke-width:2;stroke-dasharray:4 3}
+.lvpeg.on .lvhit{fill:color-mix(in srgb,var(--terra) 30%,transparent);stroke-dasharray:none}
+.lvnote{text-align:center;color:var(--muted);font:600 .95rem/1.4 var(--body);margin-top:8px}
+@media (prefers-reduced-motion:reduce){.cfig.lit .cflow,.cfig.lit .pt-glow,.cfig.lit .pt-spin,.cfig.lit .pt-ring{animation:none}.lvbeam{transition:none}}
+
+/* ===== Boss savaşı ===== */
+.arena{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--ember) 14%,var(--raised)),color-mix(in srgb,var(--bc) 22%,var(--raised)));border:2px solid var(--line)}
+.ar-side{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.ar-side b{font:800 .78rem/1 var(--body);color:var(--ink)}
+.ar-anka{height:58px;display:grid;place-items:center}
+.ar-anka.hurt{animation:arHurt .6s ease}
+@keyframes arHurt{0%,100%{transform:none;filter:none}20%{transform:translateX(-6px);filter:drop-shadow(0 0 6px var(--garnet))}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}}
+.ar-boss .bossbot{width:76px;height:76px;display:block}
+.ar-vs{font:900 1.3rem/1 var(--display);color:var(--terra);text-align:center}
+.ar-vs small{display:block;font:700 .7rem/1 var(--body);color:var(--muted);margin-top:4px}
+.ar-hp{display:flex;gap:3px}
+.ar-hp.b i{width:14px;height:8px;border-radius:3px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.ar-hp.b i.on{background:var(--garnet)}
+.ar-hp.a i{color:color-mix(in srgb,var(--ink) 22%,transparent);display:grid}
+.ar-hp.a i.on{color:var(--garnet)}
+.bb-boom{opacity:0;transform-origin:60px 60px}
+.bossbot.hit .bb-body{animation:bbHit .5s ease}
+.bossbot.hit .bb-boom{animation:bbBoom .5s ease}
+@keyframes bbHit{0%,100%{transform:none}25%{transform:translateX(7px) rotate(5deg)}50%{transform:translateX(-5px) rotate(-4deg)}}
+@keyframes bbBoom{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.4)}}
+.bossbot.down .bb-body{animation:bbDown 1s ease forwards;transform-origin:60px 114px}
+.bossbot.down .bb-boom{animation:bbBoom .8s ease}
+@keyframes bbDown{30%{transform:rotate(-8deg)}100%{transform:rotate(80deg) translateY(10px);opacity:.5}}
+.bossbot.laugh .bb-body{animation:bbLaugh .25s ease-in-out 4;transform-origin:60px 114px}
+@keyframes bbLaugh{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+.bossbot .bb-eye{animation:bbEye 2.4s steps(1) infinite}
+@keyframes bbEye{0%,92%{opacity:1}94%,98%{opacity:.2}}
+.ar-dmg{position:absolute;right:20%;top:6px;font:900 1.1rem/1 var(--display);color:var(--garnet);animation:arDmg 1s ease forwards;pointer-events:none}
+@keyframes arDmg{0%{opacity:0;transform:translateY(8px) scale(.8)}20%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-18px)}}
+@media (prefers-reduced-motion:reduce){.bossbot *,.ar-anka,.ar-dmg{animation:none!important}}
+.fun{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font:600 .9rem/1.35 var(--body);color:var(--ink);opacity:.85}
+.fun svg{flex:none;margin-top:2px;color:var(--ember)}
+
+/* ===== Robotunu kur ===== */
+.rbt{width:100%;height:auto;display:block}
+.rb-ghost{color:color-mix(in srgb,var(--ink) 28%,transparent)}
+.rb-new{animation:rbNew 1.1s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes rbNew{0%{opacity:0;transform:translateY(-30px) scale(1.4)}60%{opacity:1}100%{transform:none}}
+.rbcard{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.rbcard b{font:700 1.05rem/1.2 var(--display)}
+.rbcard p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.rbnew{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;max-width:320px;margin:12px auto 0;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold, #C8902A) 16%,var(--raised));border:2px solid #C8902A;text-align:left}
+.rbnew small{display:block;font:800 .68rem/1 var(--body);letter-spacing:.14em;color:#8F5314}
+.rbnew b{display:block;font:700 1.15rem/1.2 var(--display);margin:4px 0 2px}
+.rbnew span{color:var(--muted);font:700 .8rem/1 var(--body)}
+@media (prefers-reduced-motion:reduce){.rb-new{animation:none}}
+
+/* ===== Hikâye sahnesi ===== */
+.story{text-align:center;padding:6px 4px}
+.story small{font:800 .72rem/1 var(--body);letter-spacing:.16em;color:var(--terra)}
+.story h2{font:700 1.7rem/1.15 var(--display);margin:6px 0 12px}
+.st-art{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:6px;padding:14px 8px 8px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--ember) 12%,var(--raised)),color-mix(in srgb,var(--bc) 20%,var(--raised)));border:2px solid var(--line)}
+.st-art span{display:block;font:800 .78rem/1 var(--body);margin-top:4px}
+.st-c .rbt{width:86px;margin:0 auto}
+.st-b .bossbot{width:84px;height:84px;margin:0 auto;display:block;animation:bbLaugh .8s ease-in-out infinite;transform-origin:50% 100%}
+.st-a{display:grid;place-items:center}
+.story p{font:500 1.05rem/1.55 var(--body);margin-top:14px;text-align:left}
