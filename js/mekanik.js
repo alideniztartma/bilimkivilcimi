@@ -183,9 +183,10 @@ const MEK=[
   {t:'fill',q:'Hızın formülünü tamamla.',code:'hız = yol ÷ ___',opts:['zaman','ağırlık','renk'],a:0},
   {t:'info',h:'Denge',p:'Bir cismin üzerindeki kuvvetler birbirini dengelerse cisim <b>dengede</b> kalır, devrilmez. Tahterevallide eşit ağırlıktaki iki çocuk dengede durur. Geniş ve alçak duran cisimler daha zor devrilir.'},
   {t:'mc',q:'Hangi robot daha zor devrilir?',opts:['Geniş ve alçak gövdeli robot','Dar ve çok uzun robot','Tek tekerlekli robot'],a:0,tip:'Ağırlık merkezi alçak ve tabanı geniş olan cisim dengede kalır.'},
-  {t:'mc',q:'Tahterevallinin bir ucunda 30 kg, diğerinde 30 kg çocuk var. Ne olur?',opts:['Dengede kalır','Ağır taraf iner','İkisi birden kalkar'],a:0},
+  {t:'lever',q:'Solda 30 kg\'lık Ece 2. delikte oturuyor. 30 kg\'lık Can\'ı sağda nereye oturtursun?',left:[30,2],right:30},
   {t:'match',q:'Eşleştir.',pairs:[['Yeri değişen cisim','Hareket ediyor'],['Yeri değişmeyen cisim','Duruyor'],['Devrilmeyen cisim','Dengede'],['Yol ÷ zaman','Hız']]},
   {t:'type',q:'Tahterevallinin iki ucunda, destekten eşit uzaklıkta 25 kg Ece ve 40 kg Can oturuyor. Dengelemek için Ece\'nin yanına kaç kg eklemeliyiz?',a:['15','on beş','onbeş'],tip:'40 − 25 = 15 kg.'},
+  {t:'lever',q:'Tahterevalliyi dengele! 30 kg\'lık kutuyu sağda hangi deliğe koyarsın?',left:[20,3],right:30,tip:'20 × 3 = 60. Sağda da 60 olmalı: 30 × 2.'},
   {t:'mc',q:'Robot yüksek bir kolu kaldırınca öne devrilmeye başladı. En iyi çözüm hangisi?',opts:['Ağır parçaları aşağı, şasiye yerleştirmek','Robotu daha da uzatmak','Tekerlekleri çıkarmak'],a:0,tip:'Ağırlık merkezi alçalınca robot daha zor devrilir.'}
  ]},
  {id:'mkg1',title:'Görev: Oyun parkı',desc:'Parktaki her şey mekanik!',ex:[
@@ -193,7 +194,7 @@ const MEK=[
   {t:'match',q:'Oyuncağı içindeki mekanikle eşleştir.',pairs:[['Salıncak','İleri geri hareket'],['Tahterevalli','Denge'],['Kaydırak','Yerçekimi ile kayma'],['Dönme dolap','Dönme hareketi']]},
   {t:'mc',q:'Salıncakta seni ileri iten nedir?',opts:['Bir kuvvet (itme)','Rüzgârın rengi','Hiçbir şey'],a:0},
   {t:'type',q:'Kaydıraktan 4 metreyi 2 saniyede kaydın. Hızın saniyede kaç metre?',a:['2','iki'],tip:'4 ÷ 2 = 2.'},
-  {t:'mc',q:'Tahterevallide 30 kg ve 30 kg iki çocuk eşit uzaklıkta oturuyor. Ne olur?',opts:['Dengede kalır','Biri yere çakılır','İkisi de havaya uçar'],a:0},
+  {t:'lever',q:'Parktaki tahterevalli: Ayşe (30 kg) solda 4. delikte. Mert (40 kg) nereye oturmalı?',left:[30,4],right:40},
   {t:'line',q:'Topa hangi durumda kuvvet uygulanmıyor?',lines:['Topa vurmak','Topu tutmak','Topa sadece bakmak','Topu fırlatmak'],a:[2],plain:true},
   {t:'mc',q:'Halat çekmede iki takım da 50 N çekiyor. Halat ne olur?',opts:['Yerinde kalır','Sağa gider','Sola gider'],a:0,tip:'Eşit ve zıt kuvvetler birbirini götürür.'},
   {t:'mc',q:'Hangi oyuncak daha zor devrilir?',opts:['Geniş tabanlı kum kovası','Tek ayaklı uzun direk'],a:0},
@@ -231,9 +232,10 @@ const MEK=[
   {t:'mc',q:'Ağır bir taşı kaldıraçla kaldırmak istiyorsun. En kolayı hangisi?',opts:['Destek noktasını taşa yaklaştırmak','Destek noktasını sana yaklaştırmak','Çubuğu kısaltmak'],a:0,tip:'Destek taşa yaklaşınca senin kolun uzar. Uzun kol daha az kuvvet ister.'},
   {t:'fill',q:'Yük 100 N, yük kolu 1 m, kuvvet kolu 4 m. Kaç N kuvvet gerekir?',code:'kuvvet × 4 = 100 × 1\nkuvvet = ___',opts:['25','400','100'],a:0,tip:'100 ÷ 4 = 25 N.'},
   {t:'type',q:'Yük 60 N, yük kolu 1 m, kuvvet kolu 3 m. Kaç N kuvvet gerekir?',a:['20','yirmi'],tip:'kuvvet × 3 = 60 × 1. Yani 60 ÷ 3 = 20 N.'},
+  {t:'lever',q:'Kaldıracı dengele: 20 kg\'lık ağırlığı sağda hangi deliğe koyarsın?',left:[30,2],right:20},
   {t:'match',q:'Kaldıraç örneklerini eşleştir.',pairs:[['Tahterevalli','Destek ortada'],['El arabası','Yük ortada'],['Makas','İki kaldıraç bir arada'],['Kerpeten','Teli sıkıca tutar']]},
   {t:'mc',q:'Kaldıraç az kuvvetle iş yaptırıyor. Karşılığında ne kaybederiz?',opts:['Elimizi daha uzun yol hareket ettiririz','Hiçbir şey kaybetmeyiz','Yük ağırlaşır'],a:0,tip:'Basit makineler enerjiden bedava kazanç sağlamaz. Kuvvetten kazanırsın, yoldan kaybedersin.'},
-  {t:'mc',q:'Tahterevallide 40 kg baban destekten 1 m uzakta. 20 kg sen ne kadar uzağa oturmalısın?',opts:['2 m','1 m','4 m'],a:0,tip:'40 × 1 = 20 × ? → ? = 2 m. Hafif olan uzağa oturur.'}
+  {t:'lever',q:'Baban (40 kg) solda 1. delikte. Sen 20 kg\'sın. Nereye oturmalısın?',left:[40,1],right:20,tip:'Hafif olan uzağa oturur: 40 × 1 = 20 × 2.'}
  ]},
  {id:'mk05',title:'Makaralar',desc:'Sabit ve hareketli makara sistemleri.',ex:[
   {t:'info',fig:'mkMakara',h:'Makara',p:'<b>Makara</b>, üzerinden ip geçen dönen bir tekerlektir. <b>Sabit makara</b> bir yere asılıdır, yerinden kıpırdamaz. Kuvvetin <b>yönünü</b> değiştirir: aşağı çekersin, yük yukarı çıkar.'},
@@ -267,6 +269,7 @@ const MEK=[
   {t:'type',q:'Hareketli makarayla 120 N\'lik koliyi kaldırıyorsun. Kaç N çekersin?',a:['60','altmış','altmis'],tip:'120 ÷ 2 = 60.'},
   {t:'mc',q:'Rampanın uzunluğunu iki katına çıkardık. Ne olur?',opts:['Daha az kuvvet gerekir, yol uzar','Daha çok kuvvet gerekir','Hiçbir şey değişmez'],a:0},
   {t:'fill',q:'Kaldıraçla 200 N\'lik dolabı kaldır. Yük kolu 1 m, kuvvet kolu 4 m.',code:'kuvvet × 4 = 200 × 1\nkuvvet = ___ N',opts:['50','800','200'],a:0},
+  {t:'lever',q:'60 kg\'lık dolap solda 2. delikte. 30 kg\'lık karşı ağırlığı nereye koyarsın?',left:[60,2],right:30},
   {t:'line',q:'Hangi bilgi YANLIŞ?',lines:['Basit makineler işi kolaylaştırır','Kuvvetten kazanırsak yoldan kaybederiz','Basit makineler enerjiyi bedavaya çoğaltır'],a:[2],plain:true},
   {t:'mc',q:'El arabasında yük nerededir?',opts:['Tekerlek ile kollar arasında','Tekerleğin önünde','Kolların ucunda'],a:0,tip:'El arabasında destek tekerlektir, yük ortada durur.'},
   {t:'type',q:'Palanga kuvveti 4\'e bölüyor. 400 N\'lik piyano için kaç N gerekir?',a:['100','yüz','yuz'],tip:'400 ÷ 4 = 100.'},
@@ -301,8 +304,8 @@ const MEK=[
   {t:'line',q:'Hangisinde dişli YOKTUR?',lines:['Mekanik saat','Bisiklet','El mikseri','Kaşık'],a:[3],plain:true},
   {t:'info',fig:'mkAraDisli',h:'Ara dişli',p:'Üç dişliyi yan yana dizersek ortadaki <b>ara dişli</b> olur. 1. dişli saat yönünde dönerse 2. ters, 3. yine saat yönünde döner. Ara dişli yönü düzeltir.'},
   {t:'mc',q:'Yan yana 3 dişli var. Birincisi saat yönünde dönüyor. Üçüncüsü nasıl döner?',opts:['Saat yönünde','Saatin tersi yönünde','Durur'],a:0},
-  {t:'mc',q:'Yan yana 4 dişli var. Birincisi saat yönünde dönüyor. Dördüncüsü nasıl döner?',opts:['Saatin tersi yönünde','Saat yönünde','Durur'],a:0,tip:'Yön her dişlide değişir: saat, ters, saat, ters.'},
-  {t:'mc',q:'Yan yana 5 dişli var. Birincisi saat yönünde dönüyor. Beşincisi nasıl döner?',opts:['Saat yönünde','Saat yönünün tersine'],a:0,tip:'Tek sıradakiler (1, 3, 5) aynı yönde döner.'},
+  {t:'gear',q:'Dört dişli yan yana. Turuncu dişli hangi yöne döner?',teeth:[20,14,20,14],ask:'dir',target:3,first:1},
+  {t:'gear',q:'Bu sefer ilk dişli ters dönüyor. Turuncu dişli hangi yöne döner?',teeth:[16,24,12,20,16],ask:'dir',target:4,first:-1},
   {t:'match',q:'Dişli örneklerini eşleştir.',pairs:[['Bisiklet','Pedal dişlisi'],['Mekanik saat','Akrep ve yelkovanı döndürür'],['Mikser','Çırpıcıları çevirir'],['Robot','Motoru tekerleğe bağlar']]},
   {t:'mc',q:'Dişlilerin dişleri neden vardır?',opts:['Birbirini kaymadan çevirsinler diye','Süs olsun diye','Hafif olsunlar diye'],a:0},
   {t:'fill',q:'Kuralı tamamla.',code:'Birbirine geçen iki dişli\n___ yönlere döner.',opts:['zıt','aynı','rastgele'],a:0}
@@ -312,6 +315,7 @@ const MEK=[
   {t:'mc',q:'Küçük dişli büyük dişliyi çeviriyor. Büyük dişli nasıl döner?',opts:['Yavaş ama güçlü','Hızlı ama güçsüz','Aynı hızda'],a:0},
   {t:'spot',q:'Hangi dişli daha hızlı döner? Dokun.',img:'tmDisliBK',spots:[[100,95,'Küçük dişli'],[186,95,'Büyük dişli']],a:0,tip:'Küçük dişli bir turda daha az diş geçirir, daha çok tur atar.'},
   {t:'mc',q:'Büyük dişli küçük dişliyi çeviriyor. Küçük dişli nasıl döner?',opts:['Daha hızlı','Daha yavaş','Aynı hızda'],a:0,tip:'Küçük dişli bir turda daha az diş geçirir, bu yüzden daha çok tur atar.'},
+  {t:'gear',q:'Hangi dişli en hızlı döner? Dokun.',teeth:[24,12,36],ask:'fast'},
   {t:'info',fig:'disli',h:'Oranı hesaplamak',p:'<b>Oran = çevrilen dişlinin dişi ÷ çeviren dişlinin dişi.</b> Çeviren dişli 12, çevrilen 36 diş ise oran 36 ÷ 12 = <b>3</b>. Çevrilen dişli 3 kat yavaş, ama 3 kat güçlü döner.'},
   {t:'fill',q:'Çeviren dişli 10 diş, çevrilen dişli 40 diş. Oran kaçtır?',code:'40 ÷ 10 = ___',opts:['4','30','50'],a:0},
   {t:'type',q:'Motor dakikada 300 tur dönüyor. Oran 3 ise tekerlek dakikada kaç tur döner? (sadece sayıyı yaz)',a:['100','yüz'],tip:'Oran 3 demek 3 kat yavaş demek: 300 ÷ 3 = 100.'},
@@ -319,6 +323,7 @@ const MEK=[
   {t:'mc',q:'Robot ağır bir kolu kaldıracak. Hangi oran daha iyi?',opts:['Büyük oran: yavaş ama güçlü','Küçük oran: hızlı ama güçsüz','Fark etmez'],a:0,tip:'Ağır iş için tork gerekir. Büyük oran torku artırır.'},
   {t:'mc',q:'Bisiklette yokuş çıkarken hangi vites seçilir?',opts:['Arkada büyük dişli: hafif ve güçlü','Arkada küçük dişli: ağır ve hızlı','Vites değişmez'],a:0,tip:'Arkadaki büyük dişli oranı büyütür. Pedal hafifler, bisiklet yavaş ama güçlü gider.'},
   {t:'match',q:'Eşleştir.',pairs:[['Küçük dişli büyüğü çevirir','Yavaş ama güçlü'],['Büyük dişli küçüğü çevirir','Hızlı ama zayıf'],['Eşit dişliler','Hız değişmez']]},
+  {t:'gear',q:'Dört dişliden en hızlı döneni bul. Dokun.',teeth:[30,18,10,20],ask:'fast'},
   {t:'type',q:'Robotun motoru dakikada 5000 tur dönüyor. Dişli kutusunun oranı 10. Tekerlek dakikada kaç tur döner?',a:['500','beş yüz','beşyüz'],tip:'5000 ÷ 10 = 500.'}
  ]},
  {id:'mk09',title:'Kayış, Kasnak ve Zincir Sistemleri',desc:'Hareketin farklı yöntemlerle aktarılması.',ex:[
@@ -336,13 +341,14 @@ const MEK=[
  ]},
  {id:'mkg3',title:'Görev: Saat ustası',desc:'Bozuk saati dişlilerle onar.',ex:[
   {t:'info',h:'Saat durdu!',p:'Antakya\'daki eski saat kulesi durdu! İçindeki dişlileri ve zinciri sen onaracaksın.'},
-  {t:'mc',q:'Saatte iki dişli birbirine geçmiş. Biri saat yönünde dönüyor. Diğeri?',opts:['Ters yönde','Saat yönünde','Durur'],a:0},
+  {t:'gear',q:'Saatin iki dişlisi. Turuncu dişli hangi yöne döner?',teeth:[24,16],ask:'dir',target:1,first:1},
   {t:'type',q:'Çeviren dişli 10, çevrilen 60 diş. Oran kaç?',a:['6','altı','alti'],tip:'60 ÷ 10 = 6.'},
   {t:'mc',q:'Yelkovan akrepten 12 kat hızlı döner. Hangi dişli yelkovanı çevirir?',opts:['Daha küçük dişli','Daha büyük dişli'],a:0,tip:'Küçük dişliyle bağlı olan daha hızlı döner.'},
-  {t:'mc',q:'Yan yana 6 dişli var. Birincisi saat yönünde. Altıncısı nasıl döner?',opts:['Saat yönünün tersine','Saat yönünde'],a:0,tip:'Çift sıradakiler (2, 4, 6) ters döner.'},
+  {t:'gear',q:'Kulenin beş dişlisi! İlki ters dönüyor. Turuncu dişli hangi yöne döner?',teeth:[20,12,20,12,24],ask:'dir',target:4,first:-1},
   {t:'match',q:'Aktarma yolunu en iyi özelliğiyle eşleştir.',pairs:[['Dişli','Yakın millere, kaymadan'],['Kayış','Uzak millere, sessiz'],['Zincir','Uzak millere, kaymadan']]},
   {t:'fill',q:'Zincir gevşek olursa ne olur?',code:'Gevşek zincir dişliden ___',opts:['çıkabilir','güçlenir','kısalır'],a:0},
   {t:'type',q:'Kulede büyük dişli 1 tur dönünce küçük dişli 4 tur dönüyor. Büyük dişli 5 tur dönerse küçük kaç tur döner?',a:['20','yirmi'],tip:'5 × 4 = 20.'},
+  {t:'gear',q:'Yelkovanı hangi dişli çevirmeli? En hızlı döneni bul.',teeth:[40,10,20],ask:'fast'},
   {t:'mc',q:'Saat yeniden çalıştı! Saatte dişliler neden kullanılır?',opts:['Hareketi farklı hızlarda aktarmak için','Süs olsun diye','Saati ağırlaştırmak için'],a:0}
  ]}
 ],

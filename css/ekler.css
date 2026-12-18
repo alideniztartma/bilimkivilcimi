@@ -255,3 +255,36 @@
 .gvtag.l{left:auto;right:calc(50% + 50px)}
 :root{--u18:#6A4C93;--u18d:#3F2C5A;--u19:#1F7A8C;--u19d:#124A55}
 :root{--u20:#8F5314;--u20d:#5A330B}
+
+/* ===== Oynanan sorular ===== */
+.cfig svg{width:100%;height:auto;display:block}
+.cslot{cursor:pointer}
+.cslot-bg{fill:var(--raised);stroke:var(--ember);stroke-width:3;stroke-dasharray:6 5}
+.cslot.full .cslot-bg{stroke:var(--line);stroke-dasharray:none}
+.cslot.sel .cslot-bg{stroke:var(--terra);stroke-width:4;stroke-dasharray:none}
+.cslot.ok .cslot-bg{stroke:var(--olive);stroke-width:4;stroke-dasharray:none}
+.cslot.bad .cslot-bg{stroke:var(--garnet);stroke-width:4;stroke-dasharray:none}
+.cq{font:800 26px var(--body);fill:var(--ember)}
+.cflow{opacity:0}
+.cfig.lit .cflow{opacity:1;animation:gFlow .5s linear infinite}
+.pt-glow{opacity:0;transition:opacity .4s}
+.cfig.lit .pt-glow{opacity:.45;animation:ekGlow 1.2s ease-in-out infinite}
+.cfig.lit .pt-bulb{fill:#F2C14E}
+.cfig.lit .pt-spin{animation:gSpin .6s linear infinite;transform-box:fill-box;transform-origin:center}
+.cfig.lit .pt-ring{animation:ptRing .25s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes ptRing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.ctray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;min-height:84px}
+.pt{width:64px;height:80px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--raised);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px;color:var(--ink);font:700 .72rem/1.1 var(--body)}
+.pt svg{width:42px;height:42px}
+.pt:active{transform:translateY(2px);border-bottom-width:2px}
+.pt.ghost{border-style:dashed;background:transparent;cursor:default}
+.gearf svg{width:100%;height:auto;display:block}
+.gdir .opt{display:flex;align-items:center;gap:10px;justify-content:center}
+.gd{font-size:1.6rem;line-height:1}
+.lvfig svg{width:100%;height:auto;display:block}
+.lvbeam{transition:transform .9s cubic-bezier(.3,1.6,.5,1)}
+.lvpeg{cursor:pointer}
+.lvhit{fill:color-mix(in srgb,var(--ember) 18%,transparent);stroke:var(--ember);stroke-width:2;stroke-dasharray:4 3}
+.lvpeg.on .lvhit{fill:color-mix(in srgb,var(--terra) 30%,transparent);stroke-dasharray:none}
+.lvnote{text-align:center;color:var(--muted);font:600 .95rem/1.4 var(--body);margin-top:8px}
+@media (prefers-reduced-motion:reduce){.cfig.lit .cflow,.cfig.lit .pt-glow,.cfig.lit .pt-spin,.cfig.lit .pt-ring{animation:none}.lvbeam{transition:none}}

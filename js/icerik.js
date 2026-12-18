@@ -39,6 +39,16 @@ function icEx(e){
     case 'spot':{if(typeof e.img!=='string'||typeof FIG!=='object'||!FIG[e.img]||!Array.isArray(e.spots))return null;o.q=icQ(e.q);o.img=e.img;
       o.spots=e.spots.filter(p=>Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1])).slice(0,6).map(p=>[+p[0],+p[1],icPlain(String(p[2]||''))]);o.a=e.a|0;
       return o.spots.length>=2&&o.a>=0&&o.a<o.spots.length?o:null}
+    case 'circuit':{const P=typeof PART_LBL==='object'?PART_LBL:{};if(!Array.isArray(e.slots)||!Array.isArray(e.parts))return null;
+      o.q=icQ(e.q);o.slots=e.slots.slice(0,5).map(w=>Array.isArray(w)?w.filter(k=>P[k]):P[w]?w:null);o.parts=e.parts.filter(k=>P[k]).slice(0,8);
+      if(o.slots.some(w=>!w||(Array.isArray(w)&&!w.length))||o.parts.length<o.slots.length)return null;
+      const pool=o.parts.slice();for(const w of o.slots){const j=pool.findIndex(k=>(Array.isArray(w)?w:[w]).includes(k));if(j<0)return null;pool.splice(j,1)}return o}
+    case 'gear':{if(!Array.isArray(e.teeth)||e.teeth.length<2||e.teeth.length>5||e.teeth.some(t=>!(t>=6&&t<=60)))return null;o.q=icQ(e.q);o.teeth=e.teeth.map(Number);
+      o.ask=e.ask==='fast'?'fast':'dir';o.first=e.first===-1?-1:1;o.target=e.target|0;
+      if(o.ask==='dir'&&(o.target<1||o.target>=o.teeth.length))return null;
+      if(o.ask==='fast'&&o.teeth.filter(t=>t===Math.min(...o.teeth)).length>1)return null;return o}
+    case 'lever':{const l=e.left,m=+e.right,mx=e.max||4;if(!Array.isArray(l)||!(l[0]>0)||!(l[1]>=1&&l[1]<=mx)||!(m>0))return null;
+      const need=l[0]*l[1]/m;if(!Number.isInteger(need)||need<1||need>mx)return null;o.q=icQ(e.q);o.left=[+l[0],+l[1]];o.right=m;o.max=mx;return o}
     case 'robot':{if(!Array.isArray(e.map)||!e.map.every(r=>typeof r==='string'))return null;o.q=icQ(e.q);o.map=e.map.slice(0,12);o.dir=e.dir|0;o.max=Math.max(1,e.max|0);if(e.loop!=null)o.loop=e.loop;return o}
   }
   return null;

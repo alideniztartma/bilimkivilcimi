@@ -197,6 +197,7 @@ function buildEx0(ex,ch){
         if(a.dataset.i===c.dataset.i){a.classList.add('ok');c.classList.add('ok');sfx.ok();await sleep(350);a.classList.replace('ok','gone');c.classList.replace('ok','gone');if(--left===0){o.done=true;ch(true)}}
         else{o.miss++;a.classList.add('no');c.classList.add('no');sfx.bad();await sleep(420);a.classList.remove('no');c.classList.remove('no')}}});
     o.ready=()=>!!o.done;o.check=()=>({ok:true,match:true});return o}
+  if(typeof PLAY_T==='object'&&PLAY_T[ex.t])return PLAY_T[ex.t](ex,o,el,top,ch);
   if(ex.t==='spot'){
     /* Resme dokun: görselin üzerindeki numaralı noktalardan doğru olanı seç */
     const svg=FIG[ex.img]||'',vb=((svg.match(/viewBox="([^"]+)"/)||[])[1]||'0 0 360 200').split(/[\s,]+/).map(Number),W=vb[2]||360,H=vb[3]||200;let sel=-1;
