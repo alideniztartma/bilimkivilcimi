@@ -1,17 +1,20 @@
 # Her main gönderiminde APK ve otomatik güncelleme paketi (www.zip)
 # derlenip "Releases" altındaki "apk-latest" sürümüne konur.
+# claude/** dallarına gönderimde ise DENEME APK'sı derlenir ve yalnızca "apk-test" ön sürümüne konur:
+# paket adı ...bilimkivilcimi.test, adı "Anka TEST" (mevcut uygulamanın yanına kurulur), kendini güncellemez,
+# apk-latest'e ve kullanıcılara hiç dokunmaz.
 name: Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: apk
+  group: apk-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,12 +35,17 @@ jobs:
       - name: Android SDK yolunu ayarla
         run: echo "sdk.dir=$ANDROID_HOME" && test -d "$ANDROID_HOME"
 
+      - name: Deneme mi, gerçek sürüm mü?
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then echo "BK_TEST=" >> $GITHUB_ENV; else echo "BK_TEST=1" >> $GITHUB_ENV; fi
+
       - name: Web dosyalarını uygulamaya kopyala
         run: |
           mkdir -p app/www app/assets
           cp -r index.html gizlilik.html css js img fonts audio app/www/
           cp assets/*.png app/assets/
           echo "window.BK_BUILD='${GITHUB_SHA::7}.${GITHUB_RUN_NUMBER}';" > app/www/js/build.js
+          if [ -n "$BK_TEST" ]; then echo "window.BK_TEST=true;" >> app/www/js/build.js; fi
           echo "BUILD_ID=${GITHUB_SHA::7}.${GITHUB_RUN_NUMBER}" >> $GITHUB_ENV
           (cd app/www && zip -qr ../../www.zip .)
           echo "BUILD_SUM=$(sha256sum www.zip | cut -d' ' -f1)" >> $GITHUB_ENV
@@ -61,6 +69,14 @@ jobs:
           node -e "const fs=require('fs');for(const f of ['android/app/src/main/res/values/styles.xml','android/app/src/main/res/values-v31/styles.xml']){if(!fs.existsSync(f))continue;let s=fs.readFileSync(f,'utf8');s=s.replace(/(<style name=\"AppTheme.NoActionBarLaunch\"[^>]*>)/,'\$1<item name=\"windowSplashScreenBackground\">#D9822B</item><item name=\"windowSplashScreenAnimatedIcon\">@drawable/splash_icon</item><item name=\"android:windowBackground\">#D9822B</item>');fs.writeFileSync(f,s);console.log(f,s)}"
           npx cap sync android
 
+      - name: Deneme APK'sı için paket adı ve uygulama adı
+        if: env.BK_TEST == '1'
+        working-directory: app/android
+        run: |
+          sed -i -E 's/applicationId "org\.antiochrising\.bilimkivilcimi"/applicationId "org.antiochrising.bilimkivilcimi.test"/' app/build.gradle
+          sed -i -E 's#(<string name="(app_name|title_activity_main)">)[^<]*#\1Anka TEST#' app/src/main/res/values/strings.xml
+          grep applicationId app/build.gradle; grep -E "app_name|title_activity_main" app/src/main/res/values/strings.xml
+
       - name: APK derle
         working-directory: app/android
         run: |
@@ -76,7 +92,26 @@ jobs:
           name: BilimKivilcimi-apk
           path: BilimKivilcimi.apk
 
+      - name: Deneme APK'sını adlandır
+        if: env.BK_TEST == '1'
+        run: cp BilimKivilcimi.apk BilimKivilcimi-TEST.apk
+
+      - name: Deneme sürümüne koy (apk-test, kullanıcılara gitmez)
+        if: env.BK_TEST == '1'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-test
+          target_commitish: ${{ github.sha }}
+          name: BilimKıvılcımı DENEME APK'sı
+          body: |
+            Deneme sürümü (${{ github.ref_name }} dalı, ${{ env.BUILD_ID }}). Mevcut uygulamanın yanına "Anka TEST" adıyla kurulur, ilerlemeni silmez.
+            Kendini güncellemez; kullanıcılara gönderilmez.
+          files: BilimKivilcimi-TEST.apk
+          prerelease: true
+          make_latest: false
+
       - name: İndirme sayfasına koy
+        if: env.BK_TEST != '1'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-latest

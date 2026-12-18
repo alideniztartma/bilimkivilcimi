@@ -15,7 +15,7 @@ const alias = (name, on, icon) => `
             </intent-filter>
         </activity-alias>`;
 const extra = alias('AnkaAlive', true, 'ic_launcher') + alias('AnkaDead', false, 'ic_launcher_dead') + `
-        <receiver android:name=".AnkaReceiver" android:exported="true">
+        <receiver android:name=".AnkaReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
@@ -29,8 +29,16 @@ const extra = alias('AnkaAlive', true, 'ic_launcher') + alias('AnkaDead', false,
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/${x}" />
         </receiver>`).join('') + '\n';
 s = s.replace('</application>', extra + '    </application>');
+/* Google Play / Aileler: gereksiz izinleri ve reklam kimliğini her koşulda kaldır (kütüphaneler eklemiş olsa bile) */
+if (!/xmlns:tools=/.test(s)) s = s.replace('<manifest', '<manifest xmlns:tools="http://schemas.android.com/tools"');
+const strip = ['com.google.android.gms.permission.AD_ID', 'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE',
+  'android.permission.READ_MEDIA_IMAGES', 'android.permission.READ_MEDIA_VIDEO', 'android.permission.READ_MEDIA_AUDIO', 'android.permission.ACCESS_COARSE_LOCATION',
+  'android.permission.ACCESS_FINE_LOCATION', 'android.permission.RECORD_AUDIO', 'android.permission.CAMERA', 'android.permission.READ_PHONE_STATE',
+  'android.permission.SCHEDULE_EXACT_ALARM', 'android.permission.USE_EXACT_ALARM'];
+const rm = strip.map(n => `<uses-permission android:name="${n}" tools:node="remove" />`).join('\n    ');
 s = s.replace('<application', `<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <application`);
+    ${rm}
+    <application android:usesCleartextTraffic="false"`);
 fs.writeFileSync(f, s);
 console.log(s);

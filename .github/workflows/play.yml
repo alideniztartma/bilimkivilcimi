@@ -91,6 +91,32 @@ jobs:
             -Pandroid.injected.signing.key.password="$KP" && break; [ $i = 3 ] && exit 1; sleep $((i*30)); done
           cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/BilimKivilcimi-play-${GITHUB_RUN_NUMBER}.aab"
 
+      - name: Play uyumluluk denetimi (izinler, hedef API, 16 KB sayfa boyutu)
+        run: |
+          AAB=$(ls "$GITHUB_WORKSPACE"/BilimKivilcimi-play-*.aab)
+          mkdir -p "$RUNNER_TEMP/aab" && cd "$RUNNER_TEMP/aab" && unzip -q -o "$AAB"
+          echo "--- Yerel kütüphaneler (.so) ---"
+          if find . -name '*.so' | grep -q .; then
+            find . -name '*.so'
+            # 16 KB uyumu: LOAD bölümleri 0x4000 ya da üstü hizalı olmalı (Play şartı, Android 15+ için)
+            for f in $(find . -name '*.so'); do
+              a=$(readelf -lW "$f" | awk '/LOAD/ {print $NF}' | sort -u | tr '\n' ' ')
+              echo "$f hizalama: $a"
+              for x in $a; do [ $((x)) -ge 16384 ] || { echo "::error::$f 16 KB uyumlu değil ($x)"; exit 1; }; done
+            done
+          else
+            echo "Yerel kütüphane yok: 16 KB sayfa boyutu uyumlu."
+          fi
+          echo "--- Manifest izinleri ve hedef API ---"
+          mkdir -p "$RUNNER_TEMP/mf" && cd "$RUNNER_TEMP/mf"
+          cp "$GITHUB_WORKSPACE/app/android/app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml" . 2>/dev/null \
+            || cp "$GITHUB_WORKSPACE"/app/android/app/build/intermediates/merged_manifest/release/*/AndroidManifest.xml . 2>/dev/null || true
+          if [ -f AndroidManifest.xml ]; then
+            grep -oE 'uses-permission[^>]*name="[^"]+"' AndroidManifest.xml | sed 's/.*name=//' | sort -u
+            if grep -qE 'AD_ID|RECORD_AUDIO|CAMERA|ACCESS_(FINE|COARSE)_LOCATION|READ_EXTERNAL_STORAGE|SCHEDULE_EXACT_ALARM' AndroidManifest.xml; then
+              echo "::error::Aileler politikası için istenmeyen izin var"; exit 1; fi
+          else echo "Birleşik manifest bulunamadı; izinleri Play Console 'App bundle explorer' üzerinden elle denetleyin."; fi
+
       - uses: actions/upload-artifact@v4
         with:
           name: BilimKivilcimi-play-aab
