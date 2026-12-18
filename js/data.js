@@ -344,17 +344,40 @@ Object.assign(FIG,{
 const yzBot=(x,y,k,o)=>{o=o||{};const eye=(cx)=>o.off?`<path d="M${cx-5} -12 H${cx+5}" stroke="${GK.ink}" stroke-width="3" stroke-linecap="round"/>`:`<circle cx="${cx}" cy="-12" r="6" fill="${GK.gold}" stroke="${GK.ink}" stroke-width="1.5"/>`;
  return `<g transform="translate(${x} ${y}) scale(${k||1})"><path d="M0 -30 V-40" stroke="${GK.ink}" stroke-width="3"/><circle cx="0" cy="-42" r="4" fill="${o.alarm?GK.red:GK.ember}"/><rect x="-24" y="-30" width="48" height="42" rx="11" fill="${GK.olive}" stroke="${GK.ink}" stroke-width="3"/>${eye(-10)}${eye(10)}<path d="${o.sad?'M-9 5 q9 -6 18 0':'M-9 1 q9 7 18 0'}" fill="none" stroke="${GK.cream}" stroke-width="3" stroke-linecap="round"/><rect x="-18" y="12" width="36" height="12" rx="5" fill="${GK.steelD}" stroke="${GK.ink}" stroke-width="2"/></g>`};
 const yzStar=(cx,cy,r)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="${GK.yellow}" stroke="${GK.ink}" stroke-width="1.5" stroke-linejoin="round"/>`};
-/* 5x5 harita çizimi: soldaki ızgara + sağdaki program satırları */
-const yzMap=(map,dir,o)=>{o=o||{};const c=26,ox=10,oy=10;let s=`<svg viewBox="0 0 360 150">`;
+/* 5x5 oyun tahtası: Kıvılcım, yıldız, adım izleri + sağda ikonlu program paneli. Açıklama yazısı yok: olay görselden okunur.
+   o.path: yürüdüğü kareler (başlangıç dahil), o.end:[x,y] bitiş, o.edir: bitişte baktığı yön, o.sad: üzgün, o.win: kutlama,
+   o.ghost: olması gereken (eksik) yol [[x,y],...] zeytin kesikli ok, o.prog: program satırları, o.ok: satırlar çalıştı (tik) */
+const yzIco=(t,x,y)=>{const st=`fill="none" stroke="${GK.ember}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`;
+ const d=/tekrar/i.test(t)?'M5 -3 A6 6 0 1 0 6 2 M6 -7 V-2 H1':/sola/i.test(t)?'M4 7 V1 A5 5 0 0 0 -1 -4 H-6 M-3 -7 L-6 -4 L-3 -1':/sağa/i.test(t)?'M-4 7 V1 A5 5 0 0 1 1 -4 H6 M3 -7 L6 -4 L3 -1':'M0 7 V-6 M-5 -1 L0 -6 L5 -1';
+ return `<path transform="translate(${x} ${y})" d="${d}" ${st}/>`};
+const yzMap=(map,dir,o)=>{o=o||{};const c=34,ox=10,oy=10,n=map.length,gh=oy+n*c,cc=(p)=>[ox+p[0]*c+c/2,oy+p[1]*c+c/2];
+ let s=`<svg viewBox="0 0 360 ${gh+10}"><rect x="2" y="2" width="${n*c+16}" height="${n*c+16}" rx="14" fill="${GK.olive}"/><rect x="${ox-2}" y="${oy-2}" width="${n*c+4}" height="${n*c+4}" rx="6" fill="${GK.rust}"/>`;
+ let st=null,R=null;
  map.forEach((row,y)=>[...row].forEach((ch,x)=>{const X=ox+x*c,Y=oy+y*c;
-  s+=`<rect x="${X}" y="${Y}" width="${c}" height="${c}" fill="${ch==='#'?GK.rust:GK.cream}" stroke="${GK.line}" stroke-width="1.5"/>`;
-  if(ch==='*')s+=yzStar(X+c/2,Y+c/2,10)}));
- if(o.path){s+=`<polyline class="gflow" points="${o.path.map(p=>(ox+p[0]*c+c/2)+','+(oy+p[1]*c+c/2)).join(' ')}" fill="none" stroke="${GK.terra}" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>`}
- map.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='R'){const X=ox+x*c+c/2,Y=oy+y*c+c/2,a=dir*90;
-  s+=`<g transform="translate(${X} ${Y}) rotate(${a})"><circle r="10" fill="${GK.olive}" stroke="${GK.ink}" stroke-width="2"/><path d="M0 -14 L6 -6 H-6Z" fill="${GK.ember}" stroke="${GK.ink}" stroke-width="1.5" stroke-linejoin="round"/></g>`}}));
- if(o.end){const X=ox+o.end[0]*c+c/2,Y=oy+o.end[1]*c+c/2;s+=`<circle cx="${X}" cy="${Y}" r="10" fill="${GK.olive}" stroke="${GK.ink}" stroke-width="2"/>${o.bad?`<path d="M${X-5} ${Y-5} l10 10 M${X+5} ${Y-5} l-10 10" stroke="${GK.cream}" stroke-width="2.5"/>`:''}`}
- if(o.prog)s+=`<rect x="160" y="10" width="192" height="${14+o.prog.length*18}" rx="10" fill="${GK.ink}"/>`+o.prog.map((l,i)=>gt(172,30+i*18,l.replace(/ /g,'&#160;'),{s:11.5,c:GK.gold,a:'start',w:700})).join('');
- if(o.note)s+=gt(256,o.noteY||138,o.note,{s:11,c:o.noteC||GK.terra});
+  s+=`<rect x="${X+1}" y="${Y+1}" width="${c-2}" height="${c-2}" rx="4" fill="${ch==='#'?GK.rust:(x+y)%2?GK.sand:GK.cream}"/>`;
+  if(ch==='*')st=[x,y];if(ch==='R')R=[x,y]}));
+ const got=st&&o.end&&o.end[0]===st[0]&&o.end[1]===st[1];
+ if(st){const [X,Y]=cc(st);s+=`<circle class="gglow" cx="${X}" cy="${Y}" r="15" fill="${GK.yellow}" opacity=".35"/>`+yzStar(X,Y,12)}
+ if(o.ghost){const g=o.ghost.map(cc),P=g[g.length-2],L0=g[g.length-1],ang=Math.atan2(L0[1]-P[1],L0[0]-P[0]),L=[L0[0]-Math.cos(ang)*14,L0[1]-Math.sin(ang)*14];g[g.length-1]=L;
+  s+=`<polyline points="${g.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${GK.oliveL}" stroke-width="4" stroke-dasharray="3 6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s+=`<path transform="translate(${L[0]-Math.cos(ang)*3} ${L[1]-Math.sin(ang)*3}) rotate(${ang*180/Math.PI})" d="M-7 -7 L3 0 L-7 7" fill="none" stroke="${GK.oliveL}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`}
+ if(o.path){const P=o.path.map(cc);
+  s+=`<polyline class="gflow" points="${P.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${GK.terra}" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for(let i=1;i<P.length;i++){if(P[i][0]===P[i-1][0]&&P[i][1]===P[i-1][1])continue;const mx=(P[i][0]+P[i-1][0])/2,my=(P[i][1]+P[i-1][1])/2;
+   s+=`<circle cx="${mx}" cy="${my}" r="8" fill="${GK.terra}" stroke="${GK.cream}" stroke-width="1.5"/>`+gt(mx,my+3.6,String(i),{s:10,c:GK.cream})}}
+ const bot=(p,d,k,o2)=>{const [X,Y]=cc(p),v=[[0,-1],[1,0],[0,1],[-1,0]][d%4];
+  return `<path transform="translate(${X+v[0]*14} ${Y+v[1]*14}) rotate(${d*90})" d="M-5 2 L0 -4 L5 2Z" fill="${GK.ember}" stroke="${GK.ink}" stroke-width="1.2" stroke-linejoin="round"/>`+yzBot(X,Y+2,k,o2)};
+ if(R&&o.end)s+=`<circle cx="${cc(R)[0]}" cy="${cc(R)[1]}" r="11" fill="none" stroke="${GK.olive}" stroke-width="2" stroke-dasharray="3 3" opacity=".7"/>`;
+ s+=bot(o.end||R,o.end?(o.edir!=null?o.edir:dir):dir,.4,{sad:o.sad});
+ if(o.win||got){const [X,Y]=cc(o.end);s+=[[-17,-14,6],[17,-16,7],[19,10,5],[-18,9,5]].map(([dx,dy,r],i)=>`<path class="gglow" style="animation-delay:${i*.3}s" d="M${X+dx} ${Y+dy-r}L${X+dx+r*.3} ${Y+dy-r*.3}L${X+dx+r} ${Y+dy}L${X+dx+r*.3} ${Y+dy+r*.3}L${X+dx} ${Y+dy+r}L${X+dx-r*.3} ${Y+dy+r*.3}L${X+dx-r} ${Y+dy}L${X+dx-r*.3} ${Y+dy-r*.3}Z" fill="${GK.yellow}"/>`).join('')}
+ if(o.prog){const lh=24,ph=30+o.prog.length*lh,px=200,pw=156,py=Math.max(2,Math.round((gh+10-ph)/2));
+  s+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="12" fill="${GK.ink}"/>`+['#E2553A','#EBC27A','#7C8F5A'].map((f,i)=>`<circle cx="${px+14+i*12}" cy="${py+13}" r="4" fill="${f}"/>`).join('');
+  let ind=false;o.prog.forEach((l,i)=>{const y=py+30+i*lh+lh/2,sub=/^\s/.test(l),t=l.trim(),x=px+(sub?30:12);
+   if(/tekrar/i.test(t))ind=true;
+   s+=gt(px+pw-10,y+4,String(i+1),{s:9,c:'#8C8577',a:'end',w:700});
+   if(sub)s+=`<path d="M${px+20} ${y-lh/2+2} V${y+lh/2-2}" stroke="${GK.ember}" stroke-width="2" opacity=".5"/>`;
+   s+=yzIco(t,x+7,y)+gt(x+20,y+5,t.replace(/:$/,'').replace(/ /g,'&#160;'),{s:14,c:'#F4EAD6',a:'start',w:600});
+   if(o.ok)s+=`<path d="M${px+pw-30} ${y} l3 3 l6 -7" fill="none" stroke="${GK.oliveL}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`})}
  return s+'</svg>'};
 /* Python kodu ve ekran çizimi: soldaki kod, sağdaki ekran */
 const yzEkran=(kod,cikti,alt)=>{const h=Math.max(70,22+kod.length*20),fs=kod.some(l=>l.length>21)?10.5:12;
@@ -378,11 +401,11 @@ Object.assign(FIG,{
  yzRobotZzz:`<svg viewBox="0 0 360 150">${yzBot(180,92,1.4,{off:true})}${gt(236,56,'Z',{s:30,c:GK.blue})}${gt(256,38,'z',{s:24,c:GK.blue})}${gt(272,22,'z',{s:18,c:GK.blue})}${gt(180,146,'Komut yok: Kıvılcım kıpırdamıyor',{s:12,c:GK.terra})}</svg>`,
  yzDuvar:yzSahne(70,260,{dim:'?',say:'İleri git'}),
  yzDuvarCarp:yzSahne(222,260,{bump:true,alarm:true,say:'Pat! Robot duvarı görmez'}),
- yzHata1:yzMap(['.....','.....','R....','..*..','.....'],1,{prog:['İleri git','İleri git','İleri git'],note:'Yıldız (2, 3) karede',noteY:142}),
- yzHata2:yzMap(['.....','.....','R....','..*..','.....'],1,{path:[[0,2],[1,2],[2,2],[3,2]],end:[3,2],prog:['İleri git','İleri git','İleri git'],note:'Yıldızı geçti! Dönüş eksik.',noteY:142}),
+ yzHata1:yzMap(['.....','.....','R....','..*..','.....'],1,{prog:['İleri git','İleri git','İleri git']}),
+ yzHata2:yzMap(['.....','.....','R....','..*..','.....'],1,{path:[[0,2],[1,2],[2,2],[3,2]],end:[3,2],sad:true,ghost:[[2,2],[2,3]],ok:true,prog:['İleri git','İleri git','İleri git']}),
  yzSatir:`<svg viewBox="0 0 360 150">${[0,1,2,3,4].map(i=>`<rect x="40" y="${8+i*20}" width="110" height="17" rx="5" fill="${GK.ember}"/>${gt(95,21+i*20,'Zıpla',{s:11,c:GK.cream})}`).join('')}${gt(95,124,'...',{s:18})}${gt(95,144,'(100 satır?)',{s:11,c:GK.terra})}${yzBot(270,98,1.2)}${gt(270,144,'100 kez zıplayacak!',{s:11})}</svg>`,
- yzMerdiven:yzMap(['.....','.....','.....','.....','R....'],1,{prog:['3 kez tekrarla:','    İleri git','    Sola dön','    İleri git','    Sağa dön'],note:'Kıvılcım nasıl yürür?',noteY:142}),
- yzMerdivenSon:yzMap(['.....','.....','.....','.....','R....'],1,{path:[[0,4],[1,4],[1,3],[2,3],[2,2],[3,2],[3,1]],end:[3,1],prog:['3 kez tekrarla:','    İleri git','    Sola dön','    İleri git','    Sağa dön'],note:'Merdiven çıktı!',noteY:142}),
+ yzMerdiven:yzMap(['.....','.....','.....','.....','R....'],1,{prog:['3 kez tekrarla:','    İleri git','    Sola dön','    İleri git','    Sağa dön']}),
+ yzMerdivenSon:yzMap(['.....','.....','.....','.....','R....'],1,{path:[[0,4],[1,4],[1,3],[2,3],[2,2],[3,2],[3,1]],end:[3,1],prog:['3 kez tekrarla:','    İleri git','    Sola dön','    İleri git','    Sağa dön'],win:true,ok:true}),
  yzIcIce:`<svg viewBox="0 0 360 150">${[40,200].map(x=>`<rect x="${x}" y="40" width="120" height="70" rx="14" fill="${GK.steel}" stroke="${GK.steelD}" stroke-width="3"/>${[0,1,2].map(i=>`<circle cx="${x+30+i*30}" cy="75" r="11" fill="${GK.gold}" stroke="${GK.ember}" stroke-width="3"/>`).join('')}`).join('')}${gt(100,30,'1. tepsi',{s:12})}${gt(260,30,'2. tepsi',{s:12})}${gt(180,132,'Toplam kaç börek?',{s:15,c:GK.terra})}</svg>`,
  yzIcIce6:`<svg viewBox="0 0 360 150">${[40,200].map((x,k)=>`<rect x="${x}" y="40" width="120" height="70" rx="14" fill="${GK.steel}" stroke="${GK.steelD}" stroke-width="3"/>${[0,1,2].map(i=>`<circle cx="${x+30+i*30}" cy="75" r="11" fill="${GK.gold}" stroke="${GK.ember}" stroke-width="3"/>${gt(x+30+i*30,80,String(k*3+i+1),{s:12})}`).join('')}`).join('')}${gt(100,30,'3 börek',{s:12})}${gt(260,30,'3 börek',{s:12})}${gt(180,132,'2 × 3 = 6 börek',{s:16,c:GK.olive})}</svg>`,
  yzTrafik:`<svg viewBox="0 0 360 150"><rect x="262" y="10" width="46" height="112" rx="12" fill="${GK.ink}"/><circle cx="285" cy="36" r="13" fill="${GK.red}"/><circle cx="285" cy="66" r="13" fill="#5A5A50"/><circle cx="285" cy="96" r="13" fill="#5A5A50"/><rect x="282" y="120" width="6" height="24" fill="${GK.ink}"/><rect x="0" y="130" width="360" height="6" fill="${GK.line}"/>${yzBot(90,118,1)}<path class="gflow" d="M130 90 H190" stroke="${GK.ink}" stroke-width="4" stroke-dasharray="6 5"/>${gt(140,30,'Eğer ışık kırmızıysa: Dur',{s:12,c:GK.terra})}${gt(140,52,'Işık kırmızı. Kıvılcım ne yapar?',{s:12})}</svg>`,

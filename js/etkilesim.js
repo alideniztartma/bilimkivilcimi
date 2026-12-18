@@ -123,16 +123,17 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 .xk-bin.xk-got{animation:xkGot .35s ease}
 .lock-ui .xk-hit,.lock-ui .xk-pc,.lock-ui .xk-chip,.lock-ui .xk-binh,.lock-ui .xk-bin,.lock-ui .xk-pm,.lock-ui .xk-rg{pointer-events:none}
 /* tahmin */
-.xk-tf{position:relative;margin:0;padding:12px;background:${BG};border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.xk-tf{position:relative;margin:0;padding:52px 10px 10px;background:${BG};border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden}
 .xk-fi{width:100%;display:grid;place-items:center}
 .xk-tf svg{width:100%;max-width:520px;height:auto;display:block;overflow:visible}
-.xk-tf .xk-q{position:absolute;right:10px;top:10px;min-width:44px;height:44px;padding:0 12px;display:grid;place-items:center;border-radius:22px;background:var(--terra);color:#FBF6EA;font:800 1rem/1 var(--body);box-shadow:0 3px 0 var(--rust)}
+.xk-tf .xk-q{position:absolute;right:10px;top:10px;min-width:44px;height:44px;padding:0 12px;display:grid;place-items:center;border-radius:22px;background:var(--terra);color:var(--on-terra);font:800 1rem/1 var(--body);box-shadow:0 3px 0 var(--rust)}
 .xk-tf.xk-tense{animation:xkTense .8s ease-in both}
 .xk-tf.xk-tense .xk-q{animation:xkBeat .2s ease-in-out infinite alternate}
 .xk-tf.xk-tense::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 30%,rgba(47,46,36,.45));animation:xkIn .8s ease both;pointer-events:none}
 .xk-tf.xk-rev{animation:xkRev .7s cubic-bezier(.2,1.3,.4,1) both;border-color:var(--ember)}
 .xk-tf.xk-rev::before{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:xkFlash .6s ease-out both;pointer-events:none;z-index:2}
-.xk-tf .xk-gr{position:absolute;left:10px;top:10px;padding:6px 12px;border-radius:16px;background:var(--olive);color:#FBF6EA;font:800 .78rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
+.xk-tf .xk-gr.xk-gr0{background:var(--sand);color:var(--ink)}
+.xk-tf .xk-gr{position:absolute;left:10px;top:10px;padding:6px 12px;border-radius:16px;background:var(--olive);color:var(--on-olive);font:800 .78rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
 .xk-say{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:end;animation:xkUp .5s .15s cubic-bezier(.2,1.2,.4,1) both}
 .xk-say .anka{width:78px;height:auto}
 .xk-say .bubble{font-size:1.02rem;padding:12px 14px}
@@ -571,7 +572,7 @@ const SAHNE={
    let s=`<rect x="46" y="22" width="20" height="140" rx="10" fill="#fff" stroke="${C.ink}" stroke-width="2.5"/><rect data-a="hg" x="51" y="90" width="10" height="80" fill="${C.red}"/><circle cx="56" cy="172" r="15" fill="${C.red}" stroke="${C.ink}" stroke-width="2.5"/>`;
    for(let T=10;T<=50;T+=10)s+=`<path d="M46 ${y(T)}H54" stroke="${C.ink}" stroke-width="1.5"/>`+gt(40,y(T)+4,String(T),{s:10,a:'end',c:MUT});
    s+=`<path d="M30 ${y(v)}H84" stroke="${C.ember}" stroke-width="3" stroke-dasharray="5 3"/><path d="M84 ${y(v)-6}L92 ${y(v)}L84 ${y(v)+6}Z" fill="${C.ember}"/>`+gt(95,y(v)+4,v+'°',{s:12,c:C.terra,a:'start'});
-   s+=`<rect x="128" y="14" width="222" height="184" rx="12" fill="#F3E7CF" stroke="${C.line}" stroke-width="2"/><rect x="146" y="30" width="54" height="44" rx="4" fill="#BFE0F0" stroke="${C.ink}" stroke-width="2"/><circle data-a="sun" cx="173" cy="52" r="10" fill="${C.yellow}"/><path d="M173 30V74M146 52H200" stroke="${C.ink}" stroke-width="2"/>`;
+   s+=`<rect x="128" y="14" width="222" height="184" rx="12" fill="${BG}" stroke="${C.line}" stroke-width="2"/><rect x="146" y="30" width="54" height="44" rx="4" fill="#BFE0F0" stroke="${C.ink}" stroke-width="2"/><circle data-a="sun" cx="173" cy="52" r="10" fill="${C.yellow}"/><path d="M173 30V74M146 52H200" stroke="${C.ink}" stroke-width="2"/>`;
    s+=`<text data-a="tt" x="338" y="44" font-size="24" font-weight="800" fill="${C.ink}" text-anchor="end" font-family="Manrope,system-ui,sans-serif">20 °C</text>${gt(338,60,'oda',{s:10,a:'end',c:MUT})}`;
    s+=`<path d="M258 148V182M238 184H278" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/><circle cx="258" cy="112" r="40" fill="#fff" stroke="${C.ink}" stroke-width="3"/><g data-a="fan">${[0,120,240].map(a=>`<ellipse cx="258" cy="91" rx="10" ry="20" fill="${C.steel}" stroke="${C.ink}" stroke-width="2" transform="rotate(${a} 258 112)"/>`).join('')}</g><circle cx="258" cy="112" r="7" fill="${C.cream}" stroke="${C.ink}" stroke-width="2"/>`;
    s+=`<g data-a="wind" opacity="0">${[96,112,128].map(yy=>`<path class="xk-wind" d="M212 ${yy}h-58" stroke="#7FB3D5" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 14"/>`).join('')}</g>`;
@@ -752,7 +753,7 @@ EXT.tahmin={btn:'Görelim!',
  hint(){return 'Bir an düşün: gerçek hayatta buna benzer bir şey gördün mü? Tahminin yanlış olsa bile ne olduğunu birlikte göreceğiz.'},
  build(ex,c){const {el,o}=c,opts=ex.opts||[];let sel=-1;const f0=figOf(ex.once);
   el.innerHTML=c.qHead(ex,c.top)+`<div class="xk-w xk-th">
-   ${f0?`<figure class="xk-tf" aria-hidden="true"><div class="xk-fi">${f0}</div><span class="xk-q">?</span></figure>`:''}
+   ${f0?`<figure class="xk-tf" aria-hidden="true"><div class="xk-fi">${f0}</div><span class="xk-gr xk-gr0">Ne olacak?</span><span class="xk-q">?</span></figure>`:''}
    <p class="xk-tl xk-tq">Sence ne olur? Bir tahmin seç</p>
    <div class="opts">${opts.map((t,i)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="false"><kbd>${i+1}</kbd><span>${esc(t)}</span></button>`).join('')}</div>
    <div class="xk-nd" aria-live="polite"></div></div>`;
@@ -764,7 +765,7 @@ EXT.tahmin={btn:'Görelim!',
   o.check=async()=>{o.done=true;$$('.opt',el).forEach(b=>b.disabled=true);const tf=$('.xk-tf',el),ok=sel===ex.a;$('.xk-tq',el).textContent='Tahminin ve gerçek';
    if(tf){tf.classList.add('xk-tense');const q=$('.xk-q',tf);if(q)q.textContent='3';
     SND.drum();if(q&&!RM()){await sleep(270);q.textContent='2';await sleep(270);q.textContent='1';await sleep(260)}else await sleep(800);
-    const f1=figOf(ex.sonra)||f0;tf.classList.remove('xk-tense');$('.xk-fi',tf).innerHTML=f1;if(q)q.remove();
+    const f1=figOf(ex.sonra)||f0;tf.classList.remove('xk-tense');$('.xk-fi',tf).innerHTML=f1;if(q)q.remove();const g0=$('.xk-gr0',tf);if(g0)g0.remove();
     tf.insertAdjacentHTML('beforeend','<span class="xk-gr">Gerçekte</span>');void tf.offsetWidth;tf.classList.add('xk-rev')}
    else{SND.drum();await sleep(800)}
    SND.reveal();
