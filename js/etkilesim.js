@@ -205,6 +205,8 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 .xk-ci{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:${BG};border:1px solid #E4D6B8;color:#A3461F}
 .xk-pr.xk-on .xk-pt{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 20%,var(--raised));box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 40%,transparent);transform:translateX(4px)}
 .xk-pr.xk-on .xk-hd{background:var(--ember);color:#2F2E24}
+.xk-pr.xk-on .xk-pt{animation:xkHop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes xkHop{40%{transform:translateY(-6px) scale(1.04)}}
 .xk-pr.xk-okd .xk-pt{border-color:var(--olive);background:var(--olive-soft);color:var(--olive-ts)}
 .xk-pr.xk-okd .xk-hd{background:var(--olive);color:var(--on-olive,#FBF6EA)}
 .xk-pr.xk-err .xk-pt{border-color:var(--garnet);background:var(--garnet-soft);color:var(--garnet);animation:xkShake .45s ease 2}
@@ -1367,9 +1369,9 @@ EXT.canli={btn:'Çalıştır',hintFirst:true,
      SND.wah();const H=S.hata&&S.hata[f.key];nar((H&&H.mood)||'sad',OOPS[Math.floor(Math.random()*OOPS.length)],cnMsg(N,f),'bad','act-shake');
      if(!RM()){stage.classList.remove('xk-jolt');void stage.offsetWidth;stage.classList.add('xk-jolt')}
      await sleep(1150);return r}
-    await sleep(620);done.add(id);if(rows[i])rows[i].classList.replace('xk-on','xk-okd');
+    await sleep(470);done.add(id);if(rows[i])rows[i].classList.replace('xk-on','xk-okd');
     Object.assign(vs,{ph:'rest',cur:null,mv:false});draw(vs);await sleep(170)}
-   if(r.ok){Object.assign(vs,{win:true,idx:prog.length,mv:!!S.genel});draw(vs);SND.yay();nar('cheer','Harika!',S.son,'ok','act-jump');await sleep(1350)}
+   if(r.ok){Object.assign(vs,{win:true,idx:prog.length,mv:!!S.genel});draw(vs);SND.yay();if(typeof confetti==='function')confetti();nar('cheer','Harika!',S.son,'ok','act-jump');await sleep(1350)}
    else{nar('think','Bitti mi?',S.erken(T[r.miss[0]]),'bad','act-shake');snd('thud');await sleep(1000)}
    return r};
   o.ready=()=>!running&&!o.done&&prog.length>0&&!(N.haz&&demoDone&&prog.join('|')===N.haz.join('|'));
