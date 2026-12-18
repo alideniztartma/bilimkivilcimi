@@ -186,6 +186,41 @@ function robotSvg(n,newIdx=-1){
   const ghost=d=>d.replace(/fill="[^"]*"/g,'fill="none"').replace(/stroke="[^"]*"/g,'stroke="currentColor"').replace(/stroke-width="[^"]*"/g,'stroke-width="2" stroke-dasharray="5 4"');
   return `<svg class="rbt" viewBox="0 0 230 214" aria-label="Robotun: ${Math.min(n,ROBOT_PARTS.length)} / ${ROBOT_PARTS.length} parça">${ROBOT_PARTS.map((p,i)=>i<n?`<g class="${i===newIdx?'rb-new':''}">${p.d}</g>`:`<g class="rb-ghost">${ghost(p.d)}</g>`).join('')}</svg>`}
 function robotCard(){const n=Math.min(gorevDone(),ROBOT_PARTS.length);
-  return `<div class="card rbcard">${robotSvg(n)}<div><b>${n>=ROBOT_PARTS.length?'Robotun tamamlandı!':ROBOT_PARTS.length-n+' parça kaldı'}</b><p>Her <b>Görev</b> dersini bitirince robotuna yeni bir parça eklenir.${n<ROBOT_PARTS.length?' Sıradaki: '+ROBOT_PARTS[n].ad+'.':''}</p></div></div>`}
+  return `<div class="card rbcard">${robotSvg(n)}<div><b>${n>=ROBOT_PARTS.length?'Çark yeniden ayakta!':'Çark\'ın '+(ROBOT_PARTS.length-n)+' parçası kayıp'}</b><p>Her <b>Görev</b> dersini bitirince Çark\'a yeni bir parça eklenir.${n<ROBOT_PARTS.length?' Sıradaki: '+ROBOT_PARTS[n].ad+'.':''}</p></div></div>`}
 function robotNewPart(){const n=gorevDone();if(n<1||n>ROBOT_PARTS.length)return '';
   return `<div class="rbnew">${robotSvg(n,n-1)}<div><small>YENİ ROBOT PARÇASI</small><b>${esc(ROBOT_PARTS[n-1].ad)}</b><span>${n} / ${ROBOT_PARTS.length}</span></div></div>`}
+
+/* ===================== Hikâye =====================
+   Anka ve robot arkadaşı Çark, Hatay'ı üç Bozuk Robot'tan kurtarıyor. Her ünite bir bölüm.
+   Ünitenin ilk dersi ilk kez açılınca bölümün giriş sahnesi gösterilir. */
+const STORY={
+ u1:['Karışık Tarifler','Böcek-9 adında yaramaz bir robot Anka\'nın künefe tarifinin adımlarını karıştırdı! Robot arkadaşımız Çark da kaçarken parçalarına ayrıldı. Adımları sıraya koyalım, her Görev\'de Çark\'ın bir parçasını bulalım.'],
+ u2:['Bitmeyen Halay','Düğünde robotlar halay figürünü unuttu, Böcek-9 hepsini dondurdu. Aynı hareketi yüz kez yazmak yerine döngüyle tekrarlatmayı öğrenelim.'],
+ u3:['Şaşkın Trafik','Böcek-9 trafik ışıklarına girdi: hepsi aynı anda yeşil! Işıklara "eğer" ile karar vermeyi öğretelim.'],
+ u4:['Kayıp Puanlar','Oyun salonundaki skor tabelası her şeyi unutuyor. Bilgiyi kutularda saklamayı öğrenip puanları kurtaralım.'],
+ u5:['Gerçek Kod','Çark diyor ki: "Bloklar güzel ama gerçek robotlar Python konuşur!" Böcek-9\'u gerçek kodla yakalamanın zamanı geldi.'],
+ u6:['Maç Günü','Antioch Rising\'in robotu maça çıkacak ama Böcek-9 yazılımını bozmuş. Robotun algılamasını, karar vermesini ve otonom sürmesini sağlayalım.'],
+ u7:['Komut Paketleri','Çark\'ın kumandasında çok tuş var, her biri upuzun kod. Komutları paketleyip kendi fonksiyonlarımızı yaratalım.'],
+ u8:['Atölye Karmaşası','Böcek-9 atölyedeki bütün parçaları dağıttı. Listelerle her şeyi düzene sokalım.'],
+ mk1:['Paslı Park','Paslı Pala adında dev bir robot parktaki salıncakları ve tahterevalliyi kilitledi! Kuvveti ve hareketi anlayarak parkı kurtaralım.'],
+ mk2:['Ağır Yükler','Paslı Pala komşuların eşyalarını yerlere yapıştırdı. Basit makinelerle süper güç kazanıp hepsini taşıyalım.'],
+ mk3:['Duran Saat','Saat kulesinin dişlileri pas tuttu, Antakya\'nın saati durdu! Dişlileri ve zincirleri öğrenip saati yeniden çalıştıralım.'],
+ mk4:['Sallanan Köprü','Paslı Pala Asi Nehri\'ndeki köprünün cıvatalarını gevşetti. Sağlam yapıları ve bağlantı parçalarını öğrenelim.'],
+ mk5:['Mucitler Atölyesi','Paslı Pala\'ya karşı kendi makinemizi tasarlama zamanı! Bir mühendis gibi tasarla, test et, geliştir.'],
+ mk6:['Robot Fabrikası','Son savaş için takımın yarış robotunu kuruyoruz: sürüş sistemi, toplayıcı, kol ve asansör!'],
+ ek1:['Karanlık Ev','Kısa Devre adında kıvılcım saçan bir robot evin bütün ışıklarını söndürdü! Önce elektriğin ne olduğunu öğrenelim.'],
+ ek2:['Ağaç Ev','Ağaç evin ışıkları yanmıyor, Kısa Devre kabloları kopartmış. Devre kurmayı öğrenip ışıkları yakalım.'],
+ ek3:['Bozuk Oyuncaklar','Kısa Devre oyuncakların içini karıştırdı. Direnç, LED ve transistörle hepsini tamir edelim.'],
+ ek4:['Kör Sera','Sera ne zaman sulayacağını, ne zaman ışık yakacağını bilmiyor. Sensörlerle ona göz ve kulak verelim.'],
+ ek5:['Bilim Şenliği','Şenlikte Kısa Devre\'yi alt edecek bir proje tasarlayacağız. Tasarla, kur, test et!'],
+ ek6:['Çark\'ın Beyni','Büyük sır: Çark\'ın beyni bir Arduino! Onu kodlamayı öğrenip Kısa Devre\'ye son darbeyi vuralım.']
+};
+function storyEx(ui){const u=U[ui];const s=u&&STORY[u.id];if(!s)return null;
+  return {t:'story',ui,no:unitNo(ui),h:s[0],p:s[1]}}
+PLAY_T.story=function(ex,o,el){
+  const b=bossOf(ex.ui),f=fieldOf(U[ex.ui].field);
+  el.innerHTML=`<div class="story" style="--bc:${b.renk}">
+   <small>${esc(f.title)} · BÖLÜM ${ex.no}</small><h2>${esc(ex.h)}</h2>
+   <div class="st-art"><div class="st-a">${anka('wow',92,undefined,'act-enter')}</div><div class="st-c">${robotSvg(ROBOT_PARTS.length)}<span>Çark</span></div><div class="st-b">${bossSvg(b)}<span>${esc(b.ad)}</span></div></div>
+   <p>${esc(ex.p)}</p></div>`;
+  o.speech=ex.h+'. '+ex.p;o.ready=()=>true;o.check=()=>({ok:true,silent:true});return o};

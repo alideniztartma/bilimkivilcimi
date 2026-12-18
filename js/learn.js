@@ -132,7 +132,7 @@ const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 const CMD={f:['İleri git','arrowU'],l:['Sola dön','rotL'],r:['Sağa dön','rotR']};
 /* İpucu: soru başına 1 kez, ücretsiz; kupa sınavında yok */
 function addHint(ex){
-  if(!L||!L.cur||ex.t==='info'||L.mode==='exam'||L.mode==='speed')return;
+  if(!L||!L.cur||ex.t==='info'||ex.t==='story'||L.mode==='exam'||L.mode==='speed')return;
   const el=L.cur.el;L.hinted=L.hinted||new Set();
   el.insertAdjacentHTML('beforeend',`<div class="hintrow"><button class="hintb" type="button" ${L.hinted.has(ex)?'disabled':''}>${ic('bulb',20)}İpucu</button><p class="hintt" role="status"></p></div>`);
   const b=$('.hintb',el),p=$('.hintt',el);
@@ -259,12 +259,13 @@ let L=null,timerI=null;
 const MODES={
  lesson:{hearts:true,requeue:true},preview:{requeue:true},practice:{requeue:true},mistakes:{requeue:true},daily:{requeue:true},speed:{},exam:{}
 };
-function gradables(ex){return ex.filter(e=>e.t!=='info')}
+function gradables(ex){return ex.filter(e=>e.t!=='info'&&e.t!=='story')}
 function startMode(mode,o={}){
   dayCheck();
   if(mode==='lesson'&&S.hearts<=0)return heartsOut(false);
   let ex;
   if(mode==='lesson'||mode==='preview')ex=o.lesson.ex.slice();
+  if(mode==='lesson'&&typeof storyEx==='function'&&!S.done[o.lesson.id]){const ui=U.findIndex(u=>u.lessons[0]&&u.lessons[0].id===o.lesson.id);const st=ui>=0&&storyEx(ui);if(st)ex.unshift(st)}
   else if(mode==='practice')ex=shuffle(gradables(ALL_LESSONS.filter(l=>S.done[l.id]).flatMap(l=>l.ex))).slice(0,6);
   else if(mode==='mistakes')ex=shuffle(Object.keys(S.wrong).map(id=>EXBYID[id]).filter(Boolean)).slice(0,8);
   else if(mode==='daily')ex=[Object.assign({t:'robot',id:'daily'},dailyPuzzle())];
@@ -295,7 +296,7 @@ function showEx(){
   const btn=$('#lbtn');btn.className='b3';
   L.cur=null;L.cur=buildEx(ex,(auto)=>{if(!L||!L.cur)return;btn.disabled=!L.cur.ready();if(auto===true)mainBtn()});
   const body=$('#lbody');body.innerHTML='';body.appendChild(L.cur.el);body.scrollTop=0;
-  btn.textContent=ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':'Kontrol et';
+  btn.textContent=ex.t==='story'?'Maceraya başla':ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':'Kontrol et';
   btn.disabled=!L.cur.ready();
   if(canSpeak)stopSpeak();
   if(S.tts&&L.cur.speech)setTimeout(()=>{if(L&&L.cur&&L.queue[0]===ex)speak(L.cur.speech)},250);
