@@ -24,6 +24,7 @@ function route(){
   doRoute();const sec=$$('[data-page]').find(s=>!s.hidden);if(sec){$$('section.pg-in').forEach(x=>x.classList.remove('pg-in'));void sec.offsetWidth;sec.classList.add('pg-in');clearTimeout(route.t);route.t=setTimeout(()=>sec.classList.remove('pg-in'),700)}
 }
 function doRoute(){
+  if(canSpeak)stopSpeak();
   let h=location.hash.slice(1);if(!validPage(h))h='ogren';
   if(isTrack(h)){if(h.length>7){S.field=h.slice(7);save()}history.replaceState(null,'','#ogren');h='ogren';renderPath()}
   if(page.startsWith('lab-')&&h!==page)unmountExp();
@@ -35,7 +36,7 @@ function doRoute(){
   if(h==='atolye')renderHub();if(h==='cizim'){DR.prog=[];DR.sel=null;renderDraw()}if(h==='sozluk')renderGloss();if(h==='gorevler')renderQuests();if(h==='magaza')renderShop();if(h==='profil')renderProfile();
   if(h==='lab')renderLab();if(h==='defter')renderNotebook();if(h==='ogretmen')renderTeacher();if(h==='hakkinda')renderAbout();
   if(h.startsWith('lab-'))renderExp(h.slice(4));if(h==='yonetici')renderAdmin();if(h==='yuva')renderNest();
-  document.title=(h==='ogren'?'':(h.startsWith('lab-')?EXPS.find(x=>'lab-'+x.id===h).title:(PAGES.find(p=>p[0]===h)||[0,{cizim:'Çizim atölyesi',sozluk:'Sözlük',defter:'Deney defterim',ogretmen:'Öğretmenler için',hakkinda:'Proje hakkında',yonetici:'Yönetici paneli',}[h]])[1])+' · ')+'#BilimKıvılcımı';
+  document.title=(h==='ogren'?'':(h.startsWith('lab-')?EXPS.find(x=>'lab-'+x.id===h).title:(PAGES.find(p=>p[0]===h)||[0,{cizim:'Çizim atölyesi',sozluk:'Sözlük',lab:'Laboratuvar',defter:'Deney defterim',ogretmen:'Öğretmenler için',hakkinda:'Proje hakkında',yonetici:'Yönetici paneli',}[h]])[1])+' · ')+'#BilimKıvılcımı';
   window.scrollTo(0,0);if(h==='ogren')scrollCur();
   if(!S.onb&&h==='ogren'&&$('#modal').hidden)onboard();
 }
@@ -71,7 +72,7 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
   try{U.notifyAppReady()}catch(e){}
   let busy=false,last=0;
   const ready=(id)=>{toast(`${fi('bolt',18)} Yeni sürüm hazır. <button type="button" class="tbtn" id="updNow">Şimdi yenile</button>`,12000);
-    const n=document.getElementById('updNow');if(n)n.onclick=()=>U.set({id})};
+    const n=document.getElementById('updNow');if(n)n.onclick=()=>U.set({id}).catch(()=>{})};
   async function check(manual){
     if(busy)return;busy=true;last=Date.now();
     const say=t=>{if(manual)toast(t,5000)};
@@ -125,7 +126,8 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
     const ed=$('#icEd');if(vis(ed)){closeContentEditor();return}
     const onb=$('#onb');if(onb){const b=onb.querySelector('[data-oback]');if(vis(b))b.click();else A.minimizeApp();return}
     for(const id of ['#npX','#ngX','#galX']){const b=$(id);if(vis(b)){b.click();return}}
-    if(page.startsWith('lab-')||page==='lab'||page==='defter'){location.hash='#atolye';return}
+    const nt=$('#nTray');if(vis(nt)&&typeof closeTray==='function'){closeTray();return}
+    if(page.startsWith('lab-')||page==='lab'||page==='defter'||SUB[page]==='atolye'){location.hash='#atolye';return}
     if(page!=='ogren'){location.hash='#ogren';return}
     A.minimizeApp()})})();
 

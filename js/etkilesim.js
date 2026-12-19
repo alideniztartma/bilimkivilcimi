@@ -687,10 +687,10 @@ EXT.kaydir={btn:'Kontrol et',
   rg.addEventListener('input',()=>set(+rg.value,true));
   el.addEventListener('click',e=>{const b=e.target.closest('.xk-pm');if(b&&!o.done)set(v+ +b.dataset.d*S0.step,true)});
   set(v,false);
-  if(S0.anim){let last=performance.now(),seen=false;const t0=last;
+  if(S0.anim){if(RM()){S0.anim(svg,v,0,mem)}else{let last=performance.now(),seen=false;const t0=last;
    const loop=now=>{if(!el.isConnected){if(seen||now-t0>8000)return}else seen=true;
-    const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(el.isConnected)S0.anim(svg,v,dt,mem);requestAnimationFrame(loop)};
-   requestAnimationFrame(loop)}
+    const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(el.isConnected&&!document.hidden)S0.anim(svg,v,dt,mem);requestAnimationFrame(loop)};
+   requestAnimationFrame(loop)}}
   o.ready=()=>moved;
   o.check=()=>{o.done=true;rg.disabled=true;$$('.xk-pm',el).forEach(b=>b.disabled=true);
    const ok=v>=h[0]&&v<=h[1];
@@ -729,7 +729,7 @@ EXT.ayir={btn:'Kontrol et',
    if(bb&&sel<0){snd('tap');pool.classList.remove('xk-over');const f=$('.xk-chip',pool);if(f&&f.animate&&!RM())f.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'none'}],{duration:300})}});
   /* sürükle-bırak: pointer olayları (fare, kalem, dokunmatik) */
   const overAt=(x,y)=>{const t=document.elementFromPoint(x,y);if(!t)return null;const b=t.closest('.xk-bin');if(b&&el.contains(b))return b;const p=t.closest('.xk-pool');return p&&el.contains(p)?p:null};
-  el.addEventListener('pointerdown',e=>{if(o.done||e.button>0)return;const cb=e.target.closest('.xk-chip');if(!cb)return;
+  el.addEventListener('pointerdown',e=>{if(o.done||e.button>0||drag)return;const cb=e.target.closest('.xk-chip');if(!cb)return;
    drag={i:+cb.dataset.i,n:cb,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,g:null,ov:null};try{cb.setPointerCapture(e.pointerId)}catch(_){}});
   el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
    if(!drag.on){if(dx*dx+dy*dy<64)return;drag.on=true;const r=drag.n.getBoundingClientRect(),g=drag.n.cloneNode(true);g.classList.add('xk-drag');g.removeAttribute('data-i');
@@ -768,10 +768,11 @@ EXT.tahmin={btn:'Görelim!',
   o.ready=()=>sel>=0;
   o.check=async()=>{o.done=true;$$('.opt',el).forEach(b=>b.disabled=true);const tf=$('.xk-tf',el),ok=sel===ex.a;$('.xk-tq',el).textContent='Tahminin ve gerçek';
    if(tf){tf.classList.add('xk-tense');const q=$('.xk-q',tf);if(q)q.textContent='3';
-    SND.drum();if(q&&!RM()){await sleep(270);q.textContent='2';await sleep(270);q.textContent='1';await sleep(260)}else await sleep(800);
+    SND.drum();if(q&&!RM()){await sleep(270);if(!el.isConnected)return{ok,ans:''};q.textContent='2';await sleep(270);if(!el.isConnected)return{ok,ans:''};q.textContent='1';await sleep(260)}else await sleep(800);
+    if(!el.isConnected)return{ok,ans:''};
     const f1=figOf(ex.sonra)||f0;tf.classList.remove('xk-tense');$('.xk-fi',tf).innerHTML=f1;if(q)q.remove();const g0=$('.xk-gr0',tf);if(g0)g0.remove();
     tf.insertAdjacentHTML('beforeend','<span class="xk-gr">Gerçekte</span>');void tf.offsetWidth;tf.classList.add('xk-rev')}
-   else{SND.drum();await sleep(800)}
+   else{SND.drum();await sleep(800);if(!el.isConnected)return{ok,ans:''}}
    SND.reveal();
    $$('.opt',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a)});
    if(ex.neden){const nd=$('.xk-nd',el);nd.innerHTML=`<div class="xk-say">${typeof anka==='function'?anka(ok?'cheer':'think',78,undefined,'act-enter'):''}<div class="bubble"><b>${ok?'Tahminin doğru!':'İşte gerçekte olan:'}</b>${esc(ex.neden)}</div></div>`;
@@ -1346,15 +1347,16 @@ EXT.canli={btn:'Çalıştır',hintFirst:true,
    if(dn){mv(+dn.dataset.dn,+dn.dataset.dn+1);return}});
   /* sürükle-bırak ile yer değiştir (numaralı tutamaktan) */
   let dg=null;
-  P.addEventListener('pointerdown',e=>{if(locked()||e.button>0)return;const hd=e.target.closest('.xk-hd');if(!hd)return;const li=hd.closest('.xk-pr');
-   dg={li,id:e.pointerId,y:e.clientY,on:false};try{hd.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  P.addEventListener('pointerdown',e=>{if(locked()||e.button>0||dg)return;const hd=e.target.closest('.xk-hd');if(!hd)return;const li=hd.closest('.xk-pr');
+   dg={li,id:e.pointerId,y:e.clientY,on:false,snap:prog.slice()};try{hd.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
   P.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;if(!dg.on){if(Math.abs(e.clientY-dg.y)<6)return;dg.on=true;dg.li.classList.add('xk-drg');snd('pick')}
    const rows=$$('.xk-pr',P),k=rows.indexOf(dg.li),pv=rows[k-1],nx=rows[k+1];
    if(pv){const r=pv.getBoundingClientRect();if(e.clientY<r.top+r.height/2){P.insertBefore(dg.li,pv);snd('tick')}}
    if(nx){const r=nx.getBoundingClientRect();if(e.clientY>r.top+r.height/2){P.insertBefore(nx,dg.li);snd('tick')}}});
-  const dEnd=e=>{if(!dg||e.pointerId!==dg.id)return;const was=dg.on;dg.li.classList.remove('xk-drg');dg=null;if(!was)return;
+  const dEnd=(e,cancel)=>{if(!dg||e.pointerId!==dg.id)return;const was=dg.on,snap=dg.snap;dg.li.classList.remove('xk-drg');dg=null;if(!was)return;
+   if(cancel){prog=snap;drawProg();return}
    prog=$$('.xk-pr',P).map(li=>li.dataset.id);snd('tap');drawProg();edited()};
-  P.addEventListener('pointerup',dEnd);P.addEventListener('pointercancel',dEnd);
+  P.addEventListener('pointerup',e=>dEnd(e,false));P.addEventListener('pointercancel',e=>dEnd(e,true));
   const play=(id,f)=>{const k=S.adim[id]&&S.adim[id].ses;if(f&&S.adim[id].hep){snd('pick');return}if(k&&SND[k])SND[k]();else if(k)snd(k);else SND.click()};
   const run=async()=>{running=true;el.classList.add('xk-busy');$$('.xk-cc,.xk-pr button',el).forEach(b=>b.disabled=true);
    const r=cnSim(N,prog),rows=$$('.xk-pr',P),done=new Set();

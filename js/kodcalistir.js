@@ -176,7 +176,7 @@ function run(src,lang,opt){
     if(lang==='py'){switch(name){
       case 'print':print(a.map(x=>pyStr(x)).join(' '));return null;
       case 'len':if(!Array.isArray(a[0])&&typeof a[0]!=='string')throw kerr('len bir liste ya da yazı ister.',ln);return a[0].length;
-      case 'range':{const [x,y,z]=a.length===1?[0,a[0],1]:[a[0],a[1],a[2]||1];num(x,ln);num(y,ln);if(!z)throw kerr('range adımı 0 olamaz.',ln);const r=[];for(let k=x;z>0?k<y:k>y;k+=z){r.push(k);if(r.length>200)break}return r}
+      case 'range':{const [x,y,z]=a.length===1?[0,a[0],1]:[a[0],a[1],a.length<3?1:a[2]];num(x,ln);num(y,ln);if(!z)throw kerr('range adımı 0 olamaz.',ln);const r=[];for(let k=x;z>0?k<y:k>y;k+=z){r.push(k);if(r.length>200)break}return r}
       case 'str':return pyStr(a[0]);case 'int':{const v=parseInt(a[0],10);if(isNaN(v))throw kerr(`"${a[0]}" sayıya çevrilemez.`,ln);return v}
       case 'abs':return Math.abs(num(a[0],ln));case 'min':return Math.min(...(Array.isArray(a[0])?a[0]:a));case 'max':return Math.max(...(Array.isArray(a[0])?a[0]:a));
       case 'sum':return (a[0]||[]).reduce((s,x)=>s+num(x,ln),0);case 'round':return Math.round(num(a[0],ln));
@@ -386,7 +386,7 @@ EXT.kod={btn:'Çalıştır',
     const stepMs=RM()?40:Math.max(70,Math.min(360,5600/lines)),dScale=RM()?0:Math.max(.12,Math.min(.6,2600/Math.max(1,R.tr.reduce((s,t)=>s+(t.delay||0),0))));
     let prevVars={};BS.run=true;BS.pins={};drawBoard();
     const mark=ln=>L.forEach((x,i)=>x.classList.toggle('on',i===ln));
-    for(const t of R.tr){
+    for(const t of R.tr){if(!el.isConnected)return;
       if(t.ln!=null){mark(t.ln);await slp(stepMs)}
       else if(t.out){if(con){con.innerHTML=t.out.map((s,i)=>`<div${i===t.out.length-1?' class="new"':''}>${e(s)||'&nbsp;'}</div>`).join('');con.scrollTop=con.scrollHeight}snd('tick')}
       else if(t.vars&&vars){vars.innerHTML=Object.keys(t.vars).map(k=>`<span class="kd-v${prevVars[k]!==t.vars[k]?' ch':''}"><span>${e(k)}</span><b>${e(t.vars[k].length>24?t.vars[k].slice(0,22)+'…':t.vars[k])}</b></span>`).join('');prevVars=t.vars}

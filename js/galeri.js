@@ -1,7 +1,8 @@
 /* #BilimKıvılcımı · Çizim galerisi: Atölye'deki çizim tuvalini küçük resim olarak kaydeder (en fazla 12). */
 'use strict';
 const GAL_KEY='bk-galeri',GAL_MAX=12;
-const galLoad=()=>{try{const a=JSON.parse(localStorage.getItem(GAL_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const galOkUri=d=>typeof d==='string'&&/^data:image\/(png|jpeg|webp);base64,/i.test(d);
+const galLoad=()=>{try{const a=JSON.parse(localStorage.getItem(GAL_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&galOkUri(x.d)):[]}catch(e){return[]}};
 function galSave(a){
   while(a.length>GAL_MAX)a.shift();
   for(;;){try{localStorage.setItem(GAL_KEY,JSON.stringify(a));return true}catch(e){if(a.length<=1)return false;a.shift()}}
@@ -17,7 +18,7 @@ renderDraw=function(){
 };
 function galPaint(){
   const g=$('#galGrid');if(!g)return;const a=galLoad();
-  g.innerHTML=a.length?`<div class="gal-grid">${a.map((x,i)=>`<button type="button" class="gal-i" data-gal="${i}" aria-label="${esc(x.n||'Çizim')} resmini büyüt"><img src="${x.d}" alt="${esc(x.n||'Çizim')}"><span>${esc(x.n||'Çizim')}</span></button>`).join('')}</div><p class="cnt">${a.length} / ${GAL_MAX} resim. Dolunca en eski resim silinir.</p>`
+  g.innerHTML=a.length?`<div class="gal-grid">${a.map((x,i)=>`<button type="button" class="gal-i" data-gal="${i}" aria-label="${esc(x.n||'Çizim')} resmini büyüt"><img src="${esc(x.d)}" alt="${esc(x.n||'Çizim')}"><span>${esc(x.n||'Çizim')}</span></button>`).join('')}</div><p class="cnt">${a.length} / ${GAL_MAX} resim. Dolunca en eski resim silinir.</p>`
     :`<p class="cnt">Henüz resim yok. Bir çizim yap, sonra "Galeriye kaydet"e dokun.</p>`;
 }
 function galAdd(){
@@ -36,10 +37,10 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-gal]');
   if(b){const i=+b.dataset.gal,x=galLoad()[i];if(!x)return;
     const native=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
-    openModal(`<h3 style="margin:0 0 8px">${esc(x.n||'Çizim')}</h3><img class="gal-big" src="${x.d}" alt="${esc(x.n||'Çizim')}">
+    openModal(`<h3 style="margin:0 0 8px">${esc(x.n||'Çizim')}</h3><img class="gal-big" src="${esc(x.d)}" alt="${esc(x.n||'Çizim')}">
       <div class="ngbtns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="b3 ghost" id="galX">Kapat</button>
       <button type="button" class="b3 ghost" id="galDel" data-i="${i}">${ic('trash',18)}Sil</button>
-      ${native?'':`<a class="b3" href="${x.d}" download="cizim-${x.t||i}.jpg">${ic('download',18)}İndir</a>`}</div>`);
+      ${native?'':`<a class="b3" href="${esc(x.d)}" download="cizim-${Number(x.t)||i}.jpg">${ic('download',18)}İndir</a>`}</div>`);
     return}
   if(e.target.closest('#galX')){closeModal();return}
   const d=e.target.closest('#galDel');

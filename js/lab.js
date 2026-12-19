@@ -71,19 +71,19 @@ function renderExp(id){
   /* tuval dokunuşları */
   const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*GM.W,y:(e.clientY-r.top)/r.height*GM.H}};
   GM.pt=pt;
-  cv.addEventListener('pointerdown',e=>{if(!GM||GM.over)return;hideHand();const p=pt(e);
+  cv.addEventListener('pointerdown',e=>{if(!GM||GM.over||GM.cdrag!=null)return;hideHand();const p=pt(e);
     if(GM.sel&&GM.g.drop){const ok=GM.g.drop(GM.sel,p);if(ok!==false){selItem(null)}return}
-    if(GM.g.down&&GM.g.down(p)){GM.cdrag=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
-  cv.addEventListener('pointermove',e=>{if(GM&&GM.cdrag&&GM.g.move)GM.g.move(pt(e))});
-  const cend=e=>{if(GM&&GM.cdrag){GM.cdrag=false;GM.g.up&&GM.g.up(e&&e.type==='pointerup'?pt(e):null)}};
+    if(GM.g.down&&GM.g.down(p)){GM.cdrag=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
+  cv.addEventListener('pointermove',e=>{if(GM&&GM.cdrag===e.pointerId&&GM.g.move)GM.g.move(pt(e))});
+  const cend=e=>{if(GM&&GM.cdrag===e.pointerId){GM.cdrag=null;GM.g.up&&GM.g.up(e&&e.type==='pointerup'?pt(e):null)}};
   cv.addEventListener('pointerup',cend);cv.addEventListener('pointercancel',cend);
   /* tepsiden sürükle bırak: [data-drag] öğeleri */
   const tray=$('#xpTray');
-  tray.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-drag]');if(!b||b.disabled||!GM||GM.over)return;hideHand();e.preventDefault();
-    GM.drag={id:b.dataset.drag,b,x0:e.clientX,y0:e.clientY,moved:false,ghost:null}});
-  GM.dmove=e=>{const d=GM&&GM.drag;if(!d)return;if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>8){d.moved=true;const gh=document.createElement('div');gh.className='xp-ghost';gh.innerHTML=d.b.querySelector('.xpi-art')?d.b.querySelector('.xpi-art').innerHTML:d.b.innerHTML;el.appendChild(gh);d.ghost=gh;selItem(null)}
+  tray.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-drag]');if(!b||b.disabled||!GM||GM.over||GM.drag)return;hideHand();e.preventDefault();
+    GM.drag={id:b.dataset.drag,pid:e.pointerId,b,x0:e.clientX,y0:e.clientY,moved:false,ghost:null}});
+  GM.dmove=e=>{const d=GM&&GM.drag;if(!d||e.pointerId!==d.pid)return;if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>8){d.moved=true;const gh=document.createElement('div');gh.className='xp-ghost';gh.innerHTML=d.b.querySelector('.xpi-art')?d.b.querySelector('.xpi-art').innerHTML:d.b.innerHTML;el.appendChild(gh);d.ghost=gh;selItem(null)}
     if(d.ghost){d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px'}};
-  GM.dup=e=>{const d=GM&&GM.drag;if(!d)return;GM.drag=null;if(d.ghost)d.ghost.remove();
+  GM.dup=e=>{const d=GM&&GM.drag;if(!d||e.pointerId!==d.pid)return;GM.drag=null;if(d.ghost)d.ghost.remove();
     if(!d.moved){sfx.tap();selItem(GM.sel===d.id?null:d.id);return}
     const r=cv.getBoundingClientRect();if(e.type==='pointerup'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top-30&&e.clientY<=r.bottom){const ok=GM.g.drop&&GM.g.drop(d.id,pt(e));if(ok===false)sfx.bad()}};
   document.addEventListener('pointermove',GM.dmove);document.addEventListener('pointerup',GM.dup);document.addEventListener('pointercancel',GM.dup);
@@ -98,12 +98,13 @@ function renderExp(id){
   GM.ro=new ResizeObserver(()=>fitCv());GM.ro.observe($('#xpStage'));fitCv();
   startLevel(lv);
   let last=performance.now();
-  const loop=t=>{if(!GM)return;const dt=Math.min(.033,(t-last)/1000);last=t;GM.t+=dt;
-    try{GM.g.frame&&GM.g.frame(dt,GM.t);render(dt);handFrame(dt);if(GM.wc)winAnim(dt)}catch(err){console.error(err)}GM.raf=requestAnimationFrame(loop)};
+  const loop=t=>{if(!GM)return;const dt=Math.min(.033,(t-last)/1000);last=t;if(!document.hidden){if(GM.over){if(GM.wc)try{winAnim(dt)}catch(err){console.error(err)}}else{GM.t+=dt;
+    try{GM.g.frame&&GM.g.frame(dt,GM.t);render(dt);handFrame(dt);if(GM.wc)winAnim(dt)}catch(err){console.error(err)}}}GM.raf=requestAnimationFrame(loop)};
   GM.raf=requestAnimationFrame(loop);
 }
 function fitCv(){if(!GM)return;const st=$('#xpStage'),w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const d=Math.min(window.devicePixelRatio||1,2);
-  GM.W=400;GM.H=Math.round(clamp(h/w*400,300,1000));GM.cv.width=Math.round(w*d);GM.cv.height=Math.round(GM.H/400*w*d);GM.cv.style.height=(GM.H/400*w)+'px';GM.sc=GM.cv.width/GM.W;
+  GM.W=400;GM.H=Math.round(clamp(h/w*400,260,1000));const cw=Math.min(w,h*400/GM.H),ch=cw*GM.H/400;
+  GM.cv.width=Math.round(cw*d);GM.cv.height=Math.round(ch*d);GM.cv.style.width=cw+'px';GM.cv.style.height=ch+'px';GM.cv.style.margin='0 auto';GM.sc=GM.cv.width/GM.W;
   if(GM.g&&GM.g.layout)GM.g.layout(GM.W,GM.H)}
 function render(dt){
   const c=GM.c;c.setTransform(GM.sc,0,0,GM.sc,0,0);c.clearRect(0,0,GM.W,GM.H);
@@ -117,7 +118,7 @@ function render(dt){
   if(GM.flash>0){c.fillStyle=`rgba(255,250,235,${GM.flash})`;c.fillRect(0,0,GM.W,GM.H);GM.flash=Math.max(0,GM.flash-dt*3)}
 }
 /* El ipucu: tepsideki öğeden tuvaldeki bir noktaya sürükleme ya da bir yere dokunma; çocuk dokununca kaybolur */
-function showHand(spec){if(!GM)return;GM.hand=spec;GM.handT=0;const h=$('#xpHand');h.hidden=false;h.innerHTML='<svg viewBox="0 0 56 64" width="56" height="64" aria-hidden="true"><path d="M20 6a5 5 0 0 1 10 0v22l3-1a5 5 0 0 1 4 1l3-1a5 5 0 0 1 5 2l2 0a5 5 0 0 1 5 5v12c0 9-7 16-16 16h-6c-6 0-11-3-14-8L5 42a5 5 0 0 1 8-6l7 7z" fill="#FBF6EA" stroke="#2F2E24" stroke-width="3" stroke-linejoin="round"/></svg>'}
+function showHand(spec){if(!GM||reduce)return;GM.hand=spec;GM.handT=0;const h=$('#xpHand');h.hidden=false;h.innerHTML='<svg viewBox="0 0 56 64" width="56" height="64" aria-hidden="true"><path d="M20 6a5 5 0 0 1 10 0v22l3-1a5 5 0 0 1 4 1l3-1a5 5 0 0 1 5 2l2 0a5 5 0 0 1 5 5v12c0 9-7 16-16 16h-6c-6 0-11-3-14-8L5 42a5 5 0 0 1 8-6l7 7z" fill="#FBF6EA" stroke="#2F2E24" stroke-width="3" stroke-linejoin="round"/></svg>'}
 function hideHand(){if(!GM||!GM.hand)return;GM.hand=null;const h=$('#xpHand');if(h)h.hidden=true}
 function handFrame(dt){if(!GM||!GM.hand||reduce)return;GM.handT+=dt;const h=$('#xpHand'),st=$('#xpStage'),sr=st.getBoundingClientRect(),cr=GM.cv.getBoundingClientRect(),s=cr.width/GM.W;
   const cp=p=>({x:cr.left-sr.left+p[0]*s,y:cr.top-sr.top+p[1]*s});
@@ -213,10 +214,10 @@ function mkDevre(G){
       if(L.hand){const slot=D.E.find(e=>e.k==='?');const m=mid(slot);G.hand({fromEl:'#xpTray [data-drag]',to:[m.x,m.y]})}},
     layout(W,H){const xs=D.E.flatMap(e=>[e.a[0],e.b[0]]),ys=D.E.flatMap(e=>[e.a[1],e.b[1]]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
       D.s=Math.min((W-110)/Math.max(1,x1-x0),(H-150)/Math.max(1,y1-y0),110);D.box={mx:(x0+x1)/2,my:(y0+y1)/2,x:W/2,y:H/2+20}},
-    drop(id,p){if(id!=='kablo'||!D.pieces)return false;let best=null,bd=60;D.E.forEach(e=>{if(e.k!=='?'||e.on)return;const m=mid(e),d=Math.hypot(p.x-m.x,p.y-m.y);if(d<bd){bd=d;best=e}});
+    drop(id,p){if(D.okT>=0||id!=='kablo'||!D.pieces)return false;let best=null,bd=60;D.E.forEach(e=>{if(e.k!=='?'||e.on)return;const m=mid(e),d=Math.hypot(p.x-m.x,p.y-m.y);if(d<bd){bd=d;best=e}});
       if(!best){G.tip('Kabloyu sarı kesikli boşluğa bırak.','think');return false}
       best.on=true;best.user=true;D.pieces--;D.moves++;sfx.thud();haptic('tap');const m=mid(best);G.burst(m.x,m.y,[K.gold,K.ember],10,140);tray();solve();return true},
-    down(p){if(G.busy)return false;for(const e of D.E){const m=mid(e);if(Math.hypot(p.x-m.x,p.y-m.y)>34)continue;
+    down(p){if(G.busy||D.okT>=0)return false;for(const e of D.E){const m=mid(e);if(Math.hypot(p.x-m.x,p.y-m.y)>34)continue;
         if(e.k==='S'){e.on=!e.on;D.moves++;sfx.tick();haptic('tap');solve();return false}
         if(e.k==='?'&&e.on){e.on=false;D.pieces++;D.moves++;sfx.tap();tray();solve();return false}}return false},
     hover(){return false},
@@ -241,7 +242,7 @@ function mkDevre(G){
         if(e.k==='S'){const ax=lerp(a.x,b.x,.3),ay=lerp(a.y,b.y,.3),bx2=lerp(a.x,b.x,.7),by2=lerp(a.y,b.y,.7);seg(c,a.x,a.y,ax,ay,K.ember,12);seg(c,b.x,b.y,bx2,by2,K.ember,12);
           const ang=Math.atan2(by2-ay,bx2-ax)-(e.on?0:.55);const len=Math.hypot(bx2-ax,by2-ay);seg(c,ax,ay,ax+Math.cos(ang)*len,ay+Math.sin(ang)*len,K.ink,8);
           circ(c,ax,ay,8);blob(c,K.cream,3);circ(c,bx2,by2,8);blob(c,K.cream,3);circ(c,ax+Math.cos(ang)*len,ay+Math.sin(ang)*len,7);blob(c,K.terra,3);
-          tag(c,e.on?'Açık':'Kapalı',m.x+(m.vert?36:0),m.y+(m.vert?0:30),e.on?K.olive:K.garnet);return}
+          tag(c,e.on?'Kapalı (Geçer)':'Açık (Kesik)',m.x+(m.vert?44:0),m.y+(m.vert?0:30),e.on?K.olive:K.garnet);return}
         seg(c,a.x,a.y,b.x,b.y,e.user?'#E8A24A':K.ember,12);
         if(e.user){[a,b].forEach(q=>{circ(c,lerp(q.x,m.x,.18),lerp(q.y,m.y,.18),4);c.fillStyle=K.steel;c.fill()})}
         if(e.k==='B'){c.save();c.translate(m.x,m.y);if(!m.vert)c.rotate(Math.PI/2);const sk=D.smoke>0?Math.sin(t*50)*2:0;c.translate(sk,0);
@@ -253,7 +254,7 @@ function mkDevre(G){
           c.beginPath();c.moveTo(m.x,m.y-34);c.bezierCurveTo(m.x-28,m.y-34,m.x-28,m.y+2,m.x-12,m.y+10);c.lineTo(m.x+12,m.y+10);c.bezierCurveTo(m.x+28,m.y+2,m.x+28,m.y-34,m.x,m.y-34);
           blob(c,br?(br>.5?K.bulb:'#F3D9A0'):'#C9C2B0',4);fillR(c,m.x-12,m.y+10,24,12,K.steel,3);c.strokeStyle=K.ink;c.lineWidth=3;rr(c,m.x-12,m.y+10,24,12,3);c.stroke();
           c.beginPath();c.moveTo(m.x-7,m.y);c.lineTo(m.x-3,m.y-12);c.lineTo(m.x+3,m.y-4);c.lineTo(m.x+7,m.y-14);c.strokeStyle=br?K.ember:'#7A705E';c.lineWidth=2.5;c.stroke();
-          tag(c,e.name==='Lamba'?'Lamba':'Lamba '+e.name,m.x,m.y+(m.vert?0:36)+(m.vert?0:0),K.ink,K.cream,undefined);}
+          tag(c,e.name==='Lamba'?'Lamba':'Lamba '+e.name,m.x+(m.vert?40:0),m.y+(m.vert?0:36),K.ink,K.cream,undefined);}
       });
       /* akan elektrik: kapalı yollarda kayan ışık noktaları */
       if(D.res&&!D.res.short){D.E.forEach(e=>{if(!(Math.abs(e.I||0)>.05))return;if(e.k==='?'&&!e.on)return;if(e.k==='S'&&!e.on)return;
@@ -307,9 +308,10 @@ function mkSu(G){
       else if(a==='sail'&&S2.boat&&!S2.boat.sink){const L=G.L,B=S2.boat;if(B.load<L.need){G.tip('Kaptan daha çok yük istiyor.','think');return}B.sail=.01;sfx.chirp();G.tray('')}},
     down(p){const B=S2.boat;if(!B||B.sink||B.sail||!B.crates.length)return false;const tk=TK(),bx=(tk.x0+tk.x1)/2;if(Math.abs(p.x-bx)<100&&p.y<tk.surf+40){const c=B.crates.pop();B.load-=c.m;sfx.tap();boatTray()}return false},
     frame(dt,t){const tk=TK(),ld=LIQ[S2.liq].d;if(S2.pour>0)S2.pour-=dt;
-      const sim=o=>{const r=o.r,f=clamp((o.y+r-tk.surf)/(2*r),0,1);const acc=900*(1-f*ld/o.o.d);o.vy+=acc*dt;if(f>0)o.vy*=1-Math.min(1,dt*3.2);o.y+=o.vy*dt;
-        if(o.slotX!=null)o.x=lerp(o.x,o.slotX,Math.min(1,dt*2.2));if(o.y>tk.bot-r){o.y=tk.bot-r;o.vy*=-.2}
-        if(f>0&&!o.splashed){o.splashed=1;sfx.splash();G.burst(o.x,tk.surf,['#FFFFFF','#BFE0EA'],14,170,500,true)}};
+      const sim=o=>{const r=o.r,sub=4,h=dt/sub;for(let k=0;k<sub;k++){const f=clamp((o.y+r-tk.surf)/(2*r),0,1);const acc=clamp(900*(1-f*ld/o.o.d),-1800,1800);o.vy=clamp(o.vy+acc*h,-650,650);if(f>0)o.vy*=1-Math.min(1,h*4.2);o.y+=o.vy*h;
+        if(o.y>tk.bot-r){o.y=tk.bot-r;o.vy*=-.2}
+        if(f>0&&!o.splashed){o.splashed=1;sfx.splash();G.burst(o.x,tk.surf,['#FFFFFF','#BFE0EA'],14,170,500,true)}}
+        if(o.slotX!=null)o.x=lerp(o.x,o.slotX,Math.min(1,dt*2.2))};
       S2.objs.forEach(sim);
       const cu=S2.cur;if(cu){if(S2.phase==='ask'){cu.y=tk.top-14+Math.sin(t*3)*5;cu.ang=Math.sin(t*2)*.08}
         else if(S2.phase==='drop'){if(cu.slotX==null)cu.slotX=slotFor(cu.float);sim(cu);cu.tt=(cu.tt||0)+dt;
@@ -375,19 +377,20 @@ function mkAtis(G){
       (L.towers||[]).forEach((t,ti)=>{const base=t.base||0,T={x:t.x,down:false,blocks:[]};[0,1,2].forEach(k=>{const b={x:t.x-18,y:base+k*36,w:36,h:36,vx:0,vy:0,rot:0,vr:0,dyn:false,base,top:k===2,ti};T.blocks.push(b);A.blocks.push(b)});A.towers.push(T)});
       stoneHome();trayUp();A.st='intro';A.intro=0;A.cam=Math.max(0,A.worldW-520);A.pull=null;
       G.goal({title:L.title,steps:['Taşı geri çek','Bırak, kuleyi yık'],active:0});
-      if(L.hand){G.later(()=>{const s=W2S(REST.x,REST.y),e=W2S(REST.x-70,REST.y-50);G.hand({from:[s.x,s.y],to:[e.x,e.y]})},1500)}},
+      A.handNeed=!!L.hand;},
     down(p){if(A.st!=='aim'&&A.st!=='intro')return false;if(A.st==='intro'){A.cam=0;A.st='aim'}const w=S2W(p.x,p.y);if(Math.hypot(w.x-REST.x,w.y-REST.y)<70){A.pull={x:REST.x,y:REST.y};this.move(p);sfx.tap();return true}return false},
     move(p){if(!A.pull)return;const w=S2W(p.x,p.y);let dx=w.x-REST.x,dy=w.y-REST.y;const d=Math.hypot(dx,dy);if(d>MAXP){dx*=MAXP/d;dy*=MAXP/d}if(dx>10)dx=10;A.pull={x:REST.x+dx,y:REST.y+dy};A.stone.x=A.pull.x;A.stone.y=A.pull.y},
     up(){if(!A.pull)return;const v=launchV(),pw=Math.hypot(v.vx,v.vy);if(pw<120){A.pull=null;stoneHome();return}
       A.stone.vx=v.vx;A.stone.vy=v.vy;A.stone.fly=true;A.stone.rest=false;A.pull=null;A.left--;A.used++;A.st='fly';sfx.whoosh();haptic('tap');trayUp();G.goal({active:1})},
     frame(dt){const v=view(),vw=520;
-      if(A.st==='intro'){A.intro+=dt;if(A.intro>1.2)A.cam=lerp(A.cam,0,Math.min(1,dt*2.4));if(A.intro>2.6||A.cam<2){A.cam=0;A.st='aim'}}
+      if(A.st==='intro'){A.intro+=dt;if(A.intro>1.2)A.cam=lerp(A.cam,0,Math.min(1,dt*2.4));if(A.intro>2.6||A.cam<2){A.cam=0;A.st='aim';if(A.handNeed){A.handNeed=false;const s=W2S(REST.x,REST.y),e=W2S(REST.x-70,REST.y-50);G.hand({from:[s.x,s.y],to:[e.x,e.y]})}}}
       const s=A.stone;
       if(A.st==='fly'){const n=4;for(let k=0;k<n;k++){const h=dt/n;s.vy-=GR*h;s.x+=s.vx*h;s.y+=s.vy*h;
           for(const b of A.blocks){if(!b.dyn&&hitRect(s,b)){const T=A.towers[b.ti];if(!T.down){T.down=true;sfx.thud();G.shake(8);const sp=W2S(b.x+18,b.y+18);G.burst(sp.x,sp.y,[K.sand,K.gold,K.stone],18,220);G.pop(sp.x,sp.y-30,'Yıkıldı!',K.olive,24)}
               T.blocks.forEach((bb,j)=>{bb.dyn=true;bb.vx=s.vx*.35+40*j;bb.vy=120+60*j;bb.vr=(Math.random()+.5)*3})
               s.vx*=.3;s.vy=Math.abs(s.vy)*.2}}
-          for(const w of A.walls){if(hitRect(s,w)){s.vx=-s.vx*.2;s.x=s.vx<0?w.x-SR-1:w.x+w.w+SR+1;sfx.thud()}}
+          for(const w of A.walls){if(hitRect(s,w)){const oL=s.x+SR-w.x,oR=w.x+w.w-(s.x-SR),oT=w.y+w.h-(s.y-SR);if(oT<Math.min(oL,oR)){s.y=w.y+w.h+SR;s.vy=Math.abs(s.vy)*.25;s.vx*=.6}else if(oL<oR){s.x=w.x-SR-1;s.vx=-Math.abs(s.vx)*.2}else{s.x=w.x+w.w+SR+1;s.vx=Math.abs(s.vx)*.2}sfx.thud()}}
+          if(A.hill){const hr={x:A.hill.x1,y:0,w:A.hill.x2-A.hill.x1,h:A.hill.h};if(hitRect(s,hr)){const oL=s.x+SR-hr.x,oT=hr.y+hr.h-(s.y-SR);if(oL<oT){s.x=hr.x-SR-1;s.vx=-Math.abs(s.vx)*.25;sfx.thud()}}}
           const g=groundAt(s.x);if(s.y-SR<g){s.y=g+SR;s.vy=-s.vy*.25;s.vx*=.6;if(Math.abs(s.vy)<40){s.vy=0}}}
         A.trail.push({x:s.x,y:s.y});if(A.trail.length>40)A.trail.shift();
         A.cam=lerp(A.cam,clamp(s.x-vw*.35,0,Math.max(0,A.worldW-vw)),Math.min(1,dt*5));
@@ -551,7 +554,7 @@ function mkIsik(G){
   return{
     start(i,L){I.g=L.grid.map(r=>r.split(''));I.rows=I.g.length;I.cols=I.g[0].length;I.inv=L.inv||0;I.moves=0;I.okT=-1;trace();tray();G.goal({title:L.title,steps:L.steps||['Aynalara dokunup çevir','Işığı kristale ulaştır'],active:0});
       if(L.hand){const g=geo();let mx=0,my=0;I.g.forEach((r,y)=>r.forEach((ch,x)=>{if(ch==='r'||ch==='l'){mx=x;my=y}}));G.hand({to:[g.x0+(mx+.5)*g.s,g.y0+(my+.5)*g.s]})}},
-    down(p){if(G.busy)return false;const g=geo(),x=Math.floor((p.x-g.x0)/g.s),y=Math.floor((p.y-g.y0)/g.s),ch=cell(x,y);if(ch==null)return false;
+    down(p){if(G.busy||I.okT>=0)return false;const g=geo(),x=Math.floor((p.x-g.x0)/g.s),y=Math.floor((p.y-g.y0)/g.s),ch=cell(x,y);if(ch==null)return false;
       if(ch==='r'||ch==='l'){I.g[y][x]=ch==='r'?'l':'r';I.moves++;sfx.tick();haptic('tap')}
       else if(G.L.inv&&(ch==='.'||ch==='/'||ch==='\\')){if(ch==='.'){if(!I.inv){G.tip('Aynan kalmadı. Bir aynaya dokunup kaldırabilirsin.','think');return false}I.g[y][x]='/';I.inv--}else if(ch==='/')I.g[y][x]='\\';else{I.g[y][x]='.';I.inv++}I.moves++;sfx.tap();tray()}
       else return false;
@@ -583,7 +586,7 @@ const EXPS=[
   levels:[
    {title:'Anka\'nın odası karanlık!',short:'İlk devre',steps:['Kabloyu boşluğa sürükle'],n:1,hand:1,edges:[[0,3,0,1,'B'],[0,1,2,1,'w'],[2,1,4,1,'L','Lamba'],[4,1,4,2,'w'],[4,2,4,3,'?',0],[4,3,0,3,'w']],ok:s=>s.L.Lamba==='full',winT:'Lamba yandı!',why:'Yol kapanınca elektrik pilden çıkar, lambadan geçer ve pile döner. Lamba da yanar.'},
    {title:'İki boşluk var',short:'İki kablo',steps:['İki kabloyu da yerleştir'],n:2,edges:[[0,3,0,1,'B'],[0,1,2,1,'?',0],[2,1,4,1,'L','Lamba'],[4,1,4,3,'w'],[4,3,2,3,'?',0],[2,3,0,3,'w']],ok:s=>s.L.Lamba==='full',winT:'Yol tamam!',why:'Yolda tek bir boşluk bile kalsa elektrik dolaşamaz.'},
-   {title:'Işığı aç',short:'Anahtar',steps:['Kabloyu koy','Anahtara dokun'],n:1,sw:1,info:'Anahtar yolu açıp kapatan bir kapıdır. Kapalıyken elektrik geçemez.',infoT:'Anahtar ne işe yarar?',
+   {title:'Işığı aç',short:'Anahtar',steps:['Kabloyu koy','Anahtara dokun'],n:1,sw:1,info:'Anahtar yolu açıp kapatan bir kapıdır. Kolu kapatınca elektrik geçer, açınca yol kesilir.',infoT:'Anahtar ne işe yarar?',
     edges:[[0,3,0,1,'B'],[0,1,2,1,'w'],[2,1,4,1,'L','Lamba'],[4,1,4,2,'?',0],[4,2,4,3,'w'],[4,3,2,3,'S',0,'Anahtar'],[2,3,0,3,'w']],ok:s=>s.L.Lamba==='full',winT:'Işık açıldı!',why:'Anahtar kapanınca yol tamamlanır, açılınca yol kesilir. Evdeki düğmeler de böyle çalışır.'},
    {title:'Tuzağa düşme!',short:'Kısa devre',steps:['Doğru boşluğa kablo koy','Kısa devreye dikkat'],n:1,info:'Kablo lambayı atlayıp pile dönerse kısa devre olur. Pil ısınır.',infoT:'Dikkat: kısa devre',
     edges:[[0,3,0,1,'B'],[0,1,2,1,'w'],[2,1,4,1,'L','Lamba'],[4,1,4,3,'w'],[4,3,2,3,'?',0],[2,3,0,3,'w'],[2,1,2,3,'?',0]],ok:s=>s.L.Lamba==='full'&&!s.short,winT:'Tuzağı geçtin!',why:'Elektrik lambanın içinden geçmeli. Lambayı atlayan kablo kısa devre yapar, pil ısınır ve tehlikelidir.'},

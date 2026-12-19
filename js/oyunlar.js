@@ -14,7 +14,7 @@ function partSvg(k){
     case 'pil':return `<rect x="-11" y="-17" width="22" height="36" rx="4" fill="${I}"/><rect x="-5" y="-22" width="10" height="6" rx="1.5" fill="${GK.red}"/>${gt(0,-3,'+',{s:13,c:GK.gold})}${gt(0,14,'−',{s:13,c:GK.cream})}`;
     case 'lamba':return `<circle class="pt-glow" cx="0" cy="-4" r="22" fill="${GK.ember}"/><circle class="pt-bulb" cx="0" cy="-4" r="14" fill="${GK.sand}" stroke="${I}" stroke-width="2.5"/><path d="M-6 0L-3 -8L0 -2L3 -8L6 0" fill="none" stroke="${GK.steelD}" stroke-width="2"/><rect x="-7" y="10" width="14" height="9" rx="2" fill="${GK.steel}" stroke="${I}" stroke-width="2"/>`;
     case 'anahtar':return `<rect x="-20" y="4" width="40" height="12" rx="3" fill="${GK.steel}" stroke="${I}" stroke-width="2"/><circle cx="-13" cy="0" r="4" fill="${I}"/><circle cx="13" cy="0" r="4" fill="${I}"/><path class="pt-lever" d="M-13 0L13 -2" stroke="${GK.red}" stroke-width="4" stroke-linecap="round"/>`;
-    case 'motor':return `<circle cx="0" cy="0" r="17" fill="${GK.steel}" stroke="${I}" stroke-width="2.5"/><g class="pt-spin"><path d="M0 -12V12M-12 0H12" stroke="${I}" stroke-width="3" stroke-linecap="round"/></g>`;
+    case 'motor':return `<circle cx="0" cy="0" r="17" fill="${GK.steel}" stroke="${I}" stroke-width="2.5"/><g class="pt-spin"><path d="M0 -13V13M-13 0H13" stroke="${I}" stroke-width="2" stroke-linecap="round" opacity=".35"/></g><circle cx="0" cy="0" r="10" fill="${GK.cream}" stroke="${I}" stroke-width="1.5"/>${gt(0,4,'M',{s:13,c:I})}`;
     case 'zil':return `<g class="pt-ring"><path d="M-14 10C-14 -6 -10 -16 0 -16C10 -16 14 -6 14 10Z" fill="${GK.gold}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/><rect x="-17" y="9" width="34" height="5" rx="2" fill="${GK.rust}" stroke="${I}" stroke-width="2"/><circle cx="0" cy="17" r="3.5" fill="${I}"/></g>`;
     case 'led':return `<circle class="pt-glow" cx="0" cy="-6" r="18" fill="${GK.red}"/><path d="M-9 4V-8A9 9 0 0 1 9 -8V4Z" fill="#E25A48" stroke="${I}" stroke-width="2"/><path d="M-4 4V20M5 4V14" stroke="${GK.steelD}" stroke-width="2.5" stroke-linecap="round"/>`;
     case 'direnc':return `<path d="M-24 0H24" stroke="${GK.steelD}" stroke-width="3"/><rect x="-14" y="-7" width="28" height="14" rx="6" fill="#E2C792" stroke="${I}" stroke-width="2"/>${[[-8,'#8E5A2B'],[-2,I],[4,GK.red]].map(([x,c])=>`<rect x="${x}" y="-6" width="3.5" height="12" fill="${c}"/>`).join('')}`;
@@ -44,6 +44,7 @@ const PLAY_T={
     ch()};
   el.innerHTML=qHead(ex,top)+`<figure class="lfig cfig"><svg class="cboard" viewBox="0 0 360 220"></svg></figure><div class="ctray" aria-label="Parçalar"></div>`;
   let sel=-1;
+  el.addEventListener('keydown',e=>{if(o.done)return;if(e.key==='Enter'||e.key===' '){const s=e.target.closest('.cslot');if(s){e.preventDefault();s.click()}}});
   el.addEventListener('click',e=>{if(o.done)return;
     const b=e.target.closest('.pt[data-p]');if(b){const free=sel>=0&&fill[sel]<0?sel:fill.indexOf(-1);if(free<0)return;fill[free]=+b.dataset.p;sel=-1;sfx.tap();draw();if(fill.every(x=>x>=0)&&o.ready())autoCheck(o);return}
     const s=e.target.closest('.cslot');if(s){const i=+s.dataset.s;if(fill[i]>=0){fill[i]=-1;sfx.tap();sel=i;draw()}else{sel=i;$$('.cslot',el).forEach(g=>g.classList.toggle('sel',+g.dataset.s===i))}}});
@@ -97,6 +98,7 @@ const PLAY_T={
       ${sel?'':`<g transform="translate(${cx+max*U+2} 40)">${gt(0,0,m2+' kg',{s:12,c:GK.terra})}${gt(0,16,'nereye?',{s:11,w:600,c:'#6B604A'})}</g>`}`;
     ch()};
   el.innerHTML=qHead(ex,top)+`<figure class="lfig lvfig"><svg class="lvsvg" viewBox="0 0 360 190"></svg></figure><p class="lvnote">Sağdaki deliklerden birine dokun.</p>`;
+  el.addEventListener('keydown',e=>{if(o.done)return;if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.lvpeg');if(g){e.preventDefault();g.click()}}});
   el.addEventListener('click',e=>{const g=e.target.closest('.lvpeg');if(!g||o.done)return;sel=+g.dataset.d;sfx.tap();draw();autoCheck(o)});
   draw();
   o.ready=()=>sel!==null;
@@ -221,6 +223,6 @@ PLAY_T.story=function(ex,o,el){
   const b=bossOf(ex.ui),f=fieldOf(U[ex.ui].field);
   el.innerHTML=`<div class="story" style="--bc:${b.renk}">
    <small>${esc(f.title)} · BÖLÜM ${ex.no}</small><h2>${esc(ex.h)}</h2>
-   <div class="st-art"><div class="st-a">${anka('wow',92,undefined,'act-enter')}</div><div class="st-c">${robotSvg(ROBOT_PARTS.length)}<span>Çark</span></div><div class="st-b">${bossSvg(b)}<span>${esc(b.ad)}</span></div></div>
+   <div class="st-art"><div class="st-a">${anka('wow',92,undefined,'act-enter')}<span>Anka</span></div><div class="st-c">${robotSvg(ROBOT_PARTS.length)}<span>Çark</span></div><div class="st-b">${bossSvg(b)}<span>${esc(b.ad)}</span></div></div>
    <p>${esc(ex.p)}</p></div>`;
   o.speech=ex.h+'. '+ex.p;o.ready=()=>true;o.check=()=>({ok:true,silent:true});return o};

@@ -18,7 +18,7 @@ function seReady(){
   if(typeof S!=='undefined'&&S&&S.sound===false)return false;
   try{
     if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
-    if(AC.state==='suspended')AC.resume();
+    if(AC.state!=='running')AC.resume().catch(()=>{});
     if(!SE.out){
       const comp=AC.createDynamicsCompressor();
       comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=3.5;comp.attack.value=.003;comp.release.value=.18;
@@ -39,7 +39,8 @@ function seReady(){
     return true;
   }catch(e){return false}
 }
-['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(AC&&AC.state==='suspended')AC.resume()},{passive:true,capture:true}));
+['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(AC&&AC.state!=='running')AC.resume().catch(()=>{})},{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
 
 /* Aynı sesi çok sık çalma (ör. art arda dokunma). ms içinde tekrar gelirse yok sayılır. */
 function seGate(k,ms){const n=performance.now();if(SE.last[k]&&n-SE.last[k]<ms)return false;SE.last[k]=n;return true}

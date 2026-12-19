@@ -195,7 +195,7 @@ function renderAdmin(){
   ${can('ogrenciler')?`<div class="card apanel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3>Öğrenciler <small>${fmt(rows.length)} kişi</small></h3>
     <input id="admQ" type="search" placeholder="Ada göre ara" value="${esc(admQuery)}" style="max-width:240px"></div>
     <div class="tscroll" style="max-height:420px;margin-top:10px"><table class="dtable"><thead><tr><th>Ad</th><th>DP</th><th>Ders</th><th>Deney görevi</th><th>Son etkinlik</th><th>Durum</th></tr></thead><tbody>
-    ${rows.slice(0,300).map(u=>{const s=st.since(u);return `<tr><td><b>${esc(u.n||('Öğrenci '+(u.i||'').slice(0,5)))}</b></td><td>${fmt(u.x)}</td><td>${u.l+(u.v===2?u.C.filter(id=>!u.L.includes(id)).length:0)}</td><td>${u.e}</td><td>${u.a?u.a.split('-').reverse().join('.'):'–'}</td><td>${s==null?'Bilinmiyor':s<7?'<span class="pill-ok">Aktif</span>':s<30?'Son 30 gün':'Pasif'}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Öğrenci yok.</td></tr>'}
+    ${rows.slice(0,300).map(u=>{const s=st.since(u),ad=typeof okDate==='function'?okDate(u.a):'';return `<tr><td><b>${esc(u.n||('Öğrenci '+(u.i||'').slice(0,5)))}</b></td><td>${fmt(u.x)}</td><td>${u.l+(u.v===2?u.C.filter(id=>!u.L.includes(id)).length:0)}</td><td>${u.e}</td><td>${ad?esc(ad.split('-').reverse().join('.')):'–'}</td><td>${s==null?'Bilinmiyor':s<7?'<span class="pill-ok">Aktif</span>':s<30?'Son 30 gün':'Pasif'}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">Öğrenci yok.</td></tr>'}
     </tbody></table></div></div>`:''}
   ${canEditContent()?`<div class="card apanel icentry"><div><h3>Ders içerikleri <small>${ICV?'yayındaki sürüm: '+ICV.v:'orijinal içerik'}</small></h3><p class="muted" style="font-size:.92rem;margin:4px 0 0">Ünite ve ders adlarını, alıştırmaların yazılarını değiştir, yeni soru ekle, sonra yayınla. Yeni APK gerekmez.</p></div><button class="b3 sm" type="button" id="admIc">${ic('pen',16)} Düzenleyiciyi aç</button></div>`:''}
   ${teamHtml()}
@@ -227,7 +227,7 @@ function renderAdmin(){
   $a('#admSelf').onclick=()=>{const o=decodeCode(progressCode());after(admAdd(o?[o]:[]),0)};
   $a('#admSnf').onclick=()=>{after(admAdd(Object.values(SNF)),0)};
   $a('#admCsv').onclick=()=>{const head='Ad ya da kimlik;DP;Ders;Deney görevi;Çizim;En uzun seri;Son etkinlik;Katılma;Kod tarihi';
-    downloadFile('bilimkivilcimi-istatistik-'+dkey()+'.csv','﻿'+[head].concat(st.us.map(u=>[u.n||u.i,u.x,u.l+u.c,u.e,u.w,u.b,u.a,u.j,u.t].map(v=>String(v??'').replace(/;/g,',')).join(';'))).join('\n'),'text/csv')};
+    downloadFile('bilimkivilcimi-istatistik-'+dkey()+'.csv','﻿'+[head].concat(st.us.map(u=>[u.n||u.i,u.x,u.l+u.c,u.e,u.w,u.b,u.a,u.j,u.t].map(v=>{const s=String(v??'').replace(/;/g,',');return /^[=+\-@\t\r]/.test(s)?"'"+s:s}).join(';'))).join('\n'),'text/csv')};
   $a('#admBak').onclick=()=>downloadFile('bilimkivilcimi-yonetici-yedek-'+dkey()+'.json',JSON.stringify({tur:'bk-yonetici',tarih:dkey(),kullanicilar:Object.values(ADM.users)}),'application/json');
   $a('#admClr').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Emin misiniz? Tekrar basın';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.innerHTML=ic('trash',16)+' Verileri sil'}},4000);return}
     ADM.users={};admSave();renderAdmin();msg('Bütün öğrenci verileri silindi.')};

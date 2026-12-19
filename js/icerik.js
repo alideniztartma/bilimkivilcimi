@@ -39,12 +39,12 @@ function icEx(e){
   ['fig','mono','monoL','monoR','plain','lines','loop'].forEach(k=>{if(e[k]!=null&&typeof e[k]!=='object')o[k]=e[k]});
   if(typeof e.fig==='string'&&typeof FIG==='object'&&!FIG[e.fig])delete o.fig;
   if(e.code)o.code=icCode(e.code);
-  if(e.tip)o.tip=icSafe(e.tip);
+  if(e.tip)o.tip=icQ(e.tip);
   if(e.boss===true)o.boss=true;
   /* Yeni ya da EXT'e kayıtlı türler: düz veriyi sınırlı kopyala, metin alanlarını ayrıca temizle, sonra türe göre denetle */
   const ext=IC_NEWT.includes(e.t)||(typeof EXT==='object'&&EXT&&typeof e.t==='string'&&Object.prototype.hasOwnProperty.call(EXT,e.t)&&!['info','mc','fill','type','order','line','match','robot'].includes(e.t));
   if(ext){const g=icObj(e)||{};['t','q','tip','neden','code','fig','id','ui','field'].forEach(k=>delete g[k]);Object.keys(g).forEach(k=>{if(!(k in o))o[k]=g[k]});
-    o.q=icQ(e.q);if(typeof e.neden==='string')o.neden=icSafe(e.neden)}
+    o.q=icQ(e.q);if(typeof e.neden==='string')o.neden=icQ(e.neden)}
   switch(e.t){
     case 'info':o.h=icSafe(e.h);o.p=icSafe(e.p);if(Array.isArray(e.adim)){const a=icStrs(e.adim,8).map(icSafe);if(a.length)o.adim=a}return o.h||o.p||o.adim?o:null;
     case 'mc':case 'fill':{o.q=icQ(e.q);o.opts=icStrs(e.opts,8);o.a=e.a|0;
@@ -59,7 +59,7 @@ function icEx(e){
     case 'spot':{if(typeof e.img!=='string'||typeof FIG!=='object'||!FIG[e.img]||!Array.isArray(e.spots))return null;o.q=icQ(e.q);o.img=e.img;
       o.spots=e.spots.filter(p=>Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1])).slice(0,6).map(p=>[+p[0],+p[1],icPlain(String(p[2]||''))]);o.a=e.a|0;
       return o.spots.length>=2&&o.a>=0&&o.a<o.spots.length?o:null}
-    case 'circuit':{const P=typeof PART_LBL==='object'?PART_LBL:{};if(!Array.isArray(e.slots)||!Array.isArray(e.parts))return null;
+    case 'circuit':{const P=typeof PART_LBL==='object'?PART_LBL:{pil:'Pil',kablo:'Kablo',anahtar:'Anahtar',lamba:'Lamba',led:'LED',direnc:'Direnç',motor:'Motor',zil:'Zil',buzzer:'Zil',bakir:'Bakır tel',civi:'Demir çivi',silgi:'Silgi',tahta:'Tahta',plastik:'Plastik',kasik:'Kaşık'};if(!Array.isArray(e.slots)||!Array.isArray(e.parts))return null;
       o.q=icQ(e.q);o.slots=e.slots.slice(0,5).map(w=>Array.isArray(w)?w.filter(k=>P[k]):P[w]?w:null);o.parts=e.parts.filter(k=>P[k]).slice(0,8);
       if(o.slots.some(w=>!w||(Array.isArray(w)&&!w.length))||o.parts.length<o.slots.length)return null;
       const pool=o.parts.slice();for(const w of o.slots){const j=pool.findIndex(k=>(Array.isArray(w)?w:[w]).includes(k));if(j<0)return null;pool.splice(j,1)}return o}
