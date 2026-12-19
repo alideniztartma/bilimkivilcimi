@@ -152,9 +152,18 @@ function ankaAfterLesson(){if(!ANKA_N)return;if(S.notifAsked){ankaWidgetAsk();re
 
 /* Widget önizlemesi (Ayarlar'da). Telefondaki widget'ın aynısı: durum, Anka ve seri. */
 function wState(){const t=dkey();const done=S.lastDay===t;return done?0:S.streak>0?1:2}
-function wMock(k){const st=wState(),mood=['cheer','sad','wave'][st],sub=['Bugün tamam!','Ders zamanı!','Hadi başlayalım!'][st];
+/* Telefondaki widget gibi: seri günlerinde her gün başka bir Anka */
+function wLook(){const st=wState(),dn=Math.floor(Date.now()/864e5);
+  if(st===0){const i=dn%6;return{st,mood:['cheer','love','happy','wave','eat','happy'][i],acc:[[],[],['gunes'],['papyon'],[],['kep']][i],sub:['Bugün tamam!','Harikasın!','Çok havalısın!','Seri yanıyor!','Afiyet olsun!','Bugün tamam!'][i],bg:i}}
+  if(st===1){const i=dn%3;return{st,mood:['think','wave','wow'][i],acc:[],sub:new Date().getHours()>=20?'Serin sönüyor!':['Ders zamanı!','Anka bekliyor!','Hadi 5 dakika!'][i]}}
+  return{st,mood:'wave',acc:[],sub:'Hadi başlayalım!'}}
+function wMock(k){const L=wLook(),st=L.st,sub=L.sub;
   const fl=`<span class="wfl ${st===0?'on':''}">${fi('flame',k==='s'?12:20)}</span>`,num=`<b class="wnum">${S.streak|0}</b>`;
-  const ak=`<span class="wak">${anka(mood,k==='s'?56:k==='m'?62:92,null)}</span>`;
-  if(k==='s')return `<span class="wm ws st${st}">${ak}<span class="wbadge">${fl}${num}</span></span>`;
-  if(k==='m')return `<span class="wm wmid st${st}">${ak}<span class="wtx"><span class="wst">${fl}${num}</span><small>${sub}</small></span></span>`;
-  return `<span class="wm wl st${st}"><span class="wst">${fl}${num}</span>${ak}<small class="wpill">${sub}</small></span>`}
+  const ak=`<span class="wak">${anka(L.mood,k==='s'?56:k==='m'?62:k==='w'?84:92,L.acc)}</span>`,cl=`st${st}${st===0?' wb'+L.bg:''}`;
+  if(k==='s')return `<span class="wm ws ${cl}">${ak}<span class="wbadge">${fl}${num}</span></span>`;
+  if(k==='m')return `<span class="wm wmid ${cl}">${ak}<span class="wtx"><span class="wst">${fl}${num}</span><small>${sub}</small></span></span>`;
+  if(k==='w'){const t=new Date(),mon=new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7)),last=S.lastDay?new Date(S.lastDay+'T00:00'):null,s=S.streak|0;
+    const days=[...'PSÇPCCP'].map((l,i)=>{const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),dd=last?Math.round((last-d)/864e5):-1,on=s>0&&dd>=0&&dd<s,tod=d.toDateString()===t.toDateString();
+      return `<span class="wday"><i>${l}</i><b class="${on?'on':tod?'tod':d>t?'nx':''}">${on?fi('flame',11):''}</b></span>`}).join('');
+    return `<span class="wm wwk ${cl}">${ak}<span class="wtx"><span class="wst">${fl}${num}<em>günlük seri</em></span><small>${sub}</small><span class="wdays">${days}</span></span></span>`}
+  return `<span class="wm wl ${cl}"><span class="wst">${fl}${num}</span>${ak}<small class="wpill">${sub}</small></span>`}

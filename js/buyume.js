@@ -58,6 +58,12 @@ if(typeof nestBird==='function'){const _nb=nestBird;nestBird=function(){if(growS
 
 /* Ders sonu: aşama atladıysa kutlama ekranı (hediye kostüm dolaba konur). learn.js finish() çağırır.
    İlk ders: yumurta sallanır, çatlar, kabuk ikiye ayrılır, ışık patlar, Anka çıkar (CSS: .hatch). Sonraki aşamalar: Anka parlayıp büyür (.levelup). */
+/* Ders sonunda Anka büyüdüyse: durumu kaydeder, ders sonu ekranında tek satırlık şerit metnini döner (ayrı ekran yok) */
+function growUp(){
+  const s=growStage();if(S.grow==null)S.grow=0;if(s<=S.grow)return null;
+  const from=S.grow;S.grow=s;const g=GROW[s],h=g.hediye&&SHOP.find(i=>i.id===g.hediye);
+  if(h)S.owned[h.id]=1;save();
+  return from===0?'Anka yumurtadan çıktı!':`Anka büyüdü: ${esc(g.ad)}${h?' · Hediye: '+esc(h.name||h.ad||''):''}`}
 function growStep(){
   const s=growStage();if(S.grow==null)S.grow=0;if(s<=S.grow)return null;
   const from=S.grow;S.grow=s;const g=GROW[s],h=g.hediye&&SHOP.find(i=>i.id===g.hediye);

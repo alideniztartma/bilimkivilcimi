@@ -129,3 +129,27 @@ body.xp-on .mtab{display:none!important}
 @media (prefers-reduced-motion: reduce){.stn.next,.st-glow,.st-bob,.st-swing,.st-tilt,.st-arm,.st-dash,.xw-stars i{animation:none}}
 @media (min-width:900px){.xp-stage{max-width:620px;width:100%;margin:0 auto}.xp-goal,.xp-tray{max-width:620px;width:100%;margin-left:auto;margin-right:auto;box-sizing:border-box}}
 .flowh{margin:0 0 8px;font-weight:800;font-size:.9rem;color:var(--olive-ts)}
+
+/* ---------- Ders sonu: tek ekran ---------- */
+.dsx{gap:12px;padding-top:2vh}
+.dsx .ds-ank{width:240px;height:210px;animation:dsxIn .7s cubic-bezier(.3,1.5,.5,1) both}
+.dsx-h{margin:0;font:800 clamp(1.8rem,7.5vw,2.3rem)/1.1 var(--body);letter-spacing:-.02em;color:var(--ember)}
+.dsx-sub{margin:0;max-width:420px;color:var(--muted);font-weight:700;animation:dsxFade .5s .35s both}
+.dsc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:440px;margin-top:6px}
+.dsc{--c:#E9B229;--cl:#FFE7A3;border-radius:18px;background:var(--c);padding:3px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 70%,#000);opacity:0;transform:translateY(26px) scale(.7);animation:dsxCard .55s calc(.56s + var(--i)*.24s) cubic-bezier(.25,1.6,.45,1) forwards}
+.dsc.acc{--c:#7C9A3A;--cl:#DDEBB8}.dsc.tm{--c:#3E8FB5;--cl:#C6E6F3}
+.dsc small{display:block;padding:5px 2px 6px;color:#FFF8E8;font-weight:800;font-size:.74rem;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsc b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 12px;border-radius:15px;background:var(--raised);border:3px solid var(--cl);color:var(--c);font-weight:800;font-size:1.55rem;line-height:1}
+.dsc b svg{width:28px;height:28px}
+.dsc.done b{animation:dsxPing .35s ease-out}
+.dsks{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:440px;margin-top:4px}
+.dsk{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--raised);border:2px solid var(--line);font-weight:800;font-size:.92rem;opacity:0;transform:translateX(-30px);animation:dsxChip .45s var(--t,1.6s) cubic-bezier(.25,1.5,.45,1) forwards;max-width:100%}
+.dsk svg{flex:none}
+.dsk.gem{color:var(--olive-ts)}.dsk.fire{color:var(--ember)}.dsk.goal{color:var(--terra)}.dsk.quest{color:var(--rust)}.dsk.badge{color:#3E8FB5}.dsk.grow{color:var(--ember)}
+.dsx-extra{display:grid;justify-items:center;gap:10px;animation:dsxFade .4s 1.8s both}
+@keyframes dsxIn{0%{opacity:0;transform:scale(.4) translateY(40px)}100%{opacity:1;transform:none}}
+@keyframes dsxFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes dsxCard{to{opacity:1;transform:none}}
+@keyframes dsxChip{to{opacity:1;transform:none}}
+@keyframes dsxPing{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.dsc,.dsk,.dsx .ds-ank,.dsx-sub,.dsx-extra{animation:none;opacity:1;transform:none}}

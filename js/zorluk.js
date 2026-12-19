@@ -38,8 +38,19 @@ function pickify(ex){
 /* Akış yardımı: art arda 2 yanlıştan sonra sıradaki soruda Anka bir yanlış şıkkı kendiliğinden çıkarır.
    İyi gidene zorluk aynı kalır, zorlanan çocuk pes etmeden devam eder. Sınavda ve hızlı turda yok. */
 function flowAssist(o,L){try{
-  if(!o||!L||(L.wrongRun||0)<2||L.mode==='exam'||L.mode==='speed')return;const ex=o.ex;if(!ex||ex.t!=='mc')return;
+  if(!o||!L||(L.wrongRun||0)<2||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;const ex=o.ex;if(!ex||ex.t!=='mc')return;
   const opts=[...o.el.querySelectorAll('.opt')].filter(b=>!b.disabled);if(opts.length<3)return;
   const bad=opts.filter(b=>+b.dataset.i!==ex.a);const x=bad[Math.floor(Math.random()*bad.length)];if(!x)return;
   x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');
   const at=o.el.querySelector('.opts');if(at)at.insertAdjacentHTML('beforebegin','<p class="flowh" role="status">Anka yardım etti: bir yanlış şıkkı çıkardı.</p>')}catch(e){}}
+/* Ders sonu ekranı: kartlar sırayla "tık" sesiyle gelir, sayılar yukarı sayar, şeritler tek tek çıkar */
+let dsxT=[];function dsxStop(){dsxT.forEach(clearTimeout);dsxT=[]}
+function dsxSounds(root){dsxStop();const later=(f,t)=>dsxT.push(setTimeout(f,t));try{
+  const cards=[...root.querySelectorAll('.dsc')],ks=[...root.querySelectorAll('.dsk')],T0=560,DT=240;
+  cards.forEach((c,i)=>{const n=c.querySelector('.dsn'),full=n.textContent,mm=full.includes(':')?null:full.match(/^(\D*)(\d+)(.*)$/s);
+    if(!reduce&&mm){n.textContent=mm[1]+'0'+mm[3]}
+    later(()=>{try{sfx.pick?sfx.pick():sfx.tap()}catch(e){}if(reduce||!mm){n.textContent=full;return}const to=+mm[2],t0=performance.now()+120,D=520;
+      const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3);n.textContent=mm[1]+Math.round(to*e)+mm[3];if(p<1)requestAnimationFrame(f);else{c.classList.add('done')}};requestAnimationFrame(f)},T0+i*DT)});
+  const tk=T0+cards.length*DT+380;ks.forEach((k,i)=>later(()=>{try{sfx.coin()}catch(e){}},tk+i*260));
+  root.querySelectorAll('.dsk').forEach((k,i)=>k.style.setProperty('--t',(tk+i*260)/1000+'s'));
+  later(()=>{try{sfx.win()}catch(e){}},200)}catch(e){}}
