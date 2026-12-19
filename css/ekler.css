@@ -397,3 +397,18 @@
 .st-b .bossbot{width:84px;height:84px;margin:0 auto;display:block;animation:bbLaugh .8s ease-in-out infinite;transform-origin:50% 100%}
 .st-a{display:grid;place-items:center}
 .story p{font:500 1.05rem/1.55 var(--body);margin-top:14px;text-align:left}
+
+/* ===== Oyunlaştırma: önce dene bandı, Anka'nın büyümesi, yumurta ===== */
+.oynaband{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:9px 14px;margin-bottom:12px;border-radius:8px;background:linear-gradient(90deg,var(--olive),#6E8B3D);color:#FFF6E6;box-shadow:0 4px 0 #3A4A2C;font:800 .9rem/1 var(--body);letter-spacing:.12em;animation:bossIn .6s cubic-bezier(.3,1.6,.5,1) both}
+.oynaband span{background:rgba(255,255,255,.22);padding:4px 8px;border-radius:20px;letter-spacing:0;font-weight:700}
+.nbird .anka{width:calc(min(58cqw,46cqh,440px) * var(--grow,1))}
+.nbird.is-egg .egg{width:min(30cqw,26cqh,230px);height:auto;transform-origin:50% 95%;animation:eggWob 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(60,30,10,.18))}
+@keyframes eggWob{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(-7deg)}72%{transform:rotate(6deg)}78%{transform:rotate(-4deg)}84%{transform:rotate(2deg)}}
+.nchip.ngrow{border:0;cursor:pointer;gap:7px}
+.nchip.ngrow .ngbar{display:block;width:42px;height:7px;border-radius:9px;background:rgba(47,46,36,.15);overflow:hidden}
+.nchip.ngrow .ngbar i{display:block;height:100%;background:linear-gradient(90deg,#F2B451,#D9822B);border-radius:9px}
+@media (max-width:440px){.nchip.ngrow .ngbar{width:28px}.nchip.ngrow b{font-size:.78rem}}
+.grow-up .egg-hatch{margin-bottom:-24px;opacity:.9;animation:eggWob 1.2s ease-in-out 2}
+.grow-gift{display:flex;align-items:center;gap:12px;margin:14px auto 0;max-width:340px;padding:10px 14px;border-radius:14px;background:var(--card,rgba(251,246,234,.9));box-shadow:0 4px 0 rgba(47,46,36,.18);text-align:left}
+.grow-gift p{margin:0}
+@media (prefers-reduced-motion:reduce){.oynaband,.nbird.is-egg .egg,.grow-up .egg-hatch{animation:none!important}}

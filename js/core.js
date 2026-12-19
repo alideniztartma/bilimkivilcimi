@@ -39,7 +39,7 @@ function dayCheck(){
   if(S.lastDay&&S.streak>0){const gap=dayNum(t)-dayNum(S.lastDay);
     if(gap>1){const miss=gap-1;
       if(S.freeze>=miss){S.freeze-=miss;const y=new Date();y.setDate(y.getDate()-1);S.lastDay=dkey(y);setTimeout(()=>toast(ic('snow',20)+'Seri koruyucu serini kurtardı!'),600)}
-      else S.streak=0}}
+      else{if(S.streak>=2){S.lost={n:S.streak,k:t};S.pet.joy=Math.max(0,(S.pet.joy||0)-30)}S.streak=0}}}
   const HR=HEART_MS;
   if(S.hearts<5&&S.heartAt){const n=Math.floor((Date.now()-S.heartAt)/HR);if(n>0){S.hearts=Math.min(5,S.hearts+n);S.heartAt=S.hearts>=5?null:S.heartAt+n*HR}}
   if(S.hearts>=5)S.heartAt=null;
