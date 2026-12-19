@@ -88,10 +88,16 @@ function drawTrail(){const P=$('#path');if(!P)return;
     const d=(i,j)=>{let s=`M${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`;for(let k=i;k<j;k++)s+=seg(pts[k],pts[k+1]);return s};
     let last=-1;pts.forEach((p,i)=>{if(p.st===2)last=i});const nxt=pts.findIndex((p,i)=>i>last&&p.st===1);
     const W=box.offsetWidth,H=box.offsetHeight;
-    let svg=`<svg class="trail" aria-hidden="true" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path class="tr-all" d="${d(0,pts.length-1)}"/>`;
+    /* Yol düğümlerin ve etiketlerin içinden geçmesin: her düğümün ve BAŞLA/GÖREV etiketinin yerine maskede delik açılır */
+    let holes='';$$('.nw',box).forEach(w=>{const dx=parseFloat(w.style.getPropertyValue('--dx'))||0,ox=w.offsetLeft+dx,oy=w.offsetTop;
+      const n=$('.node',w);if(n){const r=Math.max(n.offsetWidth,n.offsetHeight)*(n.classList.contains('k-lesson')?.74:.6)+(n.classList.contains('cur')?10:6);
+        holes+=`<circle cx="${(ox+n.offsetLeft+n.offsetWidth/2).toFixed(1)}" cy="${(oy+n.offsetTop+n.offsetHeight/2).toFixed(1)}" r="${r.toFixed(1)}"/>`}
+      $$('.tipstart,.gvtag',w).forEach(t=>{holes+=`<rect x="${(ox+t.offsetLeft-8).toFixed(1)}" y="${(oy+t.offsetTop-8).toFixed(1)}" width="${t.offsetWidth+16}" height="${t.offsetHeight+16}" rx="10"/>`})});
+    const mid='trm'+Math.random().toString(36).slice(2,8);
+    let svg=`<svg class="trail" aria-hidden="true" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><mask id="${mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g fill="#000">${holes}</g></mask></defs><g mask="url(#${mid})"><path class="tr-all" d="${d(0,pts.length-1)}"/>`;
     if(last>0)svg+=`<path class="tr-done" d="${d(0,last)}"/>`;
     if(last>=0&&nxt===last+1)svg+=`<path class="tr-next" d="${d(last,nxt)}"/>`;
-    box.insertAdjacentHTML('afterbegin',svg+'</svg>')})}
+    box.insertAdjacentHTML('afterbegin',svg+'</g></svg>')})}
 {let tT=0,lw=0;const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const P=$('#path');const w=P?P.offsetWidth:0;if(w===lw&&$('.trail',P))return;lw=w;clearTimeout(tT);tT=setTimeout(drawTrail,60)}):null;
  const p=$('#path');if(ro&&p)ro.observe(p);addEventListener('hashchange',()=>setTimeout(drawTrail,80))}
 function mobileQuests(){const n=Object.keys(S.day.claimed).length;
