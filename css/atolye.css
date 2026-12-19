@@ -128,3 +128,4 @@ body.xp-on .mtab{display:none!important}
 .xw-next{flex:1;min-height:68px;border:0;border-radius:22px;background:#D9822B;box-shadow:0 6px 0 #A35F1A;color:#2F2E24;font:800 1.2rem Manrope,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;padding:0 22px}
 @media (prefers-reduced-motion: reduce){.stn.next,.st-glow,.st-bob,.st-swing,.st-tilt,.st-arm,.st-dash,.xw-stars i{animation:none}}
 @media (min-width:900px){.xp-stage{max-width:620px;width:100%;margin:0 auto}.xp-goal,.xp-tray{max-width:620px;width:100%;margin-left:auto;margin-right:auto;box-sizing:border-box}}
+.flowh{margin:0 0 8px;font-weight:800;font-size:.9rem;color:var(--olive-ts)}

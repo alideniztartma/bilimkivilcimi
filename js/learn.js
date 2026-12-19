@@ -177,7 +177,7 @@ function addHint(ex){
       msg=t}
     p.textContent=msg});
 }
-function buildEx(ex,ch){if(typeof sillyEx==='function')ex=sillyEx(ex);const o=buildEx0(ex,ch);if(ex.fig&&typeof figHtml==='function'){const at=o.el.querySelector('.say,.qh');if(at)at.insertAdjacentHTML('afterend',figHtml(ex.fig))}return o}
+function buildEx(ex,ch){if(typeof sillyEx==='function')ex=sillyEx(ex);if(typeof pickify==='function')ex=pickify(ex);const o=buildEx0(ex,ch);o.ex=ex;if(ex.fig&&typeof figHtml==='function'){const at=o.el.querySelector('.say,.qh');if(at)at.insertAdjacentHTML('afterend',figHtml(ex.fig))}return o}
 function buildEx0(ex,ch){
   const el=document.createElement('div');el.className='ex';
   const o={el,ready:()=>false,check:()=>({ok:false})};
@@ -360,6 +360,7 @@ function showEx(){
   if(canSpeak)stopSpeak();
   if(S.tts&&L.cur.speech)setTimeout(()=>{if(L&&L.cur&&L.queue[0]===ex)speak(L.cur.speech)},250);
   addHint(ex);
+  if(typeof flowAssist==='function')flowAssist(L.cur,L);
 }
 async function mainBtn(){
   const btn=$('#lbtn');if(btn.disabled||!L)return;
@@ -373,11 +374,11 @@ async function mainBtn(){
     if(ex.t==='match'&&L.cur.miss)L.first.add(ex);
     /* Boss ilk denemede doğruysa +3 mozaik taşı: derste bitişte eklenir, önizlemede yalnızca gösterilir */
     const bonus=ok&&bossOn(ex)&&bossGem()&&!L.first.has(ex)?3:0;if(bonus){L.bonus=(L.bonus||0)+bonus;setTimeout(()=>{if(L)sfx.coin()},300)}
-    if(ok){L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);if(r.robot)L.robotOK++;sfx.ok();
+    if(ok){L.wrongRun=0;L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);if(r.robot)L.robotOK++;sfx.ok();
       if(L.mode==='speed')L.score++;
       if(L.mode==='mistakes'&&ex.id)delete S.wrong[ex.id]}
     else if(free){L.combo=0;sfx.tap()}
-    else{L.combo=0;L.misses++;L.first.add(ex);sfx.bad();
+    else{L.combo=0;L.wrongRun=(L.wrongRun||0)+1;L.misses++;L.first.add(ex);sfx.bad();
       if(ex.id&&EXBYID[ex.id])S.wrong[ex.id]=1;
       if(MODES[L.mode].hearts){S.hearts=Math.max(0,S.hearts-1);if(!S.heartAt)S.heartAt=Date.now();renderStats()}
       save();renderHead()}
