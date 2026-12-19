@@ -46,11 +46,11 @@ function flowAssist(o,L){try{
 /* Ders sonu ekranı: kartlar sırayla "tık" sesiyle gelir, sayılar yukarı sayar, şeritler tek tek çıkar */
 let dsxT=[];function dsxStop(){dsxT.forEach(clearTimeout);dsxT=[]}
 function dsxSounds(root){dsxStop();const later=(f,t)=>dsxT.push(setTimeout(f,t));try{
-  const cards=[...root.querySelectorAll('.dsc')],ks=[...root.querySelectorAll('.dsk')],T0=560,DT=240;
+  const cards=[...root.querySelectorAll('.dsc')],ks=[...root.querySelectorAll('.dsxk')],T0=560,DT=240;
   cards.forEach((c,i)=>{const n=c.querySelector('.dsn'),full=n.textContent,mm=full.includes(':')?null:full.match(/^(\D*)(\d+)(.*)$/s);
     if(!reduce&&mm){n.textContent=mm[1]+'0'+mm[3]}
     later(()=>{try{sfx.pick?sfx.pick():sfx.tap()}catch(e){}if(reduce||!mm){n.textContent=full;return}const to=+mm[2],t0=performance.now()+120,D=520;
       const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3);n.textContent=mm[1]+Math.round(to*e)+mm[3];if(p<1)requestAnimationFrame(f);else{c.classList.add('done')}};requestAnimationFrame(f)},T0+i*DT)});
   const tk=T0+cards.length*DT+380;ks.forEach((k,i)=>later(()=>{try{sfx.coin()}catch(e){}},tk+i*260));
-  root.querySelectorAll('.dsk').forEach((k,i)=>k.style.setProperty('--t',(tk+i*260)/1000+'s'));
+  root.querySelectorAll('.dsxk').forEach((k,i)=>k.style.setProperty('--t',(tk+i*260)/1000+'s'));
   later(()=>{try{sfx.win()}catch(e){}},200)}catch(e){}}
