@@ -13,6 +13,7 @@ const trn=(n,d=2)=>Number(n).toFixed(d).replace('.',',');
 
 const IS={
  home:'<path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/>',
+ egg:'<path d="M12 3c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/><path d="M7 12l2.5 2 2.5-2.5 2.5 2.5 2.5-2"/>',
  camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/>',
  share:'<path d="M12 3v12M7 8l5-5 5 5M5 13v8h14v-8"/>',
  download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',

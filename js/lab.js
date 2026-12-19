@@ -61,7 +61,7 @@ function renderExp(id){
   if(!S.lab.seen[id]){S.lab.seen[id]=1;save()}
   let lv=x.levels.findIndex((l,i)=>!lvDone(id,i));if(lv<0)lv=0;
   const nx=EXPS[(EXPS.indexOf(x)+1)%EXPS.length];
-  $('#pgExp').innerHTML=`<a class="back" href="#lab">${ic('rotL',18)} Laboratuvar</a>
+  $('#pgExp').innerHTML=`<a class="back" href="#atolye">${ic('rotL',18)} Atölye</a>
   <section class="game" style="--gc:${x.col}" aria-label="${esc(x.title)} deney oyunu">
     <header class="ghead"><span class="gico">${ic(x.icon,26)}</span><div class="gti"><span class="tag">${x.grade}</span><h1>${x.title}</h1></div><div class="glv" id="gLv" role="group" aria-label="Bölümler"></div></header>
     <div class="gframe">
@@ -843,13 +843,14 @@ function renderNotes(){if(!GM)return;const x=GM.x,rows=S.lab.notes[x.id]||[],t=$
   const cv=$('#xChart');if(x.chart&&cv)drawChart(cv,rows,x.chart,v=>x.curveFn(v,GM.g))}
 
 /* ================= LABORATUVAR SAYFASI ================= */
+function labGrid(){return `<div class="xgrid">${EXPS.map(x=>{const n=labExpDone(x.id),s=labStarSum(x.id);return `<a class="card xcard" href="#lab-${x.id}" style="--gc:${x.col}"><div class="xi" style="background:${x.col}">${ic(x.icon,28)}</div><div><span class="tag">${x.grade}</span>${!S.lab.seen[x.id]?' <span class="xnew">YENİ</span>':''}<h3>${x.title}</h3><p>${x.desc}</p>
+    <div class="xmeta"><span class="dots" aria-label="${n} / ${x.levels.length} bölüm">${x.levels.map((l,i)=>`<i class="${lvDone(x.id,i)?'on':''}"></i>`).join('')}</span><span class="muted" style="font-size:.85rem">${n} / ${x.levels.length} bölüm</span><span class="xst">${fi('star',14)} ${s} / ${x.levels.length*3}</span></div></div></a>`}).join('')}</div>`}
 function renderLab(){
   const done=labDoneCount(),tot=labTotal(),stars=EXPS.reduce((s,x)=>s+labStarSum(x.id),0);
   $('#pgLab').innerHTML=`<div class="frame"><div class="hero-q ol"><div><span class="lbl">LABORATUVAR</span><h2>Deney yap, oyna, keşfet!</h2><p>8 deney oyunu, her birinde 5 bölüm. Önce tahmin et, sonra dene, yıldızları topla.</p>
     <div class="bar" style="margin-top:14px;max-width:340px;background:rgba(244,234,214,.25)"><i style="width:${done/tot*100}%"></i><span style="color:#FBF6EA">${done} / ${tot} bölüm · ${stars} yıldız</span></div></div>${anka('think',96)}</div></div>
   <div class="sec-h">Deney oyunları <small>Bir oyuna dokun</small></div>
-  <div class="xgrid">${EXPS.map(x=>{const n=labExpDone(x.id),s=labStarSum(x.id);return `<a class="card xcard" href="#lab-${x.id}" style="--gc:${x.col}"><div class="xi" style="background:${x.col}">${ic(x.icon,28)}</div><div><span class="tag">${x.grade}</span>${!S.lab.seen[x.id]?' <span class="xnew">YENİ</span>':''}<h3>${x.title}</h3><p>${x.desc}</p>
-    <div class="xmeta"><span class="dots" aria-label="${n} / ${x.levels.length} bölüm">${x.levels.map((l,i)=>`<i class="${lvDone(x.id,i)?'on':''}"></i>`).join('')}</span><span class="muted" style="font-size:.85rem">${n} / ${x.levels.length} bölüm</span><span class="xst">${fi('star',14)} ${s} / ${x.levels.length*3}</span></div></div></a>`}).join('')}</div>
+  ${labGrid()}
   <div class="sec-h">Bilim insanı gibi çalış</div>
   <div class="hub">
     <a class="card hubc" href="#defter"><div class="hi" style="background:var(--olive)">${ic('notebook',26)}</div><span class="tag">${labNoteCount()} ölçüm</span><h3>Deney defterim</h3><p>Oyunlardaki bütün denemelerin, tablolar ve grafiklerle.</p></a>
@@ -860,7 +861,7 @@ function renderLab(){
 /* ================= DENEY DEFTERİ ================= */
 function renderNotebook(){
   const has=EXPS.filter(x=>(S.lab.notes[x.id]||[]).length);
-  $('#pgNote').innerHTML=`<a class="back" href="#lab">${ic('rotL',18)} Laboratuvar</a><h1 class="ph1">Deney defterim</h1><p class="sub">Deney oyunlarındaki bütün denemelerin burada. ${has.length?`Toplam ${labNoteCount()} ölçüm.`:''}</p>
+  $('#pgNote').innerHTML=`<a class="back" href="#atolye">${ic('rotL',18)} Atölye</a><h1 class="ph1">Deney defterim</h1><p class="sub">Deney oyunlarındaki bütün denemelerin burada. ${has.length?`Toplam ${labNoteCount()} ölçüm.`:''}</p>
   ${has.length?`${framed?'':`<p style="margin-bottom:14px"><button class="b3 sm ghost" type="button" id="nPrint">${ic('printer',16)} Defteri yazdır</button></p>`}
    <div id="notebookPrint" style="display:grid;gap:14px">${has.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px"><h3 style="font-size:1.3rem;display:flex;gap:10px;align-items:center"><span style="color:${x.col}">${ic(x.icon,22)}</span>${x.title}</h3><a class="b3 sm ghost" href="#lab-${x.id}">Oyuna git</a></div>
      ${noteTable(S.lab.notes[x.id])}${x.chart?`<canvas class="chart" data-nc="${x.id}" style="margin-top:12px"></canvas>`:''}</div>`).join('')}</div>`
