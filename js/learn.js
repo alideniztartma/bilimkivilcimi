@@ -756,8 +756,8 @@ function renderProfile(){
   <div class="card" style="display:grid;gap:10px"><p>Bu kod ilerlemeni özetler. Öğretmenin sınıf tablosuna yapıştırınca kaç ders ve deney bitirdiğini görür. Kodda yalnızca adın ve puanların var.</p>
   <div class="codebox"><code id="pcode">${code}</code><button class="b3 sm" type="button" id="pcopy">${ic('copy',16)}Kopyala</button></div></div>
   ${typeof ANKA_N!=='undefined'&&ANKA_N?`<div class="sec-h">Ana ekran widget'ı</div>
-  <div class="card wpick"><p class="muted" style="margin:0 0 12px;font-size:.92rem">Anka ve serin ana ekranında dursun. Birine dokun, telefon nereye koyacağını sorar.</p>
-  <div class="wrow">${['l','m','s'].map((k,i)=>`<button type="button" class="wadd" data-w="${i}" aria-label="${['Büyük','Yatay','Küçük'][i]} widget ekle">${wMock(k)}<span>${['Büyük · 2×2','Yatay · 2×1','Küçük · 1×1'][i]}</span></button>`).join('')}</div></div>`:''}
+  <div class="card wpick"><p class="muted" style="margin:0 0 12px;font-size:.92rem">Anka ve serin ana ekranında dursun. Her gün başka bir Anka çıkar; girmezsen Anka üzülür. Birine dokun, telefon nereye koyacağını sorar.</p>
+  <div class="wrow">${['w','l','m','s'].map((k,j)=>{const i=[3,0,1,2][j];return `<button type="button" class="wadd" data-w="${i}" aria-label="${['Büyük','Yatay','Küçük','Seri haftası'][i]} widget ekle">${wMock(k)}<span>${['Büyük · 2×2','Yatay · 2×1','Küçük · 1×1','Seri haftası · 4×2'][i]}</span></button>`}).join('')}</div></div>`:''}
   <div class="sec-h">Ayarlar</div>
   <div class="card set">
     <div><b>Titreşim</b><div class="seg" id="sVib"><button type="button" data-v="1" aria-pressed="${S.vib!==false}">Açık</button><button type="button" data-v="0" aria-pressed="${S.vib===false}">Kapalı</button></div></div>

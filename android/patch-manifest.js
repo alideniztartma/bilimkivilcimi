@@ -24,7 +24,7 @@ const extra = alias('AnkaAlive', true, 'ic_launcher') + alias('AnkaMerakli', fal
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
-` + [['AnkaWidget', 'anka_widget_info', 'Anka (büyük)'], ['AnkaWidgetWide', 'anka_widget_wide_info', 'Anka (yatay)'], ['AnkaWidgetSmall', 'anka_widget_small_info', 'Anka (küçük)']].map(([n, x, l]) => `
+` + [['AnkaWidget', 'anka_widget_info', 'Anka (büyük)'], ['AnkaWidgetWide', 'anka_widget_wide_info', 'Anka (yatay)'], ['AnkaWidgetSmall', 'anka_widget_small_info', 'Anka (küçük)'], ['AnkaWidgetWeek', 'anka_widget_week_info', 'Anka (seri haftası)']].map(([n, x, l]) => `
         <receiver android:name=".${n}" android:exported="true" android:label="${l}">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
