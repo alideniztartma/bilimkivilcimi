@@ -503,7 +503,7 @@ function finish(){
   const mm=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   /* Ders sonu: tek ekran. Anka, başlık, 3 kart tek tek gelir; seri, hedef, görev ve rozetler aynı ekranda küçük şeritler olarak sırayla belirir. */
   const accL=acc>=100?'KUSURSUZ':acc>=90?'HARİKA':acc>=70?'GÜZEL':acc>=40?'İYİ':'DOĞRULUK',spdL=m==='speed'?'SKOR':secs<60?'ŞİMŞEK':secs<150?'HIZLI':'SÜRE';
-  const card=(cls,lab,icon,val,i)=>`<div class="dsc ${cls}" style="--i:${i}"><small>${lab}</small><b>${icon}<span class="dsn">${val}</span></b></div>`;
+  const card=(cls,lab,icon,val,i)=>`<div class="dsc dsc-${cls}" style="--i:${i}"><small>${lab}</small><b>${icon}<span class="dsn">${val}</span></b></div>`;
   const chips=[];
   if(gems)chips.push(`<span class="dsxk gem">${fi('gem',20)} +${gems} mozaik taşı</span>`);
   if(firstToday)chips.push(`<span class="dsxk fire">${fi('flame',20)} ${S.streak} günlük seri</span>`);
@@ -512,7 +512,7 @@ function finish(){
   newB.forEach(id=>{const bd=BADGES.find(x=>x.id===id);if(bd)chips.push(`<span class="dsxk badge">${ic(bd.icon,20)} Yeni rozet: ${esc(bd.name)}</span>`)});
   /* Anka büyüdüyse ayrı ekran yok: aynı ekranda kısa bir şerit */
   if(m==='lesson'&&typeof growUp==='function'){const g=growUp();if(g)chips.push(`<span class="dsxk grow">${ic('egg',20)} ${g}</span>`)}
-  const steps=[()=>`<div class="done-screen dsx"><div class="ds-ank ${mood==='sad'?'':'sun'}">${mood==='sad'?'':'<div class="mo-sun"></div>'}${anka(mood,170,undefined,mood==='sad'?'act-shake':'act-dance')}</div>
+  const steps=[()=>`<div class="done-screen dsx"><div class="ds-ank ${mood==='sad'?'':'sun'}">${mood==='sad'?'':'<div class="mo-sun"></div>'}${anka(mood,190,undefined,mood==='sad'?'act-shake':'act-dance')}</div>
     <h1 class="ds-h dsx-h">${title}</h1>${sub?`<p class="dsx-sub">${sub}</p>`:''}
     <div class="dsc3">${card('xp','TOPLAM DP',fi('bolt',26),xp,0)}${m==='place'&&L.pl?card('acc','ATLANAN',ic('target',26),L.pl.passed.length+' ünite',1):card('acc',accL,ic('target',26),'%'+acc,1)}${m==='speed'?card('tm',spdL,ic('timer',26),L.score,2):card('tm',spdL,ic('clock',26),mm,2)}</div>
     ${chips.length?`<div class="dsks">${chips.map((c,i)=>c.replace('class="dsxk','style="--i:'+i+'" class="dsxk')).join('')}</div>`:''}${extra?`<div class="dsx-extra">${extra}</div>`:''}</div>`];
