@@ -509,7 +509,7 @@ function finish(){
   if(firstToday)chips.push(`<span class="dsxk fire">${fi('flame',20)} ${S.streak} gün seri</span>`);
   if(goalHit)chips.push(`<span class="dsxk goal">${ic('target',20)} Hedef tamam</span>`);
   qDone.forEach(q=>chips.push(`<span class="dsxk quest">${ic('chest',20)} Görev: ${esc(q.name)} +${q.gems}</span>`));
-  newB.forEach(id=>{const bd=BADGES.find(x=>x.id===id);if(bd)chips.push(`<span class="dsxk badge">${ic(bd.icon,20)} ${esc(bd.name)}</span>`)});
+  newB.forEach(id=>{const bd=BADGES.find(x=>x.id===id);if(bd)chips.push(`<span class="dsxk badge">${ic(bd.icon,20)} Rozet: ${esc(bd.name)}</span>`)});
   /* Anka büyüdüyse ayrı ekran yok: aynı ekranda kısa bir şerit */
   if(m==='lesson'&&typeof growUp==='function'){const g=growUp();if(g)chips.push(`<span class="dsxk grow">${ic('egg',20)} ${g}</span>`)}
   const dah=chips.length>4?'20vh':chips.length>2?'23vh':'27vh';
