@@ -54,6 +54,8 @@ function growPath(){
   const nx=growNext();
   openModal(`<h2>Anka'nın büyüme yolu</h2><p>${nx?`Ders bitirdikçe Anka büyür. <b>${nx.n-n} ders</b> daha bitirirsen <b>${esc(nx.ad)}</b> olacak.`:'Anka en büyük hâline ulaştı. Efsanesin!'}</p><ol class="gpath">${GROW.map(step).join('')}</ol><button class="b3" type="button" onclick="closeModal()">Tamam</button>`)}
 if(typeof renderNest==='function'){const _rn=renderNest;renderNest=function(){const r=_rn.apply(this,arguments);growApply();return r}}
+/* İlk dersten yeni çıktıysa yuvada sevinçle karşılasın */
+if(typeof renderNest==='function'){const _rh=renderNest;renderNest=function(){const r=_rh.apply(this,arguments);if(window.ankaHatched&&growStage()>0){window.ankaHatched=0;setTimeout(()=>{if(typeof nestBird==='function')nestBird('cheer','act-jump');if(typeof nestSay==='function')nestSay('Merhaba! Yumurtadan çıktım!')},250)}return r}}
 if(typeof nestBird==='function'){const _nb=nestBird;nestBird=function(){if(growStage()===0){growApply();return}const r=_nb.apply(this,arguments);growApply();return r}}
 
 /* Ders sonu: aşama atladıysa kutlama ekranı (hediye kostüm dolaba konur). learn.js finish() çağırır.
@@ -62,7 +64,7 @@ if(typeof nestBird==='function'){const _nb=nestBird;nestBird=function(){if(growS
 function growUp(){
   const s=growStage();if(S.grow==null)S.grow=0;if(s<=S.grow)return null;
   const from=S.grow;S.grow=s;const g=GROW[s],h=g.hediye&&SHOP.find(i=>i.id===g.hediye);
-  if(h)S.owned[h.id]=1;save();
+  if(h)S.owned[h.id]=1;save();if(from===0)window.ankaHatched=1;
   return from===0?'Anka yumurtadan çıktı!':`Anka büyüdü: ${esc(g.ad)}${h?' · Hediye: '+esc(h.name||h.ad||''):''}`}
 function growStep(){
   const s=growStage();if(S.grow==null)S.grow=0;if(s<=S.grow)return null;
