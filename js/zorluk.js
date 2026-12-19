@@ -1,0 +1,45 @@
+/* #BilimKıvılcımı · Zorluk dengesi: "yazarak cevapla" soruları dokunarak seçilen 3 şıkka dönüşür.
+   Hesap aynı kalır (zorluk düşmez), ama klavyeyle uğraşmak, yazım hatası ve okuma-yazma engeli ortadan kalkar.
+   Yanlış şıklar sorunun kendi sayılarından ve sık yapılan hatalardan seçilir, yani tahmin etmek kolay değildir. */
+'use strict';
+const PICK_WORDS={
+  algoritma:['algoritma','döngü','değişken'],bug:['bug','cat','sun'],gevşek:['gevşek','sıkı','hızlı'],
+  artı:['artı (+)','eksi (−)'],elektrik:['elektrik sinyali','ses','ışık'],ohm:['ohm','volt','amper']};
+const DIRW=['yukarı','aşağı','sağa','sola'];
+function pkHash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function pkShuffle(a,seed){a=a.slice();let s=seed||1;for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1103515245)+12345)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const pkCap=s=>String(s).charAt(0).toLocaleUpperCase('tr')+String(s).slice(1);
+const pkNum=s=>{const t=String(s).replace(',','.').trim();return /^-?\d+(\.\d+)?$/.test(t)?+t:null};
+const pkFmt=n=>String(+n.toFixed(2)).replace('.',',');
+function pickOpts(ex){
+  const a0=String(ex.a[0]),n=pkNum(a0),txt=(ex.q||'')+' '+(ex.code||''),seed=pkHash(ex.q+'|'+(ex.code||''));
+  if(n!=null){
+    const inText=[...txt.matchAll(/\d+(?:[.,]\d+)?/g)].map(m=>pkNum(m[0])).filter(v=>v!=null&&v!==n&&v>=0&&v<100000);
+    const step=Number.isInteger(n)?Math.max(1,Math.round(Math.abs(n)*.1)):.5;
+    const near=[n+step,n-step,n*2,Number.isInteger(n/2)?n/2:null,n+2*step,n-2*step].filter(v=>v!=null&&v>=0&&v!==n);
+    const pool=[...new Set(pkShuffle(inText,seed).slice(0,1).concat(pkShuffle(near.slice(0,4),seed+1),near))];
+    const wrong=pool.filter(v=>v!==n).slice(0,2);if(wrong.length<2)return null;
+    return [a0.includes(',')||!Number.isInteger(n)?pkFmt(n):String(n)].concat(wrong.map(pkFmt))}
+  const w=norm(a0);
+  if(w==='evet'||w==='hayir')return ['Evet','Hayır'].sort((x,y)=>norm(x)===w?-1:norm(y)===w?1:0);
+  if(DIRW.map(norm).includes(w)){const others=pkShuffle(DIRW.filter(d=>norm(d)!==w),seed).slice(0,2);return [DIRW.find(d=>norm(d)===w)].concat(others)}
+  const q=[...(ex.code||'').matchAll(/"([^"]{1,24})"/g)].map(m=>m[1]);
+  if(q.some(s=>norm(s)===w)){const uniq=[...new Set(q)],ans=uniq.find(s=>norm(s)===w),rest=pkShuffle(uniq.filter(s=>s!==ans),seed).slice(0,2);if(rest.length)return [ans].concat(rest)}
+  const k=Object.keys(PICK_WORDS).find(k=>norm(k)===w);if(k)return PICK_WORDS[k].slice();
+  return null}
+/* buildEx bu işlevi çağırır: 'type' sorusunu 'mc' sorusuna çevirir; çevrilemezse soruyu olduğu gibi bırakır */
+function pickify(ex){
+  if(!ex||ex.t!=='type'||ex.keepType||!Array.isArray(ex.a))return ex;
+  let opts;try{opts=pickOpts(ex)}catch(e){opts=null}
+  if(!opts||opts.length<2)return ex;
+  const ans=opts[0],order=pkShuffle(opts,pkHash(ex.q)+7);
+  const q=String(ex.q||'').replace(/\s*\((?:[^()]*\byaz\b[^()]*|evet ya da hayır|artı ya da eksi|\.\.\. sinyali)\)\s*/gi,' ').replace(/\s+/g,' ').trim();
+  return Object.assign({},ex,{t:'mc',q,opts:order.map(pkCap),a:order.indexOf(ans),fromType:true})}
+/* Akış yardımı: art arda 2 yanlıştan sonra sıradaki soruda Anka bir yanlış şıkkı kendiliğinden çıkarır.
+   İyi gidene zorluk aynı kalır, zorlanan çocuk pes etmeden devam eder. Sınavda ve hızlı turda yok. */
+function flowAssist(o,L){try{
+  if(!o||!L||(L.wrongRun||0)<2||L.mode==='exam'||L.mode==='speed')return;const ex=o.ex;if(!ex||ex.t!=='mc')return;
+  const opts=[...o.el.querySelectorAll('.opt')].filter(b=>!b.disabled);if(opts.length<3)return;
+  const bad=opts.filter(b=>+b.dataset.i!==ex.a);const x=bad[Math.floor(Math.random()*bad.length)];if(!x)return;
+  x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');
+  const at=o.el.querySelector('.opts');if(at)at.insertAdjacentHTML('beforebegin','<p class="flowh" role="status">Anka yardım etti: bir yanlış şıkkı çıkardı.</p>')}catch(e){}}

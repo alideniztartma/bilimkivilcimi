@@ -177,7 +177,7 @@ function addHint(ex){
       msg=t}
     p.textContent=msg});
 }
-function buildEx(ex,ch){if(typeof sillyEx==='function')ex=sillyEx(ex);const o=buildEx0(ex,ch);if(ex.fig&&typeof figHtml==='function'){const at=o.el.querySelector('.say,.qh');if(at)at.insertAdjacentHTML('afterend',figHtml(ex.fig))}return o}
+function buildEx(ex,ch){if(typeof sillyEx==='function')ex=sillyEx(ex);if(typeof pickify==='function')ex=pickify(ex);const o=buildEx0(ex,ch);o.ex=ex;if(ex.fig&&typeof figHtml==='function'){const at=o.el.querySelector('.say,.qh');if(at)at.insertAdjacentHTML('afterend',figHtml(ex.fig))}return o}
 function buildEx0(ex,ch){
   const el=document.createElement('div');el.className='ex';
   const o={el,ready:()=>false,check:()=>({ok:false})};
@@ -360,6 +360,7 @@ function showEx(){
   if(canSpeak)stopSpeak();
   if(S.tts&&L.cur.speech)setTimeout(()=>{if(L&&L.cur&&L.queue[0]===ex)speak(L.cur.speech)},250);
   addHint(ex);
+  if(typeof flowAssist==='function')flowAssist(L.cur,L);
 }
 async function mainBtn(){
   const btn=$('#lbtn');if(btn.disabled||!L)return;
@@ -373,11 +374,11 @@ async function mainBtn(){
     if(ex.t==='match'&&L.cur.miss)L.first.add(ex);
     /* Boss ilk denemede doğruysa +3 mozaik taşı: derste bitişte eklenir, önizlemede yalnızca gösterilir */
     const bonus=ok&&bossOn(ex)&&bossGem()&&!L.first.has(ex)?3:0;if(bonus){L.bonus=(L.bonus||0)+bonus;setTimeout(()=>{if(L)sfx.coin()},300)}
-    if(ok){L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);if(r.robot)L.robotOK++;sfx.ok();
+    if(ok){L.wrongRun=0;L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);if(r.robot)L.robotOK++;sfx.ok();
       if(L.mode==='speed')L.score++;
       if(L.mode==='mistakes'&&ex.id)delete S.wrong[ex.id]}
     else if(free){L.combo=0;sfx.tap()}
-    else{L.combo=0;L.misses++;L.first.add(ex);sfx.bad();
+    else{L.combo=0;L.wrongRun=(L.wrongRun||0)+1;L.misses++;L.first.add(ex);sfx.bad();
       if(ex.id&&EXBYID[ex.id])S.wrong[ex.id]=1;
       if(MODES[L.mode].hearts){S.hearts=Math.max(0,S.hearts-1);if(!S.heartAt)S.heartAt=Date.now();renderStats()}
       save();renderHead()}
@@ -422,7 +423,7 @@ function showMoment(k){
   const b=$('#lbtn');b.disabled=true;b.style.visibility='hidden';
   const go=()=>{clearTimeout(L.momT);if(L&&L.state==='moment'){b.style.visibility='';showEx()}};
   const mo=$('#lbody .moment');if(mo)mo.addEventListener('click',go,{once:true});
-  if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else sfx.win();haptic('heavy');clearTimeout(L.momT);L.momT=setTimeout(go,k==='boss'?(reduce?1200:1900):reduce?600:850)}
+  if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else sfx.win();haptic('heavy');clearTimeout(L.momT);L.momT=setTimeout(go,k==='boss'?(reduce?700:1000):reduce?600:850)}
 $('#lbtn').addEventListener('click',mainBtn);
 document.addEventListener('keydown',e=>{
   if(!$('#modal').hidden){if(e.key==='Escape'&&!$('#mbox').dataset.lockbg)closeModal();return}
@@ -528,24 +529,25 @@ function renderQuests(){
 function dailyPuzzle(){return DAILY[dayNum(dkey())%DAILY.length]}
 function renderHub(){
   const anyDone=ALL_LESSONS.some(l=>S.done[l.id]),nWrong=Object.keys(S.wrong).length,dDone=!!S.dailyDone[dkey()];
-  const drawn=Object.keys(S.draw).length;
-  $('#pgHub').innerHTML=`<h1>Atölye ve deneyler</h1><p class="sub">Deney oyunları oyna, çiz, tekrar et.</p>
-  <div class="sec-h">Deney oyunları <small>${labDoneCount()} / ${labTotal()} bölüm</small></div>
-  ${labGrid()}
-  <div class="sec-h">Alıştırma ve oyunlar</div>
-  <div class="hub">
-   <div class="card hubc wide"><div class="hi" style="background:var(--ember);color:#2F2E24">${ic('puzzle',26)}</div><div><span class="tag">${dDone?'Bugün çözüldü':'+15 mozaik taşı · +10 DP'}</span><h3 style="margin-top:6px">Günün bulmacası</h3><p>Her gün yeni bir robot bulmacası. Yarın yeni bir bulmaca gelecek!</p></div><button class="b3 ${dDone?'ghost':'ember'}" type="button" id="hDaily">${dDone?'Tekrar oyna':'Çöz'}</button></div>
-   <a class="card hubc" href="#cizim"><div class="hi" style="background:var(--terra)">${ic('pen',26)}</div><span class="tag">${drawn} / ${CHAL.length} çizim</span><h3>Çizim atölyesi</h3><p>Kalemli robota komut ver: kare, üçgen, yıldız çiz ya da serbest çalış.</p></a>
-   <button class="card hubc" type="button" id="hSpeed" ${anyDone?'':'disabled'}><div class="hi" style="background:var(--olive)">${ic('timer',26)}</div><span class="tag">Rekor: ${S.speedBest}</span><h3>Hızlı tur</h3><p>60 saniyede bildiğin kadar soruyu cevapla.${anyDone?'':' Önce bir ders bitir.'}</p></button>
-   <button class="card hubc" type="button" id="hWrong" ${nWrong?'':'disabled'}><div class="hi" style="background:var(--garnet)">${ic('bug',26)}</div><span class="tag">${nWrong} soru</span><h3>Hata defterim</h3><p>${nWrong?'Yanlış yaptığın soruları yeniden çöz. Doğru yaptıkça defterden silinir.':'Henüz yanlış yaptığın soru yok.'}</p></button>
-   <button class="card hubc" type="button" id="hPract" ${anyDone?'':'disabled'}><div class="hi" style="background:var(--rust)">${ic('loop',26)}</div><span class="tag">+1 kalp</span><h3>Karışık tekrar</h3><p>Bitirdiğin derslerden 6 soru. Kalp gitmez.</p></button>
-   <a class="card hubc" href="#sozluk"><div class="hi" style="background:var(--olive-deep)">${ic('book',26)}</div><span class="tag">${GLOSS.filter(g=>glossOpen(g)).length} / ${GLOSS.length} kelime</span><h3>Kodlama sözlüğü</h3><p>Öğrendiğin kelimeler burada. Her ünitede yenileri açılır.</p></a>
-   <a class="card hubc" href="#defter"><div class="hi" style="background:var(--olive)">${ic('notebook',26)}</div><span class="tag">${labNoteCount()} ölçüm</span><h3>Deney defterim</h3><p>Deney oyunlarındaki bütün denemelerin, tablo ve grafiklerle.</p></a>
-  </div>`;
+  const drawn=Object.keys(S.draw).length,gl=GLOSS.filter(g=>glossOpen(g)).length;
+  const gm=(id,href,col,icon,t,sub,dis)=>(href?'<a href="'+href+'"':'<button type="button" id="'+id+'"'+(dis?' disabled':''))+' class="gmc"><span class="gmc-i" style="background:'+col+'">'+ic(icon,26)+'</span><span><b>'+t+'</b><small>'+sub+'</small></span></'+(href?'a':'button')+'>';
+  $('#pgHub').innerHTML='<div class="atl-head"><div><h1>Laboratuvar</h1><p class="sub">Bir deneye dokun, dene ve yıldız topla.</p></div><span class="atl-stars">'+STAR(20)+' '+labAllStars()+'</span></div>'
+  +labStations()
+  +'<div class="atl-anka">'+anka('happy',96,undefined,'act-jump')+'<p class="atl-bub">'+esc(labNextTip())+'</p></div>'
+  +'<h2 class="atl-h2">Oyunlar ve tekrar</h2><p class="sub atl-sub">Kısa oyunlarla öğrendiklerini pekiştir.</p>'
+  +'<div class="gmg">'
+  +gm('hDaily','','var(--ember)','puzzle','Günün bulmacası',dDone?'Bugün çözüldü':'+15 mozaik taşı')
+  +gm('','#cizim','var(--terra)','pen','Robotla çiz',drawn+' / '+CHAL.length+' çizim')
+  +gm('hSpeed','','var(--olive)','timer','Hızlı tur',anyDone?'Rekor: '+S.speedBest:'Önce bir ders bitir',!anyDone)
+  +gm('hWrong','','var(--garnet)','bug','Hata avı',nWrong?nWrong+' hata seni bekliyor':'Kaçan hata yok',!nWrong)
+  +gm('hPract','','var(--rust)','loop','Karışık tekrar',anyDone?'+1 kalp':'Önce bir ders bitir',!anyDone)
+  +gm('','#sozluk','var(--olive-deep)','book','Sözlük',gl+' / '+GLOSS.length+' kelime')
+  +'</div>';
   $('#hDaily').onclick=()=>startMode('daily');
   $('#hSpeed').onclick=()=>startMode('speed');
   $('#hWrong').onclick=()=>startMode('mistakes');
   $('#hPract').onclick=()=>startMode('practice');
+  $$('#pgHub .stn.locked').forEach(a=>a.onclick=e=>{e.preventDefault();sfx.bad();toast('Bu deney kilitli. Önce diğer deneylerden birini dene.')});
 }
 const glossOpen=g=>{const u=U[g.u],fu=fieldUnits(u.field),k=fu.findIndex(x=>x.ui===g.u);return k<=0||u.lessons.some(l=>S.done[l.id])||fu[k-1].u.lessons.every(l=>S.done[l.id])};
 function renderGloss(){
@@ -700,9 +702,9 @@ const BADGES=[
  {id:'bulmaca',name:'Bulmaca Kurdu',desc:'Günün bulmacasını çöz.',icon:'puzzle',t:()=>Object.keys(S.dailyDone).length>0},
  {id:'brans',name:'Çok Yönlü Mühendis',desc:'Yazılım, Mekanik ve Elektronik alanlarının her birinden bir ders bitir.',icon:'tools',t:()=>FIELDS.every(f=>ALL_LESSONS.some(l=>l.field===f.id&&S.done[l.id]))},
  {id:'lab',name:'Laboratuvar Kâşifi',desc:'Laboratuvarda bir deney oyununun ilk bölümünü bitir.',icon:'flask',t:()=>labDoneCount()>=1},
- {id:'bilimci',name:'Genç Bilim İnsanı',desc:'8 deney oyununun hepsinde en az bir bölüm bitir.',icon:'eye',t:()=>EXPS.every(x=>labExpDone(x.id)>0)},
+ {id:'bilimci',name:'Genç Bilim İnsanı',desc:'Bütün deney oyunlarında en az bir bölüm bitir.',icon:'eye',t:()=>EXPS.every(x=>labExpDone(x.id)>0)},
  {id:'labusta',name:'Laboratuvar Ustası',desc:'Laboratuvardaki bütün bölümleri bitir.',icon:'trophy',t:()=>labDoneCount()>=labTotal()},
- {id:'defter',name:'Titiz Gözlemci',desc:'Deney defterinde 5 ölçüm biriktir.',icon:'notebook',t:()=>labNoteCount()>=5}
+ {id:'defter',name:'Üç Yıldız',desc:'Bir deney bölümünü üç yıldızla bitir.',icon:'star',t:()=>Object.values(S.lab.st||{}).some(v=>v>=3)}
 ];
 const badgeSet=()=>new Set(BADGES.filter(b=>S.badges[b.id]||b.t()).map(b=>b.id));
 function openCert(ui){
