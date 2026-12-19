@@ -27,7 +27,9 @@ public class AnkaPlugin extends Plugin {
         .putLong("seen", AnkaCore.todayNum())
         .putBoolean("deadSaid", false)
         .apply();
-    AnkaCore.refresh(getContext());
+    /* Uygulama açıkken simge değiştirilmez (bazı telefonlarda uygulamayı kapatır).
+       Simge, uygulama arka plana geçince MainActivity.onStop'ta ve gece yarısı alarmında güncellenir. */
+    AnkaCore.refresh(getContext(), false);
     call.resolve();
   }
 
@@ -54,6 +56,13 @@ public class AnkaPlugin extends Plugin {
     JSObject r = new JSObject();
     r.put("ok", AnkaCore.pinWidget(getContext(), call.getInt("size", 0)));
     call.resolve(r);
+  }
+
+  /* Yalnızca deneme sürümünde (Ayarlar > Simge denemesi): uygulamadan çıkınca bu simge görünür, tekrar girince silinir */
+  @PluginMethod
+  public void testIcon(PluginCall call) {
+    getContext().getSharedPreferences(AnkaCore.P, 0).edit().putInt("iconTest", call.getInt("stage", -1)).apply();
+    call.resolve();
   }
 
   @PermissionCallback

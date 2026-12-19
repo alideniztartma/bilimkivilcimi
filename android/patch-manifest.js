@@ -6,15 +6,18 @@ let s = fs.readFileSync(f, 'utf8');
 const launcher = /<intent-filter>\s*<action android:name="android.intent.action.MAIN"\s*\/>\s*<category android:name="android.intent.category.LAUNCHER"\s*\/>\s*<\/intent-filter>/;
 if (!launcher.test(s)) throw new Error('MainActivity LAUNCHER intent-filter bulunamadı');
 s = s.replace(launcher, '');
+/* Ruh hâli simgeleri: uygulamaya girilmeyen gün sayısına göre AnkaCore.setIcon bunlardan birini açar.
+   AnkaAlive ve AnkaDead adları eski sürümlerle aynı kalmalı (ad değişirse ana ekrandaki kısayol silinir). */
 const alias = (name, on, icon) => `
         <activity-alias android:name=".${name}" android:targetActivity=".MainActivity" android:enabled="${on}" android:exported="true"
-            android:icon="@mipmap/${icon}" android:roundIcon="@mipmap/${icon}" android:label="@string/app_name">
+            android:icon="@mipmap/${icon}" android:roundIcon="@mipmap/${icon === 'ic_launcher' ? icon : icon + '_round'}" android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>`;
-const extra = alias('AnkaAlive', true, 'ic_launcher') + alias('AnkaDead', false, 'ic_launcher_dead') + `
+const extra = alias('AnkaAlive', true, 'ic_launcher') + alias('AnkaMerakli', false, 'ic_launcher_merakli') + alias('AnkaUykulu', false, 'ic_launcher_uykulu')
+  + alias('AnkaUzgun', false, 'ic_launcher_uzgun') + alias('AnkaAgliyor', false, 'ic_launcher_agliyor') + alias('AnkaDead', false, 'ic_launcher_dead') + `
         <receiver android:name=".AnkaReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

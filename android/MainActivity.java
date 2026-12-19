@@ -20,6 +20,16 @@ public class MainActivity extends BridgeActivity {
   public void onResume() {
     super.onResume();
     highRefresh();
+    /* Uygulamaya girildi: Anka'nın simgesi için "son görülme" bugün */
+    try { AnkaCore.sp(this).edit().putLong("seen", AnkaCore.todayNum()).remove("iconTest").apply(); } catch (Exception e) { }
+  }
+
+  /* Uygulama arka plana geçince simgeyi güncelle (girildiyse mutlu Anka'ya döner).
+     Açıkken değiştirmek bazı telefonlarda uygulamayı kapattığı için burada yapılır. */
+  @Override
+  public void onStop() {
+    super.onStop();
+    try { AnkaCore.setIcon(this, AnkaCore.iconStage(this)); } catch (Exception e) { }
   }
 
   private void highRefresh() {

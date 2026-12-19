@@ -19,7 +19,7 @@ import java.util.Calendar;
 import java.util.TimeZone;
 
 /* Anka'nın uygulama dışındaki hâli: seri durumu, ana ekran widget'ı, hatırlatma bildirimleri ve
-   seri bitince "bayılmış Anka" simgesi. Uygulama her açılışta durumu sync() ile buraya yazar. */
+   girilmeyen gün sayısına göre değişen Anka simgesi. Uygulama her açılışta durumu sync() ile buraya yazar. */
 public final class AnkaCore {
   static final String P = "anka";
   static final String CH = "hatirlatma";
@@ -68,31 +68,49 @@ public final class AnkaCore {
   }
 
   /* Her şeyi güncelle: simge, widget, alarmlar */
-  static void refresh(Context c) {
-    setIcon(c, dead(c));
+  static void refresh(Context c) { refresh(c, true); }
+  static void refresh(Context c, boolean iconOk) {
+    if (iconOk) setIcon(c, iconStage(c));
     updateWidgets(c);
     schedule(c);
   }
 
-  /* ---------- Simge ---------- */
+  /* ---------- Simge ----------
+     Duolingo gibi: uygulamaya girilmeyen her gün Anka'nın yüzü değişir.
+     0 mutlu (bugün/dün girdi), 1 meraklı, 2 uykulu, 3 üzgün, 4-6 ağlıyor, 7+ bayıldı.
+     Her hâl manifestte ayrı bir activity-alias (patch-manifest.js); aynı anda yalnızca biri açık. */
+  static final String[] ICONS = { "AnkaAlive", "AnkaMerakli", "AnkaUykulu", "AnkaUzgun", "AnkaAgliyor", "AnkaDead" };
+  static int iconStage(Context c) {
+    int t = sp(c).getInt("iconTest", -1);
+    if (t >= 0 && t < ICONS.length) return t;
+    long seen = Math.max(sp(c).getLong("seen", -1), lastN(c));
+    if (seen < 0) return 0;
+    long away = todayNum() - seen;
+    return away <= 1 ? (away <= 0 ? 0 : 1) : away == 2 ? 2 : away == 3 ? 3 : away <= 6 ? 4 : 5;
+  }
   static boolean isOn(PackageManager pm, ComponentName cn, boolean def) {
     int st = pm.getComponentEnabledSetting(cn);
     if (st == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) return true;
     if (st == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT) return def;
     return false;
   }
-  static void setIcon(Context c, boolean dead) {
+  static void setIcon(Context c, int stage) {
     try {
       PackageManager pm = c.getPackageManager();
-      String pkg = c.getPackageName();
-      ComponentName alive = new ComponentName(pkg, pkg + ".AnkaAlive");
-      ComponentName rip = new ComponentName(pkg, pkg + ".AnkaDead");
-      boolean aliveOn = isOn(pm, alive, true), ripOn = isOn(pm, rip, false);
-      if (dead ? (ripOn && !aliveOn) : (aliveOn && !ripOn)) return;
-      ComponentName on = dead ? rip : alive, off = dead ? alive : rip;
-      /* Önce yenisini aç, sonra eskisini kapat: uygulamanın simgesiz kaldığı bir an olmasın */
-      pm.setComponentEnabledSetting(on, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
-      pm.setComponentEnabledSetting(off, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+      /* Paket adı (deneme sürümünde ...test) ile sınıf adı farklı olabilir: sınıf adı hep kodun paketinden gelir */
+      String pkg = c.getPackageName(), cls = AnkaCore.class.getPackage().getName();
+      ComponentName[] cn = new ComponentName[ICONS.length];
+      boolean ok = true;
+      for (int i = 0; i < ICONS.length; i++) {
+        cn[i] = new ComponentName(pkg, cls + "." + ICONS[i]);
+        if (isOn(pm, cn[i], i == 0) != (i == stage)) ok = false;
+      }
+      if (ok) return;
+      /* Önce yenisini aç, sonra ötekileri kapat: uygulamanın simgesiz kaldığı bir an olmasın */
+      pm.setComponentEnabledSetting(cn[stage], PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+      for (int i = 0; i < ICONS.length; i++)
+        if (i != stage && isOn(pm, cn[i], i == 0))
+          pm.setComponentEnabledSetting(cn[i], PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
     } catch (Exception e) { }
   }
 
@@ -261,7 +279,7 @@ public final class AnkaCore {
     if (dead(c) && !p.getBoolean("deadSaid", false)) {
       p.edit().putBoolean("deadSaid", true).apply();
       if (p.getBoolean("on", true))
-        notify(c, 2, "Anka bayıldı 😵", streak(c) + " günlük serin bitti. Bir ders yap, Anka'yı yeniden canlandır!", R.drawable.anka_w_dead);
+        notify(c, 2, "Serin bitti 😢", streak(c) + " günlük serin bitti, Anka çok üzgün. Bir ders yap, yeni seri başlat!", R.drawable.anka_w_sad);
     }
   }
 }
