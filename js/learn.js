@@ -371,7 +371,7 @@ async function mainBtn(){
     if(r.more){btn.textContent=r.btn||'Devam';btn.disabled=false;return}
     L.cur.el.classList.add('lock-ui');
     if(r.silent){advance(true);return}
-    const ok=r.ok,free=!ok&&!!ex.oyna;L.lastOk=ok||free;
+    const ok=r.ok,free=!ok&&!!ex.oyna;L.lastOk=ok||free;(L.ans=L.ans||new Set()).add(ex);
     if(ex.t==='match'&&L.cur.miss)L.first.add(ex);
     /* Boss ilk denemede doğruysa +3 mozaik taşı: derste bitişte eklenir, önizlemede yalnızca gösterilir */
     const bonus=ok&&bossOn(ex)&&bossGem()&&!L.first.has(ex)?3:0;if(bonus){L.bonus=(L.bonus||0)+bonus;setTimeout(()=>{if(L)sfx.coin()},300)}
@@ -462,7 +462,8 @@ function labBtn(){const id=L&&L.lesson&&L.lesson.lab,x=typeof id==='string'&&typ
   return x?`<button class="b3 ghost labgo" type="button" id="goLab" data-lab="${esc(x.id)}">${ic(x.icon||'flask',20)} Laboratuvarda oyna: ${esc(x.title)}</button>`:''}
 function finish(){
   clearInterval(timerI);
-  const m=L.mode,secs=Math.round((Date.now()-L.t0)/1000),acc=L.gradable?Math.round(Math.max(0,L.gradable-L.first.size)/L.gradable*100):100;
+  const m=L.mode,secs=Math.round((Date.now()-L.t0)/1000),acc=(()=>{/* Doğruluk: cevaplanan sorular üzerinden (seviye sınavı ve erken biten kupa sınavında soru sayısı baştan belli değil) */
+    const a=L.ans&&L.ans.size?L.ans:null;if(!a)return 100;let bad=0;a.forEach(e=>{if(L.first.has(e))bad++});return Math.round((a.size-bad)/a.size*100)})();
   const perfect=L.gradable>0&&L.first.size===0;
   const before=new Set(Object.keys(S.badges)),today=dkey();
   let xp=0,gems=0,title='Ders tamamlandı!',sub='',mood='cheer',extra='';
@@ -476,7 +477,6 @@ function finish(){
     title=gv?(perfect?'Kusursuz görev!':'Görev tamamlandı!'):perfect?'Kusursuz ders!':'Ders tamamlandı!';sub=first?(gv?esc(L.lesson.title.replace(/^Görev:\s*/,''))+' görevini başardın. Görev bonusu: +10 DP!':esc(L.lesson.title)+' dersini bitirdin.'):'Tekrar yapmak bilgiyi güçlendirir.';const g=L.lesson.gorev;if(g&&g.son&&!gv)sub=icSafe(g.son);sub+=' +1 kalp kazandın.';
     S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;
     gems=(first?5:2)+(perfect?2:0)+(gv&&first?10:0)+(L.bonus||0);
-    const heads=L.lesson.ex.filter(e=>e.t==='info'&&e.h&&!/^Görev|başlıyor|!$/.test(e.h)).map(e=>e.h).slice(0,3);if(heads.length)extra=`<div class="recap"><small>BU DERSTE ÖĞRENDİKLERİN</small><div>${heads.map(h=>`<span>${ic('check',16)} ${esc(h)}</span>`).join('')}</div></div>`;
     if(gv&&first&&typeof robotNewPart==='function')extra=robotNewPart()+extra;extra+=labBtn()}
   else if(m==='practice'){xp=5;S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;S.day.lessons++;title='Alıştırma bitti!';sub='+1 kalp kazandın.'}
   else if(m==='mistakes'){xp=5;S.day.lessons++;const left=Object.keys(S.wrong).length;title='Hatalarını düzelttin!';sub=left?`Defterinde ${left} soru kaldı.`:'Hata defterin tertemiz!'}
@@ -500,7 +500,7 @@ function finish(){
   const btn=$('#lbtn');btn.className='b3';btn.textContent='Devam';btn.disabled=false;
   const mm=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   /* Ders sonu: tek ekran. Anka, başlık, 3 kart tek tek gelir; seri, hedef, görev ve rozetler aynı ekranda küçük şeritler olarak sırayla belirir. */
-  const accL=acc>=100?'KUSURSUZ':acc>=90?'HARİKA':acc>=70?'GÜZEL':'İYİ',spdL=m==='speed'?'SKOR':secs<60?'ŞİMŞEK':secs<150?'HIZLI':'SÜRE';
+  const accL=acc>=100?'KUSURSUZ':acc>=90?'HARİKA':acc>=70?'GÜZEL':acc>=40?'İYİ':'DOĞRULUK',spdL=m==='speed'?'SKOR':secs<60?'ŞİMŞEK':secs<150?'HIZLI':'SÜRE';
   const card=(cls,lab,icon,val,i)=>`<div class="dsc ${cls}" style="--i:${i}"><small>${lab}</small><b>${icon}<span class="dsn">${val}</span></b></div>`;
   const chips=[];
   if(gems)chips.push(`<span class="dsk gem">${fi('gem',20)} +${gems} mozaik taşı</span>`);
@@ -508,16 +508,18 @@ function finish(){
   if(goalHit)chips.push(`<span class="dsk goal">${ic('target',20)} Günlük hedef tamam</span>`);
   qDone.forEach(q=>chips.push(`<span class="dsk quest">${ic('chest',20)} Görev: ${esc(q.name)} +${q.gems}</span>`));
   newB.forEach(id=>{const bd=BADGES.find(x=>x.id===id);if(bd)chips.push(`<span class="dsk badge">${ic(bd.icon,20)} Yeni rozet: ${esc(bd.name)}</span>`)});
+  /* Anka büyüdüyse ayrı ekran yok: aynı ekranda kısa bir şerit */
+  if(m==='lesson'&&typeof growUp==='function'){const g=growUp();if(g)chips.push(`<span class="dsk grow">${ic('egg',20)} ${g}</span>`)}
   const steps=[()=>`<div class="done-screen dsx"><div class="ds-ank ${mood==='sad'?'':'sun'}">${mood==='sad'?'':'<div class="mo-sun"></div>'}${anka(mood,170,undefined,mood==='sad'?'act-shake':'act-dance')}</div>
     <h1 class="ds-h dsx-h">${title}</h1>${sub?`<p class="dsx-sub">${sub}</p>`:''}
-    <div class="dsc3">${card('xp','TOPLAM DP',fi('bolt',26),xp,0)}${card('acc',accL,ic('target',26),'%'+acc,1)}${m==='speed'?card('tm',spdL,ic('timer',26),L.score,2):card('tm',spdL,ic('clock',26),mm,2)}</div>
+    <div class="dsc3">${card('xp','TOPLAM DP',fi('bolt',26),xp,0)}${m==='place'&&L.pl?card('acc','ATLANAN',ic('target',26),L.pl.passed.length+' ünite',1):card('acc',accL,ic('target',26),'%'+acc,1)}${m==='speed'?card('tm',spdL,ic('timer',26),L.score,2):card('tm',spdL,ic('clock',26),mm,2)}</div>
     ${chips.length?`<div class="dsks">${chips.map((c,i)=>c.replace('class="dsk','style="--i:'+i+'" class="dsk')).join('')}</div>`:''}${extra?`<div class="dsx-extra">${extra}</div>`:''}</div>`];
-  {const gs=m==='lesson'&&typeof growStep==='function'&&growStep();if(gs)steps.push(gs)}
+
   let k=0;
   const show=()=>{$('#lbody').innerHTML=steps[k]();if(k===0&&typeof dsxSounds==='function')dsxSounds($('#lbody'));else sfx.win();countUp($('#lbody'));if(k===0&&mood!=='sad')confetti();const c=$('#openCertNow');if(c)c.onclick=()=>openCert(L.ui);
     /* Laboratuvara geç: ödüller yukarıda kaydedildi; dersi kapat, ders sonu akışını (ankaAfterLesson) çalıştır, deneye git */
     const lb=$('#goLab');if(lb)lb.onclick=()=>{const id=lb.dataset.lab;sfx.tap();closeLesson();location.hash='#lab-'+id;if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
-  L.endStep=()=>{k++;if(k<steps.length)show();else{closeLesson();if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
+  L.endStep=()=>{if(typeof dsxStop==='function')dsxStop();k++;if(k<steps.length)show();else{closeLesson();if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
   show();
 }
 
