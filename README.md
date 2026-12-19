@@ -142,4 +142,8 @@ Derleme adımı yoktur. Dosyaları düzenleyip tarayıcıyı yenilemek yeterlidi
 
 ## Lisans
 
-MIT. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
+Telif hakkı © 2026 Antioch Rising #10947.
+
+Bu proje [GNU Genel Kamu Lisansı sürüm 3 (GPL-3.0)](LICENSE) ile lisanslanmıştır: kodu kullanabilir, değiştirebilir ve paylaşabilirsiniz; ama değiştirilmiş sürümleri de aynı lisansla ve kaynak koduyla birlikte paylaşmanız gerekir.
+
+Uygulamadaki yazı tipleri (Manrope, Zilla Slab, JetBrains Mono) kendi lisansları olan SIL Open Font License 1.1 ile gelir.
