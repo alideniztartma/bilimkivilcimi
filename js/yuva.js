@@ -5,10 +5,11 @@ const FOODS=()=>SHOP.filter(i=>i.food),WEARS=()=>SHOP.filter(i=>i.cos);
 /* Küçük yiyecek resimleri */
 function foodIcon(id,s){s=s||40;const v={
   misir:`<ellipse cx="20" cy="22" rx="9" ry="15" fill="#E8B53A" transform="rotate(20 20 22)"/>${[[16,12],[21,13],[14,18],[19,19],[24,19],[16,24],[21,25],[18,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#F7D774"/>`).join('')}<path d="M10 30 C 4 26 4 18 8 12 C 10 20 14 26 18 30 Z" fill="#7C8F5A"/><path d="M30 32 C 36 26 36 18 32 12 C 30 20 26 26 22 30 Z" fill="#6B7F50"/>`,
-  elma:`<path d="M6 26 A 14 14 0 0 1 34 26 Z" fill="#B7372A"/><path d="M9 26 A 11 11 0 0 1 31 26 Z" fill="#F4E3BE"/><path d="M17 22 l1.5 -3 l1.5 3 z M22 22 l1.5 -3 l1.5 3 z" fill="#5C3A1E"/>`,
+  elma:`<path d="M20 11 C20 6 24 4 27 4" stroke="#5C3A1E" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M21 9 C25 5 31 6 32 10 C28 13 23 12 21 9 Z" fill="#6E8B3D"/><path d="M20 13 C14 9 7 13 7 22 C7 31 13 36 18 35 C19.5 34.7 20.5 34.7 22 35 C27 36 33 31 33 22 C33 13 26 9 20 13 Z" fill="#C2412D"/><path d="M13 17 C11 19 10.5 22 11.5 24" stroke="#F4A090" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8"/>`,
   nar:`<circle cx="20" cy="23" r="13" fill="#B7372A"/><path d="M15 11 L17 6 L20 10 L23 6 L25 11 Z" fill="#8E2B22"/><circle cx="15" cy="19" r="3" fill="#E8776A" opacity=".7"/><path d="M12 30 Q20 35 28 30" stroke="#8E2B22" stroke-width="2" fill="none"/>`,
-  kunefe:`<rect x="5" y="14" width="30" height="16" rx="3" fill="#D9822B"/><rect x="5" y="14" width="30" height="5" rx="2" fill="#E8B53A"/>${[[10,16],[16,15],[22,16],[28,15],[13,18],[25,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#7C8F5A"/>`).join('')}<path d="M5 26 H35" stroke="#F7DDA6" stroke-width="2.5"/>`};
+  kunefe:`<ellipse cx="20" cy="28" rx="17" ry="8" fill="#8A5A2B"/><ellipse cx="20" cy="26" rx="16.5" ry="7.5" fill="#C9A26B"/><ellipse cx="20" cy="22" rx="14.5" ry="8" fill="#D9822B"/><ellipse cx="20" cy="20.5" rx="13" ry="6.5" fill="#E8B53A"/><path d="M9 21 Q14 17 20 21 T31 20 M11 24 Q17 20 24 24 T30 23" stroke="#B96A1E" stroke-width="1.3" fill="none" opacity=".65"/>${[[16,18],[20,17],[24,18],[18,21],[22,21],[20,23]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#6E8B3D"/>`).join('')}`};
   return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true">${v[id]||''}</svg>`}
+const smileIcon=(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#F2B451" stroke="#7A4E25" stroke-width="2"/><circle cx="11.5" cy="13" r="2" fill="#2F2E24"/><circle cx="20.5" cy="13" r="2" fill="#2F2E24"/><path d="M10.5 18.5 Q16 24 21.5 18.5" stroke="#2F2E24" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>`;
 const NEST_SVG=(()=>{SEED=23;
   /* üç katman kavisli dal: arkada koyu, önde açık; aralarda yaprak ve Anka'nın düşmüş tüyleri */
   const twig=(n,y0,y1,cols,w0,w1)=>{let t='';for(let i=0;i<n;i++){const x=6+srnd()*250,y=y0+srnd()*(y1-y0),l=40+srnd()*70,a=(srnd()-.5)*.45,c=(srnd()-.5)*14;
@@ -23,7 +24,8 @@ const NEST_SVG=(()=>{SEED=23;
     <path d="M10 37 Q150 62 290 37" stroke="#4A2E16" stroke-width="5" fill="none" opacity=".45"/>
     <path d="M12 34 Q150 10 288 34" stroke="#D9B47E" stroke-width="2.5" fill="none" opacity=".55"/></svg>`})();
 
-const YV={sel:null,prevT:0,tray:null,slot:'head',sleep:false,busy:false,pet:0,music:false,drag:null};
+const YV={sel:null,moodT:0,prevT:0,dizzyT:0,feedTs:[],justWoke:0,tray:null,slot:'head',sleep:false,busy:false,pet:0,music:false,drag:null};
+function clearNestTimers(){clearTimeout(YV.moodT);YV.moodT=0;clearTimeout(YV.prevT);YV.prevT=0;clearTimeout(YV.dizzyT);YV.dizzyT=0;YV.feedTs.forEach(clearTimeout);YV.feedTs=[];YV.busy=false}
 function petTick(){const p=S.pet,now=Date.now(),h=(now-(p.t||now))/3.6e6;if(h>.02){p.food=Math.max(0,p.food-h*4);p.joy=Math.max(0,p.joy-h*3);p.t=now}else if(!p.t)p.t=now}
 function petMood(){const p=S.pet;if(YV.sleep)return'sleep';if(p.food<25||p.joy<20)return'sad';return'happy'}
 function petLine(){const p=S.pet;if(YV.sleep)return'Zzz… Uyandırmak için pencereye dokun.';
@@ -31,9 +33,9 @@ function petLine(){const p=S.pet;if(YV.sleep)return'Zzz… Uyandırmak için pen
   if(p.food>=75&&p.joy>=75)return pickL(['Yuvam sıcacık, karnım tok. Çok mutluyum!','Kanatlarım mutluluktan titriyor!','Bugün harika bir gün!']);
   return pickL(['Yuvama hoş geldin!','Sepete dokun, birlikte yiyelim.','Dolaba bak, bana bir şey giydir!','Radyoyu açarsan dans ederim!'])}
 const friendLv=()=>1+Math.floor(((S.pet.fed||0)+(S.pet.pets||0)/12)/6);
-function nestBird(mood,act){const b=$('#nBird');if(!b)return;clearTimeout(YV.moodT);b.innerHTML=anka(mood||petMood(),260,undefined,act||'');
-  /* Geçici duygular (kalp göz, sevinç, yemek) birkaç saniye sonra normal yüze döner */
-  if(mood&&mood!==petMood())YV.moodT=setTimeout(()=>{if(!YV.busy&&!YV.sleep&&!YV.drag&&$('#nBird'))nestBird()},2400)}
+function nestBird(mood,act){const b=$('#nBird');if(!b)return;clearTimeout(YV.moodT);YV.moodT=0;clearTimeout(YV.prevT);YV.prevT=0;b.innerHTML=anka(mood||petMood(),260,undefined,act||'');
+  /* Geçici duygular (özellikle kalp göz) kısa sürede normal yüze döner; meşgulse yeniden dener */
+  if(mood&&mood!==petMood()){const dur=mood==='love'?1100:1500;const wait=()=>{YV.moodT=0;if(YV.sleep||!$('#nBird'))return;if(YV.busy||YV.drag){YV.moodT=setTimeout(wait,400);return}nestBird()};YV.moodT=setTimeout(wait,dur)}}
 function nestSay(t){const e=$('#nSay');if(!e)return;e.textContent=t;e.classList.remove('spop');void e.offsetWidth;e.classList.add('spop')}
 function nestBars(){const p=S.pet,f=$('#nFood'),j=$('#nJoy');if(f)f.style.width=p.food+'%';if(j)j.style.width=p.joy+'%';
   const l=$('#nLv');if(l)l.textContent=friendLv();const g=$('#nGem');if(g)g.textContent=S.gems;
@@ -52,6 +54,7 @@ function nestDeco(){
   const shelf=`<svg viewBox="0 0 96 34" class="ndshelf"><path d="M2 27 H94" stroke="#7A4E25" stroke-width="5" stroke-linecap="round"/><path d="M14 29 L18 34 M82 29 L78 34" stroke="#5C3A1E" stroke-width="3"/>${cup(8,n>0)}${cup(38,n>1)}${cup(68,n>2)}</svg>`;
   return `<div class="ndeco" aria-hidden="true">${pic}${shelf}</div>`}
 function renderNest(){
+  stopMusic();if(typeof gameClose==='function')gameClose();clearNestTimers();
   petTick();const p=S.pet,night=(()=>{const h=new Date().getHours();return h>=21||h<6})();YV.tray=null;YV.music=false;
   $('#pgNest').innerHTML=`<div class="nest ${night?'night':''} ${YV.sleep?'sleeping':''}"><div class="nscene" id="nScene">
     <div class="nwall" aria-hidden="true"></div><div class="nwains" aria-hidden="true"></div><div class="nfloor" aria-hidden="true"></div>
@@ -61,8 +64,8 @@ function renderNest(){
     <button type="button" class="nobj nwin" data-nobj="window" aria-label="${YV.sleep?'Uyandır':'Uyut'}: perdeyi aç ya da kapat"><svg viewBox="0 0 120 120"><defs><clipPath id="nwc"><circle cx="60" cy="60" r="54"/></clipPath></defs><g clip-path="url(#nwc)"><rect width="120" height="120" fill="${night?'#1E2436':'#F2D9A6'}"/>${night?'<circle cx="84" cy="34" r="12" fill="#F1E8D0"/><circle cx="30" cy="26" r="1.5" fill="#F1E8D0"/><circle cx="52" cy="18" r="1.2" fill="#F1E8D0"/>':'<circle cx="84" cy="36" r="14" fill="#F2B451"/>'}<path d="M0 86 L20 66 L38 78 L60 54 L82 74 L100 62 L120 76 V120 H0 Z" fill="${night?'#2F3A28':'#7C8F5A'}"/><path d="M0 96 Q30 84 60 94 T120 92 V120 H0 Z" fill="${night?'#232B1D':'#4B5A3A'}"/><rect class="ncurt" x="0" y="0" width="120" height="120" fill="#6F3420"/></g><circle cx="60" cy="60" r="54" fill="none" stroke="#6E4824" stroke-width="8"/><path d="M60 6 V114 M6 60 H114" stroke="#6E4824" stroke-width="5"/></svg><span class="nlab">${YV.sleep?'Uyandır':'Uyut'}</span></button>
     <div class="nhud">
       <button type="button" class="nround" id="nBack" aria-label="Geri">${ic('rotL',22)}</button>
-      <div class="nmeters"><button type="button" class="nmeter" data-nmeter="food" aria-label="Tokluk çubuğu. Dokun, ne olduğunu söyleyeyim."><span class="nmi">${foodIcon('elma',22)}</span><div class="nmb"><i id="nFood" style="width:${p.food}%"></i></div></button>
-        <button type="button" class="nmeter joy" data-nmeter="joy" aria-label="Mutluluk çubuğu. Dokun, ne olduğunu söyleyeyim."><span class="nmi">${fi('heart',18)}</span><div class="nmb"><i id="nJoy" style="width:${p.joy}%"></i></div></button></div>
+      <div class="nmeters"><button type="button" class="nmeter" data-nmeter="food" aria-label="Tokluk çubuğu. Dokun, ne olduğunu söyleyeyim."><span class="nmi">${foodIcon('elma',22)}</span><span class="nml">Tokluk</span><div class="nmb"><i id="nFood" style="width:${p.food}%"></i></div></button>
+        <button type="button" class="nmeter joy" data-nmeter="joy" aria-label="Mutluluk çubuğu. Dokun, ne olduğunu söyleyeyim."><span class="nmi">${smileIcon(22)}</span><span class="nml">Mutluluk</span><div class="nmb"><i id="nJoy" style="width:${p.joy}%"></i></div></button></div>
       <div class="nchips"><span class="nchip" title="Dostluk seviyesi">${ic('star',16)}<b id="nLv">${friendLv()}</b></span><span class="nchip gem" title="Mozaik taşı">${fi('gem',16)}<b id="nGem">${S.gems}</b></span></div>
     </div>
     <p class="nsay" id="nSay" aria-live="polite">${esc(petLine())}</p>
@@ -79,14 +82,14 @@ function renderNest(){
   const bird=$('#nBird');let last=null,acc=0;
   bird.addEventListener('pointermove',e=>{if(YV.busy||YV.sleep||YV.drag)return;if(e.pointerType==='mouse'&&!e.buttons)return;const q=[e.clientX,e.clientY];if(last)acc+=Math.hypot(q[0]-last[0],q[1]-last[1]);last=q;if(acc>34){acc=0;stroke(e.clientX,e.clientY)}});
   bird.addEventListener('pointerleave',()=>{last=null});
-  bird.addEventListener('click',e=>{if(YV.busy)return;if(YV.sleep){wake();return}closeTray();heartsAt(e.clientX,e.clientY,4);addJoy(3,false);if(Math.random()<.45)nestSay(pickL(['Hihi!','Teşekkürler!','Bir daha!','Mutluluktan uçacağım!']))});
+  bird.addEventListener('click',e=>{if(YV.busy)return;if(YV.sleep){YV.justWoke=Date.now();wake();return}closeTray();heartsAt(e.clientX,e.clientY,4);addJoy(3,false);if(Math.random()<.45)nestSay(pickL(['Hihi!','Teşekkürler!','Bir daha!','Mutluluktan uçacağım!']))});
   bird.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const r=bird.getBoundingClientRect();heartsAt(r.left+r.width/2,r.top+r.height/2,4);addJoy(3,false)}});
 }
 function heartsAt(x,y,n,cls){const fx=$('#nFx');if(!fx||reduce)return;const r=fx.getBoundingClientRect();for(let i=0;i<(n||1);i++){const h=document.createElement('span');h.className=cls||'nh';h.innerHTML=cls==='nnote'?pick(['♪','♫','♬']):fi('heart',18+Math.random()*12|0);
-  h.style.left=(x-r.left+(Math.random()-.5)*40)+'px';h.style.top=(y-r.top+(Math.random()-.5)*20)+'px';h.style.setProperty('--dx',((Math.random()-.5)*70)+'px');h.style.animationDelay=(i*.08)+'s';fx.appendChild(h);setTimeout(()=>h.remove(),1700)}}
+  h.style.left=(x-r.left+(Math.random()-.5)*40)+'px';h.style.top=(y-r.top+(Math.random()-.5)*20)+'px';h.style.setProperty('--dx',((Math.random()-.5)*70)+'px');h.style.animationDelay=(i*.08)+'s';fx.appendChild(h);setTimeout(()=>h.remove(),1150)}}
 function stroke(x,y){heartsAt(x,y,1);YV.pet++;if(YV.pet%4===0){addJoy(2,false);if(YV.pet%12===0){nestBird('love','act-wiggle');sfx.chirp();nestSay(pickL(['Hihi, gıdıklanıyorum!','Çok güzel okşuyorsun!','Tüylerim parlıyor!']))}}}
 function addJoy(n){const p=S.pet;p.joy=Math.min(100,p.joy+n);p.pets=(p.pets||0)+1;p.t=p.t||Date.now();save();nestBars()}
-function setSleep(on){YV.sleep=on;const n=$('#pgNest .nest');if(n)n.classList.toggle('sleeping',on);const w=$('#pgNest .nwin .nlab');if(w)w.textContent=on?'Uyandır':'Uyut';
+function setSleep(on){clearNestTimers();YV.sleep=on;const n=$('#pgNest .nest');if(n)n.classList.toggle('sleeping',on);const w=$('#pgNest .nwin .nlab');if(w)w.textContent=on?'Uyandır':'Uyut';
   if(on){stopMusic();closeTray();nestBird('sleep');nestSay('İyi geceler… Zzz…')}else{nestBird(petMood(),'act-jump');nestSay('Günaydın! Ne güzel uyudum.');sfx.chirp()}}
 function wake(){setSleep(false)}
 /* Radyo: Web Audio ile çalan küçük, özgün şarkılar. Her basışta sıradaki şarkı çalar. */
@@ -129,7 +132,7 @@ function mzTick(){const s=MZ.song,mel=s.mel.split(' '),bass=s.bass.split(' '),e=
     if(s.vox&&s.vox[i]){const b=MZ.vox[s.vox[i]];if(b){const src=AC.createBufferSource(),g=AC.createGain();src.buffer=b;g.gain.value=1.5;src.connect(g);g.connect(MZ.out);src.start(t)}}
     MZ.step++;MZ.next+=e}}
 function startTune(){if(!S.sound)return false;
-  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{});
     mzLoadVox();stopTune(true);MZ.songI=(MZ.songI+1)%SONGS.length;MZ.song=SONGS[MZ.songI];
     MZ.out=AC.createGain();MZ.out.gain.value=0;MZ.out.gain.linearRampToValueAtTime(.55,AC.currentTime+.3);MZ.out.connect(AC.destination);
     MZ.step=0;MZ.next=AC.currentTime+.08;mzTick();MZ.t=setInterval(mzTick,40);return MZ.song.name}catch(e){return false}}
@@ -145,16 +148,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&YV.music)s
 function feed(id,from){const it=SHOP.find(i=>i.id===id),p=S.pet;if(YV.busy||!it)return;if(YV.sleep){nestSay('Anka uyuyor. Önce onu uyandır.');return}
   if(!(p.inv[id]>0)){nestSay('Bundan hiç kalmadı.');return}
   if(p.food>=96){nestSay('Doydum, teşekkürler! Biraz sonra yerim.');nestBird('happy','act-nod');return}
-  YV.busy=true;p.inv[id]--;save();trayRender();
+  YV.busy=true;p.inv[id]--;p.food=Math.min(100,p.food+it.food.t);p.joy=Math.min(100,p.joy+it.food.j);p.fed=(p.fed||0)+1;p.t=p.t||Date.now();save();trayRender();
   const fx=$('#nFx'),bird=$('#nBird');if(fx&&bird&&!reduce){const r=fx.getBoundingClientRect(),b=bird.getBoundingClientRect(),f=document.createElement('span');f.className='nfood';f.innerHTML=foodIcon(id,56);
     const tx=b.left-r.left+b.width/2-28,ty=b.top-r.top+b.height*.42;f.style.left=tx+'px';f.style.top=ty+'px';
     if(from){f.style.setProperty('--fx',(from[0]-r.left-28-tx)+'px');f.style.setProperty('--fy',(from[1]-r.top-28-ty)+'px');f.classList.add('from')}
-    fx.appendChild(f);setTimeout(()=>f.remove(),900)}
-  setTimeout(()=>{nestBird('eat');sfx.tick();setTimeout(()=>sfx.tick(),220);setTimeout(()=>sfx.tick(),440);
-    nestSay({misir:'Tık tık tık, ne lezzetli!',elma:'Çıtır çıtır! Bayıldım.',nar:'Hatay narı! Mmm, çok sulu!',kunefe:'Künefe! Bayram gibi oldu!'}[id]||'Mmm!')},reduce?0:600);
-  setTimeout(()=>{p.food=Math.min(100,p.food+it.food.t);p.joy=Math.min(100,p.joy+it.food.j);p.fed=(p.fed||0)+1;p.t=p.t||Date.now();save();nestBars();
-    nestBird(p.food>=75&&p.joy>=75?'love':'cheer','act-jump');sfx.ok();YV.busy=false;
-    const b=$('#nBird');if(b){const r=b.getBoundingClientRect();heartsAt(r.left+r.width/2,r.top+r.height*.3,3)}},reduce?300:1900)}
+    fx.appendChild(f);YV.feedTs.push(setTimeout(()=>f.remove(),900))}
+  YV.feedTs.push(setTimeout(()=>{nestBird('eat');sfx.tick();YV.feedTs.push(setTimeout(()=>sfx.tick(),220),setTimeout(()=>sfx.tick(),440));
+    nestSay({misir:'Tık tık tık, ne lezzetli!',elma:'Çıtır çıtır! Bayıldım.',nar:'Hatay narı! Mmm, çok sulu!',kunefe:'Künefe! Bayram gibi oldu!'}[id]||'Mmm!')},reduce?0:600));
+  YV.feedTs.push(setTimeout(()=>{YV.busy=false;YV.feedTs=[];nestBars();
+    nestBird(p.food>=75&&p.joy>=75?'love':'cheer','act-jump');sfx.ok();
+    const b=$('#nBird');if(b){const r=b.getBoundingClientRect();heartsAt(r.left+r.width/2,r.top+r.height*.3,3)}},reduce?300:1500))}
 function buyItem(id,inNest){const it=SHOP.find(i=>i.id===id);if(!it||S.gems<it.price){if(inNest){nestSay('Bunun için '+(it?it.price:'')+' mozaik taşı lazım. Ders yaparak mozaik taşı kazanabilirsin!');nestBird('sad');sfx.bad();return false}toast(fi('gem',20)+' Yeterli mozaik taşın yok. Ders yaparak mozaik taşı kazanabilirsin.');sfx.bad();return false}
   S.gems-=it.price;if(it.food)S.pet.inv[id]=(S.pet.inv[id]||0)+1;else if(it.cos){S.owned[id]=1;S.wear[it.slot]=id}save();sfx.coin();renderStats();nestBars();return true}
 function openTray(k){if(YV.sleep){nestSay('Anka uyuyor. Önce pencereye dokunup uyandır.');return}if(YV.tray===k){closeTray();return}YV.tray=k;sfx.tap();trayRender();
@@ -175,15 +178,16 @@ function nthintUpd(r){const w=r&&r.parentElement;if(!w)return;w.classList.toggle
 document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('ntrow'))nthintUpd(e.target)},true);
 /* Dolap önizleme: Anka seçilen kıyafeti 2-3 saniye giymiş görünür */
 function previewWear(id){const it=SHOP.find(i=>i.id===id);if(!it)return;const b=$('#nBird');if(!b)return;
+  clearTimeout(YV.moodT);YV.moodT=0;
   const acc=['neck','face','head'].map(k=>k===it.slot?id:S.wear[k]).filter(Boolean);
-  b.innerHTML=anka('wow',260,acc,'act-spin');clearTimeout(YV.prevT);YV.prevT=setTimeout(()=>{YV.prevT=0;if(!YV.busy&&$('#nBird'))nestBird(petMood())},2800)}
+  b.innerHTML=anka('wow',260,acc,'act-spin');clearTimeout(YV.prevT);YV.prevT=setTimeout(()=>{YV.prevT=0;YV.sel=null;if(YV.tray==='wear')trayRender();if(!YV.busy&&!YV.sleep&&$('#nBird'))nestBird(petMood())},2600)}
 /* yiyecek sürükleme */
 document.addEventListener('pointerdown',e=>{const f=e.target.closest('#pgNest [data-food]');if(!f||YV.busy)return;YV.drag={id:f.dataset.food,x0:e.clientX,y0:e.clientY,moved:false,el:null}});
 document.addEventListener('pointermove',e=>{const d=YV.drag;if(!d)return;const dx=e.clientX-d.x0,dy=e.clientY-d.y0;if(!d.moved&&Math.hypot(dx,dy)>8){if(Math.abs(dx)>Math.abs(dy)){YV.drag=null;return}d.moved=true;d.el=document.createElement('div');d.el.className='ndrag';d.el.innerHTML=foodIcon(d.id,64);document.body.appendChild(d.el);const b=$('#nBird');if(b)b.classList.add('want')}
   if(d.el){d.el.style.left=e.clientX+'px';d.el.style.top=e.clientY+'px';const b=$('#nBird');if(b){const r=b.getBoundingClientRect();b.classList.toggle('over',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}}});
 document.addEventListener('pointerup',e=>{const d=YV.drag;if(!d)return;YV.drag=null;const b=$('#nBird');if(b)b.classList.remove('want','over');if(d.el)d.el.remove();
   if(!d.moved){feed(d.id);return}const r=b&&b.getBoundingClientRect();if(r&&e.clientX>r.left-20&&e.clientX<r.right+20&&e.clientY>r.top-20&&e.clientY<r.bottom+20)feed(d.id,[e.clientX,e.clientY]);else nestSay('Ağzıma kadar getir!')});
-document.addEventListener('pointercancel',()=>{const d=YV.drag;if(d&&d.el)d.el.remove();YV.drag=null});
+document.addEventListener('pointercancel',()=>{const d=YV.drag;if(d&&d.el)d.el.remove();YV.drag=null;const b=$('#nBird');if(b)b.classList.remove('want','over')});
 document.addEventListener('click',e=>{
   if(!e.target.closest('#pgNest'))return;
   const o=e.target.closest('[data-nobj]');if(o){const k=o.dataset.nobj;if(k==='window'){sfx.tap();setSleep(!YV.sleep);return}if(k==='music'){toggleMusic();return}openTray(k);return}
@@ -198,6 +202,6 @@ document.addEventListener('click',e=>{
     nestBird(S.wear[it.slot]?'wow':'happy','act-spin');nestSay(S.wear[it.slot]?pickL(['Nasıl görünüyorum?','Bu bana çok yakıştı!','Şimdi çok havalıyım!']):'Tamam, onu çıkardım.');trayRender();return}
   if(YV.tray&&!e.target.closest('#nTray'))closeTray();
 });
-addEventListener('hashchange',()=>{if(location.hash!=='#yuva'){stopMusic();YV.drag=null}});
+addEventListener('hashchange',()=>{if(location.hash!=='#yuva'){stopMusic();clearNestTimers();YV.drag=null;const b=$('#nBird');if(b)b.classList.remove('want','over')}});
 /* Yuvanın dışında Anka'ya dokununca yuva açılır (ders, pencere, oyun ve mağaza hariç) */
 function openNestFrom(el){if(!el||el.closest('#lesson,#modal,[data-page="yuva"],#pgShop,.gtip,.gov,.fpick,.item'))return;setTimeout(()=>{if(location.hash!=='#yuva')location.hash='#yuva'},420)}

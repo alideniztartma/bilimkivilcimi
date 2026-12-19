@@ -38,12 +38,12 @@ function growApply(){
   const s=growStage(),g=GROW[s],nx=growNext();
   for(let i=0;i<GROW.length;i++)b.classList.toggle('g'+i,i===s);
   if(s===0){if(!$('svg.egg',b))b.innerHTML=eggSvg(220,true);b.classList.add('is-egg');b.setAttribute('aria-label','Anka yumurtası. İlk dersini bitirince yumurtadan çıkar.');
-    const say=$('#nSay');if(say)say.textContent='Tık tık… İlk dersini bitir, yumurtadan çıkayım!'}
+    if(typeof nestSay==='function')nestSay('Tık tık… İlk dersini bitir, yumurtadan çıkayım!')}
   else{b.classList.remove('is-egg');b.style.setProperty('--grow',g.k);
     const bd=$('svg.anka .ak-bd',b);if(s===1&&bd&&!$('.ak-shell',bd)&&!(S.wear&&S.wear.head))bd.insertAdjacentHTML('beforeend',SHELL_HAT)}
   const chips=$('.nchips');if(chips&&!$('#nGrow')){
     const left=nx?nx.n-(S.lessons|0):0;
-    chips.insertAdjacentHTML('afterbegin',`<button type="button" class="nchip ngrow" id="nGrow" aria-label="${esc(g.ad)}. ${nx?`Büyümesi için ${left} ders daha.`:'En büyük aşamada.'} Büyüme yolunu aç.">${s===0?eggSvg(18):anka('happy',22,[])}${nx?`<i class="ngbar"><i style="width:${Math.round(100*((S.lessons|0)-g.n)/(nx.n-g.n))}%"></i></i>`:''}</button>`);
+    chips.insertAdjacentHTML('afterbegin',`<button type="button" class="nchip ngrow" id="nGrow" aria-label="${esc(g.ad)}. ${nx?`Büyümesi için ${left} ders daha.`:'En büyük aşamada.'} Büyüme yolunu aç.">${s===0?eggSvg(18):anka('happy',22,[])}<span class="nglbl">${esc(g.ad.split(' ')[0])}</span>${nx?`<i class="ngbar"><i style="width:${Math.round(100*((S.lessons|0)-g.n)/(nx.n-g.n))}%"></i></i>`:''}</button>`);
     $('#nGrow').onclick=()=>{sfx.tap&&sfx.tap();growPath()}}
 }
 /* Büyüme yolu: 6 aşama, şu an neredesin, sıradaki için kaç ders, hangi hediye */

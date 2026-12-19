@@ -136,7 +136,7 @@ function ankaAct(el,name){
 }
 const ANKA_TAP=['Hey, gıdıklanıyorum!','Uçmaya hazırım!','Bir ders daha yapalım mı?','Kanatlarım ısındı!','Kıvılcım gibiyim!','Beni seçtiğin için teşekkürler!','Hadi öğrenelim!'];
 document.addEventListener('click',e=>{
-  const a=e.target.closest&&e.target.closest('svg.anka');if(!a)return;
+  const a=e.target.closest&&e.target.closest('svg.anka');if(!a||a.closest('#pgNest'))return;
   const n=pick(['jump','spin','wiggle','dance','nod','flip']);ankaAct(a,n);
   if(typeof sfx!=='undefined'&&sfx.chirp)sfx.chirp();
   const bb=a.parentElement&&a.parentElement.querySelector('.bb');if(bb)bb.textContent=pickL(ANKA_TAP);
