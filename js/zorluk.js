@@ -3,7 +3,7 @@
    Yanlış şıklar sorunun kendi sayılarından ve sık yapılan hatalardan seçilir, yani tahmin etmek kolay değildir. */
 'use strict';
 const PICK_WORDS={
-  algoritma:['algoritma','döngü','değişken'],bug:['bug','cat','sun'],gevşek:['gevşek','sıkı','hızlı'],
+  algoritma:['algoritma','döngü','değişken'],bug:['bug','ant','bee'],gevşek:['gevşek','sıkı','hızlı'],
   artı:['artı (+)','eksi (−)'],elektrik:['elektrik sinyali','ses','ışık'],ohm:['ohm','volt','amper']};
 const DIRW=['yukarı','aşağı','sağa','sola'];
 function pkHash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
@@ -33,16 +33,18 @@ function pickify(ex){
   let opts;try{opts=pickOpts(ex)}catch(e){opts=null}
   if(!opts||opts.length<2)return ex;
   const ans=opts[0],order=pkShuffle(opts,pkHash(ex.q)+7);
-  const q=String(ex.q||'').replace(/\s*\((?:[^()]*\byaz\b[^()]*|evet ya da hayır|artı ya da eksi|\.\.\. sinyali)\)\s*/gi,' ').replace(/\s+/g,' ').trim();
+  const q=String(ex.q||'').replace(/\s*\((?:[^()]*\byaz\b[^()]*|tek kelime|evet ya da hayır|artı ya da eksi|\.\.\. sinyali)\)\s*/gi,' ').replace(/\s+/g,' ').trim();
   return Object.assign({},ex,{t:'mc',q,opts:order.map(pkCap),a:order.indexOf(ans),fromType:true})}
 /* Akış yardımı: art arda 2 yanlıştan sonra sıradaki soruda Anka bir yanlış şıkkı kendiliğinden çıkarır.
    İyi gidene zorluk aynı kalır, zorlanan çocuk pes etmeden devam eder. Sınavda ve hızlı turda yok. */
 function flowAssist(o,L){try{
-  if(!o||!L||(L.wrongRun||0)<2||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;const ex=o.ex;if(!ex||ex.t!=='mc')return;
-  const opts=[...o.el.querySelectorAll('.opt')].filter(b=>!b.disabled);if(opts.length<3)return;
-  const bad=opts.filter(b=>+b.dataset.i!==ex.a);const x=bad[Math.floor(Math.random()*bad.length)];if(!x)return;
+  if(!o||!L||(L.wrongRun||0)<2||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;const ex=o.ex;if(!ex||!['mc','fill','line'].includes(ex.t))return;
+  const sel=ex.t==='mc'?'.opt':ex.t==='fill'?'.chip':'.lr';
+  const isRight=b=>ex.t==='line'?Array.isArray(ex.a)&&ex.a.includes(+b.dataset.i):+b.dataset.i===ex.a;
+  const opts=[...o.el.querySelectorAll(sel)].filter(b=>!b.disabled);if(opts.length<3)return;
+  const bad=opts.filter(b=>!isRight(b));const x=bad[Math.floor(Math.random()*bad.length)];if(!x)return;
   x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');
-  const at=o.el.querySelector('.opts');if(at)at.insertAdjacentHTML('beforebegin','<p class="flowh" role="status">Anka yardım etti: bir yanlış şıkkı çıkardı.</p>')}catch(e){}}
+  const at=o.el.querySelector(ex.t==='mc'?'.opts':ex.t==='fill'?'.chips':'.lines-pick');if(at)at.insertAdjacentHTML('beforebegin','<p class="flowh" role="status">Anka yardım etti: bir yanlış seçeneği çıkardı.</p>')}catch(e){}}
 /* Ders sonu ekranı: kartlar sırayla "tık" sesiyle gelir, sayılar yukarı sayar, şeritler tek tek çıkar */
 let dsxT=[];function dsxStop(){dsxT.forEach(clearTimeout);dsxT=[]}
 function dsxSounds(root){dsxStop();const later=(f,t)=>dsxT.push(setTimeout(f,t));try{
