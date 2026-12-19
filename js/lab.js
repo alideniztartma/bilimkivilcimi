@@ -24,7 +24,7 @@ const SKYST=(()=>{SEED=11;return Array.from({length:60},()=>({x:srnd(),y:srnd()*
 function skyStars(c,W,H,t,a){SKYST.forEach(s=>{c.globalAlpha=(a==null?1:a)*(.45+.45*Math.sin(t*1.3+s.p));circ(c,s.x*W,s.y*H,s.r);c.fillStyle='#F4EAD6';c.fill()});c.globalAlpha=1}
 /* Anka'yı tuvale resim olarak çiz (şekli uygulamadaki anka() ile aynı) */
 const AIMG={};
-function labAnkaImg(m){if(AIMG[m])return AIMG[m];const im=new Image();try{let s=anka(m,140,null,'');if(!/xmlns=/.test(s))s=s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}catch(e){}AIMG[m]=im;return im}
+function labAnkaImg(m){if(AIMG[m])return AIMG[m];const im=new Image();try{let s=anka(m,140,null,'').replace(/<ellipse class="lid"[^>]*?(\/>|><\/ellipse>)/g,'');if(!/xmlns=/.test(s))s=s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}catch(e){}AIMG[m]=im;return im}
 function drawAnka(c,m,x,y,w){const im=labAnkaImg(m);if(im.complete&&im.naturalWidth){const h=w*150/140;c.drawImage(im,x-w/2,y-h,w,h)}}
 
 /* ================= İLERLEME ================= */

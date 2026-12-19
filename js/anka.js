@@ -73,23 +73,35 @@ function anka(mood='happy',size=100,acc,cls){
     const d=sleep?'M42 68 Q54 76 66 68 M74 68 Q86 76 98 68':'M41 70 Q54 55 67 70 M73 70 Q86 55 99 70';
     eyes=`<path d="${d}" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   }else{
-    const pr=wow?6:8,py=sad?72:think?62:68,px=think?3:2;
-    eyes=[54,86].map(cx=>`<ellipse cx="${cx}" cy="66" rx="16" ry="17.5" fill="${U('e')}"/><g class="pup"><circle cx="${cx+px}" cy="${py}" r="${pr}" fill="${U('p')}"/><circle cx="${cx+px+3}" cy="${py-3}" r="2.6" fill="#fff"/><circle cx="${cx+px-2.6}" cy="${py+3}" r="1.2" fill="#fff" opacity=".7"/></g><ellipse class="lid" cx="${cx}" cy="66" rx="17" ry="18.5" fill="${U('l')}"/>`).join('');
+    const happyE=mood==='happy'||wave,pr=wow?6.5:happyE?8.6:8,py=sad?72:think?60:wow?66:67,ex=wow?17.5:16,ey=wow?19.5:17.5;
+    eyes=[54,86].map((cx,i)=>{const px=think?4:wow?0:(i?-1.2:1.2)+1,glint=happyE||wow?`<circle cx="${cx+px+3.2}" cy="${py-3.4}" r="${wow?2.2:3}" fill="#fff"/><circle cx="${cx+px-3}" cy="${py+3}" r="1.4" fill="#fff" opacity=".75"/>`:`<circle cx="${cx+px+3}" cy="${py-3}" r="2.6" fill="#fff"/><circle cx="${cx+px-2.6}" cy="${py+3}" r="1.2" fill="#fff" opacity=".7"/>`;
+      return `<ellipse cx="${cx}" cy="66" rx="${ex}" ry="${ey}" fill="${U('e')}"/><g class="pup"><circle cx="${cx+px}" cy="${py}" r="${pr}" fill="${U('p')}"/>${glint}</g>`
+        +(happyE?`<path d="M${cx-18} 86 L${cx-18} 79 Q${cx} 69 ${cx+18} 79 L${cx+18} 86 Z" fill="${U('b')}"/><path d="M${cx-13} 78.4 Q${cx} 71.5 ${cx+13} 78.4" stroke="${deep}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".45"/>`:'')
+        +(think?`<path d="M${cx-18} 86 L${cx-18} 78 Q${cx} 72 ${cx+18} 78 L${cx+18} 86 Z" fill="${U('b')}"/>`:'')
+        +`<ellipse class="lid" cx="${cx}" cy="66" rx="${ex+1}" ry="${ey+1}" fill="${U('l')}"/>`}).join('');
     if(sad)eyes+=`<path d="M37 56 C 44 50 56 47 66 49 L66 54 C 56 52 45 55 37 60 Z" fill="${U('b')}"/><path d="M103 56 C 96 50 84 47 74 49 L74 54 C 84 52 95 55 103 60 Z" fill="${U('b')}"/>`;
   }
-  let brows='';
-  if(sad)brows=`<path d="M40 50 L62 43 M100 50 L78 43" stroke="${deep}" stroke-width="4" stroke-linecap="round"/>`;
-  if(wow)brows=`<path d="M40 42 Q52 34 64 40 M76 40 Q88 34 100 42" stroke="${deep}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-  if(think)brows=`<path d="M42 46 L62 44 M78 42 Q90 36 100 42" stroke="${deep}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  const bw=(d,w)=>`<path class="ak-brow" d="${d}" stroke="${deep}" stroke-width="${w||4.2}" fill="none" stroke-linecap="round"/>`;
+  let brows=bw('M41 45 Q53 39 64 44 M76 44 Q87 39 99 45');
+  if(cheer)brows=bw('M39 44 Q51 34 63 40 M77 40 Q89 34 101 44');
+  if(sad)brows=bw('M39 51 Q50 49 62 42 M101 51 Q90 49 78 42');
+  if(wow)brows=bw('M39 41 Q51 30 64 37 M76 37 Q89 30 101 41');
+  if(think)brows=bw('M41 47 Q52 45 63 47 M77 41 Q89 33 100 40');
+  if(love)brows=bw('M40 44 Q52 37 63 42 M77 42 Q88 37 100 44',3.6);
+  if(sleep)brows=bw('M42 54 Q53 52 63 54 M77 54 Q87 52 98 54',3.6);
+  if(eat)brows=bw('M41 52 Q52 46 63 50 M77 50 Q88 46 99 52',3.8);
   /* gaga (hacim: üstten ışık, altta gölge) */
   const bk=U('k'),shine=`<path d="M64.5 84.6 L71 84.6" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>`;
   let beakP;
   if(cheer)beakP=`<path d="M60 82 L80 82 L70 90 Z" fill="${bk}"/><path d="M62 90 Q70 106 78 90 Z" fill="#5C1A14"/><path d="M65 96 Q70 100 75 96 Q70 103 65 96 Z" fill="#E8776A"/><path d="M63.5 83.4 L70 83.4" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>`;
   else if(wow)beakP=`<path d="M61 82 L79 82 L70 89 Z" fill="${bk}"/><ellipse cx="70" cy="92" rx="6" ry="4" fill="#5C1A14"/><path d="M64 94 L76 94 L70 101 Z" fill="${bk}"/><path d="M64.5 83.4 L70 83.4" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>`;
   else if(eat)beakP=`<path d="M60 80 L80 80 L70 88 Z" fill="${bk}"/><g class="chew"><path d="M62 88 L78 88 L70 99 Z" fill="#5C1A14"/><path d="M63 88 L77 88 L70 92 Z" fill="${beak}"/></g>`;
+  else if(mood==='happy'||wave||love)beakP=`<path d="M60.5 82 L79.5 82 L70 89.5 Z" fill="${bk}"/><path d="M60.5 88.5 Q70 104 79.5 88.5 Q70 92.5 60.5 88.5 Z" fill="#5C1A14"/><path d="M64.5 96 Q70 100.5 75.5 96 Q70 93.6 64.5 96 Z" fill="#E8776A"/><path d="M64 83.4 L70 83.4" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>`;
+  else if(sad)beakP=`<path d="M61 84 L79 84 L70 95 Z" fill="${bk}"/><path d="M61 84 L79 84 L70 88 Z" fill="#B23A2A"/><path d="M58 99 Q70 92 82 99" stroke="#5C1A14" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/>`;
+  else if(think)beakP=`<path d="M62 83 L80 83 L72 95 Z" fill="${bk}"/><path d="M62 83 L80 83 L72 87 Z" fill="#B23A2A"/><path d="M74 98 Q80 96 84 92" stroke="#5C1A14" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>`;
   else beakP=`<path d="M61 83 L79 83 L70 96 Z" fill="${bk}"/><path d="M61 83 L79 83 L70 87 Z" fill="#B23A2A"/>${shine}<path d="M70 96 L73.5 91" stroke="#5C1A14" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>`;
-  const cr=love||eat?11:9,cy2=love||eat?7.5:6;
-  const cheeks=`<g class="ak-chk"><ellipse cx="34" cy="88" rx="${cr}" ry="${cy2}" fill="${U('c')}" opacity="${love||eat?.95:.75}"/><ellipse cx="106" cy="88" rx="${cr}" ry="${cy2}" fill="${U('c')}" opacity="${love||eat?.95:.75}"/></g>`;
+  const glad=love||eat||cheer||mood==='happy'||wave,cr=glad?11:9,cy2=glad?7.5:6,chY=glad?85:sad?90:88;
+  const cheeks=`<g class="ak-chk"><ellipse cx="34" cy="${chY}" rx="${cr}" ry="${cy2}" fill="${U('c')}" opacity="${glad?.95:sad?.45:.75}"/><ellipse cx="106" cy="${chY}" rx="${cr}" ry="${cy2}" fill="${U('c')}" opacity="${glad?.95:sad?.45:.75}"/></g>`;
   const feet=`<path d="M57 139 l-6 7 M57 139 v8 M57 139 l6 7 M83 139 l-6 7 M83 139 v8 M83 139 l6 7" stroke="${deep}" stroke-width="3.6" stroke-linecap="round"/>`;
   let extra='';
   if(sad)extra=`<path class="tear" d="M38 80 C 35 86 34 90 38 92 C 42 90 41 86 38 80 Z" fill="#8FC1D9"/>`;
