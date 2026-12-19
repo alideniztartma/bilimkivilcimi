@@ -155,7 +155,7 @@ const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 const CMD={f:['İleri git','arrowU'],l:['Sola dön','rotL'],r:['Sağa dön','rotR']};
 /* İpucu: soru başına 1 kez, ücretsiz; kupa sınavında yok */
 function addHint(ex){
-  if(!L||!L.cur||ex.t==='info'||ex.t==='story'||L.mode==='exam'||L.mode==='speed')return;
+  if(!L||!L.cur||ex.t==='info'||ex.t==='story'||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;
   const el=L.cur.el;L.hinted=L.hinted||new Set();
   el.insertAdjacentHTML('beforeend',`<div class="hintrow"><button class="hintb" type="button" ${L.hinted.has(ex)?'disabled':''}>${ic('bulb',20)}İpucu</button><p class="hintt" role="status"></p></div>`);
   const b=$('.hintb',el),p=$('.hintt',el);
@@ -181,7 +181,7 @@ function buildEx(ex,ch){if(typeof sillyEx==='function')ex=sillyEx(ex);if(typeof 
 function buildEx0(ex,ch){
   const el=document.createElement('div');el.className='ex';
   const o={el,ready:()=>false,check:()=>({ok:false})};
-  const top=L.mode==='exam'?(typeof bossArena==='function'?bossArena():`<span class="lbl eyebrow">KUPA SINAVI · ${L.done+1} / ${L.total}</span>`):L.mode==='speed'?`<span class="lbl eyebrow">HIZLI TUR · ${L.score} PUAN</span>`:L.combo>=3?`<span class="combo lbl${L.combo>=5?' hot':''}" style="--cb:${Math.min(L.combo,8)}">${fi('flame',18)} ${L.combo} doğru üst üste!</span>`:'';
+  const top=L.mode==='place'&&typeof placeLabel==='function'?`<span class="lbl eyebrow">${placeLabel()}</span>`:L.mode==='exam'?(typeof bossArena==='function'?bossArena():`<span class="lbl eyebrow">KUPA SINAVI · ${L.done+1} / ${L.total}</span>`):L.mode==='speed'?`<span class="lbl eyebrow">HIZLI TUR · ${L.score} PUAN</span>`:L.combo>=3?`<span class="combo lbl${L.combo>=5?' hot':''}" style="--cb:${Math.min(L.combo,8)}">${fi('flame',18)} ${L.combo} doğru üst üste!</span>`:'';
   if(ex.t==='info'){const ad=Array.isArray(ex.adim)?ex.adim.filter(Boolean):[];
     if(!ad.length){el.innerHTML=`<div class="say">${anka('wave',130,undefined,'act-enter')}<div class="bubble"><h3>${ex.h}${spkBtn(ex.h+'. '+ex.p)}</h3><p>${ex.p}</p></div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
       o.speech=ex.h+'. '+ex.p;o.ready=()=>true;o.check=()=>({ok:true,silent:true});return o}
@@ -300,7 +300,7 @@ function buildEx0(ex,ch){
 /* ================= DERS AKIŞI (bütün modlar) ================= */
 let L=null,timerI=null;
 const MODES={
- lesson:{hearts:true,requeue:true},preview:{requeue:true},practice:{requeue:true},mistakes:{requeue:true},daily:{requeue:true},speed:{},exam:{}
+ lesson:{hearts:true,requeue:true},preview:{requeue:true},practice:{requeue:true},mistakes:{requeue:true},daily:{requeue:true},speed:{},exam:{},place:{}
 };
 function gradables(ex){return ex.filter(e=>e.t!=='info'&&e.t!=='story')}
 function startMode(mode,o={}){
@@ -318,8 +318,9 @@ function startMode(mode,o={}){
   else if(mode==='daily')ex=[Object.assign({t:'robot',id:'daily'},dailyPuzzle())];
   else if(mode==='speed')ex=shuffle(ALL_LESSONS.filter(l=>S.done[l.id]).flatMap(l=>l.ex).filter(e=>['mc','fill','line'].includes(e.t)));
   else if(mode==='exam')ex=kupaQuestions(o.ui);
+  else if(mode==='place')ex=typeof placeStart==='function'?placeStart(o):null;
   if(!ex||!ex.length){toast('Önce birkaç ders bitirmelisin.');return}
-  L=Object.assign({mode,queue:ex,total:mode==='speed'?0:ex.length,done:0,misses:0,first:new Set(),combo:0,maxCombo:0,t0:Date.now(),robotOK:0,cur:null,state:'q',score:0,gradable:gradables(ex).length},o);
+  L=Object.assign({mode,queue:ex,total:mode==='speed'?0:mode==='place'?o.total:ex.length,done:0,misses:0,first:new Set(),combo:0,maxCombo:0,t0:Date.now(),robotOK:0,cur:null,state:'q',score:0,gradable:gradables(ex).length},o);
   $('#lesson').hidden=false;document.body.style.overflow='hidden';
   $('#lclose').innerHTML=ic('x',28);
   if(mode==='speed'){L.end=Date.now()+60000;clearInterval(timerI);timerI=setInterval(tickTimer,250)}
@@ -343,7 +344,7 @@ function tickTimer(){if(!L||L.mode!=='speed'){clearInterval(timerI);return}
   const s=Math.ceil((L.end-Date.now())/1000);renderHead();if(s<=5&&s>0&&L.lastTick!==s){L.lastTick=s;sfx.tick()}
   if(Date.now()>=L.end&&L.state!=='end'){clearInterval(timerI);finish()}}
 /* Büyük meydan okuma (boss): sınavda ve hızlı turda yok */
-const bossOn=ex=>!!(ex&&ex.boss&&L&&L.mode!=='exam'&&L.mode!=='speed');
+const bossOn=ex=>!!(ex&&ex.boss&&L&&L.mode!=='exam'&&L.mode!=='speed'&&L.mode!=='place');
 const bossGem=()=>L.mode==='lesson'||L.mode==='preview';
 function showEx(){
   const ex=L.queue[0];
@@ -353,7 +354,7 @@ function showEx(){
   const btn=$('#lbtn');btn.className='b3';
   L.cur=null;L.cur=buildEx(ex,(auto)=>{if(!L||!L.cur)return;btn.disabled=!L.cur.ready();if(auto===true)mainBtn()});
   if(bossOn(ex)){L.cur.el.classList.add('boss');L.cur.el.insertAdjacentHTML('afterbegin',`<div class="bossband" role="note">${fi('flame',20)}<b>BÜYÜK MEYDAN OKUMA</b>${bossGem()&&!L.first.has(ex)?`<span>${fi('gem',16)}+3</span>`:''}</div>`)}
-  if(ex.oyna)L.cur.el.insertAdjacentHTML('afterbegin',`<div class="oynaband" role="note">${fi('flame',18)}<b>ÖNCE DENE!</b><span>Yanlış olsa da kalp gitmez</span></div>`);
+  if(ex.oyna)L.cur.el.insertAdjacentHTML('afterbegin',`<div class="oynaband" role="note">${fi('flame',18)}<b>ÖNCE DENE!</b></div>`);
   const body=$('#lbody');body.innerHTML='';body.appendChild(L.cur.el);body.scrollTop=0;
   btn.textContent=L.cur.btnText?L.cur.btnText:ex.t==='story'?'Maceraya başla':ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':(typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].btn)||'Kontrol et';
   btn.disabled=!L.cur.ready();
@@ -379,7 +380,7 @@ async function mainBtn(){
       if(L.mode==='mistakes'&&ex.id)delete S.wrong[ex.id]}
     else if(free){L.combo=0;sfx.tap()}
     else{L.combo=0;L.wrongRun=(L.wrongRun||0)+1;L.misses++;L.first.add(ex);sfx.bad();
-      if(ex.id&&EXBYID[ex.id])S.wrong[ex.id]=1;
+      if(ex.id&&EXBYID[ex.id]&&L.mode!=='place')S.wrong[ex.id]=1;
       if(MODES[L.mode].hearts){S.hearts=Math.max(0,S.hearts-1);if(!S.heartAt)S.heartAt=Date.now();renderStats()}
       save();renderHead()}
     if(L.mode==='speed'){advance(ok);return}
@@ -398,10 +399,11 @@ async function mainBtn(){
 }
 function advance(ok){
   const ex=L.queue.shift();
-  if(ok||!MODES[L.mode].requeue){if(L.mode!=='speed'&&(ok||L.mode==='exam'))L.done++;}
+  if(ok||!MODES[L.mode].requeue){if(L.mode!=='speed'&&(ok||L.mode==='exam'||L.mode==='place'))L.done++;}
   if(!ok&&MODES[L.mode].requeue)L.queue.push(ex);
   if(L.mode==='exam'&&typeof ANKA_HP==='number'&&L.misses>=ANKA_HP)return finish();
   if(L.mode==='exam'&&typeof BOSS_HP==='number'&&L.done-L.misses>=BOSS_HP)return finish(); /* Robot yenildi */ /* Anka'nın canı bitti: sınav erken biter */
+  if(L.mode==='place'&&typeof placeNext==='function'&&placeNext(ok))return finish();
   if(!L.queue.length)return finish();
   const mk=ok&&typeof momentFor==='function'?momentFor(L):null;
   if(mk){showMoment(mk);return}
@@ -480,6 +482,7 @@ function finish(){
   else if(m==='mistakes'){xp=5;S.day.lessons++;const left=Object.keys(S.wrong).length;title='Hatalarını düzelttin!';sub=left?`Defterinde ${left} soru kaldı.`:'Hata defterin tertemiz!'}
   else if(m==='daily'){const fresh=!S.dailyDone[today];if(fresh){xp=10;gems=15;S.dailyDone={[today]:1}}title='Günün bulmacası çözüldü!';sub=fresh?'Yarın yeni bir bulmaca gelecek.':'Bugünün ödülünü daha önce almıştın.'}
   else if(m==='speed'){xp=Math.min(20,L.score);const rec=L.score>S.speedBest;if(rec)S.speedBest=L.score;title=rec&&L.score>0?'Yeni rekor!':'Süre doldu!';sub=`60 saniyede ${L.score} doğru cevap. En iyi skorun: ${S.speedBest}.`;mood=L.score?'cheer':'wow'}
+  else if(m==='place'&&typeof placeFinish==='function'){const r=placeFinish();xp=r.xp;gems=r.gems;title=r.title;sub=r.sub;mood=r.mood}
   else if(m==='exam'){const pass=L.misses<=2;
     if(pass){const fresh=!S.trophies[L.ui];S.trophies[L.ui]=dkey();xp=fresh?20:5;gems=fresh?30:0;title=typeof bossOf==='function'?bossOf(L.ui).ad+' yenildi!':'Kupa senin!';sub=`Kupa senin! ${U[L.ui].title} ünitesinin kupasını kazandın. Sertifikan profilinde.`;
       if(L.skip){const f=U[L.ui].field;U.forEach((u,ui)=>{if(u.field===f&&unitOrd(ui)<=unitOrd(L.ui))u.lessons.forEach(x=>{if(!S.done[x.id])S.done[x.id]=1})});title='Sınavı geçtin! Ünite tamam.';sub=`${U[L.ui].title} ünitesini zaten biliyormuşsun. Dersleri tamamlanmış sayıldı, kupa da senin.`}}
@@ -845,7 +848,7 @@ function onboard(){
         body=head('Şimdi, başlaman gereken yeri bulalım!','think')+`<div class="oopts ostart">
         <button type="button" class="oopt wide" data-os="zero" aria-pressed="${st.start==='zero'}"><span class="otag">Tavsiyemiz</span><span class="oill"><svg viewBox="0 0 48 48" width="54" height="54"><rect x="9" y="5" width="30" height="38" rx="3" fill="#F2B451"/><rect x="33" y="7" width="4" height="34" rx="1" fill="#fff" opacity=".85"/><path d="M14 5h7v10l-3.5-2.5L14 15z" fill="#C2412D"/><text x="22" y="34" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="17" fill="#A3461F">1</text></svg></span><span class="otx"><b>${esc(f.title)} öğrenmeye yeni mi başlıyorsun?</b><small>Sıfırdan başla!</small></span></button>
         <button type="button" class="oopt wide" data-os="place" aria-pressed="${st.start==='place'}"><span class="oill"><svg viewBox="0 0 48 48" width="54" height="54"><circle cx="24" cy="24" r="20" fill="#2F7DB8"/><circle cx="24" cy="24" r="15" fill="#fff"/><path d="M31 15l-4.5 11.5L17 33l4.5-11.5z" fill="#C2412D"/><path d="M17 33l4.5-11.5 5 5z" fill="#B9B0A8"/></svg></span><span class="otx"><b>Zaten biraz biliyor musun?</b><small>Kısa bir sınavla başlayacağın yeri bulalım!</small></span></button></div>`}
-      if(k==='end'){btn=st.start==='place'?'SINAVA BAŞLA':'İLK DERSİME BAŞLA';body=`<div class="ocenter">${bubble(st.start==='place'?`Harika${S.name?', '+esc(S.name):''}! 8 soruluk kısa bir sınav yapalım. Geçersen ilk üniteyi atlarsın.`:`Harika${S.name?', '+esc(S.name):''}! Hadi ilk dersine başlayalım.`)}<div class="oank">${anka('cheer',190,undefined,'act-dance')}</div></div>`}}
+      if(k==='end'){btn=st.start==='place'?'SINAVA BAŞLA':'İLK DERSİME BAŞLA';body=`<div class="ocenter">${bubble(st.start==='place'?`Harika${S.name?', '+esc(S.name):''}! Kısa bir seviye sınavı yapalım. Bildiğin üniteleri atlarsın, kalp de gitmez.`:`Harika${S.name?', '+esc(S.name):''}! Hadi ilk dersine başlayalım.`)}<div class="oank">${anka('cheer',190,undefined,'act-dance')}</div></div>`}}
     el.innerHTML=`${top}<div class="obody ${st.dir<0?'back':''}">${body}</div><div class="ofoot">${btn?`<button type="button" class="obtn" data-onext ${ok?'':'disabled'}>${btn}</button>`:''}${k==='notif'?'<button type="button" class="oskip" data-onskip>Şimdi değil</button>':''}</div>`;
     if(k==='field'){const hb=el.querySelector('.ohead .obub');if(hb){const m=document.createElement('div');m.className=hb.className;m.style.cssText=`position:absolute;visibility:hidden;left:-9999px;width:${hb.getBoundingClientRect().width}px`;el.appendChild(m);
       let h=0;['Ne öğrenmek istersin?',...Object.values(FIELD_LINE)].forEach(t=>{m.textContent=t;h=Math.max(h,m.offsetHeight)});m.remove();hb.style.minHeight=h+'px';hb.classList.add('ofix')}}
@@ -857,7 +860,7 @@ function onboard(){
       ANKA_N.askNotif().then(r=>{if(r&&r.granted){if(S.remH==null||S.remH<0)S.remH=19}else S.remH=-1;save();go()}).catch(go);return}
     if(k==='notif')return;
     if(k==='end'){S.field=st.field||S.field;S.goal=st.goal||20;S.onb=true;save();el.classList.add('out');setTimeout(()=>el.remove(),300);renderAll();
-      if(st.start==='place'){const fu=fieldUnits(S.field)[0];if(fu){startMode('exam',{ui:fu.ui,skip:true});return}}
+      if(st.start==='place'){startMode('place',{field:S.field});if(L&&L.mode==='place')return}
       const l=curLesson();if(l)startMode('lesson',{lesson:l});return}
     st.i++;if(steps[st.i]==='hello'&&!S.name)st.i++;st.dir=1;sfx.tap();view()}
   el.addEventListener('click',e=>{

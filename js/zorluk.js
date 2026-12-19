@@ -38,7 +38,7 @@ function pickify(ex){
 /* Akış yardımı: art arda 2 yanlıştan sonra sıradaki soruda Anka bir yanlış şıkkı kendiliğinden çıkarır.
    İyi gidene zorluk aynı kalır, zorlanan çocuk pes etmeden devam eder. Sınavda ve hızlı turda yok. */
 function flowAssist(o,L){try{
-  if(!o||!L||(L.wrongRun||0)<2||L.mode==='exam'||L.mode==='speed')return;const ex=o.ex;if(!ex||ex.t!=='mc')return;
+  if(!o||!L||(L.wrongRun||0)<2||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;const ex=o.ex;if(!ex||ex.t!=='mc')return;
   const opts=[...o.el.querySelectorAll('.opt')].filter(b=>!b.disabled);if(opts.length<3)return;
   const bad=opts.filter(b=>+b.dataset.i!==ex.a);const x=bad[Math.floor(Math.random()*bad.length)];if(!x)return;
   x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');
