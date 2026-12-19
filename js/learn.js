@@ -423,7 +423,7 @@ function showMoment(k){
   const b=$('#lbtn');b.disabled=true;b.style.visibility='hidden';
   const go=()=>{clearTimeout(L.momT);if(L&&L.state==='moment'){b.style.visibility='';showEx()}};
   const mo=$('#lbody .moment');if(mo)mo.addEventListener('click',go,{once:true});
-  if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else sfx.win();haptic('heavy');clearTimeout(L.momT);L.momT=setTimeout(go,k==='boss'?(reduce?1200:1900):reduce?600:850)}
+  if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else sfx.win();haptic('heavy');clearTimeout(L.momT);L.momT=setTimeout(go,k==='boss'?(reduce?700:1000):reduce?600:850)}
 $('#lbtn').addEventListener('click',mainBtn);
 document.addEventListener('keydown',e=>{
   if(!$('#modal').hidden){if(e.key==='Escape'&&!$('#mbox').dataset.lockbg)closeModal();return}
