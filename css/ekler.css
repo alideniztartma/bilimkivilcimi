@@ -412,3 +412,74 @@
 .grow-gift{display:flex;align-items:center;gap:12px;margin:14px auto 0;max-width:340px;padding:10px 14px;border-radius:14px;background:var(--card,rgba(251,246,234,.9));box-shadow:0 4px 0 rgba(47,46,36,.18);text-align:left}
 .grow-gift p{margin:0}
 @media (prefers-reduced-motion:reduce){.oynaband,.nbird.is-egg .egg,.grow-up .egg-hatch{animation:none!important}}
+
+/* ===== Yumurtadan çıkış ve büyüme animasyonları ===== */
+.grow-up{gap:6px}
+.hatch,.levelup{position:relative;width:220px;height:210px;margin:0 auto}
+.hatch .egg{position:absolute;left:50%;bottom:0;translate:-50% 0;transform-origin:50% 95%;animation:hxShake 1.3s ease-in-out both}
+.hatch .egg-top,.hatch .egg-bot{transform-box:fill-box;transform-origin:50% 100%}
+.hatch .egg-crack{stroke-dasharray:1;stroke-dashoffset:1;animation:hxCrack .45s .75s ease-out forwards}
+.hatch .egg-top{animation:hxTop .8s 1.35s cubic-bezier(.3,.6,.4,1) forwards}
+.hatch .egg-bot{animation:hxBot .7s 1.45s ease-in forwards}
+.hatch .egg-crack{animation:hxCrack .45s .75s ease-out forwards,hxFade .3s 1.35s forwards}
+.hatch .egg-sh{animation:hxFade .4s 1.45s forwards}
+.hx-burst{position:absolute;left:50%;top:55%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,#FFF6D8 0,#FFD27A 35%,rgba(255,170,60,0) 70%);opacity:0;scale:.2;animation:hxBurst .9s 1.35s ease-out both;pointer-events:none}
+.hx-ank{position:absolute;left:50%;bottom:0;translate:-50% 0;opacity:0;scale:.2;transform-origin:50% 100%;animation:hxPop .75s 1.5s cubic-bezier(.3,1.7,.5,1) both}
+.grow-up .gu-txt{animation:hxUp .5s 2s both}
+.levelup .hx-burst{animation-delay:.75s}
+.levelup .lv-ank{position:absolute;left:50%;bottom:0;translate:-50% 0;transform-origin:50% 100%;animation:lvGrow 1.4s .2s cubic-bezier(.3,1.4,.5,1) both}
+.levelup ~ .gu-txt,.levelup + .gu-txt{animation-delay:1.3s}
+@keyframes hxShake{0%{rotate:0}10%{rotate:-6deg}20%{rotate:6deg}30%{rotate:-8deg}40%{rotate:8deg}50%{rotate:-10deg}60%{rotate:10deg}70%{rotate:-12deg}80%{rotate:12deg}90%{rotate:-4deg}100%{rotate:0}}
+@keyframes hxCrack{to{stroke-dashoffset:0}}
+@keyframes hxFade{to{opacity:0}}
+@keyframes hxTop{0%{transform:none;opacity:1}100%{transform:translate(-40px,-150px) rotate(-70deg);opacity:0}}
+@keyframes hxBot{0%{transform:none;opacity:1}100%{transform:translate(0,40px) scale(.9);opacity:0}}
+@keyframes hxBurst{0%{opacity:0;scale:.2}30%{opacity:1}100%{opacity:0;scale:3.2}}
+@keyframes hxPop{0%{opacity:0;scale:.2}60%{opacity:1;scale:1.12}100%{opacity:1;scale:1}}
+@keyframes hxUp{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes lvGrow{0%{scale:var(--k0,.8);filter:none}45%{scale:var(--k0,.8);filter:brightness(1.8) drop-shadow(0 0 18px #FFD27A)}75%{scale:1.1;filter:brightness(1.3) drop-shadow(0 0 12px #FFD27A)}100%{scale:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.hatch .egg,.hatch .egg-top,.hatch .egg-bot,.hatch .egg-crack,.hatch .egg-sh,.hx-burst,.hx-ank,.grow-up .gu-txt,.levelup .lv-ank{animation:none!important}.hatch .egg{display:none}.hx-ank{opacity:1;scale:1}}
+
+/* Büyüme yolu penceresi */
+.gpath{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:8px;text-align:left}
+.gp{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;background:var(--raised,rgba(251,246,234,.6));border:2px solid transparent;opacity:.6}
+.gp.done{opacity:.85}.gp.cur{opacity:1;border-color:var(--ember);box-shadow:0 3px 0 rgba(217,130,43,.35)}
+.gp-pic{display:grid;place-items:center;height:56px}.gp-pic svg{max-height:56px;width:auto}
+.gp-t b{display:block}.gp-t small{color:var(--muted)}
+.gp-s{font:800 .8rem/1 var(--body);color:var(--ember)}.gp.done .gp-s{color:var(--olive)}
+
+/* ===== Yuva: Pou / Konuşan Tom tarzı ===== */
+.nest.pou:not(.night) .nwall{background:radial-gradient(ellipse at 50% 35%,#FFF1CF,#F7CF8E 80%)}
+.nest.pou:not(.night) .nwall::after{background-image:radial-gradient(circle at 50% 50%,rgba(217,130,43,.18) 3px,transparent 3.5px),radial-gradient(circle at 50% 50%,rgba(75,90,58,.12) 2px,transparent 2.5px);background-size:44px 44px,44px 44px;background-position:0 0,22px 22px}
+.nest.pou .nwains{display:none}
+.nest.pou .nwall{inset:0 0 30% 0}.nest.pou .nfloor{inset:70% 0 0 0}
+.nest.pou:not(.night) .nfloor{background:linear-gradient(#E3A867,#B97A40)}
+.nest.pou .nbird{bottom:calc(92px + 7%)}
+.nest.pou .nnest{bottom:calc(84px + 3%);width:min(72cqw,56cqh,500px)}
+.nest.pou .nrug{bottom:calc(70px + 1%)}
+.nest.pou .ntray{bottom:104px}
+.nbar{position:absolute;left:0;right:0;bottom:0;z-index:7;display:flex;justify-content:space-around;align-items:flex-end;gap:4px;padding:14px 6px 12px;background:linear-gradient(rgba(47,46,36,0),rgba(47,46,36,.38))}
+.nbar .nact{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;display:grid;justify-items:center;gap:5px}
+.nbar .nact svg{width:34px;height:34px;filter:none}
+.nbar .nbub{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--bc);border:3px solid #FBF6EA;box-shadow:0 5px 0 rgba(0,0,0,.3),inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.22);transition:transform .12s,box-shadow .12s}
+.nbar .nact:hover{transform:none}.nbar .nact:hover .nbub{transform:translateY(-3px)}
+.nbar .nact:active .nbub{transform:translateY(4px) scale(.94);box-shadow:0 1px 0 rgba(0,0,0,.3),inset 0 -3px 0 rgba(0,0,0,.18)}
+.nbar .nact.on .nbub{box-shadow:0 0 0 4px #F2B451,0 5px 0 rgba(0,0,0,.3)}
+.nbar .nlab{margin-top:0;font-size:.72rem}
+.nbar .ncnt{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#FBF6EA;color:#2F2E24;font:800 .72rem/22px var(--body);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.nbar .ncnt[hidden]{display:none}
+.nbar .nact.need .nbub{animation:needBob .9s ease-in-out infinite}
+.nbar .nact.need .nbub::after{content:"!";position:absolute;top:-8px;left:-6px;width:22px;height:22px;border-radius:50%;background:#C2412D;color:#fff;font:900 .85rem/22px var(--body);text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.nbar .nrad.playing .nlab{display:block}.nbar .nrad.playing .nbub{animation:radBump .45s ease-in-out infinite alternate}
+.nest.sleeping .nbar .nwin .nbub{box-shadow:0 0 0 4px #F6E7A8,0 5px 0 rgba(0,0,0,.3)}
+.nbar .negg-go{margin:0 auto 4px;max-width:calc(100% - 24px);white-space:normal}
+@keyframes needBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media (max-width:440px){.nbar .nbub{width:54px;height:54px}.nbar .nact svg{width:30px;height:30px}.nest.pou .nbird{bottom:calc(84px + 7%)}.nest.pou .ntray{bottom:96px}}
+/* Büyüme aşamalarına göre görünüm */
+.nbird.g4::before,.nbird.g5::before{content:"";position:absolute;inset:8% -6% 4%;border-radius:50%;background:radial-gradient(circle,rgba(255,150,40,.5),rgba(255,150,40,0) 66%);z-index:-1;animation:auraP 2.4s ease-in-out infinite;pointer-events:none}
+.nbird.g5::before{background:radial-gradient(circle,rgba(255,215,90,.65),rgba(255,215,90,0) 66%)}
+.nbird.g5::after{content:"✦  ✧  ✦";position:absolute;left:0;right:0;top:-4%;text-align:center;color:#FFD54A;font-size:1.6rem;letter-spacing:.4em;text-shadow:0 2px 0 rgba(122,46,22,.4);animation:auraP 1.8s ease-in-out infinite;pointer-events:none}
+.nbird.is-egg .egg.knock{animation:eggKnock .55s ease-in-out}
+@keyframes eggKnock{0%,100%{rotate:0}20%{rotate:-12deg}40%{rotate:10deg}60%{rotate:-7deg}80%{rotate:4deg}}
+@keyframes auraP{0%,100%{opacity:.7;scale:.95}50%{opacity:1;scale:1.05}}
+@media (prefers-reduced-motion:reduce){.nbar .nact.need .nbub,.nbird.g4::before,.nbird.g5::before,.nbird.g5::after{animation:none}}

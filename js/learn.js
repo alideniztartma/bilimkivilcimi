@@ -503,7 +503,10 @@ function dailyPuzzle(){return DAILY[dayNum(dkey())%DAILY.length]}
 function renderHub(){
   const anyDone=ALL_LESSONS.some(l=>S.done[l.id]),nWrong=Object.keys(S.wrong).length,dDone=!!S.dailyDone[dkey()];
   const drawn=Object.keys(S.draw).length;
-  $('#pgHub').innerHTML=`<h1>Atölye</h1><p class="sub">Derslerin dışında oyna, çiz ve tekrar et.</p>
+  $('#pgHub').innerHTML=`<h1>Atölye ve deneyler</h1><p class="sub">Deney oyunları oyna, çiz, tekrar et.</p>
+  <div class="sec-h">Deney oyunları <small>${labDoneCount()} / ${labTotal()} bölüm</small></div>
+  ${labGrid()}
+  <div class="sec-h">Alıştırma ve oyunlar</div>
   <div class="hub">
    <div class="card hubc wide"><div class="hi" style="background:var(--ember);color:#2F2E24">${ic('puzzle',26)}</div><div><span class="tag">${dDone?'Bugün çözüldü':'+15 mozaik taşı · +10 DP'}</span><h3 style="margin-top:6px">Günün bulmacası</h3><p>Her gün yeni bir robot bulmacası. Yarın yeni bir bulmaca gelecek!</p></div><button class="b3 ${dDone?'ghost':'ember'}" type="button" id="hDaily">${dDone?'Tekrar oyna':'Çöz'}</button></div>
    <a class="card hubc" href="#cizim"><div class="hi" style="background:var(--terra)">${ic('pen',26)}</div><span class="tag">${drawn} / ${CHAL.length} çizim</span><h3>Çizim atölyesi</h3><p>Kalemli robota komut ver: kare, üçgen, yıldız çiz ya da serbest çalış.</p></a>
@@ -511,7 +514,6 @@ function renderHub(){
    <button class="card hubc" type="button" id="hWrong" ${nWrong?'':'disabled'}><div class="hi" style="background:var(--garnet)">${ic('bug',26)}</div><span class="tag">${nWrong} soru</span><h3>Hata defterim</h3><p>${nWrong?'Yanlış yaptığın soruları yeniden çöz. Doğru yaptıkça defterden silinir.':'Henüz yanlış yaptığın soru yok.'}</p></button>
    <button class="card hubc" type="button" id="hPract" ${anyDone?'':'disabled'}><div class="hi" style="background:var(--rust)">${ic('loop',26)}</div><span class="tag">+1 kalp</span><h3>Karışık tekrar</h3><p>Bitirdiğin derslerden 6 soru. Kalp gitmez.</p></button>
    <a class="card hubc" href="#sozluk"><div class="hi" style="background:var(--olive-deep)">${ic('book',26)}</div><span class="tag">${GLOSS.filter(g=>glossOpen(g)).length} / ${GLOSS.length} kelime</span><h3>Kodlama sözlüğü</h3><p>Öğrendiğin kelimeler burada. Her ünitede yenileri açılır.</p></a>
-   <a class="card hubc" href="#lab"><div class="hi" style="background:var(--terra)">${ic('flask',26)}</div><span class="tag">${labDoneCount()} / ${labTotal()} bölüm</span><h3>Laboratuvar</h3><p>8 deney oyunu: sarkaç saati, kale kuşatması, lazer labirenti ve daha fazlası.</p></a>
    <a class="card hubc" href="#defter"><div class="hi" style="background:var(--olive)">${ic('notebook',26)}</div><span class="tag">${labNoteCount()} ölçüm</span><h3>Deney defterim</h3><p>Deney oyunlarındaki bütün denemelerin, tablo ve grafiklerle.</p></a>
   </div>`;
   $('#hDaily').onclick=()=>startMode('daily');
