@@ -3,6 +3,7 @@
     <string name="anka_widget_desc">Anka ve serin (büyük)</string>
     <string name="anka_widget_desc_m">Anka ve serin (yatay)</string>
     <string name="anka_widget_desc_s">Anka ve serin (küçük)</string>
+    <color name="ic_mutlu_bg">#7A3418</color>
     <color name="ic_merakli_bg">#17504B</color>
     <color name="ic_uykulu_bg">#3A2440</color>
     <color name="ic_uzgun_bg">#4A3530</color>
