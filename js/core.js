@@ -19,7 +19,7 @@ try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1){const d=DEF();S
   if(!Array.isArray(S.days))S.days=[];
   ['xp','gems','hearts','streak','best','freeze','lessons','speedBest'].forEach(k=>{if(typeof S[k]!=='number'||!isFinite(S[k]))S[k]=d[k]});
   if(!r.uid||!r.tok){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!_saveWarn&&typeof toast==='function'){_saveWarn=true;toast('Kayıt alanı dolu; ilerlemen kaydedilemedi.')}}if(typeof scheduleSync==='function')scheduleSync();if(typeof ankaSoon==='function')ankaSoon()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!_saveWarn&&typeof toast==='function'){_saveWarn=true;/* açılışta toast henüz hazır olmayabilir: uyarıyı sonraya bırak, kayıt hatası uygulamayı durdurmasın */setTimeout(()=>{try{toast('Kayıt alanı dolu; ilerlemen kaydedilemedi.')}catch(_){}},0)}}if(typeof scheduleSync==='function')scheduleSync();if(typeof ankaSoon==='function')ankaSoon()}
 
 /* Eski laboratuvar kayıtlarını yeni sisteme taşı */
 /* Alan dersleri artık yol haritasında: eski ayrı kayıtları ders kayıtlarına taşı */
