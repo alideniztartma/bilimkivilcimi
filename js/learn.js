@@ -75,7 +75,25 @@ function renderPath(){if(typeof petTick==='function')petTick();
   h+=F.soon.map((t,i)=>`<section class="unit soonunit"><div class="uhead frame"><div class="uin"><div><span class="lbl">${F.title.toLocaleUpperCase('tr')} · ${nU+i+1}. ÜNİTE · YAKINDA</span><h2>${esc(t)}</h2><p>Bu ünite hazırlanıyor.</p></div><span class="guide" aria-hidden="true">${ic('lock',22)}</span></div></div></section>`).join('');
   h+=`<div class="pathend">${anka('wow',90)}<h3>Yeni üniteler yolda!</h3><p>Diğer alanlara da göz at, atölyede çizim yap, laboratuvarda deney dene.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${FIELDS.filter(f=>f.id!==cf).map(f=>`<button class="b3 ghost" type="button" data-field="${f.id}">${ic(f.icon,18)} ${f.title}</button>`).join('')}<a class="b3 ghost" href="#lab">Laboratuvar</a></div></div>`;
   $('#path').innerHTML=h;if(PATH_ANIM&&!reduce){const P=$('#path');P.classList.remove('path-in');void P.offsetWidth;P.classList.add('path-in');clearTimeout(P._pa);P._pa=setTimeout(()=>P.classList.remove('path-in'),1800)}PATH_ANIM=false;
+  requestAnimationFrame(drawTrail);
 }
+/* Patika: her ünitede düğümleri bağlayan kıvrımlı yol. Geçilen kısım dolu renkli, sıradaki derse giden parça akar, kalanı noktalı.
+   Konumlar offsetTop/offsetLeft ile ölçülür (giriş animasyonundaki transform ölçümü bozmaz); --dx yatay kaymayı ekler. */
+function drawTrail(){const P=$('#path');if(!P)return;
+  $$('.nodes',P).forEach(box=>{const old=$('.trail',box);if(old)old.remove();if(!box.offsetHeight)return;
+    const pts=$$('.nw',box).map(w=>{const b=$('.node',w);if(!b)return null;const dx=parseFloat(w.style.getPropertyValue('--dx'))||0;
+      return{x:w.offsetLeft+b.offsetLeft+b.offsetWidth/2+dx,y:w.offsetTop+b.offsetTop+b.offsetHeight/2,st:b.classList.contains('done')?2:b.classList.contains('cur')||b.classList.contains('ready')?1:0}}).filter(Boolean);
+    if(pts.length<2)return;
+    const seg=(a,b)=>{const m=(a.y+b.y)/2;return `C${a.x.toFixed(1)} ${m.toFixed(1)} ${b.x.toFixed(1)} ${m.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`};
+    const d=(i,j)=>{let s=`M${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`;for(let k=i;k<j;k++)s+=seg(pts[k],pts[k+1]);return s};
+    let last=-1;pts.forEach((p,i)=>{if(p.st===2)last=i});const nxt=pts.findIndex((p,i)=>i>last&&p.st===1);
+    const W=box.offsetWidth,H=box.offsetHeight;
+    let svg=`<svg class="trail" aria-hidden="true" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path class="tr-all" d="${d(0,pts.length-1)}"/>`;
+    if(last>0)svg+=`<path class="tr-done" d="${d(0,last)}"/>`;
+    if(last>=0&&nxt===last+1)svg+=`<path class="tr-next" d="${d(last,nxt)}"/>`;
+    box.insertAdjacentHTML('afterbegin',svg+'</svg>')})}
+{let tT=0,lw=0;const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const P=$('#path');const w=P?P.offsetWidth:0;if(w===lw&&$('.trail',P))return;lw=w;clearTimeout(tT);tT=setTimeout(drawTrail,60)}):null;
+ const p=$('#path');if(ro&&p)ro.observe(p);addEventListener('hashchange',()=>setTimeout(drawTrail,80))}
 function mobileQuests(){const n=Object.keys(S.day.claimed).length;
   return `<a class="card mquest" href="#gorevler"><span class="mq-i">${ic('target',22)}</span><span><b>Günlük görevler</b><small>${n} / 3 tamamlandı</small></span><span class="mq-go">${ic('arrowU',18)}</span></a>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-field]');if(!b||b.closest('#mbox'))return;const changed=S.field!==b.dataset.field;S.field=b.dataset.field;save();closeFmenu();sfx.tap();BUDDY_LINE=pickL(ANKA.path);PATH_ANIM=changed;renderStats();renderPath();
@@ -126,7 +144,9 @@ async function openChest(n){
 }
 
 /* ================= ALIŞTIRMALAR ================= */
-const norm=s=>String(s).toLocaleLowerCase('tr').replace(/["'“”]/g,'').replace(/\s+/g,' ').trim();
+/* Cevap karşılaştırma: büyük/küçük harf, tırnak, boşluk ve Türkçe karakter farkı önemsiz (ş=s, ı=i, ğ=g, ü=u, ö=o, ç=c, â=a) */
+const TRF={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'};
+const norm=s=>String(s).toLocaleLowerCase('tr').normalize('NFC').replace(/\u0307/g,'').replace(/[çğıöşüâîû]/g,c=>TRF[c]).replace(/["'“”‘’`]/g,'').replace(/\s+/g,' ').trim();
 const mini=(m='happy')=>`<span class="mini">${anka(m,64,undefined,'act-enter')}</span>`;
 /* Boss sorusunda üstteki bant zaten "BÜYÜK MEYDAN OKUMA" diyor: soru başlığında tekrarlanmasın */
 const qTxt=ex=>String(ex.q==null?'':ex.q).replace(/^\s*BÜYÜK MEYDAN OKUMA\s*[:!.]\s*/,'');
@@ -143,7 +163,9 @@ function addHint(ex){
     let msg='';
     if(ex.t==='mc'||ex.t==='fill'){
       const sel=ex.t==='mc'?'.opt':'.chip',c=$$(sel,el).filter(x=>+x.dataset.i!==ex.a&&x.getAttribute('aria-pressed')!=='true'&&!x.classList.contains('ghost-spot')&&!x.disabled);
-      const x=c.length?c[Math.floor(Math.random()*c.length)]:null;
+      /* En az iki şık kalmalı: 2 şıklı soruda yanlışı silmek cevabı söylemek olur, o zaman yazılı ipucu verilir */
+      const live=$$(sel,el).filter(x=>!x.disabled&&!x.classList.contains('ghost-spot')).length;
+      const x=c.length&&live>2?c[Math.floor(Math.random()*c.length)]:null;
       if(x){x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');msg='Bir yanlış seçeneği çıkardım.'}
     }
     if(!msg){
@@ -253,16 +275,20 @@ function buildEx0(ex,ch){
       if(m){n=Math.max(2,Math.min(9,n+ +m.dataset.n));draw()}});
     draw();o.ready=()=>prog.length>0;
     o.check=async()=>{o.busy=true;el.classList.add('lock-ui');
-      const ops=loop?Array.from({length:n},()=>prog).flat():prog.slice();
+      /* Çalışan blok vurgulanır: hangi komutun o an çalıştığını çocuk görür; döngüde tur sayısı da yanar */
+      const ops=loop?Array.from({length:n},(_,t)=>prog.map((op,i)=>({op,i,t}))).flat():prog.map((op,i)=>({op,i,t:0}));
+      const bl=$$('[data-del]',el),lh=$('.lh b',el);P.classList.add('running');
+      const mark=(i,t)=>{bl.forEach((b,k)=>{b.classList.toggle('run',k===i);if(k===i&&b.scrollIntoView)try{b.scrollIntoView({block:'nearest'})}catch(_){}});if(lh)lh.textContent=(t+1)+' / '+n};
       let x=R0.x,y=R0.y,d=ex.dir,r=ex.dir*90,got=new Set(),crash=false;
-      for(const op of ops){
+      for(const {op,i,t} of ops){mark(i,t);
         if(op==='l'){d=(d+3)%4;r-=90;bot.style.setProperty('--r',r);await sleep(300)}
         else if(op==='r'){d=(d+1)%4;r+=90;bot.style.setProperty('--r',r);await sleep(300)}
         else{const nx=x+DIRS[d][0],ny=y+DIRS[d][1];
-          if(nx<0||ny<0||nx>4||ny>4||walls.has(nx+','+ny)){crash=true;bot.classList.add('bump');sfx.bad();await sleep(420);break}
+          if(nx<0||ny<0||nx>4||ny>4||walls.has(nx+','+ny)){crash=true;if(bl[i])bl[i].classList.add('runbad');bot.classList.add('bump');sfx.bad();await sleep(420);break}
           x=nx;y=ny;bot.style.setProperty('--x',x);bot.style.setProperty('--y',y);await sleep(320);
           if(stars.some(q=>q.x===x&&q.y===y)&&!got.has(x+','+y)){got.add(x+','+y);$(`[data-s="${x},${y}"]`,el).classList.add('got');sfx.coin()}
           if(got.size===stars.length)break}}
+      if(!crash)bl.forEach(b=>b.classList.remove('run'));P.classList.remove('running');if(lh)lh.textContent=n;
       const ok=got.size===stars.length;if(ok){bot.classList.add('yay');await sleep(500)}
       return{ok,robot:true,ans:crash?'Robot duvara ya da kenara çarptı.':ok?'':'Robot bütün yıldızlara ulaşamadı.',tip:crash?'Robotun hangi yöne baktığını unutma.':'Komutları tek tek takip ederek dene.'}};
     return o}
@@ -385,8 +411,8 @@ function advance(ok){
 function countUp(root){if(reduce)return;root.querySelectorAll('.trio b,.stat.gm').forEach(b=>{const n=[...b.childNodes].reverse().find(x=>x.nodeType===3&&/\d/.test(x.textContent));if(!n)return;
   const m=n.textContent.match(/^(\D*)(\d+)(.*)$/s);if(!m)return;const to=+m[2],t0=performance.now()+350,D=700;n.textContent=m[1]+'0'+m[3];
   const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3);n.textContent=m[1]+Math.round(to*e)+m[3];if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
-/* Çoktan seçmeli ve boşluk doldurmada "Kontrol et"e gerek yok: seçince hemen değerlendirilir */
-function autoCheck(o){if(L&&L.state==='q'&&L.cur===o&&!$('#lbtn').disabled)mainBtn()}
+/* Seçince hemen kontrol: yalnızca Ayarlar'da "Seçince hemen kontrol et" açıksa. Kapalıyken (varsayılan) çocuk seçer, istediği kadar değiştirir, sonra "Kontrol et"e basar */
+function autoCheck(o){if(S.anlik===true&&L&&L.state==='q'&&L.cur===o&&!$('#lbtn').disabled)mainBtn()}
 function bossHtml(){const sp=Array.from({length:10},(_,i)=>`<i style="--a:${i*36}deg;--d:${(i%3)*.08}s"></i>`).join('');
   return `<div class="moment mo-boss" role="status"><div class="mo-stage"><div class="mo-sun"></div><div class="mo-spark">${sp}</div><div class="mo-ank">${anka('wow',190,undefined,'act-jump')}</div><div class="mo-fl">${fi('flame',62)}</div></div>
     <span class="lbl bosstag">${L.queue.length===1?'SON SORU':'ZORLU SORU'}</span><h2 class="mo-h">BÜYÜK MEYDAN OKUMA</h2><p class="mo-p">${bossGem()?'İlk denemede bilirsen <b>+3 mozaik taşı</b> senin!':'Bütün öğrendiklerini topla. Hazır mısın?'}</p></div>`}
@@ -727,6 +753,7 @@ function renderProfile(){
     <div><b>Titreşim</b><div class="seg" id="sVib"><button type="button" data-v="1" aria-pressed="${S.vib!==false}">Açık</button><button type="button" data-v="0" aria-pressed="${S.vib===false}">Kapalı</button></div></div>
     <div><b>Ses efektleri</b><div class="seg" id="sSound"><button type="button" data-v="1" aria-pressed="${S.sound}">Açık</button><button type="button" data-v="0" aria-pressed="${!S.sound}">Kapalı</button></div></div>
     ${canSpeak?`<div><b>Soruları sesli oku</b><div class="seg" id="sTts"><button type="button" data-v="1" aria-pressed="${S.tts}">Açık</button><button type="button" data-v="0" aria-pressed="${!S.tts}">Kapalı</button></div></div>`:''}
+    <div><b>Seçince hemen kontrol et</b><div class="seg" id="sAnlik"><button type="button" data-v="1" aria-pressed="${S.anlik===true}">Açık</button><button type="button" data-v="0" aria-pressed="${S.anlik!==true}">Kapalı</button></div><p class="muted" style="font-size:.82rem;flex-basis:100%">Kapalıyken şıkkı seçip "Kontrol et"e basarsın, fikrini değiştirebilirsin.</p></div>
     <div><b>Görünüm</b><div class="seg" id="sTheme">${[['auto','Otomatik'],['light','Gündüz'],['dark','Gece']].map(t=>`<button type="button" data-v="${t[0]}" aria-pressed="${S.theme===t[0]}">${t[1]}</button>`).join('')}</div></div>
     <div><b>Anonim istatistik</b><div class="seg" id="sShare"><button type="button" data-v="1" aria-pressed="${S.share}">Açık</button><button type="button" data-v="0" aria-pressed="${!S.share}">Kapalı</button></div><p class="muted" style="font-size:.82rem;flex-basis:100%">Açıkken bitirdiğin ders ve deney sayıları adın olmadan, rastgele bir kimlikle proje ekibine gönderilir. Böylece sitenin kaç çocuğa ulaştığını görürüz.</p></div>
     ${typeof ANKA_N!=='undefined'&&ANKA_N?`<div><b>Günlük hatırlatma</b><div class="seg" id="sRem">${[[-1,'Kapalı'],[17,'17:00'],[19,'19:00'],[21,'21:00']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${remHour()===v}">${t}</button>`).join('')}</div></div>`:''}
@@ -741,7 +768,7 @@ function renderProfile(){
   $('#pcopy').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast(ic('check',20)+' Kod kopyalandı')}catch(e){const r=document.createRange();r.selectNodeContents($('#pcode'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Kodu seçtim, kopyalayabilirsin')}};
   $$('[data-cert]').forEach(b=>b.onclick=()=>openCert(+b.dataset.cert));
   const segH=(id,fn)=>{const el=$(id);if(el)el.onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.v);save();renderAll()}};
-  segH('#sSound',v=>S.sound=v==='1');segH('#sVib',v=>{S.vib=v==='1';if(S.vib)haptic('heavy')});segH('#sTts',v=>{S.tts=v==='1';if(S.tts)speak('Sesli okuma açık.')});segH('#sTheme',v=>{S.theme=v;applyTheme()});segH('#sGoal',v=>S.goal=+v);{const si=$('#sIcon');if(si)si.onclick=e=>{const b=e.target.closest('button');if(!b)return;ANKA_N.testIcon({stage:+b.dataset.v}).then(()=>toast('Şimdi ana ekrana dön, simge değişecek.',3000)).catch(()=>{})}}$$('.wadd').forEach(b=>b.onclick=()=>ankaPin(+b.dataset.w));segH('#sRem',v=>{S.remH=+v;if(S.remH>=0&&ANKA_N)ANKA_N.askNotif().then(r=>{if(r&&!r.granted)toast('Bildirim izni kapalı. Telefon ayarlarından açabilirsin.')}).catch(()=>{})});segH('#sShare',v=>{S.share=v==='1'});
+  segH('#sSound',v=>S.sound=v==='1');segH('#sAnlik',v=>S.anlik=v==='1');segH('#sVib',v=>{S.vib=v==='1';if(S.vib)haptic('heavy')});segH('#sTts',v=>{S.tts=v==='1';if(S.tts)speak('Sesli okuma açık.')});segH('#sTheme',v=>{S.theme=v;applyTheme()});segH('#sGoal',v=>S.goal=+v);{const si=$('#sIcon');if(si)si.onclick=e=>{const b=e.target.closest('button');if(!b)return;ANKA_N.testIcon({stage:+b.dataset.v}).then(()=>toast('Şimdi ana ekrana dön, simge değişecek.',3000)).catch(()=>{})}}$$('.wadd').forEach(b=>b.onclick=()=>ankaPin(+b.dataset.w));segH('#sRem',v=>{S.remH=+v;if(S.remH>=0&&ANKA_N)ANKA_N.askNotif().then(r=>{if(r&&!r.granted)toast('Bildirim izni kapalı. Telefon ayarlarından açabilirsin.')}).catch(()=>{})});segH('#sShare',v=>{S.share=v==='1'});
   let armed=false;$('#sReset').onclick=async e=>{if(!armed){armed=true;e.target.textContent='Emin misin? Tekrar bas';setTimeout(()=>{armed=false;if(e.target.isConnected)e.target.textContent='Sıfırla'},4000);return}
     e.target.disabled=true;if(typeof forgetServer==='function')await forgetServer();
     try{localStorage.removeItem(KEY)}catch(_){ }S=DEF();S.lab.migrated=1;save();applyTheme();location.hash='#ogren';renderAll();onboard()};

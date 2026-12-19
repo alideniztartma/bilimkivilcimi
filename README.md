@@ -40,6 +40,7 @@ Dersler "oku ve şık seç" diye değil, **dene, gör, öğren** diye ilerler. H
 | **Kaydırıcıyla deney** (`kaydir`) | 8 hazır deney sahnesi: LED ve direnç, pil sayısı, dişli oranı, kaldıraç, termostat, mesafe sensörü, rampa, ışık sensörü | "LED parlasın ama yanmasın!" |
 | **Kutulara ayır** (`ayir`) | Dokun ve bırak ya da sürükle bırak | İletken mi, yalıtkan mı? |
 | **Önce tahmin et** (`tahmin`) | Tahmin et, "Görelim!" de, 3-2-1 sonra gerçeği gör | "Bir lamba bozulursa öteki yanar mı?" |
+| **Mini canlı kod** (`kod`) | Python ya da Arduino kodundaki boşluğu seç, Çalıştır. Çalışan satır yanar; ekran, kutular (değişkenler), LED, zil ve servo canlı görünür. | "Anka 4 kez zıplasın!", "LED yanıp sönsün" |
 
 Her ders bir **görevle** başlar (Anka'nın yuvasına ışık getirmek, Kıvılcım robotunu yarışmaya hazırlamak, Antakya mozaiğinin kayıp parçalarını toplamak) ve bir **Büyük Meydan Okuma** sorusuyla biter. İlk denemede bilen +3 mozaik taşı kazanır. Uzun bilgi ekranları dokundukça açılan küçük kartlara bölünmüştür. Konusu uyan derslerin sonunda **Laboratuvarda oyna** düğmesi ilgili deney oyununu açar.
 

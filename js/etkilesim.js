@@ -754,15 +754,17 @@ const figOf=n=>!n?'':typeof FIG==='object'&&FIG[n]?FIG[n]:/^\s*<svg/.test(String
 EXT.tahmin={btn:'Görelim!',
  hint(){return 'Bir an düşün: gerçek hayatta buna benzer bir şey gördün mü? Tahminin yanlış olsa bile ne olduğunu birlikte göreceğiz.'},
  build(ex,c){const {el,o}=c,opts=ex.opts||[];let sel=-1;const f0=figOf(ex.once);
+  /* Şıklar karışık gelir (veride doğru cevap hep ilk sırada); data-i asıl sırayı tutar */
+  const ord=opts.map((_,i)=>i);for(let i=ord.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]]}
   el.innerHTML=c.qHead(ex,c.top)+`<div class="xk-w xk-th">
    ${f0?`<figure class="xk-tf" aria-hidden="true"><div class="xk-fi">${f0}</div><span class="xk-gr xk-gr0">Ne olacak?</span><span class="xk-q">?</span></figure>`:''}
    <p class="xk-tl xk-tq">Sence ne olur? Bir tahmin seç</p>
-   <div class="opts">${opts.map((t,i)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="false"><kbd>${i+1}</kbd><span>${esc(t)}</span></button>`).join('')}</div>
+   <div class="opts">${ord.map((i,k)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="false"><kbd>${k+1}</kbd><span>${esc(opts[i])}</span></button>`).join('')}</div>
    <div class="xk-nd" aria-live="polite"></div></div>`;
   const pick=i=>{if(o.done||i<0||i>=opts.length)return;sel=i;$$('.opt',el).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));snd('pick');c.ch()};
   el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.i)});
-  o.key=k=>pick(+k-1);
-  o.speech=(typeof qTxt==='function'?qTxt(ex):ex.q)+'. '+opts.join('. ');
+  o.key=k=>{const n=+k;if(n>=1&&n<=ord.length)pick(ord[n-1])};
+  o.speech=(typeof qTxt==='function'?qTxt(ex):ex.q)+'. '+ord.map(i=>opts[i]).join('. ');
   o.ready=()=>sel>=0;
   o.check=async()=>{o.done=true;$$('.opt',el).forEach(b=>b.disabled=true);const tf=$('.xk-tf',el),ok=sel===ex.a;$('.xk-tq',el).textContent='Tahminin ve gerçek';
    if(tf){tf.classList.add('xk-tense');const q=$('.xk-q',tf);if(q)q.textContent='3';

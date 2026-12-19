@@ -181,5 +181,5 @@ Object.assign(FIG,{
  yzPyIf:yzEkran(['puan = 30','if puan &gt; 50:','    print("Geçtin!")','else:','    print("Tekrar dene")'],['?']),
  yzPyIfS:yzEkran(['puan = 30','if puan &gt; 50:','    print("Geçtin!")','else:','    print("Tekrar dene")'],['Tekrar dene'],'30 &gt; 50 yanlış: else'),
  yzMesafe:yzSahne(60,290,{waves:true,dim:'50 cm',say:'Eğer mesafe &lt; 20: Dur'}),
- yzMesafeSon:yzSahne(170,290,{waves:true,dim:'20 cm',say:'20 cm: şimdi koşul doğru, durur'})
+ yzMesafeSon:yzSahne(200,290,{waves:true,dim:'15 cm',say:'15 &lt; 20 doğru: şimdi durur',sayC:GK.olive})
 });
