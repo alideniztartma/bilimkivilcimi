@@ -499,17 +499,22 @@ function finish(){
   $('#lfoot').className='lfoot';$('#fb').innerHTML='';
   const btn=$('#lbtn');btn.className='b3';btn.textContent='Devam';btn.disabled=false;
   const mm=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
-  const third=m==='speed'?`<div style="--c:var(--terra)"><small>SKOR</small><b>${ic('timer',22)}${L.score}</b></div>`:`<div style="--c:var(--olive)"><small>SÜRE</small><b>${ic('clock',22)}${mm}</b></div>`;
-  const steps=[()=>`<div class="done-screen"><div class="ds-ank ${mood==='sad'?'':'sun'}">${mood==='sad'?'':'<div class="mo-sun"></div>'}${anka(mood,150,undefined,mood==='sad'?'act-shake':'act-dance')}</div><h1 class="ds-h">${title}</h1><p>${sub}</p>
-    <div class="trio"><div style="--c:var(--ember)"><small>DP</small><b>${fi('bolt',22)}${xp}</b></div>
-    <div style="--c:var(--terra)"><small>DOĞRULUK</small><b>${ic('target2',22)}%${acc}</b></div>${third}</div>${gems?`<div class="stat gm" style="font-size:1.4rem">${fi('gem',28)} +${gems} mozaik taşı</div>`:''}${extra}</div>`];
-  if(firstToday)steps.push(()=>`<div class="done-screen"><div class="bigflame ignite seri">${fi('flame',190)}<b>${S.streak}</b><i class="emb"></i><i class="emb"></i><i class="emb"></i><i class="emb"></i></div><h1 class="ds-h ds-seri" style="color:var(--ember)">${S.streak} günlük seri!</h1><p>${S.streak===1?'Serin başladı! Yarın da gel, ateşi canlı tut.':'Bugün de geldin. Yarın görüşürüz!'}</p></div>`);
+  /* Ders sonu: tek ekran. Anka, başlık, 3 kart tek tek gelir; seri, hedef, görev ve rozetler aynı ekranda küçük şeritler olarak sırayla belirir. */
+  const accL=acc>=100?'KUSURSUZ':acc>=90?'HARİKA':acc>=70?'GÜZEL':'İYİ',spdL=m==='speed'?'SKOR':secs<60?'ŞİMŞEK':secs<150?'HIZLI':'SÜRE';
+  const card=(cls,lab,icon,val,i)=>`<div class="dsc ${cls}" style="--i:${i}"><small>${lab}</small><b>${icon}<span class="dsn">${val}</span></b></div>`;
+  const chips=[];
+  if(gems)chips.push(`<span class="dsk gem">${fi('gem',20)} +${gems} mozaik taşı</span>`);
+  if(firstToday)chips.push(`<span class="dsk fire">${fi('flame',20)} ${S.streak} günlük seri</span>`);
+  if(goalHit)chips.push(`<span class="dsk goal">${ic('target',20)} Günlük hedef tamam</span>`);
+  qDone.forEach(q=>chips.push(`<span class="dsk quest">${ic('chest',20)} Görev: ${esc(q.name)} +${q.gems}</span>`));
+  newB.forEach(id=>{const bd=BADGES.find(x=>x.id===id);if(bd)chips.push(`<span class="dsk badge">${ic(bd.icon,20)} Yeni rozet: ${esc(bd.name)}</span>`)});
+  const steps=[()=>`<div class="done-screen dsx"><div class="ds-ank ${mood==='sad'?'':'sun'}">${mood==='sad'?'':'<div class="mo-sun"></div>'}${anka(mood,170,undefined,mood==='sad'?'act-shake':'act-dance')}</div>
+    <h1 class="ds-h dsx-h">${title}</h1>${sub?`<p class="dsx-sub">${sub}</p>`:''}
+    <div class="dsc3">${card('xp','TOPLAM DP',fi('bolt',26),xp,0)}${card('acc',accL,ic('target',26),'%'+acc,1)}${m==='speed'?card('tm',spdL,ic('timer',26),L.score,2):card('tm',spdL,ic('clock',26),mm,2)}</div>
+    ${chips.length?`<div class="dsks">${chips.map((c,i)=>c.replace('class="dsk','style="--i:'+i+'" class="dsk')).join('')}</div>`:''}${extra?`<div class="dsx-extra">${extra}</div>`:''}</div>`];
   {const gs=m==='lesson'&&typeof growStep==='function'&&growStep();if(gs)steps.push(gs)}
-  if(goalHit)steps.push(()=>`<div class="done-screen">${anka('wow',130,undefined,'act-jump')}<h1>Günlük hedefe ulaştın!</h1><p>Bugün ${S.day.xp} DP topladın. Hedefin ${S.goal} DP idi.</p></div>`);
-  qDone.forEach(q=>steps.push(()=>`<div class="done-screen"><div style="color:var(--ember)">${ic('chest',120)}</div><h1>Görev tamam!</h1><p>${esc(q.name)}</p><div class="stat gm" style="font-size:1.6rem">${fi('gem',32)} +${q.gems}</div></div>`));
-  newB.forEach(id=>{const b=BADGES.find(x=>x.id===id);steps.push(()=>`<div class="done-screen"><div class="medal" style="width:120px;height:120px">${ic(b.icon,60)}</div><h1>Yeni rozet!</h1><h2>${b.name}</h2><p>${b.desc}</p></div>`)});
   let k=0;
-  const show=()=>{$('#lbody').innerHTML=steps[k]();sfx.win();countUp($('#lbody'));if(k===0&&mood!=='sad')confetti();const c=$('#openCertNow');if(c)c.onclick=()=>openCert(L.ui);
+  const show=()=>{$('#lbody').innerHTML=steps[k]();if(k===0&&typeof dsxSounds==='function')dsxSounds($('#lbody'));else sfx.win();countUp($('#lbody'));if(k===0&&mood!=='sad')confetti();const c=$('#openCertNow');if(c)c.onclick=()=>openCert(L.ui);
     /* Laboratuvara geç: ödüller yukarıda kaydedildi; dersi kapat, ders sonu akışını (ankaAfterLesson) çalıştır, deneye git */
     const lb=$('#goLab');if(lb)lb.onclick=()=>{const id=lb.dataset.lab;sfx.tap();closeLesson();location.hash='#lab-'+id;if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
   L.endStep=()=>{k++;if(k<steps.length)show();else{closeLesson();if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
