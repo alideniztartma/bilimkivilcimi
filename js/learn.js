@@ -528,11 +528,47 @@ function questRows(compact,noGoal){return quests().filter(q=>!(noGoal&&q.id==='x
   if(compact)return `<div><span>${esc(q.name)}</span><div class="bar"><i style="width:${v/q.n*100}%"></i><span>${v} / ${q.n}</span></div></div>`;
   return `<div class="q ${done?'done':''}"><div class="qi">${ic(q.icon,24)}</div><div ${q.f==='xp'?'data-dp role="button" tabindex="0"':''}><b>${esc(q.name)}</b><div class="bar"><i style="width:${v/q.n*100}%;${done?'background:var(--olive)':''}"></i><span>${v} / ${q.n}</span></div></div><span class="rw">${done?ic('check',22):fi('gem',18)+q.gems}</span></div>`}).join('')}
 function hoursLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const h=Math.floor((m-n)/36e5),mi=Math.floor((m-n)%36e5/6e4);return h>0?h+' saat':mi+' dakika'}
+/* Görevler sayfası: Atölye gibi renkli kartlar. İçerik aynı: günlük hedef + iki dönen görev. */
+const GQ_ART={
+ lessons:['#5B9DB5','<rect x="8" y="26" width="28" height="9" rx="2" fill="#A3461F"/><rect x="11" y="17" width="26" height="9" rx="2" fill="#EBC27A"/><rect x="7" y="8" width="27" height="9" rx="2" fill="#FBF6EA"/>'],
+ lab:['#4B5A3A','<path d="M15 6h14M17 6v10L9 32a3 3 0 0 0 2.7 4.4h20.6A3 3 0 0 0 35 32L27 16V6" fill="#BFE0EA"/><path d="M12.5 26h19l3 6a3 3 0 0 1-2.7 4.4H11.7A3 3 0 0 1 9 32z" fill="#D9822B"/>'],
+ combo:['#D9822B','<path d="M25 4 11 25h10l-3 15 15-22H23z" fill="#EBC27A"/>'],
+ perfect:['#A3461F','<circle cx="22" cy="22" r="15" fill="#FBF6EA"/><circle cx="22" cy="22" r="9" fill="#EBC27A"/><circle cx="22" cy="22" r="3.5" fill="#A3461F"/>'],
+ robot:['#6F3420','<path d="M22 7v6" fill="none"/><circle cx="22" cy="6" r="3" fill="#EBC27A"/><rect x="9" y="13" width="26" height="22" rx="5" fill="#8C979C"/><circle cx="17" cy="23" r="3" fill="#2F2E24"/><circle cx="27" cy="23" r="3" fill="#2F2E24"/><path d="M16 30h12" fill="none"/>']
+};
+const gqArt=f=>{const a=GQ_ART[f]||GQ_ART.lessons;return [a[0],`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" stroke="#2F2E24" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${a[1]}</svg>`]};
+const gqGem=s=>`<span class="gq-gemi">${fi('gem',s)}</span>`;
+function gqTip(q){const r=Math.max(1,q.n-Math.min(q.n,S.day[q.f]||0));
+  return {xp:r+' DP daha, hedef tamam!',lessons:(r===1?'Bir':r)+' ders daha, görev tamam!',lab:'Laboratuvarda '+r+' görev daha!',robot:'Robotu '+r+' kez daha yıldıza ulaştır!',combo:'Arka arkaya doğru bil, seriyi yakala!',perfect:'Hatasız bir ders, görev tamam!'}[q.f]||'Hadi, az kaldı!'}
 function renderQuests(){
-  $('#pgQuests').innerHTML=`<div class="frame"><div class="hero-q"><div><span class="lbl">GÜNLÜK GÖREVLER</span><h2>Bugün neler yapacaksın?</h2><p>Görevleri bitir, mozaik taşı kazan. Görevler her gece yenilenir.</p></div>${anka('cheer',80)}</div></div>
-  <div class="sec-h">Bugünün görevleri <small>${hoursLeft()} kaldı</small></div>
-  <div class="qlist">${questRows()}</div>
-  <p style="color:var(--muted);margin-top:14px;font-size:.92rem">İlk görev günlük hedefindir. Hedefini profilden değiştirebilirsin.</p>`;
+  const qs=quests(),isD=q=>!!S.day.claimed[q.id],done=qs.filter(isD).length,all=done===qs.length;
+  const gems=qs.reduce((n,q)=>n+q.gems,0),rem=qs.filter(q=>!isD(q)).reduce((n,q)=>n+q.gems,0),left=hoursLeft();
+  let h=`<div class="gq"><div class="atl-head"><div><h1>Görevler</h1><p class="sub">Görevleri bitir, mozaik taşı kazan.</p></div><span class="gq-time">${ic('timer',18)} ${all?'Yenisi '+left+' sonra':left+' kaldı'}</span></div>`;
+  if(all){
+    h+=`<div class="gq-win">${'<i></i>'.repeat(6)}${anka('cheer',130,undefined,'act-jump')}<h2>Bugün hepsi tamam!</h2><p>Anka seninle gurur duyuyor.</p><span class="gq-chip big">${gqGem(22)} +${gems} taş</span></div>
+    <div class="gq-mini">${qs.map(q=>{const [c,svg]=q.id==='xp'?['#D9822B',gqArt('combo')[1]]:gqArt(q.f);return `<div class="gq-mrow"><span class="gq-art sm" style="background:${c}">${svg}</span><b>${esc(q.name)}</b><span class="gq-ok sm" aria-label="Tamamlandı">${ic('check',18)}</span></div>`}).join('')}</div>
+    <a class="b3 gq-go" href="#ogren">Öğrenmeye devam</a>`;
+  }else{
+    const g=qs[0],gv=Math.min(g.n,S.day.xp||0),gd=isD(g),C=238.8,dash=(gv/g.n*C).toFixed(1);
+    h+=`<div class="gq-sum"><div class="gq-st"><span class="gq-lbl">BUGÜN</span><div class="gq-cnt">${done} <small>/ ${qs.length} görev</small></div>
+      <div class="gq-seg">${qs.map(q=>`<i class="${isD(q)?'on':''}"></i>`).join('')}</div>
+      <p class="gq-wait">${gqGem(16)} ${rem===gems?'Bugün '+gems+' taş seni bekliyor':rem+' taş daha seni bekliyor'}</p></div>${anka('cheer',96,undefined,'act-jump')}</div>
+    <h2 class="gq-h">Günlük hedef</h2>
+    <div class="gq-goal${gd?' done':''}"><div class="gq-ring"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" class="gq-rt"/><circle cx="48" cy="48" r="38" class="gq-rp" stroke-dasharray="${dash} ${C}" transform="rotate(-90 48 48)"/><path d="M50 22 40 50h8l-4 22 14-30h-9z" class="gq-rb"/></svg></div>
+      <div class="gq-gt"><b>${esc(g.name)}</b><div class="gq-num" data-dp role="button" tabindex="0" aria-label="DP: açıklama">${gv}<small> / ${g.n}</small></div>
+      <div class="gq-row">${gd?`<span class="gq-chip">${ic('check',14)} Tamam</span>`:`<span class="gq-chip">${gqGem(14)} +${g.gems}</span>`}<button type="button" class="gq-chg" id="gqChg" aria-expanded="false" aria-controls="gqPick">Hedefi değiştir</button></div>
+      <div class="gq-pick" id="gqPick" hidden>${[10,20,30,50].map(v=>`<button type="button" data-v="${v}" aria-pressed="${S.goal===v}">${v} DP</button>`).join('')}</div></div></div>
+    <h2 class="gq-h">Bugünün görevleri</h2><div class="gq-list">`;
+    qs.slice(1).forEach(q=>{const v=Math.min(q.n,S.day[q.f]||0),d=isD(q),[c,svg]=gqArt(q.f);
+      h+=`<div class="gq-card${d?' done':''}"><span class="gq-art" style="background:${d?'var(--gq-dk)':c}">${svg}</span><div class="gq-ct"><b>${esc(q.name)}</b>${d?`<small>Tamamlandı · ${q.gems} taş alındı</small>`:`<div class="gq-bar" role="img" aria-label="${v} / ${q.n}"><i style="width:${v/q.n*100}%"></i><span>${v} / ${q.n}</span></div>`}</div>${d?`<span class="gq-ok" aria-label="Tamamlandı">${ic('check',22)}</span>`:`<span class="gq-rw">${gqGem(26)}<b>+${q.gems}</b></span>`}</div>`});
+    const nx=qs.slice(1).find(q=>!isD(q))||g;
+    h+=`</div><div class="atl-anka">${anka('wave',96)}<p class="atl-bub">${esc(gqTip(nx))}</p></div>`;
+  }
+  h+=`<p class="gq-foot">Görevler her gece yenilenir.</p></div>`;
+  $('#pgQuests').innerHTML=h;
+  const cb=$('#gqChg'),pk=$('#gqPick');
+  if(cb&&pk){cb.onclick=()=>{pk.hidden=!pk.hidden;cb.setAttribute('aria-expanded',String(!pk.hidden));sfx.tap()};
+    pk.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.goal=+b.dataset.v;save();renderStats();renderQuests();toast('Günlük hedefin artık '+S.goal+' DP.')}}
 }
 
 /* ================= ATÖLYE ================= */
