@@ -483,3 +483,23 @@
 @keyframes eggKnock{0%,100%{rotate:0}20%{rotate:-12deg}40%{rotate:10deg}60%{rotate:-7deg}80%{rotate:4deg}}
 @keyframes auraP{0%,100%{opacity:.7;scale:.95}50%{opacity:1;scale:1.05}}
 @media (prefers-reduced-motion:reduce){.nbar .nact.need .nbub,.nbird.g4::before,.nbird.g5::before,.nbird.g5::after{animation:none}}
+
+/* ===== Yuva sadeleştirme: az yazı, resimli konuşma, Anka yuvanın üstünde ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.nest.pou .nbird{bottom:calc(84px + 3% + 46px);z-index:4}
+.nest.pou .nnest{z-index:3}
+.nest.pou .nsay.picsay{padding:8px 14px;min-width:0;max-width:none;display:grid;place-items:center;line-height:0;top:calc(22% - 10px)}
+.nest.pou .nsay.picsay .npic{display:grid;place-items:center}
+.nest.pou .nhud{justify-content:space-between}
+.nest.pou .nmeters{max-width:200px}
+.nest.pou .nmeter{min-height:38px}
+.nest.pou .nchip.ngrow{padding:4px 10px 4px 4px}
+.nest.pou .nchip.ngrow svg{flex:none}
+.nest.pou .nchip.ngrow .ngbar{width:46px;height:9px}
+.nest.pou .nwin{top:84px;right:5%;width:clamp(74px,min(15cqh,22cqw),150px)}
+.nest.pou .nwin .nlab{display:none}
+.nest.pou .nth > b,.nest.pou .nth > span:not(.nslots){display:none}
+.nest.pou .ntray .ngi small{display:none}
+.nbar .negg .nbub{width:78px;height:78px;animation:needBob .9s ease-in-out infinite}
+.nbar .negg .nbub svg{color:#FBF6EA}
+@media (max-width:640px){.nest.pou .nwin{top:76px}}

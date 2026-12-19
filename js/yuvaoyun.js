@@ -57,7 +57,7 @@ const GAMES=[
 function gamesTray(){const t=$('#nTray');if(!t)return;t.hidden=false;
   $$('#pgNest .nobj').forEach(o=>o.classList.toggle('on',o.dataset.nobj==='games'));
   const best=S.pet.best||{};
-  t.innerHTML=`<div class="nth"><b>Oyunlar</b><span>30 saniyelik mini oyunlar</span><button type="button" class="nx" data-nclose aria-label="Kapat">${ic('x',18)}</button></div>
+  t.innerHTML=`<div class="nth"><button type="button" class="nx" data-nclose aria-label="Kapat">${ic('x',18)}</button></div>
   <div class="ntrow">${GAMES.map(g=>`<button type="button" class="nti ngi" data-ngame="${g.id}" aria-label="${g.name}. ${g.desc}">${g.pic()}<small>${g.name}</small>${best[g.id]?`<span class="nbest">${fi('star',11)} ${best[g.id]}</span>`:''}</button>`).join('')}</div>`}
 
 /* ---------- oyun çerçevesi ---------- */

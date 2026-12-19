@@ -7,9 +7,9 @@
 
 const GROW=[
   {n:0,ad:'Yumurta',k:0},
-  {n:1,ad:'Yavru Anka',k:.72},
-  {n:5,ad:'Çaylak Anka',k:.82,hediye:'papyon'},
-  {n:15,ad:'Genç Anka',k:.92,hediye:'atki'},
+  {n:1,ad:'Yavru Anka',k:.86},
+  {n:5,ad:'Çaylak Anka',k:.9,hediye:'papyon'},
+  {n:15,ad:'Genç Anka',k:.95,hediye:'atki'},
   {n:30,ad:'Ateş Anka',k:1,hediye:'baret'},
   {n:60,ad:'Efsane Anka',k:1,hediye:'tac'}
 ];
@@ -43,7 +43,7 @@ function growApply(){
     const bd=$('svg.anka .ak-bd',b);if(s===1&&bd&&!$('.ak-shell',bd)&&!(S.wear&&S.wear.head))bd.insertAdjacentHTML('beforeend',SHELL_HAT)}
   const chips=$('.nchips');if(chips&&!$('#nGrow')){
     const left=nx?nx.n-(S.lessons|0):0;
-    chips.insertAdjacentHTML('afterbegin',`<button type="button" class="nchip ngrow" id="nGrow" aria-label="${esc(g.ad)}. ${nx?`Büyümesi için ${left} ders daha.`:'En büyük aşamada.'} Büyüme yolunu aç."><b>${esc(g.ad)}</b>${nx?`<i class="ngbar"><i style="width:${Math.round(100*((S.lessons|0)-g.n)/(nx.n-g.n))}%"></i></i>`:''}</button>`);
+    chips.insertAdjacentHTML('afterbegin',`<button type="button" class="nchip ngrow" id="nGrow" aria-label="${esc(g.ad)}. ${nx?`Büyümesi için ${left} ders daha.`:'En büyük aşamada.'} Büyüme yolunu aç.">${s===0?eggSvg(18):anka('happy',22,[])}${nx?`<i class="ngbar"><i style="width:${Math.round(100*((S.lessons|0)-g.n)/(nx.n-g.n))}%"></i></i>`:''}</button>`);
     $('#nGrow').onclick=()=>{sfx.tap&&sfx.tap();growPath()}}
 }
 /* Büyüme yolu: 6 aşama, şu an neredesin, sıradaki için kaç ders, hangi hediye */
