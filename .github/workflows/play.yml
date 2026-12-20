@@ -67,7 +67,7 @@ jobs:
           # Play her yüklemede daha büyük bir versionCode ister
           sed -i -E "s/versionCode [0-9]+/versionCode $((GITHUB_RUN_NUMBER + 100))/; s/versionName \"[^\"]*\"/versionName \"1.0.${GITHUB_RUN_NUMBER}\"/" app/build.gradle
           # Play'in güncel hedef API şartı (Android 16 / API 36)
-          sed -i -E "s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/" variables.gradle
+          sed -i -E "s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/; s/minSdkVersion = [0-9]+/minSdkVersion = 24/" variables.gradle
           echo "android.suppressUnsupportedCompileSdk=36" >> gradle.properties
           grep -E "versionCode|versionName" app/build.gradle; grep -E "Sdk" variables.gradle
 
