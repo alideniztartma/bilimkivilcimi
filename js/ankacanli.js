@@ -21,9 +21,11 @@
     if(c.contains('cheer'))return POOL.cheer;return a.querySelector('.lid')?POOL.def:POOL.nolid};
   const vis=a=>{const r=a.getBoundingClientRect();return r.width>30&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&!a.closest('[hidden]')};
   const busy=a=>[...a.classList].some(c=>c.startsWith('act-')||c.startsWith('mi-'));
+  /* Az önce parmakla dokunulan (sevilen) Anka kendi kendine kıpırdamasın */
+  const touched=a=>{if(Date.now()-(window._akMv||0)>1500)return false;const r=a.getBoundingClientRect();return px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom};
   function life(){
     if(document.visibilityState==='visible'){
-      const all=[...document.querySelectorAll('svg.anka')].filter(a=>vis(a)&&!busy(a)&&!a.closest('.wm'));
+      const all=[...document.querySelectorAll('svg.anka')].filter(a=>vis(a)&&!busy(a)&&!a.closest('.wm')&&!touched(a));
       if(all.length){const a=all[Math.random()*all.length|0],P=poolOf(a),m=P[Math.random()*P.length|0];
         a.classList.add(m);clearTimeout(a._miT);a._miT=setTimeout(()=>a.classList.remove(m),DUR[m]||1700)}}
     setTimeout(life,2600+Math.random()*3800);
@@ -38,10 +40,12 @@
     document.querySelectorAll('svg.anka').forEach(a=>{
       if(a.closest('.wm'))return;const r=a.getBoundingClientRect();if(r.width<30||r.bottom<0||r.top>innerHeight)return;
       const cx=r.left+r.width/2,cy=r.top+r.height*.42,dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);
-      const lx=(dx/d)*k,ly=(dy/d)*k*.85,tl=(dx/d)*k*TILT;
+      /* Parmak Anka'nın üstündeyken (severken) yerinde dursun: bakış ortada, gövde eğilmez, titremez */
+      const on=px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom;
+      const lx=on?0:(dx/d)*k,ly=on?0:(dy/d)*k*.85,tl=on?0:(dx/d)*k*TILT;
       if(Math.abs((a._lx||0)-lx)+Math.abs((a._ly||0)-ly)<.02)return;a._lx=lx;a._ly=ly;
       a.style.setProperty('--lx',lx.toFixed(3));a.style.setProperty('--ly',ly.toFixed(3));a.style.setProperty('--tl',tl.toFixed(2))})}
-  const mv=e=>{const t=e.touches?e.touches[0]:e;if(!t)return;px=t.clientX;py=t.clientY;if(!raf)raf=requestAnimationFrame(track)};
+  const mv=e=>{const t=e.touches?e.touches[0]:e;if(!t)return;px=t.clientX;py=t.clientY;window._akMv=Date.now();if(!raf)raf=requestAnimationFrame(track)};
   addEventListener('pointermove',mv,{passive:true});addEventListener('touchstart',mv,{passive:true});
   /* Bir süre dokunulmazsa bakış yumuşakça ortaya döner (geçişler anka3d.css'te) */
   let idleT;const rest=()=>{clearTimeout(idleT);idleT=setTimeout(()=>document.querySelectorAll('svg.anka').forEach(a=>{a._lx=a._ly=0;['--lx','--ly','--tl'].forEach(v=>a.style.removeProperty(v))}),2500)};

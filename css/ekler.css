@@ -533,8 +533,9 @@
 @media (max-width:780px){
   body.in-nest .center{display:flex!important;flex-direction:column!important;padding-bottom:0!important;overflow:hidden!important}
   body.in-nest .center .mtop{flex:0 0 auto;position:relative}
-  body.in-nest section[data-page="yuva"]{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-  body.in-nest #pgNest{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:6px 0 calc(86px + env(safe-area-inset-bottom,0px))!important;max-width:none;overflow:hidden}
+  body.in-nest section[data-page="yuva"]{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;width:100%}
+  /* .page'in margin:0 auto'su esnek kutuda genişliği sıfıra indirir: yuvayı iki kenara yay */
+  body.in-nest #pgNest{width:100%;align-self:stretch;margin:0!important;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:6px 0 calc(86px + env(safe-area-inset-bottom,0px))!important;max-width:none;overflow:hidden}
   #pgNest .nest{flex:1 1 auto;min-height:0;height:auto!important;margin:0!important;max-width:none;width:100%;border-radius:16px 16px 22px 22px;border:0;box-shadow:none}
   .nest.pou .nhud{padding:12px 12px 0}
   .nest.pou .nbar{padding:10px 14px 12px}

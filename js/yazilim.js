@@ -15,7 +15,7 @@ const YAZ=[
  {id:'u1l1',rev:2,title:'Algoritma nedir?',ex:[
   {t:'info',h:'Adım adım',p:'Bir işi yapmak için sırayla izlenen adımlara <b>algoritma</b> denir. Yemek tarifi de bir algoritmadır.'},
   {t:'tahmin',once:'yzRobot',sonra:'yzRobotZzz',q:'Robota hiç komut vermezsek ne yapar?',opts:['Olduğu yerde bekler','Kendi kendine yürür'],a:0,neden:'Robot komut almadan kıpırdamaz. Ona yolu biz göstereceğiz.',tip:'Robotlar ve bilgisayarlar komut bekler.'},
-  {t:'mc',q:'Aşağıdakilerden hangisi bir algoritma örneğidir?',opts:['Adım adım kek tarifi','Kırmızı bir elma','Sadece bir renk adı'],a:0,tip:'Algoritmada hedefe ulaşmak için sırayla yapılan adımlar vardır.'},
+  {t:'hizli',q:'Hızlı kaydır! Adımları olan işleri sağa, olmayanları sola at.',sol:'Adımsız',sag:'Adımlı',sure:10,kartlar:[['Kek tarifi',1],['Dişleri fırçalamak',1],['Yol tarifi: düz git, sağa dön',1],['Bir elma',0],['Mavi renk',0],['Bir kedi',0]],tip:'Tarifte, yol tarifinde ve diş fırçalamada adımlar sırayla yapılır. Elmanın, rengin ve kedinin adımı yoktur.'},
   {t:'robot',q:'İlk algoritmanı kur! Robotu dümdüz yıldıza götür.',map:['.....','.....','R.*..','.....','.....'],dir:1,max:4,tip:'İki kez "İleri git" komutu yeterli!'},
   {t:'mc',q:'Robot kargo taşırken "Kapıyı aç" yerine önce "İleri git" dersek ne olur?',opts:['Kapalı kapıya çarpar, sıra önemli!','Kapı kendiliğinden açılır','Sıra fark etmez'],a:0,tip:'Bilgisayarlar adımları tam yazdığın sırayla uygular.'},
   {t:'mc',boss:true,q:'Bir işi yapmak için sırayla izlenen adımlara ne denir?',opts:['Algoritma','Rastgele','Değişken'],a:0,tip:'Dersin adı: algoritma!'},

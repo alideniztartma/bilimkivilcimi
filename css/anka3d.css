@@ -279,6 +279,11 @@
 @keyframes akEnterWR{0%,100%{transform:none}20%{transform:rotate(-30deg)}32%{transform:rotate(-2deg)}44%{transform:rotate(-26deg)}58%{transform:rotate(6deg)}76%{transform:rotate(-3deg)}}
 
 /* ---------- hareket azaltma ---------- */
+/* yuvada yüz değişimi: göz kapağı kapanır, yüz değişir, kapak açılır (tek Anka) */
+.anka.ak-shut .lid{animation:akShut .11s ease-in forwards}
+@keyframes akShut{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.anka.ak-wake .lid{animation:akWake .22s ease-out both}
+@keyframes akWake{from{transform:scaleY(1)}to{transform:scaleY(0)}}
 @media (prefers-reduced-motion:reduce){
   .anka,.anka *{animation:none!important;transition:none!important}
   .anka .lid{transform:scaleY(0)}
