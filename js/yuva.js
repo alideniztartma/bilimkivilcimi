@@ -33,9 +33,16 @@ function petLine(){const p=S.pet;if(YV.sleep)return'Zzz… Uyandırmak için pen
   if(p.food>=75&&p.joy>=75)return pickL(['Yuvam sıcacık, karnım tok. Çok mutluyum!','Kanatlarım mutluluktan titriyor!','Bugün harika bir gün!']);
   return pickL(['Yuvama hoş geldin!','Sepete dokun, birlikte yiyelim.','Dolaba bak, bana bir şey giydir!','Radyoyu açarsan dans ederim!'])}
 const friendLv=()=>1+Math.floor(((S.pet.fed||0)+(S.pet.pets||0)/12)/6);
-function nestBird(mood,act){const b=$('#nBird');if(!b)return;clearTimeout(YV.moodT);YV.moodT=0;clearTimeout(YV.prevT);YV.prevT=0;b.innerHTML=anka(mood||petMood(),260,undefined,act||'');
+/* Anka'nın yüzü bir anda değişmesin: yeni hâl eskisinin üstünde yavaşça belirir, eskisi solar (canlı gibi geçiş) */
+function ankaSwap(b,html,ms){const old=$('svg.anka',b);if(!old||reduce){b.innerHTML=html;return}
+  $$('.ak-old',b).forEach(e=>e.parentNode&&e.parentNode.removeChild(e));const t=document.createElement('div');t.innerHTML=html;const nw=t.firstElementChild;if(!nw){b.innerHTML=html;return}
+  const d=(ms||380)+'ms';old.classList.add('ak-old');old.style.cssText+=`;position:absolute;left:0;top:0;pointer-events:none;transition:opacity ${d} ease`;
+  nw.style.opacity='0';nw.style.transition=`opacity ${d} ease`;b.insertBefore(nw,old);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.style.opacity='1';old.style.opacity='0'}));
+  setTimeout(()=>{if(old.parentNode)old.parentNode.removeChild(old);nw.style.transition='';nw.style.opacity=''},(ms||380)+60)}
+function nestBird(mood,act,fade){const b=$('#nBird');if(!b)return;clearTimeout(YV.moodT);YV.moodT=0;clearTimeout(YV.prevT);YV.prevT=0;ankaSwap(b,anka(mood||petMood(),260,undefined,act||''),fade);
   /* Geçici duygular (özellikle kalp göz) kısa sürede normal yüze döner; meşgulse yeniden dener */
-  if(mood&&mood!==petMood()){const dur=mood==='love'?1100:1500;const wait=()=>{YV.moodT=0;if(YV.sleep||!$('#nBird'))return;if(YV.busy||YV.drag){YV.moodT=setTimeout(wait,400);return}nestBird()};YV.moodT=setTimeout(wait,dur)}}
+  if(mood&&mood!==petMood()){const dur=mood==='love'?1800:2200;const wait=()=>{YV.moodT=0;if(YV.sleep||!$('#nBird'))return;if(YV.busy||YV.drag){YV.moodT=setTimeout(wait,400);return}nestBird(undefined,'',650)};YV.moodT=setTimeout(wait,dur)}}
 function nestSay(t){const e=$('#nSay');if(!e)return;e.textContent=t;e.classList.remove('spop');void e.offsetWidth;e.classList.add('spop')}
 function nestBars(){const p=S.pet,f=$('#nFood'),j=$('#nJoy');if(f)f.style.width=p.food+'%';if(j)j.style.width=p.joy+'%';
   const l=$('#nLv');if(l)l.textContent=friendLv();const g=$('#nGem');if(g)g.textContent=S.gems;
@@ -180,7 +187,7 @@ document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target
 function previewWear(id){const it=SHOP.find(i=>i.id===id);if(!it)return;const b=$('#nBird');if(!b)return;
   clearTimeout(YV.moodT);YV.moodT=0;
   const acc=['neck','face','head'].map(k=>k===it.slot?id:S.wear[k]).filter(Boolean);
-  b.innerHTML=anka('wow',260,acc,'act-spin');clearTimeout(YV.prevT);YV.prevT=setTimeout(()=>{YV.prevT=0;YV.sel=null;if(YV.tray==='wear')trayRender();if(!YV.busy&&!YV.sleep&&$('#nBird'))nestBird(petMood())},2600)}
+  ankaSwap(b,anka('wow',260,acc,'act-spin'));clearTimeout(YV.prevT);YV.prevT=setTimeout(()=>{YV.prevT=0;YV.sel=null;if(YV.tray==='wear')trayRender();if(!YV.busy&&!YV.sleep&&$('#nBird'))nestBird(petMood())},2600)}
 /* yiyecek sürükleme */
 document.addEventListener('pointerdown',e=>{const f=e.target.closest('#pgNest [data-food]');if(!f||YV.busy)return;YV.drag={id:f.dataset.food,x0:e.clientX,y0:e.clientY,moved:false,el:null}});
 document.addEventListener('pointermove',e=>{const d=YV.drag;if(!d)return;const dx=e.clientX-d.x0,dy=e.clientY-d.y0;if(!d.moved&&Math.hypot(dx,dy)>8){if(Math.abs(dx)>Math.abs(dy)){YV.drag=null;return}d.moved=true;d.el=document.createElement('div');d.el.className='ndrag';d.el.innerHTML=foodIcon(d.id,64);document.body.appendChild(d.el);const b=$('#nBird');if(b)b.classList.add('want')}

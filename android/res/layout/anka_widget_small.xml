@@ -7,7 +7,6 @@
     <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="5dp"
         android:background="@drawable/w_badge" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="6dp" android:paddingEnd="7dp" android:paddingTop="1dp" android:paddingBottom="1dp">
         <ImageView android:id="@+id/w_flame" android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/w_flame_on" android:contentDescription="Seri" />
-        <TextView android:id="@+id/w_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2dp"
-            android:text="0" android:textColor="#7A2E16" android:textSize="13sp" android:fontFamily="@font/zilla_slab_bold" />
+        <ImageView android:id="@+id/w_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:scaleType="centerInside" android:adjustViewBounds="true" android:importantForAccessibility="no" />
     </LinearLayout>
 </FrameLayout>

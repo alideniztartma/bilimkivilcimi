@@ -32,9 +32,7 @@ const YAZ=[
  {id:'u1l3',rev:2,title:'Hata avcısı',ex:[
   {t:'info',h:'Hata avı',p:'Programdaki yanlışa <b>hata</b> denir. Hatayı bulup düzeltmeye <b>hata ayıklama</b> denir.'},
   {t:'tahmin',once:'yzHata1',sonra:'yzHata2',q:'Robot üç kez "İleri git" yapıyor. Yıldıza ulaşır mı?',opts:['Evet, ulaşır','Hayır, geçip gider'],a:1,neden:'Robot yıldızın yanından geçip gidiyor. Aşağı dönmeyi unuttuk. İşte bir hata!',tip:'Programı komut komut izlersen yanlışı görürsün.'},
-  {t:'canli',sahne:'sandvic',q:'Bu sandviç programında hata var! Önce Çalıştır\'a bas. Sonra programı düzelt.',adimlar:['kes','peynir','domates','kapat','ye'],hazir:['kes','ye','peynir','domates','kapat'],tip:'Sandviç hazır olmadan yenmez. Yemek en sona gelmeli.'},
   {t:'type',q:'İngilizcede programdaki hataya bir böceğin adı verilir. Hangisi?',a:['bug'],tip:'Üç harfli: b-u-g.'},
-  {t:'ayir',q:'Hangisi hata, hangisi değil?',kutular:['Hata','Hata değil'],ogeler:[['Robotun duvara yürümesi',0],['Çorabı ayakkabıdan sonra giymek',0],['"İleri gt" diye yazmak',0],['Adımları doğru sırada yazmak',1],['Programı adım adım izlemek',1],['Yıldıza ulaşan program',1]],tip:'Programın istediğimizi yapmasını engelleyen her şey hatadır.'},
   {t:'robot',q:'Duvarın etrafından dolaşıp yıldıza ulaş.',map:['.....','R.#..','..#*.','.....','.....'],dir:1,max:11},
   {t:'canli',sahne:'giyin',boss:true,q:'Okula hazırlanma programı bozuk! Çalıştır, ne olduğunu gör. Sonra düzelt.',adimlar:['uyan','giyin','corap','ayakkabi','canta','git'],hazir:['uyan','git','giyin','corap','ayakkabi','canta'],tip:'Okula gitmek en sona gelir. Önce giyin, çoraptan sonra ayakkabı, sonra çanta.'}
  ]},
@@ -58,11 +56,9 @@ const YAZ=[
  {id:'u2l1',rev:2,title:'Tekrar eden adımlar',ex:[
   {t:'info',fig:'dongu',h:'Döngüyle tanış',p:'<b>Döngü</b>, aynı komutu istediğin kadar tekrarlatır. Yüz kez de olsa program kısa kalır.',code:'3 kez tekrarla:\n    Zıpla'},
   {t:'tahmin',once:'yzSatir',sonra:'dongu',q:'Anka 100 kez zıplayacak. Her zıplamayı tek tek yazarsak program kaç satır olur?',opts:['100 satır','10 satır','2 satır'],a:0,neden:'Tek tek yazarsak 100 satır! Döngüyle 2 satır yeter: "100 kez tekrarla" ve "Zıpla".',tip:'Her zıplama için bir satır gerekir. Döngü bunu kısaltır.'},
-  {t:'ayir',q:'Hangisi tekrar eder, hangisi bir kez olur?',kutular:['Tekrar eder','Bir kez olur'],ogeler:[['İp atlarken 20 kez zıplamak',0],['Kalbin durmadan atması',0],['Saat ibresinin dönmesi',0],['Pastayı bir kez kesmek',1],['Okulun ilk günü',1],['Kapıyı bir kez çalmak',1]],tip:'Aynı şeyi tekrar tekrar yapıyorsan orada bir döngü vardır.'},
   {t:'mc',q:'"İleri git, İleri git, İleri git" programının kısa hâli hangisi?',mono:true,opts:['3 kez tekrarla:\n    İleri git','2 kez tekrarla:\n    İleri git','İleri git'],a:0,tip:'"3 kez tekrarla", içindeki komutu 3 kez yaptırır.'},
   {t:'fill',q:'Kurbağa 5 kez zıplamalı. Boşluğu doldur.',code:'___ kez tekrarla:\n    Zıpla',opts:['5','3','1'],a:0,tip:'Buradaki sayı, kaç kez tekrarlanacağını söyler.'},
   {t:'match',q:'Eşleri bul',mono:true,pairs:[['2 kez tekrarla: Alkışla','2 alkış'],['3 kez tekrarla: Zıpla','3 zıplama'],['4 kez tekrarla: Adım at','4 adım']]},
-  {t:'ayir',boss:true,q:'Programları zıplama sayısına göre ayır!',kutular:['2 zıplama','3 zıplama','4 zıplama'],ogeler:[['2 kez tekrarla: Zıpla',0],['Zıpla, Zıpla',0],['3 kez tekrarla: Zıpla',1],['Zıpla, Zıpla, Zıpla',1],['4 kez tekrarla: Zıpla',2],['2 kez tekrarla: (Zıpla, Zıpla)',2]],tip:'Tekrar sayısı kaç zıplama olacağını söyler. Parantezde iki zıplama varsa 2 × 2 = 4 olur.'}
  ]},
  {id:'u2l2',rev:2,title:'Döngülü robot',ex:[
   {t:'info',h:'Robota döngü',p:'Turuncu çerçeve bir döngüdür. Tekrar sayısını <b>−</b> ve <b>+</b> ile seç, komutları çerçevenin içine koy.'},
@@ -71,14 +67,12 @@ const YAZ=[
   {t:'tahmin',once:'yzMerdiven',sonra:'yzMerdivenSon',q:'Bu programı 3 kez tekrarlarsak robot nasıl yürür?',opts:['Merdiven gibi yukarı çıkar','Kare çizer','Aynı yerde döner'],a:0,neden:'İleri, sola dön, ileri, sağa dön: her turda bir basamak. Üç tur, üç basamak!',tip:'Tek bir turu parmağınla izle: bir basamak çıkıyor.'},
   {t:'robot',q:'Küçük merdiven! Dört komut tekrarlanıyor: ileri, sola dön, ileri, sağa dön.',map:['..*..','.....','R....','.....','.....'],dir:1,max:4,loop:true},
   {t:'robot',q:'Merdivenden aşağı in! Döngüye dört komut koy: ileri, sağa dön, ileri, sola dön.',map:['R....','.....','.....','.....','....*'],dir:1,max:6,loop:true},
-  {t:'ayir',boss:true,q:'Robot kare çiziyor. Hangi komut döngünün içine, hangisi dışına girer?',kutular:['İçeride (tekrarlanır)','Dışarıda (bir kez)'],ogeler:[['İleri git (her kenarda)',0],['Sağa dön (her köşede)',0],['Başlangıçta selam ver',1],['Alkışla (en sonda)',1],['"Bitti" yaz (en sonda)',1]],tip:'Her turda yapılacak komutlar içeride. Bir kez yapılacaklar dışarıda.'},
  ]},
  {id:'u2l3',rev:2,title:'Döngüyle düşün',ex:[
   {t:'info',h:'Döngünün içinde döngü',p:'Döngünün içine başka döngü de koyabiliriz. Dıştaki döngü tepsileri, içteki börekleri sayar.',code:'2 kez tekrarla:\n    3 kez tekrarla:\n        Börek ye'},
   {t:'tahmin',once:'yzIcIce',sonra:'yzIcIce6',q:'2 tepsi var, her tepside 3 börek. Toplam kaç börek?',opts:['5','6','8'],a:1,neden:'2 × 3 = 6. İç içe döngüde sayılar çarpılır!',tip:'Her tepside 3 börek: 3 + 3 = 6.'},
   {t:'mc',q:'Toplam kaç alkış olur?',code:'2 kez tekrarla:\n    3 kez tekrarla:\n        Alkışla',opts:['6','5','3','2'],a:0,tip:'Her dış turda 3 alkış var: 2 × 3 = 6.'},
   {t:'type',q:'Toplam kaç zıplama olur?',code:'4 kez tekrarla:\n    2 kez tekrarla:\n        Zıpla',a:['8','sekiz'],tip:'4 × 2 = 8.'},
-  {t:'ayir',q:'Hangi program toplam kaç kez zıplar?',kutular:['4 kez','6 kez','9 kez'],ogeler:[['2 kez tekrarla: 2 kez tekrarla: Zıpla',0],['4 kez tekrarla: Zıpla',0],['2 kez tekrarla: 3 kez tekrarla: Zıpla',1],['6 kez tekrarla: Zıpla',1],['3 kez tekrarla: 3 kez tekrarla: Zıpla',2],['9 kez tekrarla: Zıpla',2]],tip:'İç içe döngüde sayılar çarpılır: 2 × 2 = 4, 2 × 3 = 6, 3 × 3 = 9.'},
   {t:'fill',q:'Robot üçgen çizsin. Üçgenin kaç kenarı var?',code:'___ kez tekrarla:\n    İleri git\n    Sağa dön',opts:['3','4','6'],a:0,tip:'Üçgenin 3 kenarı vardır.'},
   {t:'mc',boss:true,q:'Toplam kaç kez "Kıvılcım" yazılır?',code:'2 kez tekrarla:\n    "Kıvılcım" yaz\n    3 kez tekrarla:\n        "Kıvılcım" yaz',opts:['8','6','5','12'],a:0,tip:'Her dış turda 1 + 3 = 4 yazı. 2 tur: 2 × 4 = 8.'}
  ]},
@@ -103,16 +97,13 @@ const YAZ=[
   {t:'info',fig:'kosul',h:'Bilgisayar da karar verir',p:'Cevabı doğru ya da yanlış olan soruya <b>koşul</b> denir. Koşul <b>Eğer</b> ile başlar.',code:'Eğer ışık kırmızıysa:\n    Dur'},
   {t:'tahmin',once:'yzTrafik',sonra:'yzTrafikDur',q:'Işık kırmızı. Program: "Eğer ışık kırmızıysa: Dur". Robot ne yapar?',opts:['Durur','Yürümeye devam eder'],a:0,neden:'Işık kırmızı, yani koşul doğru. Koşul doğruysa içindeki komut çalışır.',tip:'Koşul doğruysa içindeki komut çalışır.'},
   {t:'mc',q:'Hangisi bir koşuldur?',opts:['Hava yağmurlu mu?','Elma','Koş!','Mavi'],a:0,tip:'Koşul, cevabı "evet" ya da "hayır" olan bir sorudur.'},
-  {t:'ayir',q:'Kural: "Eğer yağmur yağıyorsa: Şemsiye al". Hangi durumda şemsiye alırız?',kutular:['Şemsiye alırız','Almayız'],ogeler:[['Gökyüzü gri, yağmur yağıyor',0],['Güneş parlıyor',1],['Sağanak başladı',0],['Gökyüzü bulutsuz',1],['Çatıdan damlalar düşüyor',0],['Hava sıcak ve kuru',1]],tip:'Yağmur yağıyorsa koşul doğrudur. Yağmur yoksa komut çalışmaz.'},
   {t:'match',q:'Koşulu komutuyla eşleştir.',pairs:[['Işık kırmızıysa','Dur'],['Acıktıysan','Yemek ye'],['Kapı çalarsa','Kapıyı aç'],['Hava soğuksa','Mont giy']]},
   {t:'fill',q:'Boşluğu doldur.',code:'___ ışık yeşilse:\n    Karşıya geç',opts:['Eğer','Tekrarla','Değilse'],a:0,tip:'Koşul "Eğer" ile başlar. "Tekrarla" döngü içindir.'},
-  {t:'ayir',boss:true,q:'Hava soğuk değil, yağmur yağıyor, ışık yeşil. Hangi komutlar çalışır?',kutular:['Çalışır','Çalışmaz'],ogeler:[['Eğer hava soğuksa: Mont giy',1],['Eğer yağmur yağıyorsa: Şemsiye al',0],['Eğer ışık yeşilse: Karşıya geç',0],['Eğer ışık kırmızıysa: Dur',1],['Gülümse (koşula bağlı değil)',0]],tip:'Yalnızca koşulu doğru olanlar çalışır. Koşula bağlı olmayan komut her zaman çalışır.'}
  ]},
  {id:'u3l2',rev:2,title:'Değilse',ex:[
   {t:'info',h:'Yol ikiye ayrılır',p:'Koşul yanlışsa ne yapılacağını <b>Değilse</b> söyler. İki yoldan yalnızca biri çalışır.',code:'Eğer yağmur yağıyorsa:\n    Şemsiye al\nDeğilse:\n    Şapka tak'},
   {t:'tahmin',once:'kosul2',q:'Güneşli bir gün. Kural: yağmur yağıyorsa şemsiye al, değilse şapka tak. Anka ne yapar?',opts:['Şapka takar','Şemsiye alır'],a:0,neden:'Yağmur yok, koşul yanlış. O zaman "Değilse" yolu çalışır.',tip:'Koşul yanlışsa "Değilse" kısmı çalışır.'},
   {t:'mc',q:'"Değilse" kısmı ne zaman çalışır?',opts:['Koşul yanlış olduğunda','Koşul doğru olduğunda','Her zaman'],a:0,tip:'"Değilse" yalnızca koşul yanlışken çalışır.'},
-  {t:'ayir',q:'Program: Sayı 10\'dan büyükse "Büyük", değilse "Küçük" yazar. Hangi sayıda hangisi çalışır?',kutular:['Eğer kısmı','Değilse kısmı'],ogeler:[['Sayı 15',0],['Sayı 3',1],['Sayı 11',0],['Sayı 10',1],['Sayı 0',1],['Sayı 100',0]],tip:'10, 10\'dan büyük değil, eşit! Bu yüzden "Değilse" çalışır.'},
   {t:'type',q:'Sayı 15 olursa ekrana ne yazılır? (Tek kelime yaz.)',code:'Eğer sayı 10\'dan büyükse:\n    "Büyük" yaz\nDeğilse:\n    "Küçük" yaz',a:['büyük'],tip:'15, 10\'dan büyük. Koşul doğru, "Büyük" yazılır.'},
   {t:'line',q:'Bu programda bir hata var. Hangi satır?',lines:['Eğer pil bittiyse:','    Pili değiştir','Değilse','    Oyuna devam et'],a:[2],tip:'"Değilse" de iki noktayla (:) bitmeli.'},
   {t:'kaydir',boss:true,q:'Sokak lambası karanlıkta yansın, aydınlıkta sönsün. Işık eşiğini ayarla!',sahne:'isik',bas:5,hedef:[20,50],tip:'Eşik çok düşükse lamba geç yanar. Çok yüksekse gündüz de yanar.'}
@@ -121,7 +112,6 @@ const YAZ=[
   {t:'info',h:'Hangisi büyük?',p:'<code>&gt;</code> "büyüktür", <code>&lt;</code> "küçüktür" demektir. <code>&gt;=</code> "büyük ya da eşit", <code>&lt;=</code> "küçük ya da eşit" demektir. Sonuç ya doğrudur ya yanlış.',code:'8 > 3   # doğru\n2 > 6   # yanlış\n5 >= 5  # doğru'},
   {t:'mc',q:'Bu doğru mu, yanlış mı?',code:'8 > 3',opts:['Doğru','Yanlış'],a:0,tip:'8, 3\'ten büyüktür.'},
   {t:'tahmin',once:'yzKarsilastir',sonra:'yzKarsilastirSon',q:'Bilgisayara "5 > 5 doğru mu?" diye sorduk. Ne der?',opts:['Doğru','Yanlış'],a:1,neden:'5, 5\'ten büyük değil, eşit. "Büyük" sorusu eşit sayılarda yanlış çıkar.',tip:'Büyüktür işareti eşit sayılarda yanlış verir.'},
-  {t:'ayir',q:'Hangisi doğru, hangisi yanlış?',kutular:['Doğru','Yanlış'],ogeler:[['8 > 3',0],['2 > 6',1],['4 == 4',0],['4 != 4',1],['5 >= 5',0],['3 < 1',1],['7 != 2',0],['9 < 9',1]],tip:'Her birini aklından kontrol et. 4 != 4 yanlış, çünkü 4, 4\'e eşit.'},
   {t:'match',q:'İşareti anlamıyla eşleştir.',mono:true,pairs:[['>','büyüktür'],['<','küçüktür'],['==','eşittir'],['!=','eşit değildir']]},
   {t:'fill',q:'Puan 50\'den büyükse kazanalım.',code:'Eğer puan ___ 50:\n    "Kazandın" yaz',opts:['>','<','=='],a:0,tip:'"Büyükse" için > kullanılır.'},
   {t:'kaydir',boss:true,q:'Oda en az 28 °C olunca fan açılsın. Eşiği ayarla!',sahne:'termostat',bas:40,hedef:[28,28],tip:'Kural "büyük ya da eşit". Eşik 28 olursa oda tam 28 °C olunca da fan açılır.'}
@@ -146,27 +136,22 @@ const YAZ=[
  {id:'u4l1',rev:2,title:'Bilgi kutusu',ex:[
   {t:'info',fig:'kutu',h:'Adı olan kutular',p:'<b>Değişken</b>, üzerinde adı yazan bir kutuya benzer. İçine bilgi koyarız.'},
   {t:'tahmin',once:'yzKutuAc',sonra:'yzKutuBes',q:'Program "puan = 5" diyor. puan kutusunda ne olur?',opts:['5 olur','"puan" yazısı olur'],a:0,neden:'Kutunun adı puan, içine 5 konur. Buradaki = "kutuya koy" demektir.',tip:'Soldaki kutunun adı, sağdaki içine konan değerdir.'},
-  {t:'ayir',q:'yaş = 10, can = 3, renk = "mavi". Hangisi kutunun adı, hangisi değeri?',kutular:['Kutunun adı','İçindeki değer'],ogeler:[['yaş',0],['10',1],['can',0],['3',1],['renk',0],['"mavi"',1]],tip:'= işaretinin solunda kutunun adı, sağında içine konan değer var.'},
   {t:'fill',q:'elma kutusuna 4 koy.',code:'elma ___ 4',opts:['=','+','?'],a:0,tip:'Kutuya bir şey koymak için = kullanırız.'},
   {t:'mc',q:'isim kutusunda ne var?',code:'isim = "Ela"',opts:['Ela','isim','Hiçbir şey'],a:0,tip:'Kutunun adı isim, içindeki yazı Ela.'},
   {t:'match',q:'Eşleri bul',mono:true,pairs:[['yaş = 10','yaş kutusunda 10'],['can = 3','can kutusunda 3'],['renk = "mavi"','renk kutusunda mavi']]},
-  {t:'ayir',boss:true,q:'Sayıları sayı kutusuna, yazıları yazı kutusuna koy! Tırnaklara dikkat!',kutular:['Sayı kutusu','Yazı kutusu'],ogeler:[['42',0],['"Anka"',1],['7',0],['"mavi"',1],['100',0],['"Merhaba"',1],['"5"',1]],tip:'Tırnak içindeki her şey yazıdır. "5" sayı değil, tırnaklı bir yazıdır.'}
  ]},
  {id:'u4l2',rev:2,title:'Kutuyu değiştir',ex:[
   {t:'info',fig:'kutu2',h:'Yeni değer, eskisinin yerine',p:'Kutudaki değeri değiştirebiliriz. Yeni değer eskisinin <b>yerini alır</b>. Kodda çarpma için <b>*</b> işareti kullanılır (örneğin 3 * 2 = 6).',code:'x = 4\nx = 9\n# x artık 9'},
   {t:'type',q:'Sonunda x kaç?',code:'x = 4\nx = 9',a:['9','dokuz'],tip:'Yeni değer eskisinin yerine geçer: x artık 9.'},
   {t:'mc',q:'Sonunda renk ne?',code:'renk = "mavi"\nrenk = "yeşil"\nrenk = "sarı"',opts:['sarı','mavi','yeşil','hepsi'],a:0,tip:'Kutuda en son konan değer kalır.'},
   {t:'tahmin',once:'yzKutuTopla',sonra:'yzKutuYedi',q:'puan kutusunda 5 var. Program "puan = puan + 2" diyor. Kutuda ne olur?',opts:['7','2','52'],a:0,neden:'Kutudaki 5\'e 2 eklenir: 7. Yeni değer eskisinin yerine geçer.',tip:'Kumbarandaki 5 liraya 2 lira eklemek gibi.'},
-  {t:'ayir',q:'Bu komut canı artırır mı, azaltır mı, aynı mı bırakır?',kutular:['Artar','Azalır','Aynı kalır'],ogeler:[['can = can + 1',0],['can = can - 1',1],['can = can * 1',2],['can = can + 5',0],['can = can - 2',1],['can = can + 0',2]],tip:'+ artırır, - azaltır. 1 ile çarpmak ya da 0 eklemek sayıyı değiştirmez.'},
   {t:'line',q:'Elif\'in 3 elması var, 1 elma daha alıyor. Hangi satır yanlış?',lines:['elma = 3','elma = elma - 1','Ekrana elma yaz'],a:[1],tip:'Elma aldıysa sayı artmalı: elma = elma + 1'},
-  {t:'ayir',boss:true,q:'Programları sonunda x kaç olduğuna göre ayır!',kutular:['x = 6','x = 8','x = 10'],ogeler:[['x = 3, sonra x = x + 3',0],['x = 9, sonra x = x - 3',0],['x = 2, sonra x = x * 4',1],['x = 12, sonra x = x - 4',1],['x = 10',2],['x = 5, sonra x = x * 2',2]],tip:'Her birini hesapla: 3 + 3 = 6, 9 − 3 = 6, 2 × 4 = 8, 12 − 4 = 8, 10, 5 × 2 = 10.'}
  ]},
  {id:'u4l3',rev:2,title:'Sayaç',ex:[
   {t:'info',h:'Döngü ve değişken',p:'Her turda bir artan değişkene <b>sayaç</b> denir. Maçtaki skor tabelası gibi sayar.',code:'sayaç = 0\n3 kez tekrarla:\n    sayaç = sayaç + 1'},
   {t:'tahmin',once:'yzSayac0',sonra:'yzSayac3',q:'Sayaç 0\'dan başlıyor. 3 kez "sayaç = sayaç + 1" çalışıyor. Sayaç kaç olur?',opts:['1','3','0'],a:1,neden:'Her turda bir artar: 0, 1, 2, 3. Üç tur, sayaç 3!',tip:'Her turda bir artıyor. Üç turda üç artar.'},
   {t:'mc',q:'Sayaç neden 0\'dan başlar?',opts:['Henüz hiçbir şey saymadık','Sıfır uğurludur','Bilgisayar sıfırı sever'],a:0,tip:'Saymaya başlamadan önce elimizde hiçbir şey yoktur.'},
   {t:'type',q:'Sonunda sayaç kaç?',code:'sayaç = 0\n5 kez tekrarla:\n    sayaç = sayaç + 1',a:['5','beş','bes'],tip:'Her turda 1 artar. 5 tur sonra 5 olur.'},
-  {t:'ayir',q:'Sayaç 0\'dan başlıyor. Sonunda kaç olur?',kutular:['5','10','15'],ogeler:[['5 kez tekrarla: sayaç + 1',0],['1 kez tekrarla: sayaç + 5',0],['5 kez tekrarla: sayaç + 2',1],['10 kez tekrarla: sayaç + 1',1],['5 kez tekrarla: sayaç + 3',2],['3 kez tekrarla: sayaç + 5',2]],tip:'Tur sayısı × her turda eklenen = sonuç. Mesela 5 × 3 = 15.'},
   {t:'order',q:'Sayaç programını sırala.',lines:true,items:['sayaç = 0','3 kez tekrarla:','    sayaç = sayaç + 1'],tip:'Önce kutuya 0 konur. Sonra döngü gelir. Artırma satırı döngünün içindedir.'},
   {t:'type',boss:true,q:'Sonunda para kaç?',code:'para = 1\n3 kez tekrarla:\n    para = para * 2',a:['8','sekiz'],tip:'Her turda ikiye katlanır: 2, 4, 8.'}
  ]},
@@ -192,18 +177,14 @@ const YAZ=[
   {t:'tahmin',once:'yzPy1',sonra:'yzPy1S',q:'Bu kodu çalıştırınca ekranda ne görünür?',opts:['Merhaba Hatay!','print("Merhaba Hatay!")','Hiçbir şey'],a:0,neden:'print, tırnaktaki yazıyı ekrana basar. Tırnaklar ekranda görünmez.',tip:'Tırnaklar yalnızca yazının başını ve sonunu gösterir.'},
   {t:'fill',q:'Ekrana Kıvılcım yazdır.',code:'print(___)',opts:['"Kıvılcım"','Kıvılcım','(Kıvılcım)'],a:0,tip:'Yazı her zaman tırnak içinde olmalı.'},
   {t:'line',q:'Hangi satırda hata var?',lines:['print("Merhaba")','print("Nasılsın?)','print("Görüşürüz")'],a:[1],tip:'Tırnak açılmış ama kapanmamış. Doğrusu: print("Nasılsın?")'},
-  {t:'ayir',q:'Hangi kod çalışır, hangisi hata verir?',kutular:['Çalışır','Hata verir'],ogeler:[['print("Selam")',0],['print(5 + 2)',0],['print("Kıvılcım")',0],['yaz("Selam")',1],['print("Ali)',1],['print "Merhaba"',1]],tip:'Komutun adı print. Açılan tırnak da parantez de kapanmalı.'},
   {t:'order',q:'Ekrana Merhaba yazan kodu kur.',items:['print','(','"Merhaba"',')'],extra:['yaz'],mono:true,tip:'Önce print, sonra parantez içinde tırnaklı yazı. Python\'da "yaz" diye komut yok.'},
-  {t:'ayir',boss:true,q:'Her print ne yapar? Kodları ayır!',kutular:['Hesaplar','Yazıyı basar','Hata verir'],ogeler:[['print(3 + 4)',0],['print(10 - 4)',0],['print("3 + 4")',1],['print("Merhaba")',1],['print("Selam)',2],['print("Anka"',2]],tip:'Tırnaksız işlem hesaplanır. Tırnaklı yazı olduğu gibi basılır. Tırnak ya da parantez eksikse hata çıkar.'}
  ]},
  {id:'u5l2',rev:2,title:'Python\'da değişken',ex:[
   {t:'info',h:'Python\'da kutular',p:'Değişkenler Python\'da da aynı yazılır. Kutuyu yazdırırken <b>tırnak kullanmayız</b>.',code:'can = 3\nprint(can)   # 3 yazar'},
   {t:'mc',q:'Ekranda ne görünür?',code:'isim = "Ali"\nprint(isim)',opts:['Ali','isim','"isim"'],a:0,tip:'Tırnak yok, Python isim kutusunun içine bakar: Ali.'},
   {t:'tahmin',once:'yzPyIsim',sonra:'yzPyIsimS',q:'isim kutusunda "Ali" var. Kod print("isim") diyor. Ekranda ne görünür?',opts:['isim','Ali'],a:0,neden:'Tırnak varsa Python kutuya bakmaz, yazıyı basar. Kutunun içi için print(isim) yazılır.',tip:'Tırnak varsa kutuya bakılmaz, yazı basılır.'},
-  {t:'ayir',q:'isim = "Ela", yas = 10. Hangi print kutunun içini, hangisi yazıyı basar?',kutular:['Kutunun içini','Tırnaktaki yazıyı'],ogeler:[['print(isim)',0],['print("isim")',1],['print(yas)',0],['print("yas")',1],['print("Ela")',1]],tip:'Tırnaksız ad kutuya bakar. Tırnaklı yazı olduğu gibi basılır.'},
   {t:'type',q:'Ekranda hangi sayı görünür?',code:'x = 5\ny = 3\nprint(x + y)',a:['8','sekiz'],tip:'5 + 3 = 8.'},
   {t:'fill',q:'Ekranda "Puan: 15" yazsın.',code:'puan = 15\nprint("Puan:", ___)',opts:['puan','"puan"','15puan'],a:0,tip:'Kutunun içini yazdırmak için adını tırnaksız yazarız.'},
-  {t:'ayir',boss:true,q:'isim = "Ela", yas = 10. Her print ekrana ne yazar?',kutular:['Ela','10','Ela 10'],ogeler:[['print(isim)',0],['print("Ela")',0],['print(yas)',1],['print(5 + 5)',1],['print(isim, yas)',2],['print("Ela", 10)',2]],tip:'Virgülle ayrılan şeyler yan yana basılır: Ela 10.'}
  ]},
  {id:'u5l3',rev:2,title:'for döngüsü',ex:[
   {t:'tahmin',once:'yzPyFor',sonra:'yzPyForS',q:'Bu kod çalışınca "Hey!" kaç kez görünür?',opts:['1','3','0'],a:1,neden:'range(3) döngüyü 3 kez döndürür. Her turda print çalışır: 3 kez Hey!',tip:'range içindeki sayı tur sayısıdır.'},
@@ -211,7 +192,6 @@ const YAZ=[
   {t:'type',q:'Kıvılcım kaç kez yazılır?',code:'for i in range(4):\n    print("Kıvılcım")',a:['4','dört','dort'],tip:'range(4) döngüyü 4 kez döndürür.'},
   {t:'fill',q:'Zıpla 5 kez yazılsın.',code:'for i in range(___):\n    print("Zıpla")',opts:['5','4','6'],a:0,tip:'range içindeki sayı tur sayısıdır.'},
   {t:'line',q:'Hangi satırın girintisi eksik?',lines:['for i in range(3):','print("Merhaba")'],a:[1],tip:'Döngünün içindeki satır 4 boşluk içeriden başlamalı.'},
-  {t:'ayir',q:'Kaç kez tekrar eder? Python ve Türkçe yazılışı aynı kutuya koy.',kutular:['2 kez','3 kez','5 kez'],ogeler:[['for i in range(2):',0],['2 kez tekrarla:',0],['for i in range(3):',1],['3 kez tekrarla:',1],['for i in range(5):',2],['5 kez tekrarla:',2]],tip:'range içindeki sayı, "kez tekrarla" önündeki sayıyla aynı işi yapar.'},
   {t:'mc',boss:true,q:'Kod bitince toplam kaç olur?',code:'toplam = 0\nfor i in range(4):\n    toplam = toplam + 3\nprint(toplam)',opts:['12','8','16'],a:0,tip:'Döngü 4 kez döner ve her turda 3 ekler: 3 + 3 + 3 + 3 = 12.'}
  ]},
  {id:'u5l4',rev:2,title:'if ile karar',ex:[
@@ -219,7 +199,6 @@ const YAZ=[
   {t:'match',q:'Python kelimelerini eşleştir',pairs:[['if','eğer'],['else','değilse'],['for','tekrarla'],['print','yazdır']],monoL:true},
   {t:'tahmin',once:'yzPyIf',sonra:'yzPyIfS',q:'Bu kod çalışınca ekranda ne yazar?',opts:['Geçtin!','Tekrar dene'],a:1,neden:'30, 50\'den büyük değil. Koşul yanlış, else kısmı çalışır.',tip:'Koşul yanlışsa else çalışır.'},
   {t:'line',q:'Hangi satırda hata var?',lines:['hava = "yağmurlu"','if hava == "yağmurlu"','    print("Şemsiye al")'],a:[1],tip:'if satırı iki noktayla (:) bitmeli.'},
-  {t:'ayir',q:'Hangi satır doğru yazılmış, hangisinde hata var?',kutular:['Doğru','Hata var'],ogeler:[['if puan == 10:',0],['if puan = 10:',1],['if puan == 10',1],['else:',0],['else',1],['for i in range(3):',0],['for i in range(3)',1]],tip:'Karşılaştırmada == kullanılır. if, else ve for satırları iki noktayla biter.'},
   {t:'type',q:'Ekranda ne görünür?',code:'a = 4\nif a == 4:\n    print("Evet")\nelse:\n    print("Hayır")',a:['evet'],tip:'a, 4\'e eşit. Koşul doğru, "Evet" yazılır.'},
   {t:'type',boss:true,q:'Kaç kez "Büyük" yazılır?',code:'for i in range(4):\n    if i > 1:\n        print("Büyük")',a:['2','iki'],tip:'i sırayla 0, 1, 2, 3 olur. Yalnızca 2 ve 3, 1\'den büyük: 2 kez.'}
  ]},
@@ -242,16 +221,13 @@ const YAZ=[
  {id:'yz1',rev:2,title:'Program nasıl çalışır?',desc:'Girdi, işlem ve çıktı.',ex:[
   {t:'info',fig:'gio',h:'Girdi, işlem, çıktı',p:'Her program üç adımda çalışır.',adim:['<span><b>Girdi</b>: dışarıdan gelen bilgi. Bastığın tuşlar.</span>','<span><b>İşlem</b>: programın yaptığı iş. Mesela toplamak.</span>','<span><b>Çıktı</b>: programın verdiği sonuç. Ekrandaki sayı.</span>']},
   {t:'tahmin',once:'yzHesap',sonra:'yzHesap5',q:'Hesap makinesinde 10 kez 2 + 3 yapıyoruz. Ne çıkar?',opts:['Hep 5 çıkar','Her seferinde başka sayı çıkar'],a:0,neden:'Bilgisayarın keyfi yoktur. Aynı girdiyle hep aynı çıktıyı verir.',tip:'Program her seferinde aynı adımları aynı sırayla yapar.'},
-  {t:'ayir',q:'Hangisi girdi, hangisi işlem, hangisi çıktı?',kutular:['Girdi','İşlem','Çıktı'],ogeler:[['Klavyede basılan tuş',0],['Kameranın gördüğü top',0],['Sayıları toplamak',1],['Mesafeye bakıp karar vermek',1],['Ekranda görünen sonuç',2],['Motorun dönmesi',2]],tip:'Dışarıdan gelen bilgi girdi, programın işi işlem, dışarı verilen sonuç çıktıdır.'},
   {t:'mc',q:'Marketin kapısı biri yaklaşınca açılıyor. Kapının açılması nedir?',opts:['Çıktı','Girdi','İşlem'],a:0,tip:'Yaklaşan kişi girdidir. Kapının açılması sonuçtur, yani çıktı.'},
   {t:'match',q:'Kavramları örnekleriyle eşleştir.',pairs:[['Girdi','Klavyeden yazılan sayı'],['İşlem','Sayıları toplamak'],['Çıktı','Ekranda görünen sonuç']]},
   {t:'spot',q:'Sonucun göründüğü bölüme dokun.',img:'gio',spots:[[65,75,'Girdi'],[180,75,'İşlem'],[295,75,'Çıktı']],a:2},
-  {t:'ayir',boss:true,q:'Robotun bir anını parçala! Hangisi girdi, işlem, çıktı?',kutular:['Girdi','İşlem','Çıktı'],ogeler:[['Mesafe sensörü 35 cm okudu',0],['Işık sensörü değeri okudu',0],['35, 20\'den küçük mü diye bakmak',1],['İki sensörün ortalamasını almak',1],['Motor yavaşladı',2],['Ekrana "Engel var" yazıldı',2]],tip:'Sensör ölçümleri girdi, karşılaştırma ve hesap işlem, motor ve ekran çıktıdır.'}
  ]},
  {id:'yz2',rev:2,title:'Algıla, karar ver, hareket et',desc:'Sensörle karar veren robot.',ex:[
   {t:'info',fig:'sdh',h:'Robotun üç işi',p:'Sensörler robotun gözü ve kulağıdır. Robot üç işi durmadan tekrarlar.',adim:['<span><b>Algılar</b>: sensörden değer okur.</span>','<span><b>Karar verir</b>: koşula bakar.</span>','<span><b>Hareket eder</b>: motoru sürer. FRC robotları bunu saniyede 50 kez yapar.</span>']},
   {t:'match',q:'Robotun parçalarını görevleriyle eşleştir.',pairs:[['Sensör','Çevreyi ölçer'],['Motor','Robotu hareket ettirir'],['Eğer','Karar verir'],['Döngü','İşi sürekli tekrarlar']]},
-  {t:'ayir',q:'Robotun işlerini ayır: algıla, karar ver, hareket et.',kutular:['Algıla','Karar ver','Hareket et'],ogeler:[['Mesafeyi ölçmek',0],['Işığı okumak',0],['Mesafe 20\'den az mı diye bakmak',1],['Koşulu karşılaştırmak',1],['Motoru durdurmak',2],['Sola dönmek',2]],tip:'Sensör okumak algılamak, koşula bakmak karar vermek, motoru sürmek hareket etmektir.'},
   {t:'tahmin',once:'yzMesafe',sonra:'yzMesafeSon',q:'Kural: engel 20 cm\'den yakınsa dur. Duvar 50 cm uzakta. Robot ne yapar?',opts:['Yürümeye devam eder','Hemen durur'],a:0,neden:'50, 20\'den küçük değil. Koşul yanlış, robot yürür. 20 cm\'den yakına gelince (mesela 15 cm) koşul doğru olur ve durur. Tam 20 cm\'de 20 < 20 yanlıştır, hâlâ yürür.',tip:'Koşul doğru olana kadar robot yürür.'},
   {t:'mc',q:'Şimdi sensör 10 cm gösteriyor. Robot ne yapar?',code:'Eğer mesafe < 20:\n    Motoru durdur',opts:['Durur','Gitmeye devam eder','Geri döner'],a:0,tip:'10, 20\'den küçüktür. Koşul doğru, robot durur.'},
   {t:'kaydir',q:'Robot duvara çarpmadan dursun! Durma mesafesini ayarla.',sahne:'mesafe',bas:5,hedef:[20,40],tip:'Çok küçük mesafede robot duvara çarpar. Çok büyükte boşuna erken durur.'},

@@ -89,15 +89,20 @@ function drawTrail(){const P=$('#path');if(!P)return;
     let last=-1;pts.forEach((p,i)=>{if(p.st===2)last=i});const nxt=pts.findIndex((p,i)=>i>last&&p.st===1);
     const W=box.offsetWidth,H=box.offsetHeight;
     /* Yol düğümlerin ve etiketlerin içinden geçmesin: her düğümün ve BAŞLA/GÖREV etiketinin yerine maskede delik açılır */
-    let holes='';$$('.nw',box).forEach(w=>{const dx=parseFloat(w.style.getPropertyValue('--dx'))||0,ox=w.offsetLeft+dx,oy=w.offsetTop;
-      const n=$('.node',w);if(n){const r=Math.max(n.offsetWidth,n.offsetHeight)*(n.classList.contains('k-lesson')?.74:.6)+(n.classList.contains('cur')?10:6);
-        holes+=`<circle cx="${(ox+n.offsetLeft+n.offsetWidth/2).toFixed(1)}" cy="${(oy+n.offsetTop+n.offsetHeight/2).toFixed(1)}" r="${r.toFixed(1)}"/>`}
-      $$('.tipstart,.gvtag',w).forEach(t=>{holes+=`<rect x="${(ox+t.offsetLeft-8).toFixed(1)}" y="${(oy+t.offsetTop-8).toFixed(1)}" width="${t.offsetWidth+16}" height="${t.offsetHeight+16}" rx="10"/>`})});
+    let holes='';const HC=[],HR=[];$$('.nw',box).forEach(w=>{const dx=parseFloat(w.style.getPropertyValue('--dx'))||0,ox=w.offsetLeft+dx,oy=w.offsetTop;
+      const n=$('.node',w);if(n){const icon=n.classList.contains('k-chest')||n.classList.contains('k-trophy'),r=Math.max(n.offsetWidth,n.offsetHeight)*(n.classList.contains('k-lesson')?.74:icon?.72:.6)+(n.classList.contains('cur')?10:icon?12:6);
+        const c={x:ox+n.offsetLeft+n.offsetWidth/2,y:oy+n.offsetTop+n.offsetHeight/2,r};HC.push(c);
+        holes+=`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${r.toFixed(1)}"/>`}
+      $$('.tipstart,.gvtag',w).forEach(t=>{const q={x:ox+t.offsetLeft-8,y:oy+t.offsetTop-8,w:t.offsetWidth+16,h:t.offsetHeight+16};HR.push(q);holes+=`<rect x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" width="${q.w}" height="${q.h}" rx="10"/>`})});
     const mid='trm'+Math.random().toString(36).slice(2,8);
     let svg=`<svg class="trail" aria-hidden="true" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><mask id="${mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g fill="#000">${holes}</g></mask></defs><g mask="url(#${mid})"><path class="tr-all" d="${d(0,pts.length-1)}"/>`;
     if(last>0)svg+=`<path class="tr-done" d="${d(0,last)}"/>`;
     if(last>=0&&nxt===last+1)svg+=`<path class="tr-next" d="${d(last,nxt)}"/>`;
-    box.insertAdjacentHTML('afterbegin',svg+'</g></svg>')})}
+    box.insertAdjacentHTML('afterbegin',svg+'</g></svg>');
+    /* Noktaları biz yerleştiririz: düğümün, sandığın, kupanın ya da etiketin üstüne denk gelen nokta hiç çizilmez (maske desteklenmese bile) */
+    const sv=$('.trail',box),pa=sv&&$('.tr-all',sv);if(pa&&pa.getTotalLength){try{const len=pa.getTotalLength();let dots='';
+      for(let l=10;l<len;l+=20){const q=pa.getPointAtLength(l);if(HC.some(c=>Math.hypot(q.x-c.x,q.y-c.y)<c.r)||HR.some(r=>q.x>r.x&&q.x<r.x+r.w&&q.y>r.y&&q.y<r.y+r.h))continue;dots+=`<circle class="tr-dot" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="5"/>`}
+      pa.style.display='none';pa.insertAdjacentHTML('afterend',dots)}catch(_){}}})}
 {let tT=0,lw=0;const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const P=$('#path');const w=P?P.offsetWidth:0;if(w===lw&&$('.trail',P))return;lw=w;clearTimeout(tT);tT=setTimeout(drawTrail,60)}):null;
  const p=$('#path');if(ro&&p)ro.observe(p);addEventListener('hashchange',()=>setTimeout(drawTrail,80))}
 function mobileQuests(){const n=Object.keys(S.day.claimed).length;
@@ -285,7 +290,7 @@ function buildEx0(ex,ch){
       /* Çalışan blok vurgulanır: hangi komutun o an çalıştığını çocuk görür; döngüde tur sayısı da yanar */
       const ops=loop?Array.from({length:n},(_,t)=>prog.map((op,i)=>({op,i,t}))).flat():prog.map((op,i)=>({op,i,t:0}));
       const bl=$$('[data-del]',el),lh=$('.lh b',el);P.classList.add('running');
-      const mark=(i,t)=>{bl.forEach((b,k)=>{b.classList.toggle('run',k===i);if(k===i&&b.scrollIntoView)try{b.scrollIntoView({block:'nearest'})}catch(_){}});if(lh)lh.textContent=(t+1)+' / '+n};
+      const mark=(i,t)=>{bl.forEach((b,k)=>{b.classList.toggle('run',k===i)});if(lh)lh.textContent=(t+1)+' / '+n};
       let x=R0.x,y=R0.y,d=ex.dir,r=ex.dir*90,got=new Set(),crash=false;
       for(const {op,i,t} of ops){if(!el.isConnected)return{ok:false,robot:true};mark(i,t);
         if(op==='l'){d=(d+3)%4;r-=90;bot.style.setProperty('--r',r);await sleep(300)}
