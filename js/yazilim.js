@@ -15,7 +15,7 @@ const YAZ=[
  {id:'u1l1',rev:2,title:'Algoritma nedir?',ex:[
   {t:'info',h:'Adım adım',p:'Bir işi yapmak için sırayla izlenen adımlara <b>algoritma</b> denir. Yemek tarifi de bir algoritmadır.'},
   {t:'tahmin',once:'yzRobot',sonra:'yzRobotZzz',q:'Robota hiç komut vermezsek ne yapar?',opts:['Olduğu yerde bekler','Kendi kendine yürür'],a:0,neden:'Robot komut almadan kıpırdamaz. Ona yolu biz göstereceğiz.',tip:'Robotlar ve bilgisayarlar komut bekler.'},
-  {t:'ayir',q:'Hangisi adım adım yapılan bir iş?',kutular:['Adımları var','Adımı yok'],ogeler:[['Kek tarifi',0],['Dişleri fırçalamak',0],['Yol tarifi: düz git, sağa dön',0],['Bir elma',1],['Mavi renk',1],['Bir kedi',1]],tip:'Tarifte ve fırçalamada adımlar sırayla yapılır. Elmanın, rengin ve kedinin adımı yoktur.'},
+  {t:'hizli',q:'Hızlı kaydır! Adımları olan işleri sağa, olmayanları sola at.',sol:'Adımsız',sag:'Adımlı',sure:10,kartlar:[['Kek tarifi',1],['Dişleri fırçalamak',1],['Yol tarifi: düz git, sağa dön',1],['Bir elma',0],['Mavi renk',0],['Bir kedi',0]],tip:'Tarifte, yol tarifinde ve diş fırçalamada adımlar sırayla yapılır. Elmanın, rengin ve kedinin adımı yoktur.'},
   {t:'mc',q:'Önce ayakkabını, sonra çorabını giyersen ne olur?',opts:['Olmaz, sıra yanlış','Fark etmez','Daha çabuk giyinirim'],a:0,tip:'Adımların sırası önemlidir. Sıra bozulursa iş de bozulur.'},
   {t:'type',boss:true,q:'Bir işi yapmak için sırayla izlenen adımlara ne denir?',a:['algoritma'],tip:'A ile başlıyor. Dersin adı!'},
  ]},

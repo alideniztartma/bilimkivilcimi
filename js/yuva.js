@@ -33,14 +33,17 @@ function petLine(){const p=S.pet;if(YV.sleep)return'Zzz… Uyandırmak için pen
   if(p.food>=75&&p.joy>=75)return pickL(['Yuvam sıcacık, karnım tok. Çok mutluyum!','Kanatlarım mutluluktan titriyor!','Bugün harika bir gün!']);
   return pickL(['Yuvama hoş geldin!','Sepete dokun, birlikte yiyelim.','Dolaba bak, bana bir şey giydir!','Radyoyu açarsan dans ederim!'])}
 const friendLv=()=>1+Math.floor(((S.pet.fed||0)+(S.pet.pets||0)/12)/6);
-/* Anka'nın yüzü bir anda değişmesin: yeni hâl eskisinin üstünde yavaşça belirir, eskisi solar (canlı gibi geçiş) */
-function ankaSwap(b,html,ms){const old=$('svg.anka',b);if(!old||reduce){b.innerHTML=html;return}
-  $$('.ak-old',b).forEach(e=>e.parentNode&&e.parentNode.removeChild(e));const t=document.createElement('div');t.innerHTML=html;const nw=t.firstElementChild;if(!nw){b.innerHTML=html;return}
-  const d=(ms||380)+'ms';old.classList.add('ak-old');old.style.cssText+=`;position:absolute;left:0;top:0;pointer-events:none;transition:opacity ${d} ease`;
-  nw.style.opacity='0';nw.style.transition=`opacity ${d} ease`;b.insertBefore(nw,old);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.style.opacity='1';old.style.opacity='0'}));
-  setTimeout(()=>{if(old.parentNode)old.parentNode.removeChild(old);nw.style.transition='';nw.style.opacity=''},(ms||380)+60)}
-function nestBird(mood,act,fade){const b=$('#nBird');if(!b)return;clearTimeout(YV.moodT);YV.moodT=0;clearTimeout(YV.prevT);YV.prevT=0;ankaSwap(b,anka(mood||petMood(),260,undefined,act||''),fade);
+/* Anka'nın yüzü bir anda değişmesin: tek Anka, göz kırpar gibi kapanır (hafif çöker), yüz o anda değişir, yeni hâliyle zıplayarak açılır.
+   Üst üste iki Anka hiç görünmez (Duolingo'daki gibi tek karakter). */
+function ankaSwap(b,html){const old=$('svg.anka',b);clearTimeout(b._akT);if(!old||reduce||!old.animate){b.innerHTML=html;return}
+  if(b._akSh){b._akSh=0;b.innerHTML=html;wake();return}
+  b._akSh=1;old.classList.add('ak-shut');old.style.transformOrigin='50% 100%';
+  try{old.animate([{transform:'scale(1,1)'},{transform:'scale(1.03,.95)'}],{duration:110,easing:'ease-in',fill:'forwards'})}catch(e){}
+  b._akT=setTimeout(()=>{b._akSh=0;if(!b.isConnected)return;b.innerHTML=html;wake()},110);
+  function wake(){const nw=$('svg.anka',b);if(!nw)return;nw.classList.add('ak-wake');nw.style.transformOrigin='50% 100%';
+    try{nw.animate([{transform:'scale(1.03,.95)'},{transform:'scale(.985,1.025)',offset:.55},{transform:'scale(1,1)'}],{duration:260,easing:'ease-out'})}catch(e){}
+    b._akT=setTimeout(()=>{nw.classList.remove('ak-wake');nw.style.transformOrigin=''},280)}}
+function nestBird(mood,act,fade){const b=$('#nBird');if(!b)return;clearTimeout(YV.moodT);YV.moodT=0;clearTimeout(YV.prevT);YV.prevT=0;ankaSwap(b,anka(mood||petMood(),260,undefined,act||''));
   /* Geçici duygular (özellikle kalp göz) kısa sürede normal yüze döner; meşgulse yeniden dener */
   if(mood&&mood!==petMood()){const dur=mood==='love'?1800:2200;const wait=()=>{YV.moodT=0;if(YV.sleep||!$('#nBird'))return;if(YV.busy||YV.drag){YV.moodT=setTimeout(wait,400);return}nestBird(undefined,'',650)};YV.moodT=setTimeout(wait,dur)}}
 function nestSay(t){const e=$('#nSay');if(!e)return;e.textContent=t;e.classList.remove('spop');void e.offsetWidth;e.classList.add('spop')}
