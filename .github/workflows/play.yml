@@ -69,7 +69,9 @@ jobs:
           # Play'in güncel hedef API şartı (Android 16 / API 36)
           sed -i -E "s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/; s/minSdkVersion = [0-9]+/minSdkVersion = 24/" variables.gradle
           echo "android.suppressUnsupportedCompileSdk=36" >> gradle.properties
-          grep -E "versionCode|versionName" app/build.gradle; grep -E "Sdk" variables.gradle
+          # Play, uygulama kimliğini com.antiochrising.bilimkivilcimi ister (Java paketi aynı kalır)
+          sed -i -E 's/applicationId "org\.antiochrising\.bilimkivilcimi"/applicationId "com.antiochrising.bilimkivilcimi"/' app/build.gradle
+          grep -E "versionCode|versionName|applicationId" app/build.gradle; grep -E "Sdk" variables.gradle
 
       - name: Yükleme anahtarını yerleştir
         env:
