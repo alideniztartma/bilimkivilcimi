@@ -150,7 +150,7 @@ function startLevel(i){
   if(!GM)return;const x=GM.x;i=clamp(i,0,x.levels.length-1);GM.lv=i;GM.over=false;GM.fx=[];GM.timers.forEach(clearTimeout);GM.timers=[];GM.wc=null;
   $('#xpWin').hidden=true;$('#xpWin').innerHTML='';$('#xpMsg').hidden=true;hideHand();selItem(null);
   GM.goalO={};GM.tipT='';GM.mood='think';drawDots();drawGoal();
-  GM.g.start(i,x.levels[i]);if(GM.g.layout)GM.g.layout(GM.W,GM.H);
+  GM.g.start(i,x.levels[i]);if(GM.g.layout)GM.g.layout(GM.W,GM.H);if(!reduce){GM.flash=.28;const st=$('#xpStage');if(st){st.classList.remove('xp-swap');void st.offsetWidth;st.classList.add('xp-swap')}}
   if(S.tts&&canSpeak){try{stopSpeak();speak(x.levels[i].title)}catch(e){}}
 }
 function gWin(stars){
@@ -383,7 +383,7 @@ function mkAtis(G){
     up(){if(!A.pull)return;const v=launchV(),pw=Math.hypot(v.vx,v.vy);if(pw<120){A.pull=null;stoneHome();return}
       A.stone.vx=v.vx;A.stone.vy=v.vy;A.stone.fly=true;A.stone.rest=false;A.pull=null;A.left--;A.used++;A.st='fly';sfx.whoosh();haptic('tap');trayUp();G.goal({active:1})},
     frame(dt){const v=view(),vw=520;
-      if(A.st==='intro'){A.intro+=dt;if(A.intro>1.2)A.cam=lerp(A.cam,0,Math.min(1,dt*2.4));if(A.intro>2.6||A.cam<2){A.cam=0;A.st='aim';if(A.handNeed){A.handNeed=false;const s=W2S(REST.x,REST.y),e=W2S(REST.x-70,REST.y-50);G.hand({from:[s.x,s.y],to:[e.x,e.y]})}}}
+      if(A.st==='intro'){A.intro+=dt;if(A.intro>.45)A.cam=lerp(A.cam,0,Math.min(1,dt*5.5));if(A.intro>1.15||A.cam<2){A.cam=0;A.st='aim';if(A.handNeed){A.handNeed=false;const s=W2S(REST.x,REST.y),e=W2S(REST.x-70,REST.y-50);G.hand({from:[s.x,s.y],to:[e.x,e.y]})}}}
       const s=A.stone;
       if(A.st==='fly'){const n=4;for(let k=0;k<n;k++){const h=dt/n;s.vy-=GR*h;s.x+=s.vx*h;s.y+=s.vy*h;
           for(const b of A.blocks){if(!b.dyn&&hitRect(s,b)){const T=A.towers[b.ti];if(!T.down){T.down=true;sfx.thud();G.shake(8);const sp=W2S(b.x+18,b.y+18);G.burst(sp.x,sp.y,[K.sand,K.gold,K.stone],18,220);G.pop(sp.x,sp.y-30,'Yıkıldı!',K.olive,24)}
@@ -395,8 +395,8 @@ function mkAtis(G){
         A.trail.push({x:s.x,y:s.y});if(A.trail.length>40)A.trail.shift();
         A.cam=lerp(A.cam,clamp(s.x-vw*.35,0,Math.max(0,A.worldW-vw)),Math.min(1,dt*5));
         if((Math.abs(s.vx)<8&&s.vy===0)||s.x>A.worldW+80||s.x<-60){A.lastX=s.x;A.st='wait';A.wait=0}}
-      if(A.st==='wait'){A.wait+=dt;if(A.wait>.9&&!G.busy){A.st='judge';done()}}
-      if(A.st==='back'){A.cam=lerp(A.cam,0,Math.min(1,dt*3));if(A.cam<3){A.cam=0;stoneHome();A.st='aim';G.goal({active:0})}}
+      if(A.st==='wait'){A.wait+=dt;if(A.wait>.45&&!G.busy){A.st='judge';done()}}
+      if(A.st==='back'){A.cam=lerp(A.cam,0,Math.min(1,dt*5.5));if(A.cam<3){A.cam=0;stoneHome();A.st='aim';G.goal({active:0})}}
       A.blocks.forEach(b=>{if(!b.dyn)return;b.vy-=GR*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.rot+=b.vr*dt;const g=groundAt(b.x+18);if(b.y<g){b.y=g;b.vy=-b.vy*.25;b.vx*=.7;b.vr*=.6;if(Math.abs(b.vy)<30)b.vy=0}})},
     draw(c,t,W,H){const v=view(),z=v.z;
       c.fillStyle='#F7E8C6';c.fillRect(0,0,W,H);

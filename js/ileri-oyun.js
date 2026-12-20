@@ -19,7 +19,7 @@ u7l3:[
  {t:'kod',dil:'py',q:'Ekranda 14 çıksın.',kod:'def iki_kat(x):\n    return x * 2\n\nsonuc = iki_kat({0})\nprint(sonuc)',sec:[['7','14','2']],hedef:{cikti:['14']},tip:'iki_kat sayıyı 2 ile çarpar: 7 × 2 = 14.'},
  {t:'kod',dil:'py',q:'Fonksiyon sonucu geri versin. Boşluğu doldur.',kod:'def topla(a, b):\n    {0} a + b\n\nprint(topla(3, 4))',sec:[['return','print','def']],hedef:{cikti:['7']},tip:'Sonucu geri vermek için return yazılır.'}],
 u7l4:[
- {t:'canli',sahne:'genel',kim:'kivilcim',q:'At düğmesinin programını kur: Kıvılcım topu sepete atsın.',adimlar:[{t:'Topa git',i:'arrowU'},{t:'Kolu indir',i:'rotR'},{t:'Topu tut',i:'check'},{t:'Kolu kaldır',i:'rotL'},{t:'Sepete at',i:'target'}],fazla:[{t:'Dans et',i:'star'}],tip:'Önce topa gidip tutmalı, sonra kolu kaldırıp atmalı.'},
+ {t:'order',q:'Kıvılcım topu sepete atsın! Adımları sırala.',lines:true,items:['Topa git','Topu tut','Kolu kaldır','Sepete at'],extra:['Dans et'],tip:'Önce topa gidip tutmalı, sonra kolu kaldırıp atmalı.'},
  {t:'kod',dil:'py',q:'Robot toplam 5 adım gitsin.',kod:'def ileri(metre):\n    for i in range(metre):\n        print("vın")\n\nileri({0})\nileri(2)',sec:[['3','2','5']],hedef:{cikti:['vın','vın','vın','vın','vın']},tip:'3 + 2 = 5.'}],
 /* ===== Yazılım · Listeler ===== */
 u8l1:[
@@ -53,7 +53,7 @@ mkr2:[
 mkr3:[
  {t:'lever',q:'Kolun ucunda 20 kg yük var. 40 kg karşı ağırlığı nereye koyarsın?',left:[20,4],right:40},
  {t:'lever',q:'Kol 30 kg kutuyu 2. delikte tutuyor. 20 kg ağırlık nereye?',left:[30,2],right:20},
- {t:'canli',sahne:'genel',kim:'kivilcim',q:'Kol programını kur: kutuyu rafa koysun.',adimlar:[{t:'Kıskacı aç',i:'rotL'},{t:'Kolu indir',i:'arrowU'},{t:'Kıskacı kapat',i:'check'},{t:'Asansörü kaldır',i:'arrowU'},{t:'Kıskacı aç',i:'rotL'}],fazla:[{t:'Tekerleği sök',i:'x'}],tip:'Önce kıskaç açılır, kutu tutulur, yükselir, rafta bırakılır.'}],
+ {t:'order',q:'Robot kolu kutuyu rafa koysun! Adımları sırala.',lines:true,items:['Kolu indir','Kutuyu tut','Asansörü kaldır','Kutuyu bırak'],extra:['Tekerleği sök'],tip:'Önce kol iner, kutu tutulur, asansör kalkar ve kutu rafa bırakılır.'}],
 mkrg:[
  {t:'kod',dil:'ino',q:'Atış kolu yavaşça 90 dereceye kalksın.',kod:'#include <Servo.h>\nServo kol;\n\nvoid setup() {\n  kol.attach(9);\n  for (int a = 0; a <= {0}; a += 30) {\n    kol.write(a);\n    delay(300);\n  }\n}\n\nvoid loop() {\n}',sec:[['90','60','180']],hedef:{servo:90},tip:'Döngü a = 90 olunca son kez çalışır.'},
  {t:'gear',q:'Asansörün üç dişlisi var. En hızlı hangisi döner? Dokun.',teeth:[30,10,20],ask:'fast'}],

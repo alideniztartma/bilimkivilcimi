@@ -58,7 +58,7 @@ const SHOP=[
  /* Anka'nın mutfağı: yuvada Anka'yı besler. t: tokluk, j: mutluluk */
  {id:'misir',name:'Mısır taneleri',desc:'Küçük ama doyurucu bir atıştırmalık.',price:5,food:{t:15,j:3}},
  {id:'elma',name:'Elma dilimi',desc:'Taze ve çıtır.',price:8,food:{t:20,j:6}},
- {id:'nar',name:'Hatay narı',desc:'Antakya\'nın kıpkırmızı narı. Anka bayılır!',price:12,food:{t:25,j:12}},
+ {id:'nar',name:'Antakya simidi',desc:'Susamlı, çıtır çıtır taze Antakya simidi. Anka bayılır!',price:12,food:{t:25,j:12}},
  {id:'kunefe',name:'Künefe',desc:'Hatay\'ın meşhur tatlısı. Anka için en büyük ödül.',price:20,food:{t:35,j:25}},
  /* Anka'nın dolabı: yuvada giydirilir */
  {id:'zeytin',name:'Zeytin tacı',desc:'Antakya\'nın zeytin dalları.',price:40,cos:1,slot:'head'},
@@ -68,6 +68,11 @@ const SHOP=[
  {id:'atki',name:'Takım atkısı',desc:'Antioch Rising renklerinde sıcacık bir atkı.',price:80,cos:1,slot:'neck'},
  {id:'baret',name:'Mühendis bareti',desc:'Robot takımına hazır!',price:100,cos:1,slot:'head'},
  {id:'kep',name:'Mezuniyet kepi',desc:'Bütün dersleri bitirenlere yakışır.',price:120,cos:1,slot:'head'},
+ {id:'bere',name:'Atölye beresi',desc:'Kışın sıcak tutan şık bere.',price:55,cos:1,slot:'head'},
+ {id:'kulaklik',name:'Mucit kulaklığı',desc:'Atölyede müzik dinlemek için.',price:65,cos:1,slot:'head'},
+ {id:'yildizg',name:'Yıldız gözlüğü',desc:'Sahne ışıklarını üzerine çek!',price:85,cos:1,slot:'face'},
+ {id:'madalya',name:'Bilim madalyası',desc:'Yarışma şampiyonlarının nişanı.',price:90,cos:1,slot:'neck'},
+ {id:'pelerin',name:'Süper pelerin',desc:'Bilim kahramanı Anka\'ya yakışır.',price:130,cos:1,slot:'neck'},
  {id:'tac',name:'Kıvılcım tacı',desc:'Kodlamanın kralı.',price:150,cos:1,slot:'head'}
 ];
 const SLOTS={head:'Baş',face:'Yüz',neck:'Boyun'};

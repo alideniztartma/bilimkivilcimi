@@ -5,7 +5,7 @@
 'use strict';
 
 const NBAR=[
-  {k:'food',cls:'nbas',lab:'Besle',col:'#C2412D',ico:()=>foodIcon('elma',34),cnt:true},
+  {k:'food',cls:'nbas',lab:'Besle',col:'#E59A2B',ico:()=>foodIcon('elma',34),cnt:true},
   {k:'wear',cls:'nwd',lab:'Giydir',col:'#4B5A3A',ico:()=>`<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 8 L7 13 L10 19 L13 17 V33 H27 V17 L30 19 L33 13 L27 8 C25 11 15 11 13 8 Z" fill="#FBF6EA" stroke="#2F2E24" stroke-width="2" stroke-linejoin="round"/><path d="M16 9 C18 12.5 22 12.5 24 9" stroke="#D9822B" stroke-width="2.2" fill="none"/></svg>`},
   {k:'games',cls:'ntoy',lab:'Oyna',col:'#2F7F8F',ico:()=>`<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="32" height="18" rx="9" fill="#FBF6EA" stroke="#2F2E24" stroke-width="2"/><path d="M12 17 V25 M8 21 H16" stroke="#2F2E24" stroke-width="2.8" stroke-linecap="round"/><circle cx="26.5" cy="19" r="2.2" fill="#C2412D"/><circle cx="30.5" cy="23" r="2.2" fill="#E8B53A"/></svg>`},
   {k:'music',cls:'nrad',lab:'Müzik',col:'#8E4FA0',ico:()=>`<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 28 V10 L31 6 V24" stroke="#FBF6EA" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="11" cy="28" r="5" fill="#FBF6EA"/><circle cx="27" cy="24" r="5" fill="#FBF6EA"/></svg>`}
@@ -71,7 +71,7 @@ function sayPic(t){t=String(t||'');
   if(/♪|dans|müzik|radyo|Ses kapalı/i.test(t))return 'note';
   if(/giy|yakıştı|görünüyor|havalı|çıkardım/i.test(t))return 'wear';
   if(/oyna|oyun|top/i.test(t))return 'ball';
-  if(/Doydum|lezzet|Çıtır|narı|Künefe|Mmm/i.test(t))return 'heart';
+  if(/Doydum|lezzet|Çıtır|simidi|Künefe|Mmm/i.test(t))return 'heart';
   if(/karn|acık|guruldadı|sepet|yiyecek|Ağzıma|kalmadı/i.test(t))return 'food';
   return 'heart'}
 function nestPicSay(t){const e=$('#nSay');if(!e)return;const k=sayPic(t);

@@ -5,8 +5,8 @@ const FOODS=()=>SHOP.filter(i=>i.food),WEARS=()=>SHOP.filter(i=>i.cos);
 /* Küçük yiyecek resimleri */
 function foodIcon(id,s){s=s||40;const v={
   misir:`<ellipse cx="20" cy="22" rx="9" ry="15" fill="#E8B53A" transform="rotate(20 20 22)"/>${[[16,12],[21,13],[14,18],[19,19],[24,19],[16,24],[21,25],[18,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#F7D774"/>`).join('')}<path d="M10 30 C 4 26 4 18 8 12 C 10 20 14 26 18 30 Z" fill="#7C8F5A"/><path d="M30 32 C 36 26 36 18 32 12 C 30 20 26 26 22 30 Z" fill="#6B7F50"/>`,
-  elma:`<path d="M20 11 C20 6 24 4 27 4" stroke="#5C3A1E" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M21 9 C25 5 31 6 32 10 C28 13 23 12 21 9 Z" fill="#6E8B3D"/><path d="M20 13 C14 9 7 13 7 22 C7 31 13 36 18 35 C19.5 34.7 20.5 34.7 22 35 C27 36 33 31 33 22 C33 13 26 9 20 13 Z" fill="#C2412D"/><path d="M13 17 C11 19 10.5 22 11.5 24" stroke="#F4A090" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8"/>`,
-  nar:`<circle cx="20" cy="23" r="13" fill="#B7372A"/><path d="M15 11 L17 6 L20 10 L23 6 L25 11 Z" fill="#8E2B22"/><circle cx="15" cy="19" r="3" fill="#E8776A" opacity=".7"/><path d="M12 30 Q20 35 28 30" stroke="#8E2B22" stroke-width="2" fill="none"/>`,
+  elma:`<path d="M20 11 C20 6 24 4 27 4" stroke="#3A2410" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M21 9 C25 5 31 6 32 10 C28 13 23 12 21 9 Z" fill="#5E8B3D" stroke="#2F2E24" stroke-width="1.4"/><path d="M20 13 C14 9 7 13 7 22 C7 31 13 36 18 35 C19.5 34.7 20.5 34.7 22 35 C27 36 33 31 33 22 C33 13 26 9 20 13 Z" fill="#D93829" stroke="#2F2E24" stroke-width="2"/><path d="M13 17 C11 19 10.5 22 11.5 24" stroke="#FFD2C7" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".9"/>`,
+  nar:`<circle cx="20" cy="21" r="12.5" fill="none" stroke="#7E4516" stroke-width="8.6"/><circle cx="20" cy="21" r="12.5" fill="none" stroke="#D28534" stroke-width="6.2"/><circle cx="20" cy="21" r="12.5" fill="none" stroke="#E8AA56" stroke-width="2.2" stroke-dasharray="5 3.5"/><path d="M12 11.5 Q20 7.5 28 11.5" stroke="#F9DAA0" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".7"/>${[[20,8.2],[26.5,10.5],[31.5,15.5],[32.8,22],[29.8,28.5],[24,32.5],[17,33],[11,29.5],[7.8,23.5],[8.2,16.5],[12.8,10.8]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="1.4" ry=".85" fill="#FFF3D1" transform="rotate(${(i*33)%180} ${x} ${y})"/>`).join('')}`,
   kunefe:`<ellipse cx="20" cy="28" rx="17" ry="8" fill="#8A5A2B"/><ellipse cx="20" cy="26" rx="16.5" ry="7.5" fill="#C9A26B"/><ellipse cx="20" cy="22" rx="14.5" ry="8" fill="#D9822B"/><ellipse cx="20" cy="20.5" rx="13" ry="6.5" fill="#E8B53A"/><path d="M9 21 Q14 17 20 21 T31 20 M11 24 Q17 20 24 24 T30 23" stroke="#B96A1E" stroke-width="1.3" fill="none" opacity=".65"/>${[[16,18],[20,17],[24,18],[18,21],[22,21],[20,23]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#6E8B3D"/>`).join('')}`};
   return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true">${v[id]||''}</svg>`}
 const smileIcon=(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#F2B451" stroke="#7A4E25" stroke-width="2"/><circle cx="11.5" cy="13" r="2" fill="#2F2E24"/><circle cx="20.5" cy="13" r="2" fill="#2F2E24"/><path d="M10.5 18.5 Q16 24 21.5 18.5" stroke="#2F2E24" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>`;
@@ -34,12 +34,10 @@ function petLine(){const p=S.pet;if(YV.sleep)return'Zzz… Uyandırmak için pen
   return pickL(['Yuvama hoş geldin!','Sepete dokun, birlikte yiyelim.','Dolaba bak, bana bir şey giydir!','Radyoyu açarsan dans ederim!'])}
 const friendLv=()=>1+Math.floor(((S.pet.fed||0)+(S.pet.pets||0)/12)/6);
 /* Anka'nın yüzü bir anda değişmesin: yeni hâl eskisinin üstünde yavaşça belirir, eskisi solar (canlı gibi geçiş) */
-function ankaSwap(b,html,ms){const old=$('svg.anka',b);if(!old||reduce){b.innerHTML=html;return}
-  $$('.ak-old',b).forEach(e=>e.parentNode&&e.parentNode.removeChild(e));const t=document.createElement('div');t.innerHTML=html;const nw=t.firstElementChild;if(!nw){b.innerHTML=html;return}
-  const d=(ms||380)+'ms';old.classList.add('ak-old');old.style.cssText+=`;position:absolute;left:0;top:0;pointer-events:none;transition:opacity ${d} ease`;
-  nw.style.opacity='0';nw.style.transition=`opacity ${d} ease`;b.insertBefore(nw,old);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.style.opacity='1';old.style.opacity='0'}));
-  setTimeout(()=>{if(old.parentNode)old.parentNode.removeChild(old);nw.style.transition='';nw.style.opacity=''},(ms||380)+60)}
+function ankaSwap(b,html){
+  const t=document.createElement('div');t.innerHTML=html;const nw=t.firstElementChild;
+  if(nw&&typeof growDecorate==='function')growDecorate(nw);
+  b.innerHTML='';if(nw)b.appendChild(nw);else b.innerHTML=html}
 function nestBird(mood,act,fade){const b=$('#nBird');if(!b)return;clearTimeout(YV.moodT);YV.moodT=0;clearTimeout(YV.prevT);YV.prevT=0;ankaSwap(b,anka(mood||petMood(),260,undefined,act||''),fade);
   /* Geçici duygular (özellikle kalp göz) kısa sürede normal yüze döner; meşgulse yeniden dener */
   if(mood&&mood!==petMood()){const dur=mood==='love'?1800:2200;const wait=()=>{YV.moodT=0;if(YV.sleep||!$('#nBird'))return;if(YV.busy||YV.drag){YV.moodT=setTimeout(wait,400);return}nestBird(undefined,'',650)};YV.moodT=setTimeout(wait,dur)}}
@@ -71,8 +69,8 @@ function renderNest(){
     <button type="button" class="nobj nwin" data-nobj="window" aria-label="${YV.sleep?'Uyandır':'Uyut'}: perdeyi aç ya da kapat"><svg viewBox="0 0 120 120"><defs><clipPath id="nwc"><circle cx="60" cy="60" r="54"/></clipPath></defs><g clip-path="url(#nwc)"><rect width="120" height="120" fill="${night?'#1E2436':'#F2D9A6'}"/>${night?'<circle cx="84" cy="34" r="12" fill="#F1E8D0"/><circle cx="30" cy="26" r="1.5" fill="#F1E8D0"/><circle cx="52" cy="18" r="1.2" fill="#F1E8D0"/>':'<circle cx="84" cy="36" r="14" fill="#F2B451"/>'}<path d="M0 86 L20 66 L38 78 L60 54 L82 74 L100 62 L120 76 V120 H0 Z" fill="${night?'#2F3A28':'#7C8F5A'}"/><path d="M0 96 Q30 84 60 94 T120 92 V120 H0 Z" fill="${night?'#232B1D':'#4B5A3A'}"/><rect class="ncurt" x="0" y="0" width="120" height="120" fill="#6F3420"/></g><circle cx="60" cy="60" r="54" fill="none" stroke="#6E4824" stroke-width="8"/><path d="M60 6 V114 M6 60 H114" stroke="#6E4824" stroke-width="5"/></svg><span class="nlab">${YV.sleep?'Uyandır':'Uyut'}</span></button>
     <div class="nhud">
       <button type="button" class="nround" id="nBack" aria-label="Geri">${ic('rotL',22)}</button>
-      <div class="nmeters"><button type="button" class="nmeter" data-nmeter="food" aria-label="Tokluk çubuğu. Dokun, ne olduğunu söyleyeyim."><span class="nmi">${foodIcon('elma',22)}</span><span class="nml">Tokluk</span><div class="nmb"><i id="nFood" style="width:${p.food}%"></i></div></button>
-        <button type="button" class="nmeter joy" data-nmeter="joy" aria-label="Mutluluk çubuğu. Dokun, ne olduğunu söyleyeyim."><span class="nmi">${smileIcon(22)}</span><span class="nml">Mutluluk</span><div class="nmb"><i id="nJoy" style="width:${p.joy}%"></i></div></button></div>
+      <div class="nmeters"><button type="button" class="nmeter" data-nmeter="food" aria-label="Tokluk çubuğu. Dokun, ne olduğunu söyleyeyim."><span class="nmi">${foodIcon('elma',22)}</span><div class="nmb"><i id="nFood" style="width:${p.food}%"></i></div></button>
+        <button type="button" class="nmeter joy" data-nmeter="joy" aria-label="Mutluluk çubuğu. Dokun, ne olduğunu söyleyeyim."><span class="nmi">${smileIcon(22)}</span><div class="nmb"><i id="nJoy" style="width:${p.joy}%"></i></div></button></div>
       <div class="nchips"><span class="nchip" title="Dostluk seviyesi">${ic('star',16)}<b id="nLv">${friendLv()}</b></span><span class="nchip gem" title="Mozaik taşı">${fi('gem',16)}<b id="nGem">${S.gems}</b></span></div>
     </div>
     <p class="nsay" id="nSay" aria-live="polite">${esc(petLine())}</p>
@@ -161,7 +159,7 @@ function feed(id,from){const it=SHOP.find(i=>i.id===id),p=S.pet;if(YV.busy||!it)
     if(from){f.style.setProperty('--fx',(from[0]-r.left-28-tx)+'px');f.style.setProperty('--fy',(from[1]-r.top-28-ty)+'px');f.classList.add('from')}
     fx.appendChild(f);YV.feedTs.push(setTimeout(()=>f.remove(),900))}
   YV.feedTs.push(setTimeout(()=>{nestBird('eat');sfx.tick();YV.feedTs.push(setTimeout(()=>sfx.tick(),220),setTimeout(()=>sfx.tick(),440));
-    nestSay({misir:'Tık tık tık, ne lezzetli!',elma:'Çıtır çıtır! Bayıldım.',nar:'Hatay narı! Mmm, çok sulu!',kunefe:'Künefe! Bayram gibi oldu!'}[id]||'Mmm!')},reduce?0:600));
+    nestSay({misir:'Tık tık tık, ne lezzetli!',elma:'Çıtır çıtır! Bayıldım.',nar:'Antakya simidi! Mmm, çıtır çıtır!',kunefe:'Künefe! Bayram gibi oldu!'}[id]||'Mmm!')},reduce?0:600));
   YV.feedTs.push(setTimeout(()=>{YV.busy=false;YV.feedTs=[];nestBars();
     nestBird(p.food>=75&&p.joy>=75?'love':'cheer','act-jump');sfx.ok();
     const b=$('#nBird');if(b){const r=b.getBoundingClientRect();heartsAt(r.left+r.width/2,r.top+r.height*.3,3)}},reduce?300:1500))}

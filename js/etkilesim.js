@@ -48,7 +48,7 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 
 /* ---------- Stil: yalnız bir kez eklenir. Önek xk- (mevcut sınıflarla çakışmaz) ---------- */
 (function(){if(document.getElementById('xk-css'))return;const st=document.createElement('style');st.id='xk-css';st.textContent=`
-.xk-w{display:grid;gap:12px;min-width:0}
+.xk-w{display:grid;gap:clamp(6px,1.3dvh,12px);min-width:0}
 .xk-stage{position:relative;background:${BG};border:2px solid var(--line);border-radius:12px;padding:6px;overflow:hidden}
 .xk-sv{position:relative}
 .xk-sv>svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
@@ -123,17 +123,17 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 .xk-bin.xk-got{animation:xkGot .35s ease}
 .lock-ui .xk-hit,.lock-ui .xk-pc,.lock-ui .xk-chip,.lock-ui .xk-binh,.lock-ui .xk-bin,.lock-ui .xk-pm,.lock-ui .xk-rg{pointer-events:none}
 /* tahmin */
-.xk-tf{position:relative;margin:0;padding:52px 10px 10px;background:${BG};border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.xk-tf{position:relative;margin:0;padding:40px 14px 14px;background:${BG};border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 20px rgba(47,46,36,.08)}
 .xk-fi{width:100%;display:grid;place-items:center}
-.xk-tf svg{width:100%;max-width:520px;height:auto;display:block;overflow:visible}
-.xk-tf .xk-q{position:absolute;right:10px;top:10px;min-width:44px;height:44px;padding:0 12px;display:grid;place-items:center;border-radius:22px;background:var(--terra);color:var(--on-terra);font:800 1rem/1 var(--body);box-shadow:0 3px 0 var(--rust)}
+.xk-tf svg{width:100%;max-width:560px;height:auto;max-height:clamp(185px,31dvh,290px);object-fit:contain;display:block;overflow:visible;filter:drop-shadow(0 4px 10px rgba(47,46,36,.12))}
+.xk-tf .xk-q{position:absolute;right:12px;top:9px;min-width:34px;height:34px;padding:0 8px;display:grid;place-items:center;border-radius:50%;background:var(--terra);color:var(--on-terra);font:800 1rem/1 var(--body);box-shadow:0 3px 0 var(--rust)}
 .xk-tf.xk-tense{animation:xkTense .8s ease-in both}
 .xk-tf.xk-tense .xk-q{animation:xkBeat .2s ease-in-out infinite alternate}
 .xk-tf.xk-tense::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 30%,rgba(47,46,36,.45));animation:xkIn .8s ease both;pointer-events:none}
 .xk-tf.xk-rev{animation:xkRev .7s cubic-bezier(.2,1.3,.4,1) both;border-color:var(--ember)}
 .xk-tf.xk-rev::before{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:xkFlash .6s ease-out both;pointer-events:none;z-index:2}
 .xk-tf .xk-gr.xk-gr0{background:var(--sand);color:var(--ink)}
-.xk-tf .xk-gr{position:absolute;left:10px;top:10px;padding:6px 12px;border-radius:16px;background:var(--olive);color:var(--on-olive);font:800 .78rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
+.xk-tf .xk-gr{position:absolute;left:12px;top:11px;padding:5px 12px;border-radius:999px;background:var(--olive);color:var(--on-olive);font:800 .74rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
 .xk-say{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:end;animation:xkUp .5s .15s cubic-bezier(.2,1.2,.4,1) both}
 .xk-say .anka{width:78px;height:auto}
 .xk-say .bubble{font-size:1.02rem;padding:12px 14px}

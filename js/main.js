@@ -2,7 +2,7 @@
 'use strict';
 
 /* [id, menü adı, simge, mobil sekme adı, mobilde gizli?] Mobilde Görevler üst çubuktaki görev düğmesinden açılır. */
-const PAGES=[['ogren','Öğren','home','Öğren'],['yuva','Anka\'nın yuvası','egg','Yuva'],['atolye','Atölye ve deneyler','flask','Atölye'],['gorevler','Görevler','target','Görev',1],['magaza','Mağaza','bag','Mağaza'],['profil','Profil','user','Profil']];
+const PAGES=[['ogren','Öğren','home','Öğren'],['yuva','Anka\'nın yuvası','egg','Yuva'],['atolye','Atölye ve deneyler','flask','Atölye'],['gorevler','Görevler','target','Görev',1],['magaza','Mağaza','bag','Mağaza'],['profil','Profil','user','Ben']];
 const SUB={cizim:'atolye',sozluk:'atolye',lab:'atolye',defter:'atolye',ogretmen:'',hakkinda:'',yonetici:''};
 const FULL=new Set(['lab','defter','ogretmen','hakkinda','yonetici']);
 /* Eski #egitim bağlantıları: ilgili alanın yol haritasını aç */
@@ -35,9 +35,9 @@ function doRoute(){
   renderNav();
   if(h==='atolye')renderHub();if(h==='cizim'){DR.prog=[];DR.sel=null;renderDraw()}if(h==='sozluk')renderGloss();if(h==='gorevler')renderQuests();if(h==='magaza')renderShop();if(h==='profil')renderProfile();
   if(h==='lab')renderLab();if(h==='defter')renderNotebook();if(h==='ogretmen')renderTeacher();if(h==='hakkinda')renderAbout();
-  if(h.startsWith('lab-'))renderExp(h.slice(4));if(h==='yonetici')renderAdmin();if(h==='yuva')renderNest();
+  if(h.startsWith('lab-'))renderExp(h.slice(4));if(h==='yonetici')renderAdmin();if(h==='yuva')openNestFast();
   document.title=(h==='ogren'?'':(h.startsWith('lab-')?EXPS.find(x=>'lab-'+x.id===h).title:(PAGES.find(p=>p[0]===h)||[0,{cizim:'Çizim atölyesi',sozluk:'Sözlük',lab:'Laboratuvar',defter:'Deney defterim',ogretmen:'Öğretmenler için',hakkinda:'Proje hakkında',yonetici:'Yönetici paneli',}[h]])[1])+' · ')+'#BilimKıvılcımı';
-  window.scrollTo(0,0);if(h==='ogren')scrollCur();
+  window.scrollTo(0,0);{const _m=$('#main');if(_m)_m.scrollTop=0}if(h==='ogren')scrollCur();
   if(!S.onb&&h==='ogren'&&$('#modal').hidden)onboard();
 }
 addEventListener('hashchange',route);
@@ -50,16 +50,32 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(pag
 /* Başlat */
 if(location.hash&&!validPage(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
 dayCheck();BADGES.forEach(b=>{if(!S.badges[b.id]&&b.t())S.badges[b.id]=dkey()});save();
+function nestSig(){const hr=new Date().getHours();return JSON.stringify([S.wear,typeof growStage==='function'?growStage():0,hr>=21||hr<6])}
+function openNestFast(){
+  const sig=nestSig();
+  if($('#pgNest .nest')&&window.__nestSig===sig&&!window.ankaHatched){
+    if(typeof stopMusic==='function')stopMusic();
+    if(typeof gameClose==='function')gameClose();
+    if(typeof closeTray==='function')closeTray();
+    if(typeof petTick==='function')petTick();
+    if(typeof nestBars==='function')nestBars();
+    if(typeof nestSay==='function'&&typeof petLine==='function')nestSay(petLine());
+    return;
+  }
+  renderNest();window.__nestSig=sig;
+}
 renderStats();renderPath();route();
+/* Yuvayı uygulama açılırken arka planda hazırla: ilk giriş anında açılsın */
+setTimeout(()=>{if(page!=='yuva'&&!$('#pgNest .nest')&&typeof renderNest==='function'){try{renderNest();window.__nestSig=nestSig()}catch(_){}}},40);
 setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},30000);
 
 /* Uygulamada açılış ekranı: yerel açılış ekranı sayfa çizilince kapanır,
-   yerine aynı turuncu Anka ekranı kısa bir süre kalıp yumuşakça kaybolur. */
+   yerine yeni logolu açılış ekranı yumuşakça kaybolur. */
 (function(){const hide=()=>{try{const SP=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SplashScreen;if(SP)SP.hide({fadeOutDuration:150})}catch(e){}};
   requestAnimationFrame(()=>requestAnimationFrame(hide));setTimeout(hide,3000);
   const b=document.getElementById('boot');if(!b)return;
-  const go=()=>{b.classList.add('out');document.documentElement.style.background='';setTimeout(()=>{b.remove();if(typeof appBars==='function')appBars()},220)};
-  setTimeout(go,Math.max(0,500-(Date.now()-(window.__bootT||Date.now()))))})();
+  const go=()=>{b.classList.add('out');document.documentElement.style.background='';setTimeout(()=>{b.remove();if(typeof appBars==='function')appBars()},340)};
+  setTimeout(go,Math.max(0,680-(Date.now()-(window.__bootT||Date.now()))))})();
 
 /* Otomatik güncelleme (yalnızca Android uygulamasında):
    Açılışta ve uygulama her öne geldiğinde (en fazla dakikada bir) GitHub'daki son sürüme bakar.

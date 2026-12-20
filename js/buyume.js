@@ -32,6 +32,11 @@ function eggSvg(size,crack){
 /* Yavru aşamasında başında yumurta kabuğu kalır (aksesuar takılı değilse) */
 const SHELL_HAT=`<g class="ak-shell"><path d="M38 36 C 38 10 102 10 102 36 L95 29 L88 37 L82 29 L76 37 L70 29 L64 37 L58 29 L52 37 L45 29 Z" fill="#FBEBD0" stroke="#E2C49A" stroke-width="1.5" stroke-linejoin="round"/><circle cx="58" cy="20" r="3.2" fill="#F2B451"/><circle cx="80" cy="24" r="2.4" fill="#E58A2C"/></g>`;
 
+function growDecorate(root){
+  if(!root||growStage()!==1||(S.wear&&S.wear.head))return;
+  const list=root.matches&&root.matches('svg.anka')?[root]:$$('svg.anka',root);
+  list.forEach(sv=>{const bd=$('.ak-bd',sv);if(bd&&!$('.ak-shell',bd))bd.insertAdjacentHTML('beforeend',SHELL_HAT)});
+}
 /* Yuvaya uygula: renderNest ve nestBird'den sonra çalışır */
 function growApply(){
   const b=typeof $==='function'&&$('#nBird');if(!b)return;
@@ -39,8 +44,7 @@ function growApply(){
   for(let i=0;i<GROW.length;i++)b.classList.toggle('g'+i,i===s);
   if(s===0){if(!$('svg.egg',b))b.innerHTML=eggSvg(220,true);b.classList.add('is-egg');b.setAttribute('aria-label','Anka yumurtası. İlk dersini bitirince yumurtadan çıkar.');
     if(typeof nestSay==='function')nestSay('Tık tık… İlk dersini bitir, yumurtadan çıkayım!')}
-  else{b.classList.remove('is-egg');b.style.setProperty('--grow',g.k);
-    const bd=$('svg.anka .ak-bd',b);if(s===1&&bd&&!$('.ak-shell',bd)&&!(S.wear&&S.wear.head))bd.insertAdjacentHTML('beforeend',SHELL_HAT)}
+  else{b.classList.remove('is-egg');b.style.setProperty('--grow',g.k);growDecorate(b)}
   const chips=$('.nchips');if(chips&&!$('#nGrow')){
     const left=nx?nx.n-(S.lessons|0):0;
     chips.insertAdjacentHTML('afterbegin',`<button type="button" class="nchip ngrow" id="nGrow" aria-label="${esc(g.ad)}. ${nx?`Büyümesi için ${left} ders daha.`:'En büyük aşamada.'} Büyüme yolunu aç.">${s===0?eggSvg(18):anka('happy',22,[])}<span class="nglbl">${esc(g.ad.split(' ')[0])}</span>${nx?`<i class="ngbar"><i style="width:${Math.round(100*((S.lessons|0)-g.n)/(nx.n-g.n))}%"></i></i>`:''}</button>`);

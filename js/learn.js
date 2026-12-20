@@ -53,9 +53,10 @@ function renderPath(){if(typeof petTick==='function')petTick();
   const ns=allNodes(),cf=curField(),F=fieldOf(cf);let h=ankaMsg()+mobileQuests(),gi=0;
   fieldUnits(cf).forEach(({u,ui},fi_)=>{
     const un=ns.filter(n=>n.ui===ui),k=fi_+1;
-    h+=`<section class="unit" style="--c:var(--u${ui+1});--cd:var(--u${ui+1}d)">
-      <div class="uhead frame"><div class="uin"><div><span class="lbl">${F.title.toLocaleUpperCase('tr')} · ${k}. ÜNİTE</span><h2>${u.title}</h2><p>${u.desc}</p></div>
-      <div class="ubtns">${!unitDone(ui)&&!S.trophies[ui]?`<button class="guide" type="button" data-skip="${ui}" aria-label="${u.title} ünitesini atla">${ic('bolt',22)}<span>Atla</span></button>`:''}<button class="guide" type="button" data-guide="${ui}">${ic('book',22)}<span>Rehber</span></button></div></div></div><div class="nodes">`;
+    /* Duolingo gibi: tek yapışkan başlık kartı (#stickyUnit) en üstte; ünitelerin başında yalnızca ince ayırıcı */
+    if(fi_===0)h+=`<div id="stickyUnit" class="uhead uhead-pin frame" style="--c:var(--u${ui+1});--cd:var(--u${ui+1}d)" data-u-cur="0">${uHeadIn(F,u,ui,k)}</div>`;
+    h+=`<section class="unit" data-u-idx="${ui}" data-u-no="${k}" style="--c:var(--u${ui+1});--cd:var(--u${ui+1}d)">
+      ${fi_?`<div class="udiv"><span>${k}. ÜNİTE · ${esc(u.title)}</span></div>`:''}<div class="nodes">`;
     un.forEach((n,i)=>{
       const st=nodeState(n),dx=OFF[i%8]*(k%2?1:-1);
       let inner,lbl;
@@ -72,11 +73,36 @@ function renderPath(){if(typeof petTick==='function')petTick();
     h+='</div>'+band(30,ui+2)+'</section>';
   });
   const nU=fieldUnits(cf).length;
-  h+=F.soon.map((t,i)=>`<section class="unit soonunit"><div class="uhead frame"><div class="uin"><div><span class="lbl">${F.title.toLocaleUpperCase('tr')} · ${nU+i+1}. ÜNİTE · YAKINDA</span><h2>${esc(t)}</h2><p>Bu ünite hazırlanıyor.</p></div><span class="guide" aria-hidden="true">${ic('lock',22)}</span></div></div></section>`).join('');
+  h+=F.soon.map((t,i)=>`<section class="unit soonunit" data-u-idx="s${i}" data-u-no="${nU+i+1}" data-u-soon="${esc(t)}"><div class="udiv"><span>${nU+i+1}. ÜNİTE · YAKINDA · ${esc(t)}</span></div></section>`).join('');
   h+=`<div class="pathend">${anka('wow',90)}<h3>Yeni üniteler yolda!</h3><p>Diğer alanlara da göz at, atölyede çizim yap, laboratuvarda deney dene.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${FIELDS.filter(f=>f.id!==cf).map(f=>`<button class="b3 ghost" type="button" data-field="${f.id}">${ic(f.icon,18)} ${f.title}</button>`).join('')}<a class="b3 ghost" href="#lab">Laboratuvar</a></div></div>`;
   $('#path').innerHTML=h;if(PATH_ANIM&&!reduce){const P=$('#path');P.classList.remove('path-in');void P.offsetWidth;P.classList.add('path-in');clearTimeout(P._pa);P._pa=setTimeout(()=>P.classList.remove('path-in'),1800)}PATH_ANIM=false;
-  requestAnimationFrame(drawTrail);
+  requestAnimationFrame(drawTrail);unitSpy(true);
 }
+/* Yapışkan ünite başlığının içi: etiket, başlık, açıklama, Atla ve Rehber düğmeleri (olaylar data-skip / data-guide ile belgede yakalanır) */
+function uHeadIn(F,u,ui,k,soonT){const L0=F.title.toLocaleUpperCase('tr');
+  if(soonT!=null)return `<div class="uin"><div><span class="lbl">${L0} · ${k}. ÜNİTE · YAKINDA</span><h2>${esc(soonT)}</h2><p>Bu ünite hazırlanıyor.</p></div><span class="guide" aria-hidden="true">${ic('lock',22)}</span></div>`;
+  return `<div class="uin"><div><span class="lbl">${L0} · ${k}. ÜNİTE</span><h2>${u.title}</h2><p>${u.desc}</p></div>
+      <div class="ubtns">${!unitDone(ui)&&!S.trophies[ui]?`<button class="guide" type="button" data-skip="${ui}" aria-label="${u.title} ünitesini atla">${ic('bolt',22)}<span>Atla</span></button>`:''}<button class="guide" type="button" data-guide="${ui}">${ic('book',22)}<span>Rehber</span></button></div></div>`}
+/* Kaydırma casusu: yapışkan kartın altından geçen üniteyi bulur, kartın rengini ve içeriğini ona çevirir.
+   Aktif ders ekrandan çıkınca sağ altta küçük bir dönüş düğmesi gösterir. */
+let unitSpyR=0;
+function unitSpy(force){if(force){cancelAnimationFrame(unitSpyR);unitSpyR=0;unitSpyRun(true);return}if(unitSpyR)return;unitSpyR=requestAnimationFrame(()=>{unitSpyR=0;unitSpyRun(false)})}
+function unitSpyRun(force){const pin=$('#stickyUnit'),back=curBackBtn();
+  if(!pin||page!=='ogren'){if(back)back.hidden=true;return}
+  const mt=$('.mtop'),mh=mt&&getComputedStyle(mt).display!=='none'?mt.offsetHeight:0;
+  const top=mh?mh+6:12;if(pin._top!==top){pin._top=top;pin.style.top=top+'px'}
+  const pr=pin.getBoundingClientRect();if(!pr.bottom&&!pr.top&&!pin.offsetHeight){if(back)back.hidden=true;return}
+  const line=pr.bottom+4,secs=$$('#path section.unit[data-u-idx]:not(.soonunit)');
+  let cur=secs[0];for(const sec of secs){if(sec.getBoundingClientRect().top<=line)cur=sec;else break}
+  if(cur){const id=cur.dataset.uIdx;if(force||pin.dataset.uCur!==id){pin.dataset.uCur=id;const F=fieldOf(curField()),k=+cur.dataset.uNo;
+    if(id[0]==='s'){pin.classList.add('pin-soon');pin.style.removeProperty('--c');pin.style.removeProperty('--cd');pin.innerHTML=uHeadIn(F,null,-1,k,cur.dataset.uSoon||'')}
+    else{const ui=+id;pin.classList.remove('pin-soon');pin.style.setProperty('--c',`var(--u${ui+1})`);pin.style.setProperty('--cd',`var(--u${ui+1}d)`);pin.innerHTML=uHeadIn(F,U[ui],ui,k)}}}
+  const c=$('#path .node.cur');if(back){if(!c){back.hidden=true}else{const r=c.getBoundingClientRect(),off=r.bottom<line||r.top>innerHeight-60;back.hidden=!off;back.classList.toggle('dn',r.top>innerHeight-60)}}}
+function curBackBtn(){let b=$('#curBack');if(b||!document.body)return b;
+  b=document.createElement('button');b.id='curBack';b.type='button';b.className='curback';b.hidden=true;b.setAttribute('aria-label','Sıradaki derse dön');b.innerHTML=ic('arrowU',24);
+  b.addEventListener('click',()=>{sfx.tap();const c=$('#path .node.cur');if(c)c.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});else scrollCur()});
+  document.body.appendChild(b);return b}
+addEventListener('scroll',()=>unitSpy(),{passive:true});{const _m=$('#main');if(_m)_m.addEventListener('scroll',()=>unitSpy(),{passive:true})}addEventListener('resize',()=>unitSpy(),{passive:true});addEventListener('hashchange',()=>setTimeout(()=>unitSpy(true),60));
 /* Patika: her ünitede düğümleri bağlayan kıvrımlı yol. Geçilen kısım dolu renkli, sıradaki derse giden parça akar, kalanı noktalı.
    Konumlar offsetTop/offsetLeft ile ölçülür (giriş animasyonundaki transform ölçümü bozmaz); --dx yatay kaymayı ekler. */
 function drawTrail(){const P=$('#path');if(!P)return;
@@ -88,32 +114,32 @@ function drawTrail(){const P=$('#path');if(!P)return;
     const d=(i,j)=>{let s=`M${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`;for(let k=i;k<j;k++)s+=seg(pts[k],pts[k+1]);return s};
     let last=-1;pts.forEach((p,i)=>{if(p.st===2)last=i});const nxt=pts.findIndex((p,i)=>i>last&&p.st===1);
     const W=box.offsetWidth,H=box.offsetHeight;
-    /* Yol düğümlerin ve etiketlerin içinden geçmesin: her düğümün ve BAŞLA/GÖREV etiketinin yerine maskede delik açılır */
-    let holes='';const HC=[],HR=[];$$('.nw',box).forEach(w=>{const dx=parseFloat(w.style.getPropertyValue('--dx'))||0,ox=w.offsetLeft+dx,oy=w.offsetTop;
-      const n=$('.node',w);if(n){const icon=n.classList.contains('k-chest')||n.classList.contains('k-trophy'),r=Math.max(n.offsetWidth,n.offsetHeight)*(n.classList.contains('k-lesson')?.74:icon?.72:.6)+(n.classList.contains('cur')?10:icon?12:6);
-        const c={x:ox+n.offsetLeft+n.offsetWidth/2,y:oy+n.offsetTop+n.offsetHeight/2,r};HC.push(c);
-        holes+=`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${r.toFixed(1)}"/>`}
-      $$('.tipstart,.gvtag',w).forEach(t=>{const q={x:ox+t.offsetLeft-8,y:oy+t.offsetTop-8,w:t.offsetWidth+16,h:t.offsetHeight+16};HR.push(q);holes+=`<rect x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" width="${q.w}" height="${q.h}" rx="10"/>`})});
+    /* Yol düğümlerin, sandığın ve kupanın altından temiz geçsin: sıkı maske delikleri */
+    let holes='';$$('.nw',box).forEach(w=>{const dx=parseFloat(w.style.getPropertyValue('--dx'))||0,ox=w.offsetLeft+dx,oy=w.offsetTop;
+      const n=$('.node',w);if(n){const icon=n.classList.contains('k-chest')||n.classList.contains('k-trophy'),r=Math.max(n.offsetWidth,n.offsetHeight)*(icon?.56:.58)+(n.classList.contains('cur')?6:icon?4:2);
+        const cx=ox+n.offsetLeft+n.offsetWidth/2,cy=oy+n.offsetTop+n.offsetHeight/2;
+        holes+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"/>`}
+      $$('.tipstart,.gvtag',w).forEach(t=>{const q={x:ox+t.offsetLeft-6,y:oy+t.offsetTop-6,w:t.offsetWidth+12,h:t.offsetHeight+12};holes+=`<rect x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" width="${q.w}" height="${q.h}" rx="8"/>`})});
     const mid='trm'+Math.random().toString(36).slice(2,8);
     let svg=`<svg class="trail" aria-hidden="true" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><mask id="${mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g fill="#000">${holes}</g></mask></defs><g mask="url(#${mid})"><path class="tr-all" d="${d(0,pts.length-1)}"/>`;
     if(last>0)svg+=`<path class="tr-done" d="${d(0,last)}"/>`;
     if(last>=0&&nxt===last+1)svg+=`<path class="tr-next" d="${d(last,nxt)}"/>`;
-    box.insertAdjacentHTML('afterbegin',svg+'</g></svg>');
-    /* Noktaları biz yerleştiririz: düğümün, sandığın, kupanın ya da etiketin üstüne denk gelen nokta hiç çizilmez (maske desteklenmese bile) */
-    const sv=$('.trail',box),pa=sv&&$('.tr-all',sv);if(pa&&pa.getTotalLength){try{const len=pa.getTotalLength();let dots='';
-      for(let l=10;l<len;l+=20){const q=pa.getPointAtLength(l);if(HC.some(c=>Math.hypot(q.x-c.x,q.y-c.y)<c.r)||HR.some(r=>q.x>r.x&&q.x<r.x+r.w&&q.y>r.y&&q.y<r.y+r.h))continue;dots+=`<circle class="tr-dot" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="5"/>`}
-      pa.style.display='none';pa.insertAdjacentHTML('afterend',dots)}catch(_){}}})}
+    box.insertAdjacentHTML('afterbegin',svg+'</g></svg>');})}
 {let tT=0,lw=0;const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const P=$('#path');const w=P?P.offsetWidth:0;if(w===lw&&$('.trail',P))return;lw=w;clearTimeout(tT);tT=setTimeout(drawTrail,60)}):null;
  const p=$('#path');if(ro&&p)ro.observe(p);addEventListener('hashchange',()=>setTimeout(drawTrail,80))}
 function mobileQuests(){const n=Object.keys(S.day.claimed).length;
   return `<a class="card mquest" href="#gorevler"><span class="mq-i">${ic('target',22)}</span><span><b>Günlük görevler</b><small>${n} / 3 tamamlandı</small></span><span class="mq-go">${ic('arrowU',18)}</span></a>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-field]');if(!b||b.closest('#mbox'))return;const changed=S.field!==b.dataset.field;S.field=b.dataset.field;save();closeFmenu();sfx.tap();BUDDY_LINE=pickL(ANKA.path);PATH_ANIM=changed;renderStats();renderPath();
-  if(page!=='ogren')location.hash='#ogren';else{window.scrollTo(0,0);scrollCur()}
+  if(page!=='ogren')location.hash='#ogren';else{window.scrollTo(0,0);const _m=$('#main');if(_m)_m.scrollTop=0;scrollCur()}
   if(changed)toast(ic(fieldOf(S.field).icon,20)+' '+fieldOf(S.field).title+' yoluna geçtin')});
 function closePops(){$$('.pop').forEach(p=>p.remove());$$('.nw.open').forEach(n=>n.classList.remove('open'))}
 function popIn(w,html,cls,color){const p=document.createElement('div');p.className='pop'+(cls?' '+cls:'');if(color)p.style.setProperty('--c',color);p.innerHTML=html;w.appendChild(p);w.classList.add('open');
-  /* Kutucuk ekrandan taşmasın: kenara yaslanınca içini kaydır, oku düğümün altında bırak */
-  const r=p.getBoundingClientRect(),m=10,vw=document.documentElement.clientWidth;let s=0;
+  /* Alt menüye veya ekranın altına taşıyorsa baloncuğu düğümün üstünde aç */
+  const m=10,mt=document.querySelector('.mtab'),bot=(mt&&mt.offsetHeight?mt.getBoundingClientRect().top:window.innerHeight)-m;
+  let r=p.getBoundingClientRect();
+  if(r.bottom>bot){p.classList.add('up');r=p.getBoundingClientRect()}
+  /* Kutucuk yanlardan taşmasın: kenara yaslanınca içini kaydır, oku düğümde bırak */
+  const vw=document.documentElement.clientWidth;let s=0;
   if(r.right>vw-m)s=vw-m-r.right;if(r.left+s<m)s=m-r.left;
   if(s){p.style.transform=`translateX(calc(-50% + ${s}px))`;p.style.setProperty('--px',s+'px')}
   return p}
@@ -158,20 +184,23 @@ async function openChest(n){
 /* Cevap karşılaştırma: büyük/küçük harf, tırnak, boşluk ve Türkçe karakter farkı önemsiz (ş=s, ı=i, ğ=g, ü=u, ö=o, ç=c, â=a) */
 const TRF={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'};
 const norm=s=>String(s).toLocaleLowerCase('tr').normalize('NFC').replace(/\u0307/g,'').replace(/[çğıöşüâîû]/g,c=>TRF[c]).replace(/["'“”‘’`]/g,'').replace(/\s+/g,' ').trim();
-const mini=(m='happy')=>`<span class="mini">${anka(m,64,undefined,'act-enter')}</span>`;
+const mini=(m='happy')=>`<span class="mini">${anka(m,76,undefined,'act-enter')}</span>`;
 /* Boss sorusunda üstteki bant zaten "BÜYÜK MEYDAN OKUMA" diyor: soru başlığında tekrarlanmasın */
 const qTxt=ex=>String(ex.q==null?'':ex.q).replace(/^\s*BÜYÜK MEYDAN OKUMA\s*[:!.]\s*/,'');
-const qHead=(ex,extra='')=>`${extra}<div class="qh">${mini()}<h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
+const qHead=(ex,extra='')=>`${extra}<div class="qh">${mini()}<div class="qbub"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
 const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 const CMD={f:['İleri git','arrowU'],l:['Sola dön','rotL'],r:['Sağa dön','rotR']};
 /* İpucu: soru başına 1 kez, ücretsiz; kupa sınavında yok */
 function addHint(ex,keyEx){
-  const hk=keyEx||ex;
+  const hk=keyEx||ex,hb=$('#lhint');
+  if(hb){hb.hidden=true;hb.onclick=null}
   if(!L||!L.cur||ex.t==='info'||ex.t==='story'||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;
   const el=L.cur.el;L.hinted=L.hinted||new Set();
-  el.insertAdjacentHTML('beforeend',`<div class="hintrow"><button class="hintb" type="button" ${L.hinted.has(hk)?'disabled':''}>${ic('bulb',20)}İpucu</button><p class="hintt" role="status"></p></div>`);
-  const b=$('.hintb',el),p=$('.hintt',el);
-  b.addEventListener('click',()=>{if(!L||L.state!=='q'||L.hinted.has(hk))return;L.hinted.add(hk);b.disabled=true;sfx.tap();
+  el.insertAdjacentHTML('beforeend',`<p class="hintt" role="status"></p>`);
+  const p=$('.hintt',el);
+  if(!hb)return;
+  hb.innerHTML=ic('bulb',24);hb.disabled=L.hinted.has(hk);hb.hidden=false;
+  hb.onclick=()=>{if(!L||L.state!=='q'||L.hinted.has(hk))return;L.hinted.add(hk);hb.disabled=true;sfx.tap();
     let msg='';
     if(ex.t==='mc'||ex.t==='fill'){
       const sel=ex.t==='mc'?'.opt':'.chip',c=$$(sel,el).filter(x=>+x.dataset.i!==ex.a&&x.getAttribute('aria-pressed')!=='true'&&!x.classList.contains('ghost-spot')&&!x.disabled);
@@ -187,7 +216,7 @@ function addHint(ex,keyEx){
       let t=eh?EXT[ex.t].hint(ex):String(ex.tip||'').split(/(?<=[.!?])\s+/)[0]||'';
       if(!t||(ans&&norm(t).includes(norm(ans))))t=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hint?EXT[ex.t].hint(ex):ex.t==='robot'?'Robotun hangi yöne baktığına dikkat et. Komutları tek tek aklından çalıştır.':ex.t==='match'?'Önce bildiğin eşleri seç, kalanlar kolaylaşır.':ex.t==='order'?'İlk adımı bul, sonra sırayla devam et.':'Soruyu bir kez daha yavaşça oku. Cevap sorunun içinde saklı olabilir.';
       msg=t}
-    p.textContent=msg});
+    p.textContent=msg};
 }
 function buildEx(ex,ch){if(typeof sillyEx==='function')ex=sillyEx(ex);if(typeof pickify==='function')ex=pickify(ex);const o=buildEx0(ex,ch);o.ex=ex;if(ex.fig&&typeof figHtml==='function'){const at=o.el.querySelector('.say,.qh');if(at)at.insertAdjacentHTML('afterend',figHtml(ex.fig))}return o}
 function buildEx0(ex,ch){
@@ -232,13 +261,13 @@ function buildEx0(ex,ch){
   if(ex.t==='fill'){
     let sel=-1;const order=shuffle(ex.opts.map((t,i)=>i));
     const codeH=()=>hl(ex.code).replace('___',`<span class="slot ${sel>=0?'filled':''}">${sel>=0?esc(ex.opts[sel]):'&nbsp;'}</span>`);
-    el.innerHTML=`${top}<div class="qh">${mini()}<h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div><pre class="code">${codeH()}</pre><div class="chips">${order.map(i=>`<button class="chip mono" type="button" data-i="${i}">${esc(ex.opts[i])}</button>`).join('')}</div>`;
+    el.innerHTML=`${top}<div class="qh">${mini()}<div class="qbub"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div></div><pre class="code">${codeH()}</pre><div class="chips">${order.map(i=>`<button class="chip mono" type="button" data-i="${i}">${esc(ex.opts[i])}</button>`).join('')}</div>`;
     el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||o.done)return;sel=+b.dataset.i;$('.code',el).innerHTML=codeH();$$('.chip',el).forEach(c=>c.classList.toggle('ghost-spot',+c.dataset.i===sel));ch();autoCheck(o)});
     o.key=k=>{const n=+k;if(n>=1&&n<=order.length)$$('.chip',el)[n-1].click()};
     o.ready=()=>sel>=0;o.check=()=>{o.done=true;const sl=$('.slot',el);if(sl)sl.classList.add(sel===ex.a?'ok':'bad');return{ok:sel===ex.a,ans:ex.code.replace('___',ex.opts[ex.a]),mono:true,tip:ex.tip}};return o}
   if(ex.t==='match'){
     const Lc=shuffle(ex.pairs.map((p,i)=>i)),Rc=shuffle(ex.pairs.map((p,i)=>i));let sl=null,sr=null,left=ex.pairs.length,busy=false;o.miss=0;
-    el.innerHTML=`${top}<div class="qh">${mini('wow')}<h2>${esc(qTxt(ex))}</h2></div><div class="match"><div class="col">${Lc.map(i=>`<button class="mb ${ex.mono||ex.monoL?'mono':''}" type="button" data-s="l" data-i="${i}">${esc(ex.pairs[i][0])}</button>`).join('')}</div><div class="col">${Rc.map(i=>`<button class="mb ${ex.monoR?'mono':''}" type="button" data-s="r" data-i="${i}">${esc(ex.pairs[i][1])}</button>`).join('')}</div></div>`;
+    el.innerHTML=`${top}<div class="qh">${mini('wow')}<div class="qbub"><h2>${esc(qTxt(ex))}</h2></div></div><div class="match"><div class="col">${Lc.map(i=>`<button class="mb ${ex.mono||ex.monoL?'mono':''}" type="button" data-s="l" data-i="${i}">${esc(ex.pairs[i][0])}</button>`).join('')}</div><div class="col">${Rc.map(i=>`<button class="mb ${ex.monoR?'mono':''}" type="button" data-s="r" data-i="${i}">${esc(ex.pairs[i][1])}</button>`).join('')}</div></div>`;
     el.addEventListener('click',async e=>{const b=e.target.closest('.mb');if(!b||busy||b.classList.contains('gone')||b.classList.contains('ok')||b.classList.contains('no'))return;
       const s=b.dataset.s;$$(`.mb[data-s="${s}"]`,el).forEach(x=>x.setAttribute('aria-pressed','false'));
       if(s==='l')sl=b;else sr=b;b.setAttribute('aria-pressed','true');sfx.tap();
@@ -258,7 +287,7 @@ function buildEx0(ex,ch){
       return{ok:sel===ex.a,ans:ex.spots[ex.a][2]||(ex.a+1)+'. nokta',tip:ex.tip}};return o}
   if(ex.t==='line'){
     let sel=-1;
-    el.innerHTML=`${top}<div class="qh">${mini('think')}<h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div><div class="lines-pick">${ex.lines.map((t,i)=>`<button class="lr ${ex.plain?'plain':''}" type="button" data-i="${i}" aria-pressed="false"><span>${i+1}</span>${ex.plain?esc(t):hl(t)}</button>`).join('')}</div>`;
+    el.innerHTML=`${top}<div class="qh">${mini('think')}<div class="qbub"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div></div><div class="lines-pick">${ex.lines.map((t,i)=>`<button class="lr ${ex.plain?'plain':''}" type="button" data-i="${i}" aria-pressed="false"><span>${i+1}</span>${ex.plain?esc(t):hl(t)}</button>`).join('')}</div>`;
     el.addEventListener('click',e=>{const b=e.target.closest('.lr');if(!b||o.done)return;sel=+b.dataset.i;$$('.lr',el).forEach(x=>x.setAttribute('aria-pressed',x===b));ch();autoCheck(o)});
     o.key=k=>{const n=+k;if(n>=1&&n<=ex.lines.length)$$('.lr',el)[n-1].click()};
     o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.lr',el).forEach(x=>{const i=+x.dataset.i;x.classList.toggle('ok',ex.a.includes(i));x.classList.toggle('bad',i===sel&&!ex.a.includes(i))});
@@ -271,7 +300,7 @@ function buildEx0(ex,ch){
   if(ex.t==='robot'){
     let prog=[],n=3;const loop=!!ex.loop;let walls=new Set(),stars=[],R0;
     ex.map.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='#')walls.add(x+','+y);if(c==='*')stars.push({x,y});if(c==='R')R0={x,y}}));
-    el.innerHTML=`${top}<div class="qh"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div><div class="robo"><div class="rgrid">${ex.map.map((row,y)=>[...row].map((c,x)=>`<div class="rc5 ${c==='#'?'w':''}">${c==='*'?`<span class="rstar" data-s="${x},${y}">${fi('star',40)}</span>`:''}</div>`).join('')).join('')}
+    el.innerHTML=`${top}<div class="qh">${mini('think')}<div class="qbub"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div></div><div class="robo"><div class="rgrid">${ex.map.map((row,y)=>[...row].map((c,x)=>`<div class="rc5 ${c==='#'?'w':''}">${c==='*'?`<span class="rstar" data-s="${x},${y}">${fi('star',40)}</span>`:''}</div>`).join('')).join('')}
       <div class="rbot" style="--x:${R0.x};--y:${R0.y};--r:${ex.dir*90}"><div>${botSVG()}</div></div></div>
       <div class="pbuild"><div class="pal">${Object.keys(CMD).map(k=>`<button class="pz ${k}" type="button" data-add="${k}">${ic(CMD[k][1],20)}${CMD[k][0]}</button>`).join('')}</div>
       <div class="prog"></div><div class="cnt"></div></div></div>`;
@@ -398,9 +427,9 @@ async function mainBtn(){
       save();renderHead()}
     if(L.mode==='speed'){advance(ok);return}
     if(L.mode==='exam'&&typeof bossHit==='function')bossHit(ok);
-    const foot=$('#lfoot');foot.className='lfoot '+(ok||free?'ok':'bad');
+    const hb=$('#lhint');if(hb)hb.hidden=true;const foot=$('#lfoot');foot.className='lfoot '+(ok?'ok':free?'warn':'bad');
     const okLine=L.combo>=8?ANKA.combo8:L.combo===5?ANKA.combo5:L.combo===3?ANKA.combo3:pickL(ANKA.ok);
-    if(free){$('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>Güzel tahmin! Şimdi nedenini öğrenelim.</h3>${r.ans?`<p>Doğrusu: ${esc(r.ans)}</p>`:''}${r.tip?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;btn.textContent='Devam';btn.className='b3 olive';btn.disabled=false;L.state='fb';btn.focus();return}
+    if(free){$('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>Güzel tahmin! Şimdi nedenini öğrenelim.</h3>${r.ans?`<p>Doğrusu: ${esc(r.ans)}</p>`:''}${r.tip?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;btn.textContent='Devam';btn.className='b3 warn';btn.disabled=false;L.state='fb';btn.focus();return}
     $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot?pickL(ANKA.bad):'Doğru cevap:'}</h3>${ok&&typeof funLine==='function'?funLine():''}${!ok&&r.ans?(r.mono?`<pre>${esc(r.ans)}</pre>`:`<p>${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc')?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
     btn.textContent=ok?'Devam':'Anladım';btn.className='b3 '+(ok?'olive':'garnet');btn.disabled=false;L.state='fb';btn.focus();
     if(!ok&&MODES[L.mode].hearts&&S.hearts<=0)L.state='dead';
@@ -433,7 +462,7 @@ function bossHtml(){const sp=Array.from({length:10},(_,i)=>`<i style="--a:${i*36
   return `<div class="moment mo-boss" role="status"><div class="mo-stage"><div class="mo-sun"></div><div class="mo-spark">${sp}</div><div class="mo-ank">${anka('wow',190,undefined,'act-jump')}</div><div class="mo-fl">${fi('flame',62)}</div></div>
     <span class="lbl bosstag">${L.queue.length===1?'SON SORU':'ZORLU SORU'}</span><h2 class="mo-h">BÜYÜK MEYDAN OKUMA</h2><p class="mo-p">${bossGem()?'İlk denemede bilirsen <b>+3 mozaik taşı</b> senin!':'Bütün öğrendiklerini topla. Hazır mısın?'}</p></div>`}
 function showMoment(k){
-  L.state='moment';$('#lbody').innerHTML=k==='boss'?bossHtml():momentHtml(k,L);$('#lfoot').className='lfoot';$('#fb').innerHTML='';
+  L.state='moment';const hb=$('#lhint');if(hb)hb.hidden=true;$('#lbody').innerHTML=k==='boss'?bossHtml():momentHtml(k,L);$('#lfoot').className='lfoot';$('#fb').innerHTML='';
   /* Duolingo'daki gibi: buton yok, kısa kutlama kendiliğinden geçer; ekrana dokununca hemen geçer */
   const b=$('#lbtn');b.disabled=true;b.style.visibility='hidden';
   const go=()=>{clearTimeout(L.momT);if(L&&L.state==='moment'){b.style.visibility='';showEx()}};
@@ -509,8 +538,8 @@ function finish(){
   const newB=[...badgeSet()].filter(b=>!before.has(b));newB.forEach(b=>S.badges[b]=dkey());
   save();
   L.state='end';renderHead();
-  $('#lfoot').className='lfoot';$('#fb').innerHTML='';
-  const btn=$('#lbtn');btn.className='b3';btn.textContent='Devam';btn.disabled=false;
+  const hb=$('#lhint');if(hb)hb.hidden=true;$('#lfoot').className='lfoot';$('#fb').innerHTML='';
+  const btn=$('#lbtn');btn.className='b3';btn.textContent='Devam';btn.disabled=!reduce;if(!reduce){clearTimeout(L.endUnlockT);L.endUnlockT=setTimeout(()=>{if(L&&L.state==='end')btn.disabled=false},1350)}
   const mm=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   /* Ders sonu: tek ekran. Anka, başlık, 3 kart tek tek gelir; seri, hedef, görev ve rozetler aynı ekranda küçük şeritler olarak sırayla belirir. */
   const accL=acc>=100?'KUSURSUZ':acc>=90?'HARİKA':acc>=70?'GÜZEL':acc>=40?'İYİ':'DOĞRULUK',spdL=m==='speed'?'SKOR':secs<60?'ŞİMŞEK':secs<150?'HIZLI':'SÜRE';
@@ -724,21 +753,38 @@ document.addEventListener('click',e=>{
 });
 
 /* ================= MAĞAZA ================= */
+let SHOP_TAB='all';
 function renderShop(){
-  $('#pgShop').innerHTML=`<h1>Mağaza</h1><p class="sub">Elinde <b style="color:var(--olive)">${S.gems} mozaik taşı</b> var. Taşları görevlerden, sandıklardan, günün bulmacasından ve kupa sınavlarından kazanırsın.</p>
-  <a class="card nestlink" href="#yuva">${anka(petMood(),70)}<div><b>Anka'nın yuvası</b><p>Aldığın yiyecekler ve giysiler yuvada seni bekliyor. Anka'yı besle, giydir, sev!</p></div><span class="b3 sm olive">Yuvaya git</span></a>
-  <div class="sec-h">Güçlendirmeler</div><div class="shop">${SHOP.filter(i=>!i.cos&&!i.food).map(item).join('')}</div>
-  <div class="sec-h">Anka'nın mutfağı <small>Yuvada Anka'yı beslersin</small></div><div class="shop">${SHOP.filter(i=>i.food).map(item).join('')}</div>
-  <div class="sec-h">Anka'nın dolabı <small>Baş, yüz ve boyun için birer aksesuar</small></div><div class="shop">${SHOP.filter(i=>i.cos).map(item).join('')}</div>`;
-  function item(i){let btn;
-    if(i.cos&&S.owned[i.id]){const on=S.wear[i.slot]===i.id;btn=`<button class="b3 ${on?'ghost':'olive'}" type="button" data-eq="${i.id}" aria-pressed="${on}">${on?'Çıkar':'Giydir'}</button>`}
-    else{const dis=S.gems<i.price||(i.id==='kalp'&&S.hearts>=5)||(i.id==='koruyucu'&&S.freeze>=2);
-      btn=`<button class="b3 ember" type="button" data-buy="${i.id}" ${dis?'disabled':''}><span class="price">${fi('gem',16)}${i.price}</span></button>`}
-    const extra=i.id==='koruyucu'?` Sende ${S.freeze} tane var.`:i.id==='kalp'?` Şu an ${S.hearts} / 5.`:i.food?` Yuvada ${S.pet.inv[i.id]||0} tane var. +${i.food.t} tokluk.`:i.cos?` ${SLOTS[i.slot]} aksesuarı.`:'';
-    const pic=i.id==='kalp'?`<span style="color:var(--garnet)">${fi('heart',44)}</span>`:i.id==='koruyucu'?`<span style="color:var(--olive)">${ic('snow',40)}</span>`:i.food?foodIcon(i.id,52):anka('happy',58,i.id);
-    return `<div class="card item"><div class="pic">${pic}</div><div><b>${i.name}</b><p>${i.desc}${extra}</p></div>${btn}</div>`}
+  const TINTS={
+    kalp:'rgba(201,74,60,.16)',koruyucu:'rgba(75,112,78,.18)',
+    misir:'rgba(222,168,54,.18)',elma:'rgba(209,88,58,.16)',nar:'rgba(194,126,52,.18)',kunefe:'rgba(218,132,42,.18)',
+    head:'rgba(163,92,54,.16)',face:'rgba(62,118,148,.16)',neck:'rgba(122,90,152,.16)'
+  };
+  const tabs=[['all','Tümü'],['food','Mutfak'],['cos','Dolap'],['boost','Güçler']];
+  const secs=[
+    {k:'boost',t:'Güçlendirmeler',items:SHOP.filter(i=>!i.cos&&!i.food)},
+    {k:'food',t:"Anka'nın mutfağı",items:SHOP.filter(i=>i.food)},
+    {k:'cos',t:"Anka'nın dolabı",items:SHOP.filter(i=>i.cos)}
+  ].filter(sec=>SHOP_TAB==='all'||SHOP_TAB===sec.k);
+  $('#pgShop').innerHTML=`<div class="sh-head"><h1>Mağaza</h1><span class="sh-bal">${fi('gem',18)}<b>${S.gems}</b></span></div>
+  <div class="sh-tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" class="sh-tab" data-stab="${k}" role="tab" aria-selected="${SHOP_TAB===k}">${l}</button>`).join('')}</div>
+  <a class="sh-nest" href="#yuva">${anka(petMood(),48)}<span><b>Anka'nın yuvası</b><small>Aldığın yiyecek ve aksesuarlar orada</small></span><em>Git →</em></a>
+  ${secs.map(sec=>`${SHOP_TAB==='all'?`<div class="sec-h">${sec.t}</div>`:''}<div class="shop2">${sec.items.map(item).join('')}</div>`).join('')}`;
+  function item(i){
+    const on=i.cos&&S.owned[i.id]&&S.wear[i.slot]===i.id;
+    const full=(i.id==='kalp'&&S.hearts>=5)||(i.id==='koruyucu'&&S.freeze>=2);
+    let btn;
+    if(i.cos&&S.owned[i.id]){btn=`<button class="b3 sm wide ${on?'ghost':'olive'}" type="button" data-eq="${i.id}" aria-pressed="${on}">${on?'Çıkar':'Giydir'}</button>`}
+    else{const dis=S.gems<i.price||full;
+      btn=`<button class="b3 sm wide ember" type="button" data-buy="${i.id}" ${dis?'disabled':''}>${full?'Dolu':`<span class="price">${fi('gem',15)}${i.price}</span>`}</button>`}
+    const tag=i.id==='koruyucu'?`${S.freeze}/2`:i.id==='kalp'?`${S.hearts}/5`:i.food?`${S.pet.inv[i.id]||0} adet`:i.cos?(on?'Takılı':S.owned[i.id]?'Dolapta':SLOTS[i.slot]):'';
+    const pic=i.id==='kalp'?`<span style="color:#E05A47">${fi('heart',48)}</span>`:i.id==='koruyucu'?`<span style="color:#5B8E62">${ic('snow',44)}</span>`:i.food?foodIcon(i.id,58):anka('happy',70,i.id);
+    const tint=TINTS[i.id]||TINTS[i.slot]||'rgba(163,70,31,.12)';
+    return `<div class="scard2 ${on?'equipped':''}"><div class="sc-stage" style="--st:${tint}">${tag?`<span class="sc-tag">${tag}</span>`:''}${pic}</div><div class="sc-body"><b>${i.name}</b><p>${i.desc}</p>${btn}</div></div>`}
 }
 $('#pgShop').addEventListener('click',e=>{
+  const tb=e.target.closest('[data-stab]');
+  if(tb){SHOP_TAB=tb.dataset.stab;sfx.tap();renderShop();return}
   const b=e.target.closest('[data-buy]'),q=e.target.closest('[data-eq]');
   if(b){const i=SHOP.find(x=>x.id===b.dataset.buy);if(S.gems<i.price)return;
     if(i.id==='kalp'||i.id==='koruyucu'){S.gems-=i.price;if(i.id==='kalp'){S.hearts=5;S.heartAt=null}else S.freeze++;save();sfx.coin();toast(fi('gem',20)+' '+i.name+' alındı!')}
@@ -806,35 +852,50 @@ function renderProfile(){
   ${typeof robotCard==='function'?`<div class="sec-h">Robotum <small>${Math.min(gorevDone(),ROBOT_PARTS.length)} / ${ROBOT_PARTS.length}</small></div>${robotCard()}`:''}
   <div class="sec-h">Sertifikalarım</div>
   <div class="certs">${certs||`<div class="card"><p style="color:var(--muted)">Bir ünitenin bütün derslerini bitir, yolun sonundaki kupa sınavını geç. Sertifikan burada çıkar.</p></div>`}</div>
-  <div class="sec-h">Rozetler <small>${have} / ${BADGES.length}</small></div>
-  <div class="badges">${BADGES.map(b=>{const ok=!!S.badges[b.id];return `<div class="card bdg ${ok?'':'locked'}"><div class="medal">${ok?ic(b.icon,34):`<span class="back">${ic(b.icon,46)}</span><span class="lk">${ic('lock',15)}</span>`}</div><b>${b.name}</b><span>${b.desc}</span></div>`}).join('')}</div>
-  <div class="sec-h">Öğretmenine göster</div>
-  <div class="card" style="display:grid;gap:10px"><p>Bu kod ilerlemeni özetler. Öğretmenin sınıf tablosuna yapıştırınca kaç ders ve deney bitirdiğini görür. Kodda yalnızca adın ve puanların var.</p>
-  <div class="codebox"><code id="pcode">${code}</code><button class="b3 sm" type="button" id="pcopy">${ic('copy',16)}Kopyala</button></div></div>
+  <div class="sec-h bdg-head"><span>Rozetler <small>${have} / ${BADGES.length}</small></span><button type="button" class="bdg-tog" id="bdgTog">${window.__allBadges?'Sadece kazandıklarım':'Tümünü göster'}</button></div>
+  ${(()=>{const list=window.__allBadges?BADGES:BADGES.filter(b=>!!S.badges[b.id]);
+    if(!list.length)return `<div class="card bdg-empty"><p>Henüz rozet kazanmadın. İlk dersini bitirdiğinde rozetlerin burada görünecek!</p></div>`;
+    return `<div class="badges">${list.map(b=>{const ok=!!S.badges[b.id];return `<div class="card bdg ${ok?'':'locked'}"><div class="medal">${ok?ic(b.icon,34):`<span class="back">${ic(b.icon,46)}</span><span class="lk">${ic('lock',15)}</span>`}</div><b>${b.name}</b><span>${b.desc}</span></div>`}).join('')}</div>`})()}
   ${typeof ANKA_N!=='undefined'&&ANKA_N?`<div class="sec-h">Ana ekran widget'ı</div>
   <div class="card wpick"><p class="muted" style="margin:0 0 12px;font-size:.92rem">Anka ve serin ana ekranında dursun. Her gün başka bir Anka çıkar; girmezsen Anka üzülür. Birine dokun, telefon nereye koyacağını sorar.</p>
   <div class="wrow">${['w','l','m','s'].map((k,j)=>{const i=[3,0,1,2][j];return `<button type="button" class="wadd" data-w="${i}" aria-label="${['Büyük','Yatay','Küçük','Seri haftası'][i]} widget ekle">${wMock(k)}<span>${['Büyük · 2×2','Yatay · 2×1','Küçük · 1×1','Seri haftası · 4×2'][i]}</span></button>`}).join('')}</div></div>`:''}
   <div class="sec-h">Ayarlar</div>
-  <div class="card set">
-    <div><b>Titreşim</b><div class="seg" id="sVib"><button type="button" data-v="1" aria-pressed="${S.vib!==false}">Açık</button><button type="button" data-v="0" aria-pressed="${S.vib===false}">Kapalı</button></div></div>
-    <div><b>Ses efektleri</b><div class="seg" id="sSound"><button type="button" data-v="1" aria-pressed="${S.sound}">Açık</button><button type="button" data-v="0" aria-pressed="${!S.sound}">Kapalı</button></div></div>
-    ${canSpeak?`<div><b>Soruları sesli oku</b><div class="seg" id="sTts"><button type="button" data-v="1" aria-pressed="${S.tts}">Açık</button><button type="button" data-v="0" aria-pressed="${!S.tts}">Kapalı</button></div></div>`:''}
-    <div><b>Seçince hemen kontrol et</b><div class="seg" id="sAnlik"><button type="button" data-v="1" aria-pressed="${S.anlik===true}">Açık</button><button type="button" data-v="0" aria-pressed="${S.anlik!==true}">Kapalı</button></div><p class="muted" style="font-size:.82rem;flex-basis:100%">Kapalıyken şıkkı seçip "Kontrol et"e basarsın, fikrini değiştirebilirsin.</p></div>
-    <div><b>Görünüm</b><div class="seg" id="sTheme">${[['auto','Otomatik'],['light','Gündüz'],['dark','Gece']].map(t=>`<button type="button" data-v="${t[0]}" aria-pressed="${S.theme===t[0]}">${t[1]}</button>`).join('')}</div></div>
-    <div><b>Anonim istatistik</b><div class="seg" id="sShare"><button type="button" data-v="1" aria-pressed="${S.share}">Açık</button><button type="button" data-v="0" aria-pressed="${!S.share}">Kapalı</button></div><p class="muted" style="font-size:.82rem;flex-basis:100%">Açıkken bitirdiğin ders ve deney sayıları adın olmadan, rastgele bir kimlikle proje ekibine gönderilir. Böylece sitenin kaç çocuğa ulaştığını görürüz.</p></div>
-    ${typeof ANKA_N!=='undefined'&&ANKA_N?`<div><b>Günlük hatırlatma</b><div class="seg" id="sRem">${[[-1,'Kapalı'],[17,'17:00'],[19,'19:00'],[21,'21:00']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${remHour()===v}">${t}</button>`).join('')}</div></div>`:''}
-    ${window.BK_TEST&&typeof ANKA_N!=='undefined'&&ANKA_N&&ANKA_N.testIcon?`<div><b>Simge denemesi (TEST)</b><div class="seg" id="sIcon">${['Mutlu','Meraklı','Uykulu','Üzgün','Ağlıyor','Bayıldı'].map((t,i)=>`<button type="button" data-v="${i}">${t}</button>`).join('')}</div><p class="muted" style="font-size:.82rem;flex-basis:100%">Birini seç, sonra ana ekrana dön: simge değişir. Uygulamaya tekrar girip çıkınca mutlu Anka'ya döner.</p></div>`:''}
-    <div><b>Günlük hedef</b><div class="seg" id="sGoal">${[10,20,30,50].map(g=>`<button type="button" data-v="${g}" aria-pressed="${S.goal===g}">${g} DP</button>`).join('')}</div></div>
-    ${window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorUpdater&&!window.BK_STORE?`<div><b>Uygulama sürümü</b><span class="upd"><code>${esc(window.BK_BUILD)}</code><button class="b3 sm ghost" type="button" id="sUpd">Güncellemeleri denetle</button></span></div>`:''}
-    <div><b>İlerlemeyi sıfırla</b><button class="b3 sm ghost" type="button" id="sReset" style="--oc:var(--garnet)">Sıfırla</button><p class="muted" style="font-size:.82rem;flex-basis:100%">Bu cihazdaki ilerlemeni ve sunucuya gönderilmiş adsız istatistik kaydını siler.</p></div>
+  <div class="card set set-ui">
+    <div class="srow"><div class="shead"><span class="sico" style="--ic:#D9822B">${fi('bolt',18)}</span><div><b>Titreşim</b></div></div><button type="button" class="sw" id="sVib" role="switch" aria-checked="${S.vib!==false}" aria-label="Titreşim"><i></i></button></div>
+    <div class="srow"><div class="shead"><span class="sico" style="--ic:#4B5A3A">${ic('vol',18)}</span><div><b>Ses efektleri</b></div></div><button type="button" class="sw" id="sSound" role="switch" aria-checked="${S.sound}" aria-label="Ses efektleri"><i></i></button></div>
+    ${canSpeak?`<div class="srow"><div class="shead"><span class="sico" style="--ic:#3E6E8E">${ic('book',18)}</span><div><b>Soruları sesli oku</b></div></div><button type="button" class="sw" id="sTts" role="switch" aria-checked="${S.tts}" aria-label="Soruları sesli oku"><i></i></button></div>`:''}
+    <div class="srow"><div class="shead"><span class="sico" style="--ic:#A3461F">${ic('check',18)}</span><div><b>Seçince hemen kontrol et</b></div></div><button type="button" class="sw" id="sAnlik" role="switch" aria-checked="${S.anlik===true}" aria-label="Seçince hemen kontrol et"><i></i></button></div>
+    <div class="srow col"><div class="shead"><span class="sico" style="--ic:#6F4E8A">${ic('eye',18)}</span><div><b>Görünüm</b></div></div><div class="seg sseg" id="sTheme">${[['auto','Otomatik'],['light','Gündüz'],['dark','Gece']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${S.theme===v}">${t}</button>`).join('')}</div></div>
+    ${typeof ANKA_N!=='undefined'&&ANKA_N?`<div class="srow col"><div class="shead"><span class="sico" style="--ic:#C4602F">${ic('clock',18)}</span><div><b>Günlük hatırlatma</b></div></div><div class="seg sseg" id="sRem">${[[-1,'Kapalı'],[17,'17:00'],[19,'19:00'],[21,'21:00']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${remHour()===v}">${t}</button>`).join('')}</div></div>`:''}
+    ${(()=>{const GVALS=[10,20,30,50],GLABS=['Rahat · ~3 dk','Düzenli · ~6 dk','Ciddi · ~10 dk','Süper · ~15 dk'],gi=Math.max(0,GVALS.indexOf(S.goal));
+      return `<div class="srow col goal-set"><div class="shead"><span class="sico" style="--ic:#D9822B">${ic('target',18)}</span><div><b>Günlük hedef</b><small id="gDesc">${GVALS[gi]} DP · ${GLABS[gi]}</small></div></div>
+      <div class="gline" id="sGoal" style="--gp:${gi/3*100}%"><div class="gtrack"><i></i></div><input type="range" id="gRange" min="0" max="3" step="1" value="${gi}" aria-label="Günlük DP hedefi"><div class="gmarks">${GVALS.map((g,i)=>`<button type="button" class="gm ${i<=gi?'on':''} ${i===gi?'cur':''}" data-v="${g}" aria-pressed="${i===gi}"><i></i><span>${g} DP</span></button>`).join('')}</div></div></div>`})()}
+    <div class="srow"><div class="shead"><span class="sico" style="--ic:#5B7A4A">${ic('star',18)}</span><div><b>Anonim istatistik</b></div></div><button type="button" class="sw" id="sShare" role="switch" aria-checked="${S.share}" aria-label="Anonim istatistik"><i></i></button></div>
+    ${window.BK_TEST&&typeof ANKA_N!=='undefined'&&ANKA_N&&ANKA_N.testIcon?`<div class="srow col"><div class="shead"><span class="sico" style="--ic:#A3461F">${fi('flame',18)}</span><div><b>Simge denemesi (TEST)</b><small>Seçip ana ekrana dönünce uygulama simgesi değişir</small></div></div><div class="seg sseg" id="sIcon">${['Mutlu','Meraklı','Uykulu','Üzgün','Ağlıyor','Bayıldı'].map((t,i)=>`<button type="button" data-v="${i}">${t}</button>`).join('')}</div></div>`:''}
+    ${window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorUpdater&&!window.BK_STORE?`<div class="srow"><div class="shead"><span class="sico" style="--ic:#6B604A">${ic('code',18)}</span><div><b>Uygulama sürümü</b><small><code>${esc(window.BK_BUILD)}</code></small></div></div><button class="b3 sm ghost" type="button" id="sUpd">Denetle</button></div>`:''}
+    <div class="srow"><div class="shead"><span class="sico" style="--ic:#8E2B22">${ic('trash',18)}</span><div><b>İlerlemeyi sıfırla</b></div></div><button class="b3 sm ghost" type="button" id="sReset" style="--oc:var(--garnet)">Sıfırla</button></div>
   </div>
   <p style="color:var(--muted);font-size:.88rem;margin-top:10px">İlerlemen yalnızca bu cihazda saklanır.</p>
-  <div class="links"><a href="#magaza">Mağaza</a><a href="#ogretmen">Öğretmenler için</a><a href="#hakkinda">Proje hakkında</a><a href="gizlilik.html">Gizlilik politikası</a><a href="#yonetici">Yönetici paneli</a></div>`;
+  <div class="links"><a href="#magaza">Mağaza</a><a href="#" id="pTeachBtn">Öğretmen kodu</a><a href="#ogretmen">Öğretmenler için</a><a href="#hakkinda">Proje hakkında</a><a href="gizlilik.html">Gizlilik politikası</a><a href="#yonetici">Yönetici paneli</a></div>`;
   $('#pname').addEventListener('change',e=>{S.name=e.target.value.trim();save();renderProfile()});
-  $('#pcopy').onclick=async()=>{const nm=$('#pname');if(nm&&nm.value.trim()!==S.name){S.name=nm.value.trim();save()}const fresh=progressCode();try{await navigator.clipboard.writeText(fresh);toast(ic('check',20)+' Kod kopyalandı')}catch(e){const r=document.createRange();r.selectNodeContents($('#pcode'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Kodu seçtim, kopyalayabilirsin')}};
+  {const bt=$('#bdgTog');if(bt)bt.onclick=()=>{sfx.tap();window.__allBadges=!window.__allBadges;renderProfile()}}
+  {const tb=$('#pTeachBtn');if(tb)tb.onclick=e=>{e.preventDefault();sfx.tap();const nm=$('#pname');if(nm&&nm.value.trim()!==S.name){S.name=nm.value.trim();save()}const fresh=progressCode();
+    openModal(`<h2>Öğretmenine göster</h2><p>Bu kod ilerlemeni özetler. Öğretmenin sınıf tablosuna yapıştırınca kaç ders ve deney bitirdiğini görür.</p><div class="codebox"><code id="pcode">${fresh}</code><button class="b3 sm" type="button" id="pcopy">${ic('copy',16)}Kopyala</button></div><button class="b3 ghost" type="button" style="margin-top:12px" onclick="closeModal()">Kapat</button>`);
+    const cp=$('#pcopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(fresh);toast(ic('check',20)+' Kod kopyalandı')}catch(_){const r=document.createRange();r.selectNodeContents($('#pcode'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast('Kodu seçtim, kopyalayabilirsin')}}}};
   $$('[data-cert]').forEach(b=>b.onclick=()=>openCert(+b.dataset.cert));
-  const segH=(id,fn)=>{const el=$(id);if(el)el.onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.v);save();renderAll()}};
-  segH('#sSound',v=>S.sound=v==='1');segH('#sAnlik',v=>S.anlik=v==='1');segH('#sVib',v=>{S.vib=v==='1';if(S.vib)haptic('heavy')});segH('#sTts',v=>{S.tts=v==='1';if(S.tts)speak('Sesli okuma açık.')});segH('#sTheme',v=>{S.theme=v;applyTheme()});segH('#sGoal',v=>S.goal=+v);{const si=$('#sIcon');if(si)si.onclick=e=>{const b=e.target.closest('button');if(!b)return;ANKA_N.testIcon({stage:+b.dataset.v}).then(()=>toast('Şimdi ana ekrana dön, simge değişecek.',3000)).catch(()=>{})}}$$('.wadd').forEach(b=>b.onclick=()=>ankaPin(+b.dataset.w));segH('#sRem',v=>{S.remH=+v;if(S.remH>=0&&ANKA_N)ANKA_N.askNotif().then(r=>{if(r&&!r.granted)toast('Bildirim izni kapalı. Telefon ayarlarından açabilirsin.')}).catch(()=>{})});segH('#sShare',v=>{S.share=v==='1'});
+  const segH=(id,fn)=>{const el=$(id);if(el)el.onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();fn(b.dataset.v);save();renderAll()}};
+  const swH=(id,get,set)=>{const el=$(id);if(el)el.onclick=()=>{const nv=!get();set(nv);sfx.tap();save();renderAll()}};
+  swH('#sSound',()=>!!S.sound,v=>S.sound=v);
+  swH('#sAnlik',()=>S.anlik===true,v=>S.anlik=v);
+  swH('#sVib',()=>S.vib!==false,v=>{S.vib=v;if(v)haptic('heavy')});
+  swH('#sTts',()=>!!S.tts,v=>{S.tts=v;if(v)speak('Sesli okuma açık.')});
+  swH('#sShare',()=>!!S.share,v=>S.share=v);
+  {const st=$('#sTheme');if(st)st.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(S.theme===v)return;sfx.tap();S.theme=v;save();$$('button',st).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyTheme(b)}};
+  segH('#sGoal',v=>S.goal=+v);
+  {const gr=$('#gRange'),GVALS=[10,20,30,50];if(gr)gr.oninput=()=>{const g=GVALS[+gr.value]||20;if(S.goal!==g){S.goal=g;sfx.tap();save();renderAll()}}}
+  {const si=$('#sIcon');if(si)si.onclick=e=>{const b=e.target.closest('button');if(!b)return;ANKA_N.testIcon({stage:+b.dataset.v}).then(()=>toast('Şimdi ana ekrana dön, simge değişecek.',3000)).catch(()=>{})}}
+  $$('.wadd').forEach(b=>b.onclick=()=>ankaPin(+b.dataset.w));
+  segH('#sRem',v=>{S.remH=+v;if(S.remH>=0&&ANKA_N)ANKA_N.askNotif().then(r=>{if(r&&!r.granted)toast('Bildirim izni kapalı. Telefon ayarlarından açabilirsin.')}).catch(()=>{})});
   let armed=false;$('#sReset').onclick=async e=>{if(!armed){armed=true;e.target.textContent='Emin misin? Tekrar bas';setTimeout(()=>{armed=false;if(e.target.isConnected)e.target.textContent='Sıfırla'},4000);return}
     e.target.disabled=true;if(typeof forgetServer==='function')await forgetServer();
     try{localStorage.removeItem(KEY)}catch(_){ }S=DEF();S.lab.migrated=1;save();applyTheme();location.hash='#ogren';renderAll();onboard()};

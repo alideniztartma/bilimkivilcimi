@@ -35,7 +35,15 @@ if(!S.elk15){U.forEach((u,ui)=>{if(u.field==='elektronik'&&S.trophies)delete S.t
   const map={sarkac:'sarkac-1',kaldirac:'kaldirac-0',devre:'devre-0',kesir:'kesir-0'};Object.keys(map).forEach(k=>{if(o.done[k])S.lab.tasks[map[k]]=dkey()})}}catch(e){}
   S.lab.migrated=1;save()})();
 
-function applyTheme(){if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',S.theme);if(typeof appBars==='function')appBars()}
+function applyTheme(originEl){
+  const set=()=>{if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',S.theme);if(typeof appBars==='function')appBars()};
+  if(!originEl||(typeof reduce!=='undefined'&&reduce)){set();return}
+  if(typeof document.startViewTransition==='function'){
+    try{document.startViewTransition(set);return}catch(e){}
+  }
+  document.documentElement.classList.add('theme-anim');set();clearTimeout(applyTheme._t);
+  applyTheme._t=setTimeout(()=>document.documentElement.classList.remove('theme-anim'),260);
+}
 applyTheme();
 
 const HEART_MS=5*60*1000;/* her 5 dakikada 1 kalp */
@@ -117,9 +125,11 @@ function quests(){const d=dayNum(S.day.k),a=QPOOL[d%QPOOL.length];let b=QPOOL[(d
 function smallReward(xp,gems,why){
   const before=new Set(Object.keys(S.badges));addXP(xp);S.gems+=gems;touchStreak();
   const q=questCheck();const nb=[...badgeSet()].filter(b=>!before.has(b));nb.forEach(b=>S.badges[b]=dkey());save();renderStats();
-  toast(`${fi('bolt',20)} ${why?esc(why)+' · ':''}+${xp} DP${gems?`, +${gems} mozaik taşı`:''}`);
-  if(q.length)setTimeout(()=>toast(`${ic('chest',20)} Görev tamam: ${esc(q[0].name)} · +${q[0].gems} mozaik taşı`),2900);
-  if(nb.length){const b=BADGES.find(x=>x.id===nb[0]);setTimeout(()=>{sfx.win();openModal(`<div class="medal" style="width:110px;height:110px">${ic(b.icon,54)}</div><h2>Yeni rozet: ${b.name}</h2><p>${b.desc}</p>${anka('cheer',90,undefined,'act-dance')}<button class="b3" type="button" id="mok">Harika!</button>`);$('#mok').onclick=closeModal},q.length?5800:2900)}
+  const totG=gems+q.reduce((a,x)=>a+(x.gems||0),0);
+  const parts=[`${why?esc(why)+' · ':''}+${xp} DP${totG?` · +${totG} taş`:''}`];
+  if(q.length)parts.push(q.length>1?`${q.length} görev tamam`:`Görev: ${esc(q[0].name)}`);
+  if(nb.length){const b=BADGES.find(x=>x.id===nb[0]);if(b)parts.push(`Rozet: ${esc(b.name)}`)}
+  toast(`${fi('bolt',20)} ${parts.join(' · ')}`,(q.length||nb.length)?2600:1800);
 }
 
 /* Uygulamada (APK) durum çubuğunu temaya uydur */

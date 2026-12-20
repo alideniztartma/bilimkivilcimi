@@ -58,7 +58,7 @@ function gamesTray(){const t=$('#nTray');if(!t)return;t.hidden=false;
   $$('#pgNest .nobj').forEach(o=>o.classList.toggle('on',o.dataset.nobj==='games'));
   const best=S.pet.best||{};
   t.innerHTML=`<div class="nth"><b>Oyunlar</b><span>Bir oyun seç</span><button type="button" class="nx" data-nclose aria-label="Kapat">${ic('x',18)}</button></div>
-  <div class="ntrow">${GAMES.map(g=>`<button type="button" class="nti ngi" data-ngame="${g.id}" aria-label="${g.name}. ${g.desc}">${g.pic()}<small>${g.name}</small><em class="ngdesc">${g.desc}</em>${best[g.id]?`<span class="nbest">${fi('star',11)} Rekor: ${best[g.id]}</span>`:''}</button>`).join('')}</div>`}
+  <div class="ntrow">${GAMES.map(g=>`<button type="button" class="nti ngi" data-ngame="${g.id}" aria-label="${g.name}. ${g.desc}">${g.pic()}<small>${g.name}</small>${best[g.id]?`<span class="nbest">${fi('star',11)} Rekor: ${best[g.id]}</span>`:''}</button>`).join('')}</div>`}
 
 /* ---------- oyun çerçevesi ---------- */
 let NG=null;
