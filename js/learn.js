@@ -53,9 +53,10 @@ function renderPath(){if(typeof petTick==='function')petTick();
   const ns=allNodes(),cf=curField(),F=fieldOf(cf);let h=ankaMsg()+mobileQuests(),gi=0;
   fieldUnits(cf).forEach(({u,ui},fi_)=>{
     const un=ns.filter(n=>n.ui===ui),k=fi_+1;
-    h+=`<section class="unit" style="--c:var(--u${ui+1});--cd:var(--u${ui+1}d)">
-      <div class="uhead frame"><div class="uin"><div><span class="lbl">${F.title.toLocaleUpperCase('tr')} · ${k}. ÜNİTE</span><h2>${u.title}</h2><p>${u.desc}</p></div>
-      <div class="ubtns">${!unitDone(ui)&&!S.trophies[ui]?`<button class="guide" type="button" data-skip="${ui}" aria-label="${u.title} ünitesini atla">${ic('bolt',22)}<span>Atla</span></button>`:''}<button class="guide" type="button" data-guide="${ui}">${ic('book',22)}<span>Rehber</span></button></div></div></div><div class="nodes">`;
+    /* Duolingo gibi: tek yapışkan başlık kartı (#stickyUnit) en üstte; ünitelerin başında yalnızca ince ayırıcı */
+    if(fi_===0)h+=`<div id="stickyUnit" class="uhead uhead-pin frame" style="--c:var(--u${ui+1});--cd:var(--u${ui+1}d)" data-u-cur="0">${uHeadIn(F,u,ui,k)}</div>`;
+    h+=`<section class="unit" data-u-idx="${ui}" data-u-no="${k}" style="--c:var(--u${ui+1});--cd:var(--u${ui+1}d)">
+      ${fi_?`<div class="udiv"><span>${k}. ÜNİTE · ${esc(u.title)}</span></div>`:''}<div class="nodes">`;
     un.forEach((n,i)=>{
       const st=nodeState(n),dx=OFF[i%8]*(k%2?1:-1);
       let inner,lbl;
@@ -72,11 +73,36 @@ function renderPath(){if(typeof petTick==='function')petTick();
     h+='</div>'+band(30,ui+2)+'</section>';
   });
   const nU=fieldUnits(cf).length;
-  h+=F.soon.map((t,i)=>`<section class="unit soonunit"><div class="uhead frame"><div class="uin"><div><span class="lbl">${F.title.toLocaleUpperCase('tr')} · ${nU+i+1}. ÜNİTE · YAKINDA</span><h2>${esc(t)}</h2><p>Bu ünite hazırlanıyor.</p></div><span class="guide" aria-hidden="true">${ic('lock',22)}</span></div></div></section>`).join('');
+  h+=F.soon.map((t,i)=>`<section class="unit soonunit" data-u-idx="s${i}" data-u-no="${nU+i+1}" data-u-soon="${esc(t)}"><div class="udiv"><span>${nU+i+1}. ÜNİTE · YAKINDA · ${esc(t)}</span></div></section>`).join('');
   h+=`<div class="pathend">${anka('wow',90)}<h3>Yeni üniteler yolda!</h3><p>Diğer alanlara da göz at, atölyede çizim yap, laboratuvarda deney dene.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${FIELDS.filter(f=>f.id!==cf).map(f=>`<button class="b3 ghost" type="button" data-field="${f.id}">${ic(f.icon,18)} ${f.title}</button>`).join('')}<a class="b3 ghost" href="#lab">Laboratuvar</a></div></div>`;
   $('#path').innerHTML=h;if(PATH_ANIM&&!reduce){const P=$('#path');P.classList.remove('path-in');void P.offsetWidth;P.classList.add('path-in');clearTimeout(P._pa);P._pa=setTimeout(()=>P.classList.remove('path-in'),1800)}PATH_ANIM=false;
-  requestAnimationFrame(drawTrail);
+  requestAnimationFrame(drawTrail);unitSpy(true);
 }
+/* Yapışkan ünite başlığının içi: etiket, başlık, açıklama, Atla ve Rehber düğmeleri (olaylar data-skip / data-guide ile belgede yakalanır) */
+function uHeadIn(F,u,ui,k,soonT){const L0=F.title.toLocaleUpperCase('tr');
+  if(soonT!=null)return `<div class="uin"><div><span class="lbl">${L0} · ${k}. ÜNİTE · YAKINDA</span><h2>${esc(soonT)}</h2><p>Bu ünite hazırlanıyor.</p></div><span class="guide" aria-hidden="true">${ic('lock',22)}</span></div>`;
+  return `<div class="uin"><div><span class="lbl">${L0} · ${k}. ÜNİTE</span><h2>${u.title}</h2><p>${u.desc}</p></div>
+      <div class="ubtns">${!unitDone(ui)&&!S.trophies[ui]?`<button class="guide" type="button" data-skip="${ui}" aria-label="${u.title} ünitesini atla">${ic('bolt',22)}<span>Atla</span></button>`:''}<button class="guide" type="button" data-guide="${ui}">${ic('book',22)}<span>Rehber</span></button></div></div>`}
+/* Kaydırma casusu: yapışkan kartın altından geçen üniteyi bulur, kartın rengini ve içeriğini ona çevirir.
+   Aktif ders ekrandan çıkınca sağ altta küçük bir dönüş düğmesi gösterir. */
+let unitSpyR=0;
+function unitSpy(force){if(force){cancelAnimationFrame(unitSpyR);unitSpyR=0;unitSpyRun(true);return}if(unitSpyR)return;unitSpyR=requestAnimationFrame(()=>{unitSpyR=0;unitSpyRun(false)})}
+function unitSpyRun(force){const pin=$('#stickyUnit'),back=curBackBtn();
+  if(!pin||page!=='ogren'){if(back)back.hidden=true;return}
+  const mt=$('.mtop'),mh=mt&&getComputedStyle(mt).display!=='none'?mt.offsetHeight:0;
+  const top=mh?mh+6:12;if(pin._top!==top){pin._top=top;pin.style.top=top+'px'}
+  const pr=pin.getBoundingClientRect();if(!pr.bottom&&!pr.top&&!pin.offsetHeight){if(back)back.hidden=true;return}
+  const line=pr.bottom+4,secs=$$('#path section.unit[data-u-idx]');
+  let cur=secs[0];for(const sec of secs){if(sec.getBoundingClientRect().top<=line)cur=sec;else break}
+  if(cur){const id=cur.dataset.uIdx;if(force||pin.dataset.uCur!==id){pin.dataset.uCur=id;const F=fieldOf(curField()),k=+cur.dataset.uNo;
+    if(id[0]==='s'){pin.classList.add('pin-soon');pin.style.removeProperty('--c');pin.style.removeProperty('--cd');pin.innerHTML=uHeadIn(F,null,-1,k,cur.dataset.uSoon||'')}
+    else{const ui=+id;pin.classList.remove('pin-soon');pin.style.setProperty('--c',`var(--u${ui+1})`);pin.style.setProperty('--cd',`var(--u${ui+1}d)`);pin.innerHTML=uHeadIn(F,U[ui],ui,k)}}}
+  const c=$('#path .node.cur');if(back){if(!c){back.hidden=true}else{const r=c.getBoundingClientRect(),off=r.bottom<line||r.top>innerHeight-60;back.hidden=!off;back.classList.toggle('dn',r.top>innerHeight-60)}}}
+function curBackBtn(){let b=$('#curBack');if(b||!document.body)return b;
+  b=document.createElement('button');b.id='curBack';b.type='button';b.className='curback';b.hidden=true;b.setAttribute('aria-label','Sıradaki derse dön');b.innerHTML=ic('arrowU',24);
+  b.addEventListener('click',()=>{sfx.tap();const c=$('#path .node.cur');if(c)c.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});else scrollCur()});
+  document.body.appendChild(b);return b}
+addEventListener('scroll',()=>unitSpy(),{passive:true});addEventListener('resize',()=>unitSpy(),{passive:true});addEventListener('hashchange',()=>setTimeout(()=>unitSpy(true),60));
 /* Patika: her ünitede düğümleri bağlayan kıvrımlı yol. Geçilen kısım dolu renkli, sıradaki derse giden parça akar, kalanı noktalı.
    Konumlar offsetTop/offsetLeft ile ölçülür (giriş animasyonundaki transform ölçümü bozmaz); --dx yatay kaymayı ekler. */
 function drawTrail(){const P=$('#path');if(!P)return;
