@@ -88,10 +88,21 @@ function drawTrail(){const P=$('#path');if(!P)return;
     const d=(i,j)=>{let s=`M${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`;for(let k=i;k<j;k++)s+=seg(pts[k],pts[k+1]);return s};
     let last=-1;pts.forEach((p,i)=>{if(p.st===2)last=i});const nxt=pts.findIndex((p,i)=>i>last&&p.st===1);
     const W=box.offsetWidth,H=box.offsetHeight;
-    let svg=`<svg class="trail" aria-hidden="true" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path class="tr-all" d="${d(0,pts.length-1)}"/>`;
+    /* Yol düğümlerin ve etiketlerin içinden geçmesin: her düğümün ve BAŞLA/GÖREV etiketinin yerine maskede delik açılır */
+    let holes='';const HC=[],HR=[];$$('.nw',box).forEach(w=>{const dx=parseFloat(w.style.getPropertyValue('--dx'))||0,ox=w.offsetLeft+dx,oy=w.offsetTop;
+      const n=$('.node',w);if(n){const icon=n.classList.contains('k-chest')||n.classList.contains('k-trophy'),r=Math.max(n.offsetWidth,n.offsetHeight)*(n.classList.contains('k-lesson')?.74:icon?.72:.6)+(n.classList.contains('cur')?10:icon?12:6);
+        const c={x:ox+n.offsetLeft+n.offsetWidth/2,y:oy+n.offsetTop+n.offsetHeight/2,r};HC.push(c);
+        holes+=`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${r.toFixed(1)}"/>`}
+      $$('.tipstart,.gvtag',w).forEach(t=>{const q={x:ox+t.offsetLeft-8,y:oy+t.offsetTop-8,w:t.offsetWidth+16,h:t.offsetHeight+16};HR.push(q);holes+=`<rect x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" width="${q.w}" height="${q.h}" rx="10"/>`})});
+    const mid='trm'+Math.random().toString(36).slice(2,8);
+    let svg=`<svg class="trail" aria-hidden="true" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><mask id="${mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g fill="#000">${holes}</g></mask></defs><g mask="url(#${mid})"><path class="tr-all" d="${d(0,pts.length-1)}"/>`;
     if(last>0)svg+=`<path class="tr-done" d="${d(0,last)}"/>`;
     if(last>=0&&nxt===last+1)svg+=`<path class="tr-next" d="${d(last,nxt)}"/>`;
-    box.insertAdjacentHTML('afterbegin',svg+'</svg>')})}
+    box.insertAdjacentHTML('afterbegin',svg+'</g></svg>');
+    /* Noktaları biz yerleştiririz: düğümün, sandığın, kupanın ya da etiketin üstüne denk gelen nokta hiç çizilmez (maske desteklenmese bile) */
+    const sv=$('.trail',box),pa=sv&&$('.tr-all',sv);if(pa&&pa.getTotalLength){try{const len=pa.getTotalLength();let dots='';
+      for(let l=10;l<len;l+=20){const q=pa.getPointAtLength(l);if(HC.some(c=>Math.hypot(q.x-c.x,q.y-c.y)<c.r)||HR.some(r=>q.x>r.x&&q.x<r.x+r.w&&q.y>r.y&&q.y<r.y+r.h))continue;dots+=`<circle class="tr-dot" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="5"/>`}
+      pa.style.display='none';pa.insertAdjacentHTML('afterend',dots)}catch(_){}}})}
 {let tT=0,lw=0;const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const P=$('#path');const w=P?P.offsetWidth:0;if(w===lw&&$('.trail',P))return;lw=w;clearTimeout(tT);tT=setTimeout(drawTrail,60)}):null;
  const p=$('#path');if(ro&&p)ro.observe(p);addEventListener('hashchange',()=>setTimeout(drawTrail,80))}
 function mobileQuests(){const n=Object.keys(S.day.claimed).length;
@@ -279,7 +290,7 @@ function buildEx0(ex,ch){
       /* Çalışan blok vurgulanır: hangi komutun o an çalıştığını çocuk görür; döngüde tur sayısı da yanar */
       const ops=loop?Array.from({length:n},(_,t)=>prog.map((op,i)=>({op,i,t}))).flat():prog.map((op,i)=>({op,i,t:0}));
       const bl=$$('[data-del]',el),lh=$('.lh b',el);P.classList.add('running');
-      const mark=(i,t)=>{bl.forEach((b,k)=>{b.classList.toggle('run',k===i);if(k===i&&b.scrollIntoView)try{b.scrollIntoView({block:'nearest'})}catch(_){}});if(lh)lh.textContent=(t+1)+' / '+n};
+      const mark=(i,t)=>{bl.forEach((b,k)=>{b.classList.toggle('run',k===i)});if(lh)lh.textContent=(t+1)+' / '+n};
       let x=R0.x,y=R0.y,d=ex.dir,r=ex.dir*90,got=new Set(),crash=false;
       for(const {op,i,t} of ops){if(!el.isConnected)return{ok:false,robot:true};mark(i,t);
         if(op==='l'){d=(d+3)%4;r-=90;bot.style.setProperty('--r',r);await sleep(300)}
@@ -505,14 +516,15 @@ function finish(){
   const accL=acc>=100?'KUSURSUZ':acc>=90?'HARİKA':acc>=70?'GÜZEL':acc>=40?'İYİ':'DOĞRULUK',spdL=m==='speed'?'SKOR':secs<60?'ŞİMŞEK':secs<150?'HIZLI':'SÜRE';
   const card=(cls,lab,icon,val,i)=>`<div class="dsc dsc-${cls}" style="--i:${i}"><small>${lab}</small><b>${icon}<span class="dsn">${val}</span></b></div>`;
   const chips=[];
-  if(gems)chips.push(`<span class="dsxk gem">${fi('gem',20)} +${gems} mozaik taşı</span>`);
-  if(firstToday)chips.push(`<span class="dsxk fire">${fi('flame',20)} ${S.streak} günlük seri</span>`);
-  if(goalHit)chips.push(`<span class="dsxk goal">${ic('target',20)} Günlük hedef tamam</span>`);
+  if(gems)chips.push(`<span class="dsxk gem">${fi('gem',20)} +${gems} taş</span>`);
+  if(firstToday)chips.push(`<span class="dsxk fire">${fi('flame',20)} ${S.streak} gün seri</span>`);
+  if(goalHit)chips.push(`<span class="dsxk goal">${ic('target',20)} Hedef tamam</span>`);
   qDone.forEach(q=>chips.push(`<span class="dsxk quest">${ic('chest',20)} Görev: ${esc(q.name)} +${q.gems}</span>`));
-  newB.forEach(id=>{const bd=BADGES.find(x=>x.id===id);if(bd)chips.push(`<span class="dsxk badge">${ic(bd.icon,20)} Yeni rozet: ${esc(bd.name)}</span>`)});
+  newB.forEach(id=>{const bd=BADGES.find(x=>x.id===id);if(bd)chips.push(`<span class="dsxk badge">${ic(bd.icon,20)} Rozet: ${esc(bd.name)}</span>`)});
   /* Anka büyüdüyse ayrı ekran yok: aynı ekranda kısa bir şerit */
   if(m==='lesson'&&typeof growUp==='function'){const g=growUp();if(g)chips.push(`<span class="dsxk grow">${ic('egg',20)} ${g}</span>`)}
-  const steps=[()=>`<div class="done-screen dsx"><div class="ds-ank ${mood==='sad'?'':'sun'}">${mood==='sad'?'':'<div class="mo-sun"></div>'}${anka(mood,190,undefined,mood==='sad'?'act-shake':'act-dance')}</div>
+  const dah=chips.length>4?'20vh':chips.length>2?'23vh':'27vh';
+  const steps=[()=>`<div class="done-screen dsx" style="--dah:${dah}"><div class="ds-ank ${mood==='sad'?'':'sun'}">${mood==='sad'?'':'<div class="mo-sun"></div>'}${anka(mood,190,undefined,mood==='sad'?'act-shake':'act-dance')}</div>
     <h1 class="ds-h dsx-h">${title}</h1>${sub?`<p class="dsx-sub">${sub}</p>`:''}
     <div class="dsc3">${card('xp','TOPLAM DP',fi('bolt',26),xp,0)}${m==='place'&&L.pl?card('acc','ATLANAN',ic('target',26),L.pl.passed.length+' ünite',1):card('acc',accL,ic('target',26),'%'+acc,1)}${m==='speed'?card('tm',spdL,ic('timer',26),L.score,2):card('tm',spdL,ic('clock',26),mm,2)}</div>
     ${chips.length?`<div class="dsks">${chips.map((c,i)=>c.replace('class="dsxk','style="--i:'+i+'" class="dsxk')).join('')}</div>`:''}${extra?`<div class="dsx-extra">${extra}</div>`:''}</div>`];
@@ -521,7 +533,7 @@ function finish(){
   const show=()=>{$('#lbody').innerHTML=steps[k]();if(k===0&&typeof dsxSounds==='function')dsxSounds($('#lbody'));else sfx.win();countUp($('#lbody'));if(k===0&&mood!=='sad')confetti();const c=$('#openCertNow');if(c)c.onclick=()=>openCert(L.ui);
     /* Laboratuvara geç: ödüller yukarıda kaydedildi; dersi kapat, ders sonu akışını (ankaAfterLesson) çalıştır, deneye git */
     const lb=$('#goLab');if(lb)lb.onclick=()=>{const id=lb.dataset.lab;sfx.tap();closeLesson();location.hash='#lab-'+id;if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
-  L.endStep=()=>{if(typeof dsxStop==='function')dsxStop();k++;if(k<steps.length)show();else{closeLesson();if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
+  L.endStep=()=>{if(typeof dsxStop==='function')dsxStop();k++;if(k<steps.length)show();else{closeLesson();if(location.hash==='#yuva'&&typeof renderNest==='function')renderNest();if(typeof ankaAfterLesson==='function')ankaAfterLesson()}};
   show();
 }
 

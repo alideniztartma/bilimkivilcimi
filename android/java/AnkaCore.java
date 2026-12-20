@@ -10,7 +10,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
 import android.os.Build;
 import android.widget.RemoteViews;
 import androidx.core.app.NotificationCompat;
@@ -201,16 +205,42 @@ public final class AnkaCore {
     }
   }
 
+
+  /* Widget yazıları: ana ekran (başlatıcı) uygulamanın yazı tipini yükleyemiyor, bu yüzden yazıyı
+     Zilla Slab ile resme çizip ImageView'e koyarız. Böylece widget her telefonda uygulamanın yazı tipinde görünür. */
+  static Typeface wFont;
+  static Typeface font(Context c) {
+    if (wFont == null) {
+      try { wFont = androidx.core.content.res.ResourcesCompat.getFont(c, R.font.zilla_slab_bold); } catch (Exception e) { }
+      if (wFont == null) wFont = Typeface.DEFAULT_BOLD;
+    }
+    return wFont;
+  }
+  static Bitmap textBmp(Context c, String t, float sp, int color) {
+    android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
+    Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
+    p.setTypeface(font(c)); p.setTextSize(sp * dm.scaledDensity); p.setColor(color);
+    Paint.FontMetrics fm = p.getFontMetrics();
+    int w = Math.max(1, (int) Math.ceil(p.measureText(t)) + 2), h = Math.max(1, (int) Math.ceil(fm.descent - fm.ascent) + 2);
+    Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+    b.setDensity(dm.densityDpi);
+    new Canvas(b).drawText(t, 1, -fm.ascent + 1, p);
+    return b;
+  }
+  static void txt(RemoteViews rv, Context c, int id, String t, float sp, int color) {
+    rv.setImageViewBitmap(id, textBmp(c, t, sp, color));
+    rv.setContentDescription(id, t);
+  }
+
   static RemoteViews build(Context c, int k, Look L) {
     RemoteViews rv = new RemoteViews(c.getPackageName(), LAYOUTS[k]);
     rv.setImageViewResource(R.id.w_img, L.img);
     rv.setImageViewResource(R.id.w_flame, L.flame ? R.drawable.w_flame_on : R.drawable.w_flame_off);
-    rv.setTextViewText(R.id.w_num, String.valueOf(L.num));
     rv.setInt(R.id.w_root, "setBackgroundResource", L.bg);
-    if (k != 2) {
-      rv.setTextViewText(R.id.w_sub, L.sub);
-      rv.setTextColor(R.id.w_sub, L.ink);
-      rv.setTextColor(R.id.w_num, L.ink);
+    if (k == 2) txt(rv, c, R.id.w_num, String.valueOf(L.num), 13, 0xFF7A2E16);
+    else {
+      txt(rv, c, R.id.w_num, String.valueOf(L.num), k == 0 ? 22 : 26, L.ink);
+      txt(rv, c, R.id.w_sub, L.sub, 12, L.ink);
       if (k == 0) rv.setInt(R.id.w_sub, "setBackgroundResource", L.darkPill ? R.drawable.w_pill_dark : R.drawable.w_pill);
     }
     rv.setOnClickPendingIntent(R.id.w_root, openApp(c, 10 + k));
@@ -224,11 +254,9 @@ public final class AnkaCore {
     RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.anka_widget_week);
     rv.setImageViewResource(R.id.w_img, L.img);
     rv.setImageViewResource(R.id.w_flame, L.flame ? R.drawable.w_flame_on : R.drawable.w_flame_off);
-    rv.setTextViewText(R.id.w_num, String.valueOf(L.num));
-    rv.setTextViewText(R.id.w_sub, L.sub);
-    rv.setTextColor(R.id.w_num, L.ink);
-    rv.setTextColor(R.id.w_unit, L.ink);
-    rv.setTextColor(R.id.w_sub, L.ink);
+    txt(rv, c, R.id.w_num, String.valueOf(L.num), 28, L.ink);
+    txt(rv, c, R.id.w_unit, "günlük seri", 12, L.ink);
+    txt(rv, c, R.id.w_sub, L.sub, 13, L.ink);
     rv.setInt(R.id.w_root, "setBackgroundResource", L.bg);
     long today = todayNum(), last = lastN(c);
     int s = streak(c);
@@ -239,7 +267,7 @@ public final class AnkaCore {
       boolean done = s > 0 && last >= 0 && d <= last && d > last - s;
       int res = done ? R.drawable.w_day_on : d == today ? R.drawable.w_day_today : d > today ? R.drawable.w_day_next : R.drawable.w_day_off;
       rv.setImageViewResource(W_DOT[i], res);
-      rv.setTextColor(W_LET[i], L.ink);
+      txt(rv, c, W_LET[i], "PSÇPCCP".substring(i, i + 1), 11, L.ink);
     }
     rv.setOnClickPendingIntent(R.id.w_root, openApp(c, 13));
     return rv;
