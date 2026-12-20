@@ -31,6 +31,8 @@ function doRoute(){
   if(!$('#modal').hidden&&!$('#mbox').dataset.lockbg)closeModal();
   page=h;const sec=h.startsWith('lab-')?'exp':h;
   $$('[data-page]').forEach(s=>s.hidden=s.dataset.page!==sec);
+  /* Yuva tam ekran düzeni yalnızca yuvadayken: başka sayfalarda .center kaymaya devam etsin */
+  document.body.classList.toggle('in-nest',sec==='yuva');
   $('.app').classList.toggle('full',FULL.has(h)||h.startsWith('lab-'));
   renderNav();
   if(h==='atolye')renderHub();if(h==='cizim'){DR.prog=[];DR.sel=null;renderDraw()}if(h==='sozluk')renderGloss();if(h==='gorevler')renderQuests();if(h==='magaza')renderShop();if(h==='profil')renderProfile();
