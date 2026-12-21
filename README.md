@@ -263,6 +263,7 @@ supabase/               Veritabanı kurulum ve politika SQL dosyaları
 .github/workflows/      Android APK (apk.yml), Google Play AAB (play.yml), Supabase yoklama
 ```
 
+- **Testler:** `tests/` klasöründe uçtan uca testler var (ders verisi doğrulama, her alıştırmanın açılması, doğru cevabın doğru sayılması, bütün derslerin bitirilebilmesi, sayfalar, laboratuvar ve rastgele dokunma). Her gönderimde GitHub Actions'ta kendiliğinden çalışır. Yerelde: `cd tests && npm ci && npx playwright install chromium && npx playwright test`
 - **Yeni ünite eklemek için:** `js/egitim.js` dosyasının **sonuna** `U.push(...)` ile `field` ve sıralama için `ord` alanı verilmiş bir ünite ekleyin (kupa kayıtları ünite sırasına bağlı olduğu için araya eklemeyin).
 - **Yeni etkileşimli alıştırma türü için:** `js/etkilesim.js` içinde `EXT.<tür> = { build(ex, c) { ... } }` tanımlamanız yeterlidir.
 - **APK ve Google Play derlemeleri:** `main`'e her push otomatik olarak `apk-latest` ve `www.zip` üretir; `claude/**` dalları yan yana kurulan `Anka TEST` ön sürümünü derler. İmzalı `.aab` paketi *Actions › Google Play paketi* ile elle derlenir.

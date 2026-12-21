@@ -1,0 +1,11 @@
+{
+  "name": "bilimkivilcimi-testler",
+  "private": true,
+  "description": "#BilimKıvılcımı uçtan uca testleri. Uygulamanın kendisi derleme gerektirmez; bu klasör yalnızca testler içindir.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
