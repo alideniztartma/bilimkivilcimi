@@ -6,7 +6,7 @@
 const KUPA={
 /* 0 · Algoritma */
 0:[
- {t:'mc',q:'Hangisi bir algoritmanın özelliği DEĞİLDİR?',opts:['Adımları sıralıdır','Bir sonu vardır','Adımları rastgele yapılır','Her adım açıktır'],a:2,tip:'Algoritmada adımlar belli bir sırayla yapılır, rastgele değil.'},
+ {t:'mc',q:'Robot bir görevi her seferinde doğru bitirsin diye nasıl komut vermeliyiz?',opts:['Sırası ve amacı belirli adımlar','Sırası belirtilmemiş adımlar','Yalnızca bir hedef, hiç adım yok','Yazılmamış komutlar'],a:0,tip:'Algoritmanın adımları açık ve takip edilebilir olmalıdır.'},
  {t:'order',q:'Bitki sulama algoritmasını sırala.',items:['Sulama kabını al','Kabı suyla doldur','Toprağa su dök','Kabı yerine koy'],lines:true,plain:true},
  {t:'fill',q:'Robot sola bakıyor. Yıldız tam yukarıda. İlk komut ne olmalı?',code:'1. ___\n2. İleri git',opts:['Sağa dön','Sola dön','İleri git'],a:0,tip:'Sola bakan robot sağa dönünce yukarı bakar. Sonra ileri gidebilir.'},
  {t:'mc',q:'Bir programın beklenmedik şekilde çalışmasına ne denir?',opts:['Döngü','Hata (bug)','Değişken','Komut'],a:1,tip:'Programdaki yanlışlara "bug", yani hata denir.'},
@@ -15,25 +15,25 @@ const KUPA={
 /* 1 · Döngüler */
 1:[
  {t:'type',q:'Bu program kaç kez "Zıpla" der?',code:'2 kez tekrarla:\n    3 kez tekrarla:\n        Zıpla',a:['6','altı'],tip:'İç içe döngü: 2 × 3 = 6.'},
- {t:'mc',q:'Hangisi bir döngü örneğidir?',opts:['Bir kez kapıyı açmak','Her sabah dişlerini fırçalamak','Doğum günü kutlamak','Bir mektup yazmak'],a:1,tip:'Her gün tekrar eden işler döngüye benzer.'},
+ {t:'mc',q:'Hangisinde aynı işin kaç kez tekrarlandığı açıkça belli?',opts:['Bir kez kapıyı açmak','Her kutuya bir tane olmak üzere 10 vida koymak','Bir kez mektup yazmak','Bir tarifi ilk kez okumak'],a:1,tip:'10 kutunun her biri için aynı işlem bir kez yapılır: 10 tekrar.'},
  {t:'fill',q:'Robot bir kareyi çizmeli. Boşluğu doldur.',code:'___ kez tekrarla:\n    İleri git\n    Sağa dön',opts:['4','3','2'],a:0,tip:'Karenin 4 kenarı var.'},
  {t:'type',q:'Bu programın sonunda kaç elma toplanır?',code:'5 kez tekrarla:\n    2 elma topla',a:['10','on'],tip:'5 × 2 = 10.'},
  {t:'mc',q:'Döngü kullanmanın en büyük faydası nedir?',opts:['Programı uzatır','Aynı kodu tekrar tekrar yazmamızı önler','Robotu yavaşlatır','Hataları gizler'],a:1},
- {t:'mc',q:'Robota "Duvara gelene kadar ileri git" dedik. Robot ne zaman durur?',opts:['Hiç durmaz','Duvarın önüne gelince','10 adım sonra','Hemen'],a:1,tip:'"-e kadar" demek, belirtilen şey olunca durmak demektir. Burada o durum duvara gelmektir.'}],
+ {t:'mc',q:'Duvar sensörü olan robota “Duvarın önüne gelene kadar ileri git” dedik. Robot ne zaman durur?',opts:['Hiç durmaz','Duvarın önüne gelince','10 adım sonra','Hemen'],a:1,tip:'"-e kadar" demek, belirtilen şey olunca durmak demektir. Burada o durum duvara gelmektir.'}],
 /* 2 · Koşullar */
 2:[
  {t:'mc',q:'"Eğer yağmur yağıyorsa şemsiye al." Güneşli bir günde ne olur?',opts:['Şemsiye alınır','Şemsiye alınmaz','Program hata verir','Yağmur başlar'],a:1,tip:'Koşul doğru değilse içindeki komut çalışmaz.'},
  {t:'fill',q:'Trafik ışığı programını tamamla.',code:'Eğer ışık kırmızıysa:\n    Dur\n___:\n    Yürü',opts:['Değilse','Tekrarla','Her zaman'],a:0},
  {t:'mc',q:'Hangisi DOĞRU bir karşılaştırmadır?',opts:['7 < 3','10 = 12','5 > 2','4 > 9'],a:2},
  {t:'type',q:'Sayı 8. Program ne yazar?',code:'Eğer sayı > 5 ise:\n    "Büyük" yaz\nDeğilse:\n    "Küçük" yaz',a:['büyük','Büyük'],tip:'8, 5\'ten büyük olduğu için "Büyük" yazar.'},
- {t:'mc',q:'Robotun önünde engel var. Hangi kod onu kurtarır?',opts:['İleri git','Eğer engel varsa sağa dön, değilse ileri git','5 kez ileri git','Dur ve bekle'],a:1},
+ {t:'mc',q:'Robotun önünde engel, sağında açık yol var. Hem çarpmadan hem ilerleyerek hangi program doğru?',opts:['İleri git','Eğer engel varsa sağa dön, sonra ileri git','5 kez ileri git','Dur ve hiç ilerleme'],a:1},
  {t:'mc',q:'"Hem acıktıysam hem de yemek hazırsa yerim." Acıktım ama yemek hazır değil. Ne olur?',opts:['Yerim','Yemem','İki kez yerim','Uyurum'],a:1,tip:'"Ve" ile bağlanan iki koşulun ikisi de doğru olmalı.'}],
 /* 3 · Değişkenler */
 3:[
  {t:'type',q:'Programın sonunda puan kaçtır?',code:'puan = 10\npuan = puan + 5\npuan = puan - 3',a:['12','on iki'],tip:'10 + 5 = 15, 15 − 3 = 12.'},
  {t:'mc',q:'Değişken neye benzer?',opts:['Üstüne isim yazılmış bir kutuya','Bir döngüye','Bir hataya','Bir robota'],a:0,tip:'Değişken, içinde bilgi saklayan isimli bir kutudur.'},
- {t:'type',q:'Bu program ekrana ne yazar?',code:'x = 2\ny = 5\nx = x + y\n"x" değerini yaz',a:['7','yedi'],tip:'x kutusundaki 2\'ye y kutusundaki 5 eklenir: 7. Sonra 7, x kutusuna konur.'},
- {t:'mc',q:'Hangisi değişkene iyi bir isimdir?',opts:['x1y2z3','toplam_puan','asdfg','???'],a:1,tip:'İsim, kutuda ne olduğunu anlatmalı.'},
+ {t:'type',q:'Bu program ekrana ne yazar?',code:'x = 2\ny = 5\nx = x + y\nx değerini yaz',a:['7','yedi'],tip:'x kutusundaki 2\'ye y kutusundaki 5 eklenir: 7. Sonra 7, x kutusuna konur.'},
+ {t:'mc',q:'Oyuncunun toplam puanını saklayan değişkene en açık isim hangisi?',opts:['a','toplam_puan','puan_mi','puan_onceki'],a:1,tip:'İsim, kutuda ne olduğunu anlatmalı.'},
  {t:'fill',q:'Her alkışta sayaç bir artmalı. Boşluğu doldur.',code:'sayac = 0\n3 kez tekrarla:\n    sayac = ___',opts:['sayac + 1','sayac - 1','0'],a:0},
  {t:'type',q:'Döngü bitince sayaç kaçtır?',code:'sayac = 0\n4 kez tekrarla:\n    sayac = sayac + 2',a:['8','sekiz']}],
 /* 4 · İlk Python kodum */
@@ -42,7 +42,7 @@ const KUPA={
  {t:'mc',q:'Python\'da ekrana yazı yazdıran komut hangisidir?',opts:['write()','print()','show()','say()'],a:1},
  {t:'type',q:'Bu kod kaç satır yazdırır?',code:'for i in range(5):\n    print("Kıvılcım")',a:['5','beş'],tip:'range(5) 0, 1, 2, 3, 4 sayılarını verir: 5 tur.'},
  {t:'fill',q:'Yaş 12 ise "Hoş geldin" yazsın.',code:'yas = 12\n___ yas == 12:\n    print("Hoş geldin")',opts:['if','for','print'],a:0},
- {t:'mc',q:'Python\'da girinti (satır başındaki boşluk) neden önemlidir?',opts:['Süs içindir','Hangi kodun döngü ya da if içinde olduğunu gösterir','Kodu yavaşlatır','Önemli değildir'],a:1},
+ {t:'mc',q:'Python\'da girinti (satır başındaki boşluk) neden önemlidir?',opts:['Değişkenin türünü belirler','Hangi kodun döngü ya da if içinde olduğunu gösterir','Döngünün kaç kez çalışacağını belirler','Yazının rengini değiştirir'],a:1},
  {t:'line',q:'Bu kodda hangi satır hatalı?',lines:['isim = "Anka"','print("Merhaba")','print(isim','print("Hoşça kal")'],a:[2],tip:'Üçüncü satırda kapanan parantez eksik.'}],
 /* 5 · Robot yazılımı */
 5:[
@@ -51,7 +51,7 @@ const KUPA={
  {t:'mc',q:'FRC maçında sürücünün kumandayla robotu yönettiği bölüme ne denir?',opts:['Otonom','Teleop','Kalibrasyon','Pit'],a:1,tip:'Teleop: sürücü kontrolü. Otonom: robot kendi kendine.'},
  {t:'mc',q:'Otonom bölümde robot neye göre hareket eder?',opts:['Sürücünün kumandasına','Önceden yazılmış koda ve sensörlere','Seyircilere','Rastgele'],a:1},
  {t:'fill',q:'Mesafe sensörü engeli görünce robot dursun.',code:'Eğer mesafe < 30 cm ise:\n    ___\nDeğilse:\n    İleri git',opts:['Dur','İleri git','Hızlan'],a:0},
- {t:'mc',q:'FRC takımları robot kodunu en çok hangi dillerle yazar?',opts:['Java, C++ ve Python','Sadece HTML','Excel','Hiç kod yazmazlar'],a:0}],
+ {t:'mc',q:'WPILib ile FRC robot kodu yazmak için hangi diller desteklenir?',opts:['Java, C++ ve Python','HTML, CSS ve XML','Yalnızca SQL','Markdown, HTML ve CSS'],a:0}],
 /* 6 · Robotun iskeleti */
 6:[
  {t:'mc',q:'FRC robotunun iskeleti (şasisi) en çok hangi malzemeden yapılır?',opts:['Alüminyum','Cam','Kâğıt','Kurşun'],a:0,tip:'Alüminyum hem hafif hem sağlamdır.'},

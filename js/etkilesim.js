@@ -585,7 +585,7 @@ const SAHNE={
   ev(a,b){if(a<5&&b>=5)SND.pop();else if(b===3&&a!==3)SND.on()}},
 
  disli:{min:8,max:60,step:4,bas:20,ad:'Çıkış dişlisi',fmt:v=>v+' diş',H:250,
-  ip:'Büyük çıkış dişlisi yavaş döner ama güçlüdür. Küçük çıkış dişlisi hızlı döner ama güçsüzdür.',
+  ip:'Büyük çıkış dişlisi yavaş döner ama dönme etkisi (tork) artar. Küçük çıkış dişlisi hızlı döner ama tork azalır.',
   gx(v){const k=1.7,r1=20*k+3.5,r2=v*k+3.5,span=r1+(20+v)*k+r2,cx1=Math.round(180-span/2+r1);return {k,r1,r2,cx1,cx2:cx1+(20+v)*k,cy:124}},
   draw(v){const {r1,r2,cx1,cx2,cy}=this.gx(v);
    let s=`<rect x="${cx1-40}" y="${cy+42}" width="80" height="40" rx="8" fill="${C.olive}"/><rect x="${cx1-4}" y="${cy}" width="8" height="46" fill="${C.steelD}"/>${gt(cx1,cy+60,'MOTOR',{s:11,c:C.cream})}${gt(cx1,cy+74,'100 tur/dk',{s:10,c:C.cream,w:700})}`;
@@ -596,8 +596,8 @@ const SAHNE={
   anim(svg,v,dt,mem){const g1=svg.querySelector('[data-a="g1"]'),g2=svg.querySelector('[data-a="g2"]');if(!g1)return;
    if(!RM())mem.th=(mem.th||0)+dt*2*Math.PI*(100/60)*.35;const th=mem.th||0,{cx1,cx2,cy}=this.gx(v);
    const ph=Math.PI/v-th*20/v;g1.setAttribute('transform',`rotate(${(th*180/Math.PI).toFixed(2)} ${cx1} ${cy})`);g2.setAttribute('transform',`rotate(${(ph*180/Math.PI).toFixed(2)} ${cx2} ${cy})`)},
-  read(v){const sp=100*20/v,tq=v/20;return [{l:'Çıkış hızı',v:nf(sp,0)+' tur/dk',p:sp/250,c:''},{l:'Güç',v:'× '+nf(tq,2),p:tq/3,c:''},{l:'Oran',v:'20 : '+v,p:v/60,c:''}]},
-  msg(v){return v<20?['','Küçük çıkış dişlisi: hızlı döner ama gücü az.']:v===20?['','Eşit dişliler: hız da güç de aynı kalır.']:['','Büyük çıkış dişlisi: yavaş döner ama güçlüdür.']}},
+  read(v){const sp=100*20/v,tq=v/20;return [{l:'Çıkış hızı',v:nf(sp,0)+' tur/dk',p:sp/250,c:''},{l:'Tork (dönme etkisi)',v:'× '+nf(tq,2),p:tq/3,c:''},{l:'Oran',v:'20 : '+v,p:v/60,c:''}]},
+  msg(v){return v<20?['','Küçük çıkış dişlisi: hızlı döner ama torku az.']:v===20?['','Eşit dişliler: ideal durumda hız ve tork aynı kalır.']:['','Büyük çıkış dişlisi: yavaş döner ama torku artar.']}},
 
  kaldirac:{min:1,max:8,step:1,bas:2,ad:'1 kg\'ın uzaklığı',fmt:v=>v+' birim',H:196,
   ip:'Denge için iki tarafta ağırlık × uzaklık eşit olmalı. Sol taraf: 2 kg × 4 = 8.',
@@ -804,12 +804,12 @@ EXT.ayir={btn:'Kontrol et',
    ===================================================================== */
 EXT.hizli={btn:'Sonucu gör',
  hint(ex){const K=ex.kartlar||[],g=K[Math.floor(Math.random()*K.length)];return g?`İpucu: "${g[0]}" → ${g[1]?ex.sag:ex.sol} tarafına.`:'Önce düşün, sonra kaydır.'},
- build(ex,c){const {el,o}=c,K=shuffle((ex.kartlar||[]).slice()),T=Math.max(3,ex.sure||10)*1000,SL=ex.sol||'Sol',SR=ex.sag||'Sağ';
+ build(ex,c){const {el,o}=c,K=shuffle((ex.kartlar||[]).slice()),retry=typeof L!=='undefined'&&L&&L.first&&L.first.has(ex),T=Math.max(3,ex.sure||10)*(retry?2:1)*1000,SL=ex.sol||'Sol',SR=ex.sag||'Sağ';
   let i=0,good=0,combo=0,best=0,run=false,fin=false,t0=0,tm=0,drag=null;const res=[];
   const fl=typeof ic==='function'?ic('flame',18):'';
   el.innerHTML=c.qHead(ex,c.top)+`<div class="xk-w xk-hz">
    <div class="xk-hzh"><div class="xk-hzt" aria-hidden="true"><i></i></div><b class="xk-hzsn" role="timer">${T/1000}</b><span class="xk-hzc" aria-live="polite"><span class="xk-hzf">${fl}</span><b>0</b></span></div>
-   <div class="xk-hzs"><div class="xk-hzst"><p class="xk-hzn">${K.length} kart, ${T/1000} saniye.<br>Sağa: <b>${esc(SR)}</b> · Sola: <b>${esc(SL)}</b></p><button class="xk-hzgo" type="button">Başla</button></div></div>
+   <div class="xk-hzs"><div class="xk-hzst"><p class="xk-hzn">${K.length} kart, ${T/1000} saniye.${retry?'<br>Bu kez daha çok vaktin var!':''}<br>Sağa: <b>${esc(SR)}</b> · Sola: <b>${esc(SL)}</b></p><button class="xk-hzgo" type="button">Başla</button></div></div>
    <div class="xk-hzb"><button class="xk-hzl" type="button" data-s="0" disabled><span aria-hidden="true">←</span> ${esc(SL)}</button><button class="xk-hzr" type="button" data-s="1" disabled>${esc(SR)} <span aria-hidden="true">→</span></button></div>
    <div class="xk-hzres" hidden></div></div>`;
   const W=$('.xk-hz',el),st=$('.xk-hzs',el),bar=$('.xk-hzt i',el),sn=$('.xk-hzsn',el),cb=$('.xk-hzc',el),cbn=$('.xk-hzc b',el);
@@ -822,7 +822,7 @@ EXT.hizli={btn:'Sonucu gör',
    if(combo>1&&!RM()){cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}};
   const tick=()=>{if(!el.isConnected){clearInterval(tm);return}const left=Math.max(0,T-(performance.now()-t0));bar.style.width=(left/T*100)+'%';sn.textContent=Math.ceil(left/1000);
    W.classList.toggle('xk-lo',left<3000);if(left<=0)finish(true)};
-  const start=()=>{if(run||fin)return;run=true;st.innerHTML='';btns().forEach(b=>b.disabled=false);snd('whoosh');showCard();t0=performance.now();tm=setInterval(tick,100);tick()};
+  const start=()=>{if(run||fin)return;run=true;st.innerHTML='';btns().forEach(b=>b.disabled=false);snd('whoosh');showCard();t0=performance.now();tm=setInterval(tick,100);tick();if(document.activeElement===document.body)btns()[0]?.focus({preventScroll:true})};
   const answer=s=>{if(!run||fin)return;const k=K[i],d=card();if(!k||!d)return;const ok=k[1]===s;res.push({k,s,ok});
    d.classList.add('xk-gone',s?'xk-out1':'xk-out0',ok?'good':'bad');d.style.transform='';setTimeout(()=>{if(d.parentNode)d.parentNode.removeChild(d)},RM()?0:320);
    if(ok){good++;combo++;best=Math.max(best,combo);snd(combo>=3?'coin':'pick');vib('light');if(combo>=3)burst()}
@@ -833,9 +833,9 @@ EXT.hizli={btn:'Sonucu gör',
    st.insertAdjacentHTML('beforeend',`<div class="xk-hzst xk-hzend"><b>${timeout?'Süre bitti!':'Bitti!'}</b><p>${good}/${K.length} doğru${best>1?` · En uzun kombo x${best}`:''}</p></div>`);
    snd(timeout?'tick':'win');c.ch();c.autoCheck()};
   el.addEventListener('click',e=>{if(o.done)return;if(e.target.closest('.xk-hzgo')){start();return}const b=e.target.closest('.xk-hzb button');if(b&&!b.disabled)answer(+b.dataset.s)});
-  const kd=e=>{if(!el.isConnected){document.removeEventListener('keydown',kd);return}if(fin||o.done)return;
+  const kd=e=>{if(!el.isConnected||fin||o.done)return;
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(!run)start();else answer(e.key==='ArrowRight'?1:0)}};
-  document.addEventListener('keydown',kd);
+  el.addEventListener('keydown',kd);
   o.key=k=>{if(k==='1'||k==='2'){if(!run)start();else answer(k==='2'?1:0)}};
   /* sürükle: kartı tut, sağa ya da sola fırlat */
   st.addEventListener('pointerdown',e=>{if(!run||fin||e.button>0)return;const d=e.target.closest('.xk-hzk');if(!d||d.classList.contains('xk-gone'))return;

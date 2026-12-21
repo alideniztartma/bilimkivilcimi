@@ -269,42 +269,42 @@ const ELK=[
         {h:'Bu ünitede',p:'Elektroniği, akımı, gerilimi ve elektriği geçiren maddeleri öğreneceksin.'}],
  gloss:[
   ['Elektronik','Elektriği minik parçalarla yönetmek.','Telefon, bilgisayar, robot'],
-  ['Elektron','Atomun içinde dönen eksi (−) yüklü minik parçacık.'],
+  ['Elektron','Atomda, çekirdeğin çevresinde bulunan eksi (−) yüklü parçacık.'],
   ['Akım','Yüklerin kabloda akması. Birimi amper (A).'],
-  ['Gerilim','Pilin yükleri itme gücü. Birimi volt (V).','Kalem pil 1,5 V'],
+  ['Gerilim','Elektrik yüklerini hareket ettiren iki nokta arasındaki potansiyel farkı. Birimi volt (V).','Kalem pil 1,5 V'],
   ['İletken','Elektriği geçiren madde.','Bakır, demir, alüminyum'],
   ['Yalıtkan','Elektriği geçirmeyen madde.','Plastik, lastik, tahta']],
  lessons:[
  {id:'ek01',rev:2,title:'Elektronik Nedir?',desc:'Elektronik nedir, nerede kullanılır?',ex:[
-  {t:'tahmin',once:'teElek',q:'Lambayı da telefonu da elektrik çalıştırır. Fark ne?',opts:['Telefon elektriği yönetir, karar verir','İkisi tamamen aynıdır'],a:0,neden:'Lamba sadece yanar ve söner. Telefon elektriği minik parçalarla yönetir. Buna <b>elektronik</b> denir.',tip:'Elektronik, elektriği akıllıca yönetmektir.'},
-  {t:'info',fig:'ekElektronik',h:'Elektronik nedir?',p:'<b>Elektronik</b>, elektriği minik parçalarla <b>yönetmektir</b>.',adim:['Duvardaki lamba sadece <b>açılır ve kapanır</b>.','Telefon dokunuşunu <b>anlar</b> ve karar verir.','Telefon, kumanda, robot: hepsi elektroniktir.']},
-  {t:'mc',q:'Elektronik ne yapar?',opts:['Elektriği yönetip cihazlara iş yaptırır','Bitkileri büyütür','Suyu dondurur'],a:0},
+  {t:'tahmin',once:'teElek',q:'Basit bir ampulü ve akıllı telefonu düşün. Telefonun farklı özelliği ne?',opts:['Telefon elektriği yönetir, karar verir','İkisi tamamen aynıdır'],a:0,neden:'Basit ampul elektrikle ışık verir. Telefon elektriği minik parçalarla yönetir. Buna <b>elektronik</b> denir.',tip:'Elektronik, elektriği akıllıca yönetmektir.'},
+  {t:'info',fig:'ekElektronik',h:'Elektronik nedir?',p:'<b>Elektronik</b>, elektriği minik parçalarla <b>yönetmektir</b>.',adim:['Basit ampul akım geçtiğinde <b>ışık verir</b>.','Telefon dokunuşunu <b>anlar</b> ve karar verir.','Telefon, kumanda, robot: hepsi elektroniktir.']},
+  {t:'mc',q:'Anka karanlıkta kendiliğinden açılan bir lamba yapmak istiyor. Ne eklemeli?',opts:['Işık sensörü ve kontrol devresi','Sadece daha uzun kablo','Sadece daha büyük ampul'],a:0,tip:'Sensör ışığı ölçer; kontrol devresi lambayı yönetir.'},
   {t:'ayir',q:'Hangisi elektronik? Ayır.',kutular:['Elektronik','Elektronik değil'],ogeler:[['Akıllı telefon',0],['Kum saati',1],['Dijital saat',0],['Mum',1],['Oyun konsolu',0],['Kâğıt uçak',1]],tip:'Kum saati, mum ve kâğıt uçakta elektronik parça yok.'},
-  {t:'match',q:'Cihazı yaptığı işle eşleştir.',pairs:[['Uzaktan kumanda','Televizyona ışıkla mesaj yollar'],['Dijital termometre','Ateşini ölçer'],['Trafik ışığı','Sırayla renk değiştirir'],['Oyun konsolu','Oyunu ekranda oynatır']]},
+  {t:'match',q:'Cihazı yaptığı işle eşleştir.',pairs:[['Kızılötesi kumanda','Televizyona ışıkla mesaj yollar'],['Dijital termometre','Ateşini ölçer'],['Trafik ışığı','Sırayla renk değiştirir'],['Oyun konsolu','Oyunu ekranda oynatır']]},
  ]},
  {id:'ek02',rev:2,title:'Elektrik ve Elektrik Akımı',desc:'Yük, akım, gerilim ve enerji.',ex:[
   {t:'tahmin',once:'ekYuk',q:'İki eksi (−) yük yan yana gelirse ne olur?',opts:['Birbirini iter','Birbirini çeker'],a:0,neden:'Aynı yükler iter, zıt yükler çeker. Mıknatıs gibi.',tip:'Aynı yükler iter.'},
-  {t:'info',fig:'ekYuk',h:'Minik yükler',p:'Her şey <b>atomlardan</b> oluşur. Atomun içinde minik yükler var.',adim:['Ortada artı (+) <b>protonlar</b>, çevrede eksi (−) <b>elektronlar</b> var.','<b>Zıt yükler çeker</b>, aynı yükler iter.','Elektronlar akınca elektrik oluşur. Pil elektriği iter; bu güce <b>volt (V)</b> denir. Bir kalem pil <b>1,5 volttur</b>.']},
-  {t:'mc',q:'Balonu saçına sürttün. Saçların balona doğru dikildi. Neden?',opts:['Balon ve saç zıt yüklendi, birbirini çekiyor','Saçlar korktu','Balon ağırlaştı'],a:0,tip:'Balon eksi, saç artı yüklendi. Zıtlar çeker.'},
+  {t:'info',fig:'ekYuk',h:'Minik yükler',p:'Her şey <b>atomlardan</b> oluşur. Atomun içinde minik yükler var.',adim:['Ortada artı (+) <b>protonlar</b>, çevrede eksi (−) <b>elektronlar</b> var.','<b>Zıt yükler çeker</b>, aynı yükler iter.','Elektrik yükleri hareket ettiğinde elektrik akımı oluşur. Pil yükleri hareket ettirebilen <b>gerilim</b> oluşturur. Gerilim <b>volt (V)</b> ile ölçülür. Bir kalem pil <b>1,5 volttur</b>.']},
+  {t:'mc',q:'Balonu saçına sürttün. Saçların balona doğru dikildi. Neden?',opts:['Balon ve saç zıt yüklendi, birbirini çekiyor','Balon ve saç aynı tür yükle yüklendi','Balonun sıcaklığı saçları çekti'],a:0,tip:'Balon eksi, saç artı yüklendi. Zıtlar çeker.'},
   {t:'match',q:'Eşleştir.',pairs:[['Elektron','Eksi yüklü minik parçacık'],['Proton','Artı yüklü parçacık'],['Zıt yükler','Birbirini çeker'],['Aynı yükler','Birbirini iter']]},
   {t:'circuit',q:'Pervaneyi döndür. Motoru çalıştıran devreyi kur.',slots:['pil','motor'],parts:['pil','motor','plastik']},
-  {t:'kaydir',boss:true,q:'Lamba 4,5 V ister. Kaç pil takarsan tam parlak yanar ama bozulmaz?',sahne:'pil',bas:1,hedef:[3,3],tip:'3 pil × 1,5 V = 4,5 V. Az pil sönük, çok pil bozar.'}
+  {t:'kaydir',boss:true,q:'Lamba 4,5 V ister. Aynı yönde seri kaç tane 1,5 V pil takmalısın?',sahne:'pil',bas:1,hedef:[3,3],tip:'3 pil × 1,5 V = 4,5 V. Az pil sönük, çok pil bozar.'}
  ]},
  {id:'ek03',rev:2,title:'İletkenler ve Yalıtkanlar',desc:'Elektriği geçiren ve geçirmeyen maddeler.',ex:[
-  {t:'tahmin',once:'teIletken',q:'Plastik kaşığı devreye koyarsak lamba yanar mı?',opts:['Yanmaz','Yanar'],a:0,neden:'Plastik <b>yalıtkandır</b>. Elektrik içinden geçemez.',tip:'Plastik elektriği geçirmez.'},
-  {t:'info',fig:'teIletken',h:'Otoyol mu, duvar mı?',p:'Bazı maddeler elektrik için <b>otoyol</b>, bazıları <b>duvardır</b>.',adim:['<b>İletken</b>: elektrik geçer. Bakır, demir, alüminyum.','<b>Yalıtkan</b>: elektrik geçmez. Plastik, lastik, tahta, cam.','Kalemin ucu (grafit) de elektriği iletir.']},
+  {t:'tahmin',once:'teIletken',q:'Plastik kaşığı devreye koyarsak lamba yanar mı?',opts:['Yanmaz','Yanar'],a:0,neden:'Plastik yalıtkandır. Bu düşük gerilimli devrede akım geçmez.',tip:'Kuru plastik normal koşullarda akımı iyi iletmez.'},
+  {t:'info',fig:'teIletken',h:'Otoyol mu, duvar mı?',p:'Bazı maddeler elektrik için <b>otoyol</b>, bazıları <b>duvardır</b>.',adim:['<b>İletken</b>: elektrik geçer. Bakır, demir, alüminyum.','<b>Yalıtkan</b>: elektrik geçmez. Plastik, lastik, kuru tahta, cam.','Kalemin ucu (grafit) de elektriği iletir.']},
   {t:'circuit',q:'Boşluğa bir şey koy, lamba yansın.',slots:['pil',['kasik','civi','bakir'],'lamba'],parts:['pil','lamba','silgi','kasik','tahta'],tip:'Ortaya metal bir şey koy.'},
   {t:'devre',q:'Devrede boşluk var. Boşluğa doğru malzemeyi koy.',yap:'seri',kollar:[[{k:'lamba',id:'L1'},{k:'bosluk'}]],tepsi:['plastik','bakir','tahta'],hedef:{yanik:['L1']},tip:'Bakır iletir. Plastik ve tahta iletmez.'},
-  {t:'match',q:'Parçayı göreviyle eşleştir.',pairs:[['Bakır tel','Elektriği taşır'],['Plastik kılıf','Elektriği içeride tutar'],['Tornavidanın plastik sapı','Elini korur']]},
+  {t:'match',q:'Parçayı göreviyle eşleştir.',pairs:[['Bakır tel','Elektriği taşır'],['Plastik kılıf','İletkenleri birbirinden ayırır'],['Tornavidanın plastik sapı','Elini korur']]},
   {t:'devre',boss:true,q:'İki lamba da yansın. İki boşluğa doğru malzemeyi koy.',yap:'paralel',kollar:[[{k:'lamba',id:'L1'},{k:'bosluk'}],[{k:'lamba',id:'L2'},{k:'bosluk'}]],tepsi:['plastik','bakir','cam','demir','tahta'],hedef:{yanik:['L1','L2']},tip:'Her kola bakır ya da demir koy.'}
  ]},
  {id:'ekg1',rev:2,title:'Görev: Elektronik avı',desc:'Evdeki gizli elektronikleri bul.',ex:[
   {t:'info',h:'Dedektif Anka göreve!',p:'Evdeki elektronikleri bul. İletkenleri ve yalıtkanları ayır.'},
-  {t:'line',q:'Mutfakta hangisi elektronik?',lines:['Tahta kaşık','Mikrodalga fırın','Porselen tabak','Cam bardak'],a:[1],plain:true},
+  {t:'ayir',q:'Anka mutfaktaki iletken ve yalıtkan eşyaları ayırıyor.',kutular:['İletken','Yalıtkan'],ogeler:[['Metal kaşık',0],['Bakır kap',0],['Cam bardak',1],['Kuru tahta kaşık',1]],tip:'Metaller akımı iyi iletir. Cam ve kuru tahta yalıtkandır.'},
   {t:'match',q:'Eşyayı doğru grupla eşleştir.',pairs:[['Bakır tel','İletken'],['Plastik tarak','Yalıtkan'],['Uzaktan kumanda','Elektronik cihaz']]},
-  {t:'mc',q:'Şarj kablosunun dışı neden plastik?',opts:['Elektrik dışarı kaçmasın, bize çarpmasın','Güzel görünsün','Hafif olsun'],a:0},
-  {t:'type',q:'Kumandada 1,5 voltluk 2 pil art arda takılı. Toplam kaç volt?',a:['3','üç','uc'],tip:'1,5 + 1,5 = 3.'},
-  {t:'order',q:'Kumandayla kanal değiştirmeyi sırala.',lines:true,plain:true,items:['Tuşa bas','Kumanda görünmez ışık yollar','Televizyon ışığı okur','Kanal değişir']},
+  {t:'mc',q:'Şarj kablosunun dışı neden plastik?',opts:['Akım taşıyan metale dokunmayı önlemek için','Gerilimi iki katına çıkarmak için','Kablonun metalini daha iletken yapmak için'],a:0},
+  {t:'type',q:'Kumandada 1,5 voltluk 2 pil aynı yönde seri takılı. Toplam kaç volt?',a:['3','üç','uc'],tip:'1,5 + 1,5 = 3.'},
+  {t:'order',q:'Kızılötesi kumandayla kanal değiştirmeyi sırala.',lines:true,plain:true,items:['Tuşa bas','Kumanda görünmez ışık yollar','Televizyon ışığı okur','Kanal değişir']},
   {t:'circuit',boss:true,q:'Son deney: hangi eşya lambayı yakar?',slots:['pil',['civi','kasik','bakir'],'lamba'],parts:['pil','tahta','lamba','civi','plastik']}
  ]}
 ],
@@ -313,8 +313,8 @@ const ELK=[
   {t:'mc',q:'Elektrik akımı nedir?',opts:['Yüklerin kabloda akması','Kablonun rengi','Pilin ağırlığı','Lambanın şekli'],a:0},
   {t:'mc',q:'Akımın birimi nedir?',opts:['Amper','Volt','Metre','Gram'],a:0},
   {t:'mc',q:'Hangisi iletkendir?',opts:['Demir anahtar','Plastik tarak','Tahta kaşık','Cam bardak'],a:0},
-  {t:'mc',q:'Kumaşa sürtülen tarak kâğıtları çekiyor. Neden?',opts:['Tarak elektrik yükü kazandı','Tarak mıknatıs oldu','Kâğıtlar ıslandı','Tarak ısındı'],a:0},
-  {t:'type',q:'Fenerde 1,5 voltluk 3 pil art arda takılı. Toplam kaç volt? (sadece sayıyı yaz)',a:['4,5','4.5','dört buçuk','dort bucuk']}
+  {t:'mc',q:'Kumaşa sürtülen tarak kâğıtları çekiyor. Neden?',opts:['Tarak elektriklendi, kâğıtları çekti','Tarak kalıcı mıknatıs oldu','Tarak kâğıtlara yerçekimini artırdı','Tarak hava akımı üretti'],a:0},
+  {t:'type',q:'Fenerde 1,5 voltluk 3 pil aynı yönde seri takılı. Toplam kaç volt? (sadece sayıyı yaz)',a:['4,5','4.5','dört buçuk','dort bucuk']}
  ]},
 
 /* ===== 2. ÜNİTE ===== */
@@ -331,7 +331,7 @@ const ELK=[
   ['Paralel devre','Her parçanın kendi yolu vardır.','Evdeki lambalar']],
  lessons:[
  {id:'ek04',rev:2,lab:'devre',title:'Elektrik Devresinin Elemanları',desc:'Pil, kablo, anahtar ve alıcılar.',ex:[
-  {t:'tahmin',once:'teDevre',sonra:'teAnahtarAcik',q:'Lamba yanıyor. Anahtarı AÇARSAK ne olur?',opts:['Söner','Daha parlak yanar'],a:0,neden:'Açık anahtar yolda boşluk yapar. Elektrik dönemez, lamba söner.',tip:'Açık anahtar yolu keser.'},
+  {t:'tahmin',once:'teDevre',sonra:'teAnahtarAcik',q:'Devrede anahtar kapalı ve lamba yanıyor. Anahtarı açıp yolu kesersek ne olur?',opts:['Söner','Daha parlak yanar'],a:0,neden:'Açık anahtar yolda boşluk yapar. Elektrik dönemez, lamba söner.',tip:'Açık anahtar yolu keser.'},
   {t:'info',fig:'teDevre',h:'Elektriğin yarış pisti',p:'<b>Devre</b> elektriğin pistidir. <b>Kapalı bir halka</b> olmalı.',adim:['Elektrik pilden çıkar, lambadan geçer, <b>pile döner</b>.','Pist koparsa lamba yanmaz.','<b>Anahtar</b> pisti açar ya da kapatır.']},
   {t:'devre',q:'Anahtarı kapat, lamba yansın.',yap:'seri',kollar:[[{k:'anahtar',acik:true},{k:'lamba',id:'L1'}]],hedef:{yanik:['L1']},tip:'Kapalı anahtar yolu tamamlar.'},
   {t:'spot',q:'Yolu açıp kapatan parçaya dokun.',img:'teAnahtarKapali',spots:[[76,92,'Pil'],[174,34,'Anahtar'],[272,90,'Lamba']],a:1},
@@ -342,7 +342,7 @@ const ELK=[
  {id:'ek05',rev:2,lab:'devre',title:'Seri Devreler',desc:'Parçalar tek yolda art arda.',ex:[
   {t:'tahmin',once:'ekSeri',sonra:'ekSeriBozuk',q:'Seri lambalardan biri bozulursa diğeri yanar mı?',opts:['Söner','Yanmaya devam eder'],a:0,neden:'Seride tek yol var. Yol kopunca hepsi söner.',tip:'Tek yol kopunca hepsi söner.'},
   {t:'info',fig:'ekSeri',h:'Tren vagonları gibi',p:'<b>Seri devrede</b> parçalar <b>art arda</b> dizilir.',adim:['Elektriğin <b>tek bir yolu</b> var.','Önce 1. lambadan, sonra 2. lambadan geçer.','Biri bozulursa <b>hepsi</b> söner.']},
-  {t:'spot',q:'Artı (+) uç üstte. Elektrik önce hangi lambadan geçer? Dokun.',img:'ekSeri',spots:[[150,36,'1. lamba'],[240,36,'2. lamba']],a:0,tip:'Elektrik üstteki artı uçtan çıkıp sağa gider.'},
+  {t:'spot',q:'Akımın geleneksel yönü artı uçtan eksi uca doğru gösterilir. Üstteki artı uca ilk bağlı lambaya dokun.',img:'ekSeri',spots:[[150,36,'1. lamba'],[240,36,'2. lamba']],a:0,tip:'Geleneksel akım yönü artı uçtan eksi uca doğrudur. Seri devrede iki lambadan aynı akım geçer.'},
   {t:'devre',q:'İki lambayı da yak.',yap:'seri',kollar:[[{k:'anahtar',acik:true},{k:'lamba',id:'L1'},{k:'lamba',id:'L2'}]],hedef:{yanik:['L1','L2']},tip:'Anahtarı kapat. İki lamba da yanar.'},
   {t:'circuit',q:'İki lambalı bir seri devre kur.',slots:['pil','lamba','lamba'],parts:['pil','lamba','silgi','lamba']},
   {t:'devre',boss:true,q:'Dizi karanlık. İki ampulü değiştir, kopuğu kapat, anahtarı kapat.',yap:'seri',kollar:[[{k:'anahtar',acik:true},{k:'lamba',id:'L1'},{k:'bozuk',id:'L2'},{k:'bosluk'},{k:'bozuk',id:'L3'}]],tepsi:['lamba','lamba','bakir','plastik'],hedef:{yanik:['L1','L2','L3']},tip:'Seride her halka çalışmalı. Ampulleri değiştir, boşluğa bakır koy.'}
@@ -352,7 +352,7 @@ const ELK=[
   {t:'info',fig:'ekParalel',h:'Kollu su kaydırağı',p:'<b>Paralel devrede</b> yol <b>kollara</b> ayrılır.',adim:['Her lambanın <b>kendi yolu</b> var.','Biri bozulsa diğerleri <b>yanar</b>.','Evdeki lambalar paraleldir.']},
   {t:'devre',q:'Ana anahtarı kapat. İki lamba da yansın.',yap:'paralel',ana:[{k:'anahtar',acik:true}],kollar:[[{k:'lamba',id:'L1'}],[{k:'lamba',id:'L2'}]],hedef:{yanik:['L1','L2']},tip:'Ana anahtar bütün kolları açar.'},
   {t:'type',q:'Paralel 3 lambadan 1\'i bozuldu. Kaç lamba yanar? (sadece sayıyı yaz)',a:['2','iki'],tip:'3 − 1 = 2.'},
-  {t:'mc',q:'Robotun 4 motoru var. Biri bozulsa da diğerleri dönsün. Nasıl bağlarız?',opts:['Paralel','Seri','Hiç bağlamayız'],a:0,tip:'Paralelde her motorun kendi yolu var.'},
+  {t:'mc',q:'Basit bir devrede 4 motor ayrı kollarda çalışsın. Bir motorun bağlantısı kesilince diğerleri dönsün. Nasıl bağlarız?',opts:['Paralel','Seri','Hiç bağlamayız'],a:0,tip:'Paralelde her motorun kendi yolu var.'},
   {t:'devre',boss:true,q:'Salon (L1) ve yatak odası (L2) yansın. Boş kolda kısa devre tuzağı var.',yap:'paralel',ana:[{k:'anahtar',acik:true}],kollar:[[{k:'lamba',id:'L1'}],[{k:'bozuk',id:'L2'}],[{k:'bosluk'}]],tepsi:['lamba','bakir','plastik'],hedef:{yanik:['L1','L2']},tip:'Bozuk lambayı değiştir, ana anahtarı kapat. Boş kola bakır koyma.'}
  ]},
  {id:'ekg2',rev:2,title:'Görev: Ağaç ev ışıkları',desc:'Ağaç eve ışık devresi kur.',ex:[
@@ -362,37 +362,37 @@ const ELK=[
   {t:'circuit',q:'Pil, anahtar ve iki lambayı yerleştir.',slots:['pil','anahtar','lamba','lamba'],parts:['pil','lamba','anahtar','silgi','lamba']},
   {t:'type',q:'Paralel 4 lambadan 1\'i bozuldu. Kaç lamba yanar?',a:['3','üç','uc'],tip:'4 − 1 = 3.'},
   {t:'line',q:'Hangisi tehlikelidir?',lines:['Lambaları paralel bağlamak','Anahtar eklemek','Pilin iki ucunu tek kabloyla birleştirmek'],a:[2],plain:true,tip:'Bu kısa devredir. Pil ısınır.'},
-  {t:'mc',boss:true,q:'Lambaları seri bağlasaydık ne olurdu?',opts:['Lambalar daha sönük yanardı','Lambalar daha parlak yanardı','Hiç fark etmezdi'],a:0,tip:'Seride pilin gücü lambalar arasında paylaşılır.'}
+  {t:'mc',boss:true,q:'Aynı iki lambayı aynı pilde paralel yerine seri bağlasaydık ne olurdu?',opts:['Lambalar daha sönük yanardı','Lambalar daha parlak yanardı','Hiç fark etmezdi'],a:0,tip:'Aynı lambalar seri bağlanınca toplam direnç artar, akım azalır ve lambalar daha sönük yanar.'}
  ]}
 ],
  kupa:[
   {t:'mc',q:'Lambanın yanması için devre nasıl olmalı?',opts:['Kapalı bir halka','Ortası kopuk','Pilsiz','Tek kablolu'],a:0},
   {t:'mc',q:'Odandaki ışık düğmesi hangi parçadır?',opts:['Anahtar','Pil','Alıcı','Sigorta'],a:0},
   {t:'mc',q:'Kapı zili ne verir?',opts:['Ses','Işık','Hareket','Soğukluk'],a:0},
-  {t:'mc',q:'Seri devreye üçüncü lambayı eklersek ne olur?',opts:['Lambalar daha sönük yanar','Lambalar daha parlak yanar','Pil dolar','Hiçbir şey değişmez'],a:0},
-  {t:'mc',q:'Paralel devreye lamba eklersek pile ne olur?',opts:['Daha çabuk biter','Daha yavaş biter','Hiç bitmez','Dolar'],a:0},
-  {t:'mc',q:'Sınıfta bir lamba yanmıyor, diğerleri yanıyor. Lambalar nasıl bağlı?',opts:['Paralel','Seri','Hiç bağlı değil','Kısa devre'],a:0}
+  {t:'mc',q:'Aynı pille çalışan iki özdeş lambanın seri devresine özdeş üçüncü lamba eklersek ne olur?',opts:['Lambalar daha sönük yanar','Lambalar daha parlak yanar','Pil dolar','Hiçbir şey değişmez'],a:0},
+  {t:'mc',q:'Aynı pile paralel bir lamba daha eklersek pil genellikle nasıl tükenir?',opts:['Daha çabuk biter','Daha yavaş biter','Hiç bitmez','Dolar'],a:0},
+  {t:'mc',q:'Bir lamba çıkarıldığında öbür lambalar çalışmaya devam ediyor. Bu basit devre nasıl bağlı?',opts:['Paralel','Seri','Hiç bağlı değil','Kısa devre'],a:0}
  ]},
 
 /* ===== 3. ÜNİTE ===== */
 {id:'ek3',field:'elektronik',icon:'chip',title:'Elektronik Devre Elemanları',desc:'Elektronik devreleri oluşturan parçalar nelerdir?',badge:'Parça Ustası',
- guide:[{h:'Hangi parçalar var?',p:'Direnç akımı azaltır. Kondansatör elektriği saklar. Diyot tek yönde geçirir. Transistör anahtar gibidir.'},
+ guide:[{h:'Hangi parçalar var?',p:'Direnç akımı azaltır. Kondansatör elektrik enerjisini depolar. Diyot tek yönde geçirir. Transistör anahtar gibidir.'},
         {h:'LED',p:'LED ışık veren bir diyottur. Uzun bacak artıya, kısa bacak eksiye gider.'},
         {h:'Bu ünitede',p:'Direnç, kondansatör, LED, diyot ve transistörü tanıyacaksın.'}],
  gloss:[
   ['Direnç','Akımı azaltan parça. Birimi ohm (Ω).','LED\'in koruyucusu'],
-  ['Kondansatör','Elektriği biriktirip bir anda bırakan parça.','Fotoğraf makinesi flaşı'],
+  ['Kondansatör','Elektrik enerjisini depolayıp gerektiğinde verebilen parça.','Fotoğraf makinesi flaşı'],
   ['Diyot','Elektriği tek yönde geçiren parça.'],
   ['LED','Işık veren diyot. Az enerji harcar.'],
   ['Transistör','Küçük sinyalle büyük akımı açıp kapatan anahtar.']],
  lessons:[
  {id:'ek07',rev:2,title:'Direnç ve Kondansatör',desc:'Akımı azaltan ve elektriği biriktiren parçalar.',ex:[
-  {t:'tahmin',once:'ekLedDirencsiz',sonra:'ekLedPatla',q:'LED\'i dirençsiz pile bağlarsak ne olur?',opts:['Çok akım geçer, LED bozulabilir','Hiçbir şey olmaz, LED güzel yanar'],a:0,neden:'Direnç akımı azaltır. Direnç yoksa çok akım geçer, LED bozulur.',tip:'LED\'in yanına direnç koyarız.'},
+  {t:'tahmin',once:'ekLedDirencsiz',sonra:'ekLedPatla',q:'Uygun akım sınırlaması olmadan bir LED’i yeterli gerilimdeki pile bağlarsak ne olabilir?',opts:['Çok akım geçer, LED bozulabilir','Hiçbir şey olmaz, LED güzel yanar'],a:0,neden:'Direnç akımı sınırlar. Yeterli gerilimde akım sınırlanmazsa LED bozulabilir.',tip:'LED\'in yanına direnç koyarız.'},
   {t:'info',fig:'ekDirenc',h:'Direnç: dar bir boru',p:'<b>Direnç</b> akımı <b>azaltır</b>. Dar bir boru gibidir.',adim:['<b>Renkli halkalar</b> değerini söyler.','Birimi <b>ohm</b> (Ω). Direnç büyürse akım azalır.','LED\'i korur, onun <b>emniyet kemeridir</b>.']},
   {t:'kaydir',q:'Robotun gözü: direnci ayarla. LED parlasın ama bozulmasın.',sahne:'led',bas:900,hedef:[150,470],tip:'Direnç çok küçükse LED bozulur. Çok büyükse sönük kalır.'},
   {t:'type',q:'Ω işaretinin okunuşu nedir?',a:['ohm','om'],tip:'O-h-m: ohm.'},
-  {t:'mc',fig:'ekKondansator',q:'Flaşta elektriği hangi parça biriktirir?',opts:['Kondansatör','Direnç','Kablo'],a:0},
-  {t:'match',q:'Eşleştir.',pairs:[['Direnç','Akımı azaltır'],['Kondansatör','Elektriği biriktirip bırakır'],['Ohm (Ω)','Direncin birimi'],['Renkli halkalar','Direncin değerini söyler']]},
+  {t:'mc',q:'Fotoğraf flaşı kısa sürede enerji kullanır. Önceden elektrik enerjisini depolayan parça hangisi?',opts:['Kondansatör','Direnç','Diyot'],a:0,tip:'Kondansatör elektrik enerjisini depolayıp kısa sürede verebilir.'},
+  {t:'match',q:'Eşleştir.',pairs:[['Direnç','Akımı azaltır'],['Kondansatör','Elektrik enerjisini depolar'],['Ohm (Ω)','Direncin birimi'],['Renkli halkalar','Direncin değerini söyler']]},
   {t:'kaydir',boss:true,q:'LED parlak yansın ama ısınmasın. Akım 15 ile 20 mA arasında olsun. Ekrana bak.',sahne:'led',bas:600,hedef:[150,200],tip:'150 Ω ile 200 Ω arasında akım 15–20 mA olur. Daha küçük direnç LED\'i ısıtır.'}
  ]},
  {id:'ek08',rev:2,title:'LED ve Diyot',desc:'Tek yönlü kapı diyot ve ışık veren LED.',ex:[
@@ -400,12 +400,12 @@ const ELK=[
   {t:'info',fig:'ekLed',h:'Diyot: tek yönlü turnike',p:'<b>Diyot</b> elektriği sadece <b>tek yönde</b> geçirir.',adim:['Ters yönden gelen elektrik geçemez.','<b>LED</b> ışık veren bir diyottur. Az enerji harcar.','<b>Uzun bacak</b> artıya (+), <b>kısa bacak</b> eksiye (−) gider.']},
   {t:'line',q:'Hangisi tek yönlü bir kapıya benzer?',lines:['Direnç','Diyot','Kablo'],a:[1],plain:true},
   {t:'spot',q:'Işık veren ama ters takılınca yanmayan parçaya dokun.',img:'ekLed',spots:[[80,62,'LED'],[264,70,'Diyot sembolü']],a:0,tip:'LED ışık veren bir diyottur.'},
-  {t:'circuit',q:'LED devresini kur. Direnç LED\'den önce gelsin.',slots:['pil','direnc','led'],parts:['pil','led','direnc','silgi'],tip:'Önce pil, sonra direnç, sonra LED.'},
+  {t:'circuit',q:'LED’e seri koruma direnci ekle. Bu çizimde direnç soldaki, LED sağdaki yuvaya gelsin.',slots:['pil','direnc','led'],parts:['pil','led','direnc','silgi'],tip:'Direnç, LED’in iki tarafından birine seri bağlanabilir. Bu çizimde direnç için soldaki yuva ayrıldı.'},
   {t:'devre',q:'Robotun sol gözünü yak. Boşluğa doğru malzemeyi koy, anahtarı kapat.',yap:'seri',kollar:[[{k:'anahtar',acik:true},{k:'direnc'},{k:'led',id:'L1'},{k:'bosluk'}]],tepsi:['bakir','plastik','lastik'],hedef:{yanik:['L1']},tip:'Boşluğa bakır koy, anahtarı kapat.'},
   {t:'devre',boss:true,q:'Robotun iki gözü de yansın. Boş kolda tuzak var, oraya iletken koyma.',yap:'paralel',ana:[{k:'anahtar',acik:true}],kollar:[[{k:'direnc'},{k:'led',id:'L1'},{k:'bosluk'}],[{k:'direnc'},{k:'led',id:'L2'},{k:'bosluk'}],[{k:'direnc'},{k:'bosluk'}]],tepsi:['bakir','plastik','demir'],hedef:{yanik:['L1','L2']},tip:'İki göz koluna iletken koy, ana anahtarı kapat. LED\'siz kola iletken koyma.'}
  ]},
  {id:'ek09',rev:2,title:'Transistör',desc:'Elektroniğin minik anahtarı.',ex:[
-  {t:'tahmin',once:'ekTransistor',q:'Küçücük bir sinyal büyük bir motoru çalıştırabilir mi?',opts:['Evet, transistör sayesinde','Hayır, imkânsız'],a:0,neden:'Transistör küçük bir sinyalle büyük akımı açar. Elektronik bir anahtar gibi.',tip:'Transistör küçük sinyalle büyük akımı yönetir.'},
+  {t:'tahmin',once:'ekTransistor',q:'Küçük bir kontrol sinyali, ayrı kaynaktan beslenen daha büyük bir motoru çalıştırabilir mi?',opts:['Evet, transistör sayesinde','Hayır, imkânsız'],a:0,neden:'Transistör küçük bir sinyalle büyük akımı açar. Elektronik bir anahtar gibi.',tip:'Transistör küçük sinyalle büyük akımı yönetir.'},
   {t:'info',fig:'ekTransistor',h:'Minik dokunuş, dev musluk',p:'<b>Transistör</b> elektronik bir <b>anahtardır</b>. Üç bacağı var.',adim:['<b>Baz</b> bacağına küçük bir sinyal gelir.','Diğer iki bacak arasından <b>büyük akım</b> geçer.','Sinyal gidince akım durur.']},
   {t:'devre',q:'İki anahtar var. Motoru çalıştır, lambayı söndür.',yap:'paralel',kollar:[[{k:'anahtar',acik:true},{k:'motor',id:'M1'}],[{k:'anahtar',acik:false},{k:'lamba',id:'L1'}]],hedef:{yanik:['M1'],sonuk:['L1']},tip:'Motorun anahtarını kapat, lambanınkini aç.'},
   {t:'match',q:'Eşleştir.',pairs:[['Transistör','Elektronik anahtar'],['Baz','Kontrol bacağı'],['Açık transistör','1'],['Kapalı transistör','0']]},
@@ -414,20 +414,20 @@ const ELK=[
  ]},
  {id:'ekg3',rev:2,title:'Görev: Bozuk oyuncak',desc:'Işıklı oyuncak arabayı tamir et.',ex:[
   {t:'info',h:'Tamirci Anka',p:'Oyuncak arabanın farları yanmıyor, motoru da çalışmıyor. Parçaları tek tek inceleyelim.'},
-  {t:'mc',q:'Far LED\'i yanmıyor. İlk neye bakarsın?',opts:['LED\'in yönü doğru mu','LED\'in rengi','Arabanın boyası'],a:0},
-  {t:'type',q:'LED\'in uzun bacağı hangi uca bağlanır? (artı ya da eksi)',a:['artı','arti','+'],tip:'Uzun bacak artıya.'},
-  {t:'mc',q:'LED bir an yandı, sonra söndü ve koktu. Ne unutulmuş?',opts:['Direnç','Kondansatör','Anahtar'],a:0,tip:'Direnç LED\'i çok akımdan korur.'},
+  {t:'mc',q:'Pil ve bağlantılar sağlam, far LED’i yanmıyor. LED’de ilk neyi kontrol edersin?',opts:['LED\'in yönü doğru mu','LED\'in rengi','Arabanın boyası'],a:0},
+  {t:'type',q:'Yeni standart LED’in uzun bacağı (anot) hangi yöne bağlanır? (artı ya da eksi)',a:['artı','arti','+'],tip:'Anot artıya, katot eksiye gelecek şekilde seri akım sınırlayıcı direnç kullanılır.'},
+  {t:'mc',q:'LED’i uygun voltajlı pile doğrudan bağladık. Yandıktan sonra bozuldu. Hangi koruyucu parçayı unutmuş olabiliriz?',opts:['Direnç','Kondansatör','Anahtar'],a:0,tip:'Direnç LED\'i çok akımdan korur.'},
   {t:'match',q:'Parçayı oyuncaktaki göreviyle eşleştir.',pairs:[['LED','Farları yakar'],['Direnç','LED\'i korur'],['Transistör','Motoru açıp kapatır'],['Diyot','Ters takılan pile karşı korur']]},
   {t:'type',q:'Korna her basışta 3 saniye çalıyor. 4 kez basarsan toplam kaç saniye çalar?',a:['12','on iki','oniki'],tip:'4 × 3 = 12.'},
-  {t:'circuit',boss:true,q:'Far devresini tamir et: anahtar, direnç ve LED sırayla.',slots:['pil','anahtar','direnc','led'],parts:['pil','led','plastik','direnc','anahtar']}
+  {t:'circuit',boss:true,q:'Far devresini tamir et: parçaları çizimdeki sıraya yerleştir. Direnç LED’in akımını sınırlandırmalı.',slots:['pil','anahtar','direnc','led'],parts:['pil','led','plastik','direnc','anahtar']}
  ]}
 ],
  kupa:[
-  {t:'mc',q:'Hangi parça elektriği tek yönde geçirir?',opts:['Diyot','Direnç','Kondansatör','Kablo'],a:0},
+  {t:'mc',q:'Normal çalışma koşullarında hangi parça akımı bir yönde geçirip öbür yönde büyük ölçüde engeller?',opts:['Diyot','Direnç','Kondansatör','Kablo'],a:0},
   {t:'mc',q:'Direncin birimi nedir?',opts:['Ohm','Volt','Amper','Metre'],a:0},
-  {t:'mc',q:'Dirençsiz pile bağlanan LED\'e ne olabilir?',opts:['Çok akım geçer, bozulur','Daha uzun yaşar','Renk değiştirir','Hiç yanmaz'],a:0},
+  {t:'mc',q:'Uygun akım sınırlaması olmadan pile bağlanan LED’e ne olabilir?',opts:['Çok akım geçer, bozulur','Daha uzun yaşar','Renk değiştirir','Hiç yanmaz'],a:0},
   {t:'mc',q:'Kondansatör neye benzer?',opts:['Dolup boşalan kovaya','Tek yönlü kapıya','Dar boruya','Mıknatısa'],a:0},
-  {t:'mc',q:'LED\'in kısa bacağı nereye bağlanır?',opts:['Eksi (−) uca','Artı (+) uca','Hiçbir yere','Direncin ortasına'],a:0},
+  {t:'mc',q:'Yeni standart LED’in kısa bacağı hangi yöne bağlanır?',opts:['Eksi (−) uca','Artı (+) uca','Hiçbir yere','Direncin ortasına'],a:0},
   {t:'mc',q:'Bilgisayar 1 ve 0\'ları hangi parçayla yapar?',opts:['Transistör','Kondansatör','Direnç','Hoparlör'],a:0}
  ]},
 
@@ -451,8 +451,8 @@ const ELK=[
   {t:'type',q:'Sensör ölçtüğünü neye çevirir? (... sinyali)',a:['elektrik','elektrik sinyali','elektrik sinyaline','elektrik sinyal'],tip:'Beynin anladığı dile: elektrik sinyaline.'},
  ]},
  {id:'ek11',rev:2,title:'Sensörlerle Ölçüm',desc:'Işık, sıcaklık ve mesafe ölçmek.',ex:[
-  {t:'tahmin',once:'ekIsik',q:'Işık sensörü gece nasıl bir sayı verir?',opts:['Küçük bir sayı','Büyük bir sayı'],a:0,neden:'Aydınlıkta büyük, karanlıkta küçük sayı verir. Gündüz 90, gece 10 gibi.',tip:'Karanlıkta sayı küçülür.'},
-  {t:'info',fig:'ekIsik',h:'Işığı sayıya çevirmek',p:'<b>Işık sensörü</b> aydınlıkta <b>büyük</b>, karanlıkta <b>küçük</b> sayı verir.',adim:['Gündüz 90, gece 10 gibi.','Beyin bu sayıya bakıp "hava karardı" der.']},
+  {t:'tahmin',once:'ekIsik',q:'Bu oyundaki ışık sensörü aydınlık arttıkça büyük sayı veriyor. Gece nasıl bir sayı verir?',opts:['Küçük bir sayı','Büyük bir sayı'],a:0,neden:'Aydınlıkta büyük, karanlıkta küçük sayı verir. Gündüz 90, gece 10 gibi.',tip:'Karanlıkta sayı küçülür.'},
+  {t:'info',fig:'ekIsik',h:'Işığı sayıya çevirmek',p:'Bu modelde <b>ışık sensörü</b> aydınlıkta <b>büyük</b>, karanlıkta <b>küçük</b> sayı verir.',adim:['Gündüz 90, gece 10 gibi.','Beyin bu sayıya bakıp "hava karardı" der.']},
   {t:'type',q:'Işık sensörü gündüz 85, gece 15 gösterdi. Fark kaç?',a:['70','yetmiş','yetmis'],tip:'85 − 15 = 70.'},
   {t:'kaydir',q:'Sokak lambası hava kararınca yansın. Işık eşiğini ayarla.',sahne:'isik',bas:5,hedef:[20,50],tip:'Eşik çok yüksekse gündüz yanar. Çok düşükse geç yanar.'},
   {t:'line',q:'Hangi ölçüm SICAKLIK sensöründen gelir?',lines:['30 cm','25 °C','3 V','Işık: 70'],a:[1],plain:true,tip:'°C sıcaklığın birimidir.'},
@@ -474,16 +474,16 @@ const ELK=[
   {t:'fill',q:'Hava kararınca lambalar yansın.',code:'eğer ışık ___ 20 ise:\n    lambaları yak',opts:['<','>','=='],a:0,tip:'Karanlıkta ışık değeri küçüktür.'},
   {t:'line',q:'Bu sistemde ÇIKIŞ hangisi?',lines:['Nem sensörü','Mikrodenetleyici','Su pompası'],a:[2],plain:true},
   {t:'type',q:'Sensör kapıdaki kediyi 25 cm\'de gördü. Ses gidip döndü. Toplam kaç cm?',a:['50','elli'],tip:'Gidiş 25, dönüş 25: 50.'},
-  {t:'type',boss:true,q:'Gece ışık 10. Kural: "ışık < 20 ise lambaları yak". Lambalar yanar mı? (evet ya da hayır)',a:['evet'],tip:'10, 20\'den küçük. Koşul doğru.'}
+  {t:'type',boss:true,q:'Bu modelde gece ışık 10. Kural: "ışık < 20 ise lambaları yak". Lambalar yanar mı? (evet ya da hayır)',a:['evet'],tip:'10, 20\'den küçük. Koşul doğru.'}
  ]}
 ],
  kupa:[
   {t:'mc',q:'Sensörün görevi nedir?',opts:['Çevreyi hissedip sinyale çevirmek','Elektriği depolamak','Işık saçmak','Kabloyu korumak'],a:0},
   {t:'mc',q:'Mesafe sensörü 8 cm gösteriyor. Robot duvara göre nerede?',opts:['Çok yakın','Çok uzak','Duvarın üstünde','Bilinemez'],a:0},
   {t:'mc',q:'Hangisi sistemin İŞLEM bölümüdür?',opts:['Mikrodenetleyici','Işık sensörü','Motor','LED'],a:0},
-  {t:'mc',q:'Sera 35 °C olunca camlar açılıyor. Hangi sensör var?',opts:['Sıcaklık sensörü','Işık sensörü','Mikrofon','Nem sensörü'],a:0},
-  {t:'mc',q:'"Biri yaklaşırsa kapıyı aç." Bu kuralda çıkış ne?',opts:['Kapının açılması','Birinin yaklaşması','Sensör','Pil'],a:0},
-  {t:'type',q:'Işık değeri 40. Kural: "ışık < 30 ise LED yak". LED yanar mı? (evet ya da hayır yaz)',a:['hayır','hayir'],tip:'40, 30\'dan küçük değil.'}
+  {t:'mc',q:'Sera ölçülen sıcaklık 35 °C olunca camları açıyor. Hangi sensör bu ölçümü yapar?',opts:['Sıcaklık sensörü','Işık sensörü','Mikrofon','Nem sensörü'],a:0},
+  {t:'mc',q:'"Biri yaklaşırsa kapıyı aç." Bu kuralda çıkış ne?',opts:['Kapının açılması','Birinin yaklaşması','Mesafenin okunması','Koşulun kontrol edilmesi'],a:0},
+  {t:'type',q:'LED başlangıçta sönük. Işık değeri 40. Kural: "ışık < 30 ise LED yak". LED yanar mı? (evet ya da hayır yaz)',a:['hayır','hayir'],tip:'40, 30\'dan küçük değil.'}
  ]},
 
 /* ===== 5. ÜNİTE ===== */
@@ -529,7 +529,7 @@ const ELK=[
   {t:'mc',q:'Neden önce breadboard kullanırız?',opts:['Lehimsiz kolayca deneyip düzeltmek için','Daha ağır olsun diye','Süs olsun diye'],a:0},
   {t:'match',q:'Parçayı göreviyle eşleştir.',pairs:[['Işık sensörü','Giriş'],['Mikrodenetleyici','İşlem'],['LED','Çıkış']]},
   {t:'mc',q:'Multimetre pili 0,2 V gösteriyor. Ne yaparsın?',opts:['Pili değiştiririm','LED\'i değiştiririm','Projeyi bırakırım'],a:0},
-  {t:'type',q:'Projede 4 LED var, her biri 20 mA. Toplam kaç mA?',a:['80','seksen'],tip:'4 × 20 = 80.'},
+  {t:'type',q:'Paralel 4 LED kolunun her biri 20 mA akım çekiyor. Pilden toplam kaç mA çekilir?',a:['80','seksen'],tip:'4 × 20 = 80.'},
   {t:'mc',mono:true,boss:true,q:'Oda aydınlık ama LED yanıyor. Hangi kural yanlış?',opts:['eğer ışık > 20 ise LED\'i yak','eğer ışık < 20 ise LED\'i yak'],a:0,tip:'Aydınlıkta ışık büyüktür. Kural "küçükse yak" olmalı.'}
  ]}
 ],
@@ -592,11 +592,11 @@ const ELK6={id:'ek6',field:'elektronik',icon:'code',ord:11.5,title:'Arduino ile 
  {id:'eka3',rev:2,title:'Sensörü Oku',ex:[
   {t:'info',h:'Düğmeyi oku',p:'<code>digitalRead(2)</code> düğmeyi okur. Basılıysa <b>HIGH</b>, değilse <b>LOW</b>.',code:'if (digitalRead(2) == HIGH) {\n  digitalWrite(13, HIGH);\n}'},
   {t:'mc',q:'digitalRead komutu ne yapar?',opts:['Pindeki durumu okur','LED\'i yakar','Bekler'],a:0,tip:'Read "oku" demektir; düğmenin basılı olup olmadığını okur.'},
-  {t:'info',h:'Analog okuma',p:'<code>analogRead(A0)</code> <b>0 ile 1023</b> arası bir sayı okur. (0\'dan başladığı için toplam 1024 değer vardır.)',adim:['Işık sensörü karanlıkta küçük sayı verir.','Aydınlıkta büyük sayı verir.'],code:'int isik = analogRead(A0);\nif (isik < 300) {\n  digitalWrite(13, HIGH);\n}'},
+  {t:'info',h:'Analog okuma',p:'<code>analogRead(A0)</code> örneğimizdeki Arduino Uno’da <b>0 ile 1023</b> arası bir sayı okur. (0\'dan başladığı için toplam 1024 değer vardır.)',adim:['Bu örnekte ışık sensörü karanlıkta küçük sayı verir.','Aydınlıkta büyük sayı verir.'],code:'int isik = analogRead(A0);\nif (isik < 300) {\n  digitalWrite(13, HIGH);\n}'},
   {t:'type',q:'isik = 800 olursa LED yanar mı?',code:'if (isik < 300) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}',a:['hayır','hayir'],tip:'800, 300\'den küçük değil; bu yüzden else kısmı çalışır.'},
   {t:'match',q:'Eşleştir.',mono:true,pairs:[['digitalRead(2)','Düğme basılı mı?'],['analogRead(A0)','Işık ne kadar?'],['digitalWrite(13, HIGH)','LED\'i yak']]},
   {t:'fill',q:'Hava kararınca (sayı küçülünce) LED yansın.',code:'if (analogRead(A0) ___ 300) {\n  digitalWrite(13, HIGH);\n}',opts:['<','>','=='],a:0,tip:'Karanlıkta sayı 300\'den küçük olur.'},
-  {t:'mc',boss:true,q:'analogRead en fazla hangi sayıyı verebilir?',opts:['1023','1024','255'],a:0,tip:'0\'dan 1023\'e kadar sayılır: en büyük değer 1023.'}
+  {t:'mc',boss:true,q:'Arduino Uno’nun 10 bit analogRead ölçümü en fazla hangi sayıyı verir?',opts:['1023','1024','255'],a:0,tip:'0\'dan 1023\'e kadar sayılır: en büyük değer 1023.'}
  ]},
  {id:'ekag',rev:2,title:'Görev: Trafik lambası',ex:[
   {t:'info',h:'Kavşak senin!',p:'Arduino ile trafik lambası yapıyoruz. Kırmızı 11., sarı 12., yeşil 13. pinde. Yaya düğmesi ise 2. pine bağlıdır.'},

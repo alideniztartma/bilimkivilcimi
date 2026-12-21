@@ -34,17 +34,19 @@ function pickify(ex){
   if(!opts||opts.length<2)return ex;
   const ans=opts[0],order=pkShuffle(opts,pkHash(ex.q)+7);
   const q=String(ex.q||'').replace(/\s*\((?:[^()]*\byaz\b[^()]*|tek kelime|evet ya da hayır|artı ya da eksi|\.\.\. sinyali)\)\s*/gi,' ').replace(/\s+/g,' ').trim();
-  return Object.assign({},ex,{t:'mc',q,opts:order.map(pkCap),a:order.indexOf(ans),fromType:true})}
+  return Object.assign({},ex,{t:'mc',q,opts:ex.code?order:order.map(pkCap),a:order.indexOf(ans),fromType:true})}
 /* Akış yardımı: art arda 2 yanlıştan sonra sıradaki soruda Anka bir yanlış şıkkı kendiliğinden çıkarır.
    İyi gidene zorluk aynı kalır, zorlanan çocuk pes etmeden devam eder. Sınavda ve hızlı turda yok. */
 function flowAssist(o,L){try{
-  if(!o||!L||(L.wrongRun||0)<2||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;const ex=o.ex;if(!ex||!['mc','fill','line'].includes(ex.t))return;
+  if(!o||!L||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;const retry=L.first&&L.first.has(L.queue[0]);if(!retry&&(L.wrongRun||0)<2)return;const ex=o.ex;if(!ex)return;
+  const hint=o.el.querySelector('.hintt');
+  if(!['mc','fill','line'].includes(ex.t)){if(retry&&hint&&ex.tip)hint.textContent='Bir kez daha düşün: '+ex.tip;return}
   const sel=ex.t==='mc'?'.opt':ex.t==='fill'?'.chip':'.lr';
   const isRight=b=>ex.t==='line'?Array.isArray(ex.a)&&ex.a.includes(+b.dataset.i):+b.dataset.i===ex.a;
-  const opts=[...o.el.querySelectorAll(sel)].filter(b=>!b.disabled);if(opts.length<3)return;
+  const opts=[...o.el.querySelectorAll(sel)].filter(b=>!b.disabled);if(opts.length<3){if(retry&&hint&&ex.tip)hint.textContent='Bir kez daha düşün: '+ex.tip;return}
   const bad=opts.filter(b=>!isRight(b));const x=bad[Math.floor(Math.random()*bad.length)];if(!x)return;
   x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');
-  const at=o.el.querySelector(ex.t==='mc'?'.opts':ex.t==='fill'?'.chips':'.lines-pick');if(at)at.insertAdjacentHTML('beforebegin','<p class="flowh" role="status">Anka yardım etti: bir yanlış seçeneği çıkardı.</p>')}catch(e){}}
+  const at=o.el.querySelector(ex.t==='mc'?'.opts':ex.t==='fill'?'.chips':'.lines-pick');if(at)at.insertAdjacentHTML('beforebegin','<p class="flowh" role="status">'+(retry?'Birlikte yeniden deneyelim: ':'Anka yardım etti: ')+'bir yanlış seçeneği çıkardım.</p>')}catch(e){}}
 /* Ders sonu ekranı: kartlar sırayla "tık" sesiyle gelir, sayılar yukarı sayar, şeritler tek tek çıkar */
 let dsxT=[];function dsxStop(){dsxT.forEach(clearTimeout);dsxT=[]}
 function dsxSounds(root){dsxStop();const later=(f,t)=>dsxT.push(setTimeout(f,t));try{

@@ -148,23 +148,13 @@ function bossHit(ok){
 
 
 /* ===================== Mizah =====================
-   Seçmeli sorulara ara sıra saçma bir şık eklenir (asla doğru değildir), doğru cevaptan sonra
-   Anka bazen bir espri ya da şaşırtıcı bir bilgi söyler. */
-const SILLY={
- yazilim:['Bilgisayar çay molası verdi','Robot dans etmeye başladı','Ekran gülümsedi','Fare peynir istedi','Klavye hapşırdı'],
- mekanik:['Dişli uykuya daldı','Kaldıraç tatile çıktı','Makara şarkı söyledi','Vida kendi kendine kaçtı','Tekerlek üşüdü'],
- elektronik:['Pil acıktı','Elektronlar halay çekti','LED göz kırptı','Kablo düğüm oldu, gülmekten','Lamba utancından kızardı']
-};
+   Mizahı doğru cevaptan sonraki Anka geri bildiriminde tut; gerçekçi yanlış şıklar öğrenmeyi destekler. */
 const FUN={
  yazilim:['Bilgi: İlk bilgisayar "böceği" gerçek bir güveydi. 1947\'de bir bilgisayarın içinden çıktı.','Bilgi: Python adını yılandan değil, bir komedi programından almış!','Espri: Programcı neden denize girmez? Çünkü "hata" ayıklamaktan vakit bulamaz!','Bilgi: Bir robot saniyede 50 kez karar verebilir. Sen de az değilsin!'],
  mekanik:['Bilgi: Arşimet, uzun bir kaldıraçla dünyayı bile yerinden oynatabileceğini söylemiş!','Bilgi: Bisikletin yüzlerce parçası var ama hepsi birkaç basit makineden oluşur.','Espri: Dişliler neden hiç kavga etmez? Çünkü hep birbirine uyum sağlar!','Bilgi: Eski saat kulelerindeki dişliler yüzlerce yıl boyunca dönebilir!'],
  elektronik:['Bilgi: Elektrikli yılan balığı 600 volta kadar elektrik üretebilir!','Bilgi: Telefonunun içinde milyarlarca minik transistör var!','Espri: Pil neden hiç üzülmez? Çünkü hep artı tarafından bakar!','Bilgi: Anahtara basınca lamba hemen yanar. Elektrik çok hızlı ilerler!']
 };
 function fieldNow(){try{return (L&&L.lesson&&L.lesson.field)||(L&&L.ui!=null&&U[L.ui]&&U[L.ui].field)||S.field||'yazilim'}catch(e){return 'yazilim'}}
-function sillyEx(ex){
-  if(ex.t!=='mc'||ex.mono||!L||L.mode!=='lesson'||ex.opts.length>3||ex.opts.some(o=>/^(Doğru|Yanlış|Evet|Hayır)$/.test(o))||Math.random()>.3)return ex;
-  const f=fieldNow(),pool=(SILLY[f]||SILLY.yazilim).filter(x=>!ex.opts.includes(x));
-  return Object.assign({},ex,{opts:ex.opts.concat(pool[Math.random()*pool.length|0])})}
 function funLine(){if(!L||L.mode!=='lesson'||Math.random()>.18)return '';const f=fieldNow(),a=FUN[f]||FUN.yazilim;return `<p class="fun">${ic('bulb',16)} ${esc(a[Math.random()*a.length|0])}</p>`}
 
 /* ===================== Robotunu kur =====================

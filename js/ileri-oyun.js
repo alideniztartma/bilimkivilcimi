@@ -19,7 +19,7 @@ u7l3:[
  {t:'kod',dil:'py',q:'Ekranda 14 çıksın.',kod:'def iki_kat(x):\n    return x * 2\n\nsonuc = iki_kat({0})\nprint(sonuc)',sec:[['7','14','2']],hedef:{cikti:['14']},tip:'iki_kat sayıyı 2 ile çarpar: 7 × 2 = 14.'},
  {t:'kod',dil:'py',q:'Fonksiyon sonucu geri versin. Boşluğu doldur.',kod:'def topla(a, b):\n    {0} a + b\n\nprint(topla(3, 4))',sec:[['return','print','def']],hedef:{cikti:['7']},tip:'Sonucu geri vermek için return yazılır.'}],
 u7l4:[
- {t:'order',q:'Kıvılcım topu sepete atsın! Adımları sırala.',lines:true,items:['Topa git','Topu tut','Kolu kaldır','Sepete at'],extra:['Dans et'],tip:'Önce topa gidip tutmalı, sonra kolu kaldırıp atmalı.'},
+ {t:'order',q:'Kıvılcım topu sepete atsın! Adımları sırala.',lines:true,items:['Topa git','Topu tut','Kolu kaldır','Sepete at'],extra:['Topu bırak'],tip:'Önce topa gidip tutmalı, sonra kolu kaldırıp atmalı.'},
  {t:'kod',dil:'py',q:'Robot toplam 5 adım gitsin.',kod:'def ileri(metre):\n    for i in range(metre):\n        print("vın")\n\nileri({0})\nileri(2)',sec:[['3','2','5']],hedef:{cikti:['vın','vın','vın','vın','vın']},tip:'3 + 2 = 5.'}],
 /* ===== Yazılım · Listeler ===== */
 u8l1:[
@@ -37,16 +37,16 @@ eka2:[
  {t:'kod',dil:'ino',q:'LED 4 kez yanıp sönsün.',kod:'void setup() {\n  pinMode(8, OUTPUT);\n  for (int i = 0; i < {0}; i++) {\n    digitalWrite(8, HIGH);\n    delay(300);\n    digitalWrite(8, LOW);\n    delay(300);\n  }\n}\n\nvoid loop() {\n}',sec:[['4','3','5']],hedef:{yan:{8:4}},tip:'i 0, 1, 2, 3 olur: 4 tur.'},
  {t:'kod',dil:'ino',q:'Sarı LED hiç sönmüyor! Düzelt.',kod:'void setup() {\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(12, HIGH);\n  delay(300);\n  digitalWrite(12, {0});\n  delay(300);\n}',sec:[['LOW','HIGH','12']],hedef:{yan:{12:3}},renk:{12:'sari'},dongu:3,tip:'Söndürmek için LOW yazılır.'}],
 eka3:[
- {t:'kod',dil:'ino',q:'Hava kararınca LED yansın. Işığı kaydırıcıyla da dene.',kod:'void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int isik = analogRead(A0);\n  if (isik {0} 300) {\n    digitalWrite(9, HIGH);\n  } else {\n    digitalWrite(9, LOW);\n  }\n}',sec:[['<','>','==']],sensor:{ad:'Işık',bas:150,min:0,max:1023},hedef:{son:{9:1}},dongu:1,tip:'Karanlıkta sensör küçük sayı verir: isik < 300.'},
+ {t:'kod',dil:'ino',q:'Bu modelde ışık değeri 300’den küçükken LED yansın. Başlangıç değeri 150.',kod:'void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int isik = analogRead(A0);\n  if (isik {0} 300) {\n    digitalWrite(9, HIGH);\n  } else {\n    digitalWrite(9, LOW);\n  }\n}',sec:[['<','>','==']],sensor:{ad:'Işık',bas:150,min:0,max:1023},hedef:{son:{9:1}},dongu:1,tip:'Karanlıkta sensör küçük sayı verir: isik < 300.'},
  
- {t:'kod',dil:'ino',q:'Sera çok ısınınca fan (8. pin) çalışsın.',kod:'void setup() {\n  pinMode(8, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int sicaklik = analogRead(A0) / 10;\n  Serial.println(sicaklik);\n  if (sicaklik > {0}) {\n    digitalWrite(8, HIGH);\n  }\n}',sec:[['28','40','90']],sensor:{ad:'Isı',bas:350,min:0,max:600},hedef:{son:{8:1}},dongu:1,tip:'Seri ekranda sıcaklığı gör. Eşik o sayıdan küçük olmalı.'}],
+ {t:'kod',dil:'ino',q:'Serada sıcaklık 28 °C’yi aşınca fan (8. pin) çalışsın. Doğru eşiği seç.',kod:'void setup() {\n  pinMode(8, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int sicaklik = analogRead(A0) / 10;\n  Serial.println(sicaklik);\n  if (sicaklik > {0}) {\n    digitalWrite(8, HIGH);\n  }\n}',sec:[['28','40','90']],sensor:{ad:'Isı',bas:350,min:0,max:600},hedef:{son:{8:1}},dongu:1,tip:'Hedefimiz 28 °C’yi aşınca açılması. 28 eşiğini seç.'}],
 ekag:[
  {t:'kod',dil:'ino',q:'Yeşilden sonra sarı yansın. Sarı 12. pinde.',kod:'void loop() {\n  digitalWrite(13, HIGH);\n  delay(3000);\n  digitalWrite(13, LOW);\n  digitalWrite({0}, HIGH);\n  delay(1000);\n  digitalWrite(12, LOW);\n  digitalWrite(11, HIGH);\n  delay(3000);\n  digitalWrite(11, LOW);\n}',sec:[['12','11','13']],renk:{11:'kirmizi',12:'sari',13:'yesil'},hedef:{yan:{12:2}},dongu:2,tip:'Sarı LED 12. pinde.'},
  {t:'kod',dil:'ino',q:'Yayalar için zil 3 kez ötsün.',kod:'void setup() {\n  for (int i = 0; i < {0}; i++) {\n    tone(8, 880);\n    delay(200);\n    noTone(8);\n    delay(200);\n  }\n}\n\nvoid loop() {\n}',sec:[['3','2','8']],hedef:{ses:3},tip:'Döngü 3 tur dönmeli: i < 3.'}],
 /* ===== Mekanik · Robotun Mekanik Sistemleri ===== */
 mkr1:[
  {t:'gear',q:'Motor dişlisi saat yönünde dönüyor. Tekerlek dişlisi hangi yöne döner?',teeth:[12,36],ask:'dir',target:1,first:1},
- {t:'kaydir',q:'Robot rampayı çıkamıyor. Gücü 3 katına çıkar!',sahne:'disli',bas:20,hedef:[60,60],tip:'Güç = diş ÷ 20. 60 dişte 3 kat güç olur.'}],
+ {t:'kaydir',q:'Robot rampayı çıkamıyor. İdeal durumda torku 3 katına çıkar!',sahne:'disli',bas:20,hedef:[60,60],tip:'Tork oranı (ideal) = çıkış dişi ÷ 20. 60 dişte 3 kat tork olur, hız üçte bire iner.'}],
 mkr2:[
  {t:'gear',q:'Toplayıcının üst silindiri saat yönünde dönüyor. Alt silindir hangi yöne döner?',teeth:[20,20],ask:'dir',target:1,first:1,tip:'Birbirine geçen dişliler ters döner. Silindirler zıt yönde döner, top arada içeri çekilir.'},
  {t:'kod',dil:'ino',q:'Topu bırakmak için kapağı tam aç: 90 derece.',kod:'#include <Servo.h>\nServo kapak;\n\nvoid setup() {\n  kapak.attach(9);\n  kapak.write(0);\n  delay(500);\n  kapak.write({0});\n}\n\nvoid loop() {\n}',sec:[['90','0','180']],hedef:{servo:90},tip:'write(90) kolu 90 dereceye çevirir.'}],
@@ -71,7 +71,7 @@ mk13:[
  {t:'gear',q:'Dört dişli yan yana. Turuncu dişli hangi yöne döner?',teeth:[16,24,16,24],ask:'dir',target:3,first:-1}],
 mkg5:[
  {t:'lever',q:'Mancınığın kolu: 10 kg taş solda 4. delikte. 20 kg karşı ağırlık nereye?',left:[10,4],right:20},
- {t:'kaydir',q:'Mancınığın kolunu güçlü yap: dişliyle gücü 2 katına çıkar.',sahne:'disli',bas:20,hedef:[40,40],tip:'Güç = diş ÷ 20. 40 dişte 2 kat.'}]
+ {t:'kaydir',q:'Dişli oranını ayarla: ideal durumda tork 2 kat olsun.',sahne:'disli',bas:20,hedef:[40,40],tip:'Tork oranı (ideal) = çıkış dişi ÷ 20. 40 dişte 2 kat.'}]
 };
 U.forEach(u=>u.lessons.forEach(l=>{const add=ILERI_EK[l.id];if(!add)return;
   const bi=l.ex.findIndex(e=>e&&e.boss);l.ex.splice(bi<0?l.ex.length:bi,0,...add.map(e=>Object.assign({},e)))}));

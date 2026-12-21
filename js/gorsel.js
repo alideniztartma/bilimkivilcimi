@@ -67,3 +67,56 @@ const FIG={
  ariza:`<svg viewBox="0 0 360 150">${[['Akü','12,5 V?'],['Şalter','açık mı?'],['Sigorta','attı mı?'],['Kablo','gevşek mi?'],['Sürücü','ışık var mı?']].map(([a,b],i)=>`<g class="gstep" style="animation-delay:${i*.5}s"><circle cx="${40+i*70}" cy="62" r="26" fill="${GK.olive}"/>${gt(40+i*70,66,String(i+1),{s:18,c:GK.cream})}</g>${gt(40+i*70,108,a,{s:12})}${gt(40+i*70,124,b,{s:10,w:600,c:'#6B604A'})}${i<4?`<path d="M${68+i*70} 62 H${82+i*70}" stroke="${GK.ink}" stroke-width="3"/>`:''}`).join('')}${gt(180,22,'Elektriğin yolunu baştan sona kontrol et',{s:12})}</svg>`
 };
 function figHtml(k){return FIG[k]?`<figure class="lfig" aria-hidden="true">${FIG[k]}</figure>`:''}
+
+/* Kavram kartları: metni tekrar etmek yerine tek bir somut örneği göster.
+   Tamamen yerel SVG; WebView, USB ve karanlık temada dış kaynağa ihtiyaç duymaz. */
+const CV={ink:'var(--ink)',muted:'var(--muted)',paper:'var(--raised)',line:'var(--line)',orange:'#C56A29',orangeLight:'#F4D3A2',green:'#52714B',greenLight:'#CEE5BC',blue:'#356D88',blueLight:'#D2E8EF'};
+const cvTxt=(x,y,v,size=15,c=CV.ink,w=800)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="${size}" font-weight="${w}">${v}</text>`;
+const cvBox=(x,y,w,h,fill=CV.paper,stroke=CV.line)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+const cvArrow=(x,y,bx,by,c=CV.muted)=>`<path d="M${x} ${y} L${bx} ${by}" stroke="${c}" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M${bx-7} ${by-5} L${bx} ${by} L${bx-7} ${by+5}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cvSvg=(title,body)=>`<svg viewBox="0 0 340 170" role="img" aria-label="${title}" class="concept-svg"><title>${title}</title>${body}</svg>`;
+const cvTile=(x,y,n,s,icon)=>`<g class="cv-pop" style="--cv-delay:${n*.12}s">${cvBox(x,y,86,100)}<circle cx="${x+43}" cy="${y+13}" r="11" fill="${CV.orange}"/>${cvTxt(x+43,y+17,n,12,'#FFF')}<g transform="translate(${x+25} ${y+36})">${icon}</g>${cvTxt(x+43,y+83,s,12)}</g>`;
+const cvStar=(x,y,fill=CV.orange)=>`<path d="M0 -16L5 -5L17 -4L8 4L10 16L0 10L-10 16L-8 4L-17 -4L-5 -5Z" transform="translate(${x} ${y})" fill="${fill}" stroke="${CV.ink}" stroke-width="1.4" stroke-linejoin="round"/>`;
+const cvRobot=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-23" y="-20" width="46" height="40" rx="11" fill="#D9822B" stroke="#603C21" stroke-width="2.5"/><rect x="-16" y="-9" width="32" height="19" rx="6" fill="#293324"/><circle cx="-7" cy="0" r="4" fill="#C8E9ED"/><circle cx="7" cy="0" r="4" fill="#C8E9ED"/><path d="M0 -27L-7 -22H7Z" fill="#52714B"/><rect x="-30" y="-12" width="6" height="23" rx="3" fill="#603C21"/><rect x="24" y="-12" width="6" height="23" rx="3" fill="#603C21"/></g>`;
+FIG.cvAlgorithm=cvSvg('Algoritma örneği: önce yolu seç, sonra ilerle, son olarak hedefe ulaş.',
+ cvTile(12,26,1,'Planla','<rect x="2" y="0" width="32" height="37" rx="5" fill="#F4D3A2" stroke="#A3461F" stroke-width="2"/><path d="M10 10H26M10 19H26M10 28H21" stroke="#A3461F" stroke-width="3" stroke-linecap="round"/>')+
+ cvArrow(102,77,124,77)+cvTile(127,26,2,'Uygula',`<g transform="translate(5 2) scale(.72)">${cvRobot(18,18,90)}</g>`)+cvArrow(218,77,238,77)+cvTile(242,26,3,'Hedef',cvStar(18,18))+
+ cvTxt(170,153,'Sıralı adımlar, bir hedef.',14,CV.muted,700));
+FIG.cvTurns=cvSvg('Robot: ileri bir kare; sola ve sağa dönüşler yerinde yapılır.',
+ [[57,0,'İleri'],[170,-90,'Sola dön'],[283,90,'Sağa dön']].map(([x,a,label],i)=>`<g class="cv-pop" style="--cv-delay:${i*.16}s">${cvBox(x-48,24,96,102)}${cvRobot(x,77,a)}${cvTxt(x,147,label,13)}</g>`).join('')+
+ '<path d="M57 44V30m-5 6 5-6 5 6M155 43q17-12 30 0m-8-1 8 1-4-8M268 43q17-12 30 0m-8-1 8 1-4-8" fill="none" stroke="#52714B" stroke-width="3" stroke-linecap="round"/>');
+FIG.cvDebug=cvSvg('Hata ayıklama: robotun yolunda engel var. Programı değiştirip yeniden dene.',
+ cvBox(13,25,147,98)+cvBox(180,25,147,98)+cvRobot(45,72,90)+
+ '<path d="M80 72H116" stroke="#A3461F" stroke-width="3" stroke-dasharray="5 4"/><rect x="111" y="54" width="35" height="35" rx="5" fill="#B77C5A"/><path d="M118 61l21 21m0-21-21 21" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'+
+ cvRobot(219,72,90)+'<path d="M250 72V96H289V72" fill="none" stroke="#52714B" stroke-width="3" stroke-dasharray="5 4"/>'+cvStar(303,72,CV.green)+
+ cvTxt(86,145,'Hatayı bul',14)+cvTxt(254,145,'Yeniden dene',14));
+FIG.cvNested=cvSvg('İç içe döngü: iki tepsi ve her tepside üç börek, toplam altı.',
+ [25,181].map((x,i)=>`<g class="cv-pop" style="--cv-delay:${i*.18}s">${cvBox(x,35,134,78,CV.orangeLight,'#B77C5A')}<rect x="${x+7}" y="42" width="120" height="64" rx="12" fill="#FFF4DF"/>${[22,67,112].map(dx=>`<rect x="${x+dx-16}" y="55" width="32" height="32" rx="7" fill="#D9822B"/><path d="M${x+dx-10} 63h20m-20 8h20" stroke="#F8DF9C" stroke-width="3" stroke-linecap="round"/>`).join('')}${cvTxt(x+67,136,'3 börek',14)}</g>`).join('')+cvTxt(170,17,'2 tepsi',16,CV.muted)+cvTxt(170,160,'2 × 3 = 6',19,CV.green));
+FIG.cvCounter=cvSvg('Sayaç her adımda bir artar: 0, 1, 2, 3.',
+ [0,1,2,3].map((n,i)=>`<g class="cv-pop" style="--cv-delay:${i*.16}s">${cvBox(12+i*84,50,62,62,n===3?CV.greenLight:CV.paper,n===3?CV.green:CV.line)}${cvTxt(43+i*84,89,n,30,n===3?CV.green:CV.ink)}${i<3?cvArrow(78+i*84,80,93+i*84,80,CV.green):''}</g>`).join('')+cvTxt(170,27,'HER TURDA +1',13,CV.muted)+cvTxt(170,143,'Sayaç değeri',14,CV.muted));
+FIG.cvFunction=cvSvg('Fonksiyona 3 verilir, iki katını hesaplar, sonuç 6 çıkar.',
+ cvBox(10,50,66,66,CV.blueLight,CV.blue)+cvTxt(43,91,'3',30,CV.blue)+cvArrow(83,83,108,83)+
+ cvBox(115,32,110,104,CV.orangeLight,CV.orange)+cvTxt(170,64,'FONKSİYON',11,'#754317')+cvTxt(170,96,'× 2',31,'#754317')+
+ cvArrow(232,83,257,83)+cvBox(264,50,66,66,CV.greenLight,CV.green)+cvTxt(297,91,'6',30,CV.green)+cvTxt(43,147,'Girdi',13,CV.muted)+cvTxt(297,147,'Sonuç',13,CV.muted));
+const cvList=(vals,active=-1)=>vals.map((v,i)=>{const w=vals.length===4?71:88,x=(340-vals.length*w-(vals.length-1)*8)/2+i*(w+8);return `<g class="cv-pop" style="--cv-delay:${i*.12}s">${cvBox(x,54,w,64,i===active?CV.greenLight:CV.paper,i===active?CV.green:CV.line)}${cvTxt(x+w/2,45,i,13,CV.muted)}${cvTxt(x+w/2,93,v,14,i===active?CV.green:CV.ink)}</g>`}).join('');
+FIG.cvList=cvSvg('Liste elemanları sırayla durur, indeks 0 ile başlar.',cvList(['Pil','Vida','LED'])+cvTxt(170,151,'Her parçanın bir indeksi var.',14,CV.muted));
+FIG.cvFruits=cvSvg('Meyveler listesi: elma 0, nar 1, incir 2.',cvList(['elma','nar','incir'])+cvTxt(170,151,'İndeks 0 ile başlar.',14,CV.muted));
+FIG.cvAppend=cvSvg('append yeni elemanı listenin sonuna ekler.',cvList(['Pil','Vida','LED'],2)+cvTxt(170,23,'append("LED")',14,CV.muted)+cvTxt(170,151,'Yeni parça en sona gelir.',14,CV.green));
+FIG.cvReplace=cvSvg('İndeks 1 konumundaki eleman yenisiyle değişir.',cvList(['Pil','Motor','LED'],1)+cvTxt(170,23,'liste[1] = "Motor"',14,CV.muted)+cvTxt(170,151,'Sadece seçilen eleman değişir.',14,CV.green));
+FIG.cvForEach=cvSvg('Döngü listedeki elemanları sırayla ziyaret eder.',cvList(['Pil','Vida','LED'],1)+cvTxt(170,24,'for parca in liste:',14,CV.muted)+cvArrow(78,133,164,133,CV.green)+cvArrow(180,133,265,133,CV.green));
+FIG.cvSum=cvSvg('Listedeki 3, 5, 2 sayıları toplanır ve 10 eder.',cvList(['3','5','2'])+cvTxt(170,25,'Listeyi topla',15,CV.muted)+cvTxt(170,150,'3 + 5 + 2 = 10',23,CV.green));
+FIG.cvIn=cvSvg('LED listede var, bu yüzden sonuç doğru.',cvList(['Pil','Vida','LED'],2)+cvTxt(170,25,'"LED" in liste',15,CV.muted)+cvTxt(170,150,'Doğru ✓',20,CV.green));
+FIG.cvCompare=cvSvg('Üç ve beşi karşılaştır: 3 küçüktür 5.',[3,5].map((n,i)=>`<g>${cvBox(i?200:20,45,120,82)}${Array.from({length:n},(_,k)=>`<circle cx="${(i?221:46)+(k%3)*25}" cy="${72+Math.floor(k/3)*25}" r="9" fill="${i?CV.orange:CV.blue}"/>`).join('')}${cvTxt(i?260:80,151,n,20)}</g>`).join('')+cvTxt(170,94,'&lt;',34,CV.green));
+const CONCEPT_VISUALS={
+ 'u1l1-0':'cvAlgorithm','u1l2-0':'cvTurns','u1l3-0':'cvDebug','u1l4-0':'cvAlgorithm',
+ 'u2l2-0':'dongu','u2l3-0':'cvNested','u2l4-0':'dongu','u3l2-0':'kosul2','u3l3-0':'cvCompare','u3l4-0':'yzTrafik',
+ 'u4l3-0':'cvCounter','u5l2-0':'yzPyIsim','u5l3-1':'yzPyFor','u5l4-0':'yzPyIf','u5l5-0':'yzHesap',
+ 'yz3-0':'yzRobot','yz3-2':'yzMesafe','yz4-0':'yzRobot',
+ 'mkg1-0':'mkHareket','mkg2-0':'mkHMak','mkg3-0':'mkDisliOran','mkg4-0':'mkUcgen','mk13-1':'mkProto','mk15-0':'mkProto','mkg5-0':'mkKaldirac',
+ 'mkr1-2':'mkTank','mkr3-0':'mekanizma','mkr3-2':'mkKaldirac','mkr3-3':'mkMakara','mkrg-0':'mkIntake',
+ 'u7l1-0':'cvFunction','u7l2-0':'cvFunction','u7l3-0':'cvFunction','u7l3-5':'cvFunction','u7l4-0':'cvTurns',
+ 'u8l1-0':'cvFruits','u8l2-0':'cvAppend','u8l2-4':'cvReplace','u8l3-0':'cvForEach','u8l3-3':'cvSum','u8l3-5':'cvIn','u8l4-0':'cvList',
+ 'ekg1-0':'teRobot','ekg2-0':'teDevre','ekg3-0':'teMotor','ekg4-0':'ekSaksi','ekg5-0':'ekIsik','eka1-3':'ekArduino',
+ 'eka2-0':'ekBlink','eka3-0':'teAnahtarKapali','eka3-2':'ekIsik','ekag-0':'yzTrafik'
+};
+function lessonConceptVisual(ex){return ex&&ex.t==='info'&&CONCEPT_VISUALS[ex.id]||null}

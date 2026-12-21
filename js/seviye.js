@@ -23,7 +23,7 @@ function placeNext(ok){
   const P=L.pl;P.asked++;if(ok)P.right++;
   let pass=null;
   if(P.asked===2&&P.right===2)pass=true;else if(P.asked===2&&P.right===0)pass=false;else if(P.asked>=3)pass=P.right>=2;
-  if(pass===null){const q=P.pool.shift();if(!q)return true;L.queue.push(q);return false}
+  if(pass===null){const q=P.pool.shift();if(!q)return true;L.total++;L.queue.push(q);return false}
   if(!pass)return true;
   P.passed.push(P.units[P.k]);P.k++;
   if(P.k>=P.units.length)return true;

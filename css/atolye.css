@@ -162,3 +162,24 @@ body.xp-on .mtab{display:none!important}
 @keyframes dsxChip{to{opacity:1;transform:none}}
 @keyframes dsxPing{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.dsc,.dsxk,.dsx .ds-ank,.dsx-sub,.dsx-extra{animation:none;opacity:1;transform:none}}
+
+/* Dar telefonlarda dört parçalı deney tepsisi ekranın dışına taşmasın. */
+@media(max-width:480px){
+  .atl-head{gap:8px;align-items:flex-start}
+  .atl-head>div{min-width:0}
+  .atl-head h1{font-size:clamp(1.55rem,7vw,2.05rem)}
+  .atl-stars{flex:none;padding:7px 10px;font-size:.87rem}
+  .xp-tray{width:100%;padding:12px 11px calc(12px + env(safe-area-inset-bottom,0px))}
+  .xpt-row{gap:7px;min-width:0}
+  .xpt-row .xpi{flex:1 1 64px;min-width:0;width:auto;max-width:96px;min-height:82px;gap:2px;border-radius:15px}
+  .xpt-row .xpi-art{max-width:100%;height:49px}
+  .xpt-row .xpi-art svg{max-width:100%;height:auto;max-height:49px}
+  .xpt-row .xpi-n{font-size:.73rem;overflow-wrap:anywhere}
+  .xpt-row .xpi-c{right:-4px;top:-6px;min-width:22px;height:22px;font-size:.76rem;padding:0 4px}
+  .xpt-row .xpb.go{flex:1.25 1 82px;min-width:0;padding:6px 5px;min-height:82px;border-radius:17px;text-align:center}
+  .xpt-row .xpb.go b{font-size:clamp(.95rem,4vw,1.12rem)}
+  .xpt-row .xpb small{font-size:.7rem;line-height:1.2}
+  .xpt-row .xpt-stones{min-width:0;flex:1 1 70px}
+  .xpt-row .xpt-info{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:350px){.atl-head h1{font-size:1.52rem}.atl-stars{padding:7px 8px;font-size:.81rem}}

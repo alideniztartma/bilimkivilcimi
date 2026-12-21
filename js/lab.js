@@ -84,6 +84,7 @@ function renderExp(id){
   GM.dmove=e=>{const d=GM&&GM.drag;if(!d||e.pointerId!==d.pid)return;if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>8){d.moved=true;const gh=document.createElement('div');gh.className='xp-ghost';gh.innerHTML=d.b.querySelector('.xpi-art')?d.b.querySelector('.xpi-art').innerHTML:d.b.innerHTML;el.appendChild(gh);d.ghost=gh;selItem(null)}
     if(d.ghost){d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px'}};
   GM.dup=e=>{const d=GM&&GM.drag;if(!d||e.pointerId!==d.pid)return;GM.drag=null;if(d.ghost)d.ghost.remove();
+    if(e.type==='pointercancel')return;
     if(!d.moved){sfx.tap();selItem(GM.sel===d.id?null:d.id);return}
     const r=cv.getBoundingClientRect();if(e.type==='pointerup'&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top-30&&e.clientY<=r.bottom){const ok=GM.g.drop&&GM.g.drop(d.id,pt(e));if(ok===false)sfx.bad()}};
   document.addEventListener('pointermove',GM.dmove);document.addEventListener('pointerup',GM.dup);document.addEventListener('pointercancel',GM.dup);
@@ -147,7 +148,10 @@ function drawDots(){const x=GM.x;$('#xpDots').innerHTML=x.levels.map((l,i)=>{con
   return `<button type="button" class="xd ${i===GM.lv?'on':''} ${s?'won':''}" data-lv="${i}" ${op?'':'disabled'} aria-pressed="${i===GM.lv}" aria-label="${i+1}. bölüm${op?(s?', '+s+' yıldız':''):', kilitli'}"></button>`}).join('');
   $('#xpLvn').textContent=`Bölüm ${GM.lv+1}: ${x.levels[GM.lv].short||x.levels[GM.lv].title}`}
 function startLevel(i){
-  if(!GM)return;const x=GM.x;i=clamp(i,0,x.levels.length-1);GM.lv=i;GM.over=false;GM.fx=[];GM.timers.forEach(clearTimeout);GM.timers=[];GM.wc=null;
+  if(!GM)return;const x=GM.x;i=clamp(i,0,x.levels.length-1);/* A previous level's drag must not place an item in the new level. */
+  if(GM.drag&&GM.drag.ghost)GM.drag.ghost.remove();GM.drag=null;
+  if(GM.cdrag!=null){try{if(GM.cv.hasPointerCapture(GM.cdrag))GM.cv.releasePointerCapture(GM.cdrag)}catch(_){}GM.cdrag=null}
+  GM.lv=i;GM.over=false;GM.fx=[];GM.timers.forEach(clearTimeout);GM.timers=[];GM.wc=null;
   $('#xpWin').hidden=true;$('#xpWin').innerHTML='';$('#xpMsg').hidden=true;hideHand();selItem(null);
   GM.goalO={};GM.tipT='';GM.mood='think';drawDots();drawGoal();
   GM.g.start(i,x.levels[i]);if(GM.g.layout)GM.g.layout(GM.W,GM.H);if(!reduce){GM.flash=.28;const st=$('#xpStage');if(st){st.classList.remove('xp-swap');void st.offsetWidth;st.classList.add('xp-swap')}}
@@ -297,8 +301,8 @@ function mkSu(G){
     <button type="button" class="xpb go" data-act="sail" ${B.load>=L.need?'':'disabled'}><b>Yola çık</b><small>${B.load} / ${L.need} kg</small></button></div>`)}
   function crateSvg(m){const s=Math.round(26+m/12);return `<svg viewBox="0 0 60 60" width="${s}" height="${s}" aria-hidden="true"><rect x="4" y="4" width="52" height="52" rx="6" fill="#A8743F" stroke="#2F2E24" stroke-width="5"/><path d="M4 4l52 52M56 4L4 56" stroke="#73491F" stroke-width="4"/></svg>`}
   return{
-    start(i,L){S2.liq=L.liq||'tatli';S2.objs=[];S2.mist=0;S2.q=(L.objs||[]).slice();S2.boat=null;S2.pour=0;
-      if(L.mode==='boat'){S2.boat={load:0,crates:[],y:0,vy:0,sink:false,sail:0,draft:0};G.goal({title:L.title,steps:L.steps,active:0});boatTray();return}
+    start(i,L){S2.liq=L.liq||'tatli';S2.objs=[];S2.cur=null;S2.phase='ask';S2.mist=0;S2.q=(L.objs||[]).slice();S2.boat=null;S2.pour=0;
+      if(L.mode==='boat'){S2.boat={load:0,crates:[],y:0,vy:0,sink:false,sail:0,draft:L.base/L.cap*52};G.goal({title:L.title,steps:L.steps,active:0});boatTray();return}
       if(L.salt){S2.pour=1.6;S2.liq='tatli';G.tip('Suya bol tuz katıyoruz…','wow');G.tray('');G.later(()=>{S2.liq='tuzlu';G.tip('Artık su çok tuzlu!','think');ask()},1700);return}
       if(L.intro)G.tip(L.intro,'wow');ask()},
     act(a,v){
@@ -316,10 +320,10 @@ function mkSu(G){
       const cu=S2.cur;if(cu){if(S2.phase==='ask'){cu.y=tk.top-14+Math.sin(t*3)*5;cu.ang=Math.sin(t*2)*.08}
         else if(S2.phase==='drop'){if(cu.slotX==null)cu.slotX=slotFor(cu.float);sim(cu);cu.tt=(cu.tt||0)+dt;
           if(cu.tt>2.3){S2.phase='see';S2.objs.push(cu);S2.cur=null;G.goal({active:2});
-            if(cu.ok){sfx.ok();G.pop(cu.x,tk.surf-40,cu.float?'Yüzdü!':'Battı!',K.olive,26);G.tip((cu.float?'Doğru! ':'Doğru! ')+cu.o.n+(cu.float?' bu sıvıdan hafif, üstte kaldı.':' bu sıvıdan ağır, dibe indi.'),'cheer')}
-            else{S2.mist++;sfx.bad();G.pop(cu.x,tk.surf-40,cu.float?'Yüzdü!':'Battı!',K.garnet,26);G.tip('Hmm, tahmin tutmadı. '+cu.o.n+(cu.float?' bu sıvıdan hafifmiş, yüzdü.':' bu sıvıdan ağırmış, battı.'),'wow')}
+            if(cu.ok){sfx.ok();G.pop(cu.x,tk.surf-40,cu.float?'Yüzdü!':'Battı!',K.olive,26);G.tip('Doğru! '+cu.o.n+(cu.float?' bu sıvıdan daha az yoğun, üstte kaldı.':' bu sıvıdan daha yoğun, dibe indi.'),'cheer')}
+            else{S2.mist++;sfx.bad();G.pop(cu.x,tk.surf-40,cu.float?'Yüzdü!':'Battı!',K.garnet,26);G.tip('Hmm, tahmin tutmadı. '+cu.o.n+(cu.float?' bu sıvıdan daha az yoğunmuş, yüzdü.':' bu sıvıdan daha yoğunmuş, battı.'),'wow')}
             G.later(ask,1700)}}}
-      const B=S2.boat;if(B){const L=G.L,tot=L.base+B.load,cap=L.cap,hull=60;B.draft=lerp(B.draft,clamp(tot/cap,0,1.3)*70,Math.min(1,dt*3));
+      const B=S2.boat;if(B){const L=G.L,tot=L.base+B.load,cap=L.cap,hull=60;B.draft=lerp(B.draft,clamp(tot/cap,0,1.3)*52,Math.min(1,dt*3));
         B.crates.forEach(c=>{c.vy+=900*dt;c.y+=c.vy*dt;if(c.y>-30){c.y=-30;c.vy=0}});
         if(!B.sink&&tot>cap){B.sink=true;B.sinkT=0;sfx.splash();G.shake(8);G.fail('Gemi battı! Biraz daha az yük koy.')}
         if(B.sink){B.sinkT+=dt}
@@ -341,7 +345,7 @@ function mkSu(G){
       const dob=o=>{c.save();c.translate(o.x,o.y);c.rotate(o.ang||0);c.scale(1.25,1.25);o.o.dr(c,o.o.r);c.restore()};
       S2.objs.forEach(dob);
       if(S2.cur){const cu=S2.cur;if(S2.phase==='ask'){c.globalAlpha=.25;c.setLineDash([4,6]);seg(c,cu.x,cu.y+cu.r+6,cu.x,tk.surf-6,K.ink,2);c.setLineDash([]);c.globalAlpha=1}dob(cu);if(S2.phase==='ask')tag(c,cu.o.n,cu.x,cu.y-cu.r-16,K.ember,K.ink)}
-      const B=S2.boat;if(B){const L=G.L,bx=(tk.x0+tk.x1)/2+(B.sail?Math.pow(B.sail,2)*160:0),sinkY=B.sink?Math.min(160,B.sinkT*90):0,by=wy-70+B.draft+sinkY;
+      const B=S2.boat;if(B){const L=G.L,bx=(tk.x0+tk.x1)/2+(B.sail?Math.pow(B.sail,2)*160:0),sinkY=B.sink?Math.min(160,B.sinkT*90):0,by=wy-30+B.draft+sinkY;
         c.save();c.translate(bx,by);if(B.sink)c.rotate(Math.min(.4,B.sinkT*.3));
         seg(c,0,-30,0,-120,K.woodD,5);c.beginPath();c.moveTo(4,-116);c.lineTo(58,-60);c.lineTo(4,-56);c.closePath();blob(c,K.cream,3);
         tx(c,B.load+' kg',30,-74,{s:12});
@@ -349,7 +353,7 @@ function mkSu(G){
         c.beginPath();c.moveTo(-96,-30);c.lineTo(96,-30);c.lineTo(70,30);c.lineTo(-70,30);c.closePath();blob(c,K.terra,4);
         seg(c,-88,-22,88,-22,K.cream,4);tx(c,'Su bu çizgiye gelirse gemi batar',0,6,{s:10,c:K.cream,w:700});
         c.restore();
-        tag(c,'Kaptan '+L.need+' kg istiyor',W/2,tk.top+16,K.ember,K.ink)}
+        /* Gerekli yük zaten alt düğmede görünüyor; gemi çizimini örtme. */}
     }
   };
 }
@@ -595,11 +599,11 @@ const EXPS=[
   ]},
  {id:'yogunluk',title:'Su tankı',short:'Yüzer mi, batar mı?',icon:'drop',col:'#5B9DB5',mk:mkSu,three:'Bütün tahminlerin doğru olursa üç yıldız alırsın.',
   levels:[
-   {title:'Yüzer mi, batar mı?',short:'Tatlı su',objs:['tahta','tas','elma','anahtar'],winT:'Hepsini denedin!',why:'Sudan hafif olanlar yüzer, sudan ağır olanlar batar. Bilim insanları buna yoğunluk der.'},
-   {title:'Yeni cisimler',short:'Sürprizler',objs:['mantar','para','buz','uzum'],winT:'Harika gözlem!',why:'Buz sudan biraz hafiftir, bu yüzden hep üstte yüzer. Küçük bir para bile batar.'},
+   {title:'Yüzer mi, batar mı?',short:'Tatlı su',objs:['tahta','tas','elma','anahtar'],winT:'Hepsini denedin!',why:'Önemli olan yalnızca ağırlık değil, yoğunluktur. Aynı büyüklükte sudan daha az kütlesi olan cisim yüzer; daha yoğun olan batar.'},
+   {title:'Yeni cisimler',short:'Sürprizler',objs:['mantar','para','buz','uzum'],winT:'Harika gözlem!',why:'Buz sudan daha az yoğundur, bu yüzden yüzer. Küçük bir para ise sudan daha yoğun olduğu için batar.'},
    {title:'Tuzlu su',short:'Tuzlu su',salt:1,objs:['yumurta','uzum','patates','tas'],winT:'Tuz her şeyi değiştirdi!',why:'Tuz suyu daha yoğun yapar. Tatlı suda batan yumurta tuzlu suda yüzer.'},
-   {title:'Zeytinyağı',short:'Yağ',liq:'yag',intro:'Bu kez tankta su yok, zeytinyağı var!',objs:['buz','mantar','uzum','tahta'],winT:'Yağı da çözdün!',why:'Zeytinyağı sudan hafiftir. Suda yüzen buz yağda batar!'},
-   {title:'Gemiyi yükle',short:'Gemi',mode:'boat',steps:['Kasalara dokunup gemiye koy','Yeterince yükleyince yola çık'],base:180,cap:1000,crates:[60,120,200],need:600,good:700,best:760,winT:'Gemi yola çıktı!',why:'Gemi suyu iter. Gemi ve yükü birlikte ittiği sudan hafif kaldıkça gemi yüzer.',three:'Gemiyi batırmadan en çok yükü taşırsan üç yıldız alırsın.'}
+   {title:'Zeytinyağı',short:'Yağ',liq:'yag',intro:'Bu kez tankta su yok, zeytinyağı var!',objs:['buz','mantar','uzum','tahta'],winT:'Yağı da çözdün!',why:'Zeytinyağının yoğunluğu sudan azdır. Suda yüzen buz, bu yağda batabilir.'},
+   {title:'Gemiyi yükle',short:'Gemi',mode:'boat',steps:['Kasalara dokunup gemiye koy','Yeterince yükleyince yola çık'],base:180,cap:1000,crates:[60,120,200],need:600,good:700,best:760,winT:'Gemi yola çıktı!',why:'Gemi, suyun kaldırma kuvvetiyle dengede kalır. Yük arttıkça daha çok su yer değiştirir; gövdenin kapasitesi aşılırsa gemi batabilir.',three:'Gemiyi batırmadan en çok yükü taşırsan üç yıldız alırsın.'}
   ]},
  {id:'atis',title:'Mancınık',short:'Kuleyi yık',icon:'catapult',col:'#A3461F',mk:mkAtis,three:'Kuleyi ilk taşla yıkarsan üç yıldız alırsın.',
   levels:[
@@ -644,7 +648,7 @@ const WHY={
     rr(c,126,108,48,32,6);blob(c,K.olive,3);rr(c,126,108,18,32,6);c.fillStyle=K.ember;c.fill();tag(c,'Pil',150,96);},
   yogunluk(c,t){fillR(c,0,0,300,150,'#E4F2F6',16);c.fillStyle=K.water;c.beginPath();c.moveTo(0,60);for(let x=0;x<=300;x+=6)c.lineTo(x,60+Math.sin(x*.05+t*2.4)*3);c.lineTo(300,150);c.lineTo(0,150);c.fill();
     c.save();c.translate(90,56+Math.sin(t*2)*3);c.rotate(Math.sin(t*1.6)*.1);OBJ.elma.dr(c,16);c.restore();
-    const sy=Math.min(128,40+((t*60)%140));c.save();c.translate(210,sy);OBJ.tas.dr(c,15);c.restore();tag(c,'hafif: yüzer',90,22,K.olive);tag(c,'ağır: batar',210,22,K.garnet)},
+    const sy=Math.min(128,40+((t*60)%140));c.save();c.translate(210,sy);OBJ.tas.dr(c,15);c.restore();tag(c,'az yoğun: yüzer',90,22,K.olive);tag(c,'çok yoğun: batar',210,22,K.garnet)},
   atis(c,t){fillR(c,0,0,300,150,'#F7E8C6',16);fillR(c,0,124,300,26,K.oliveL);const k=(t%2.2)/1.6;c.setLineDash([3,7]);c.beginPath();c.moveTo(30,120);c.quadraticCurveTo(150,-20,260,110);c.strokeStyle=K.rust;c.lineWidth=3;c.stroke();c.setLineDash([]);
     if(k<=1){const x=(1-k)*(1-k)*30+2*(1-k)*k*150+k*k*260,y=(1-k)*(1-k)*120+2*(1-k)*k*-20+k*k*110;circ(c,x,y,8);blob(c,K.stoneD,3)}
     rr(c,250,84,24,40,2);blob(c,K.sand,3);c.beginPath();c.moveTo(18,124);c.lineTo(30,100);c.lineTo(42,124);c.closePath();blob(c,K.woodD,3)},
