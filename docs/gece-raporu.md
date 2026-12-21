@@ -30,6 +30,7 @@ Düzeltilen hatalar:
 - **Yuva oyunları:** Dar ekranda oyun adı iki satıra kırılıyordu. Düzeldi.
 - **Uzaktan duyurular:** `live.json` ile gönderilen duyurular hiç görünmüyordu: kod, artık var olmayan bir sayfa öğesine ekliyordu. Artık Öğren sayfasının en üstünde görünüyor, kapatılabiliyor. Şerit rengi de koyulaştırıldı, yazı okunuyor.
 - **Bozuk kayıt:** Telefondaki kayıtta bir alan bozulursa (ör. `done:null`) uygulama açılışta çöküyor, boş ekranda kalıyordu. Yükleyici bozuk alanları onarmak için bir yedek tutuyordu ama o yedeği de kayıtla eziyordu. Düzeldi; bunu denetleyen bir test eklendi.
+- **Kalp yenilenmesi:** Tabletin saati ileri alınıp geri getirilirse kalp sayacı gelecekte kalıyor, kalpler günlerce yenilenmiyordu. Düzeldi. (Seri, seri koruyucu ve gün geçişi senaryolarını da denedim; onlarda sorun yok.)
 - **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
 
 ### 2. Otomatik testler
