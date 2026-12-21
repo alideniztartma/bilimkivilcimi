@@ -288,3 +288,6 @@
   .anka,.anka *{animation:none!important;transition:none!important}
   .anka .lid{transform:scaleY(0)}
 }
+
+/* Ekran dışındaki Anka durur (anka.js) */
+.anka.ak-off,.anka.ak-off *{animation-play-state:paused!important}

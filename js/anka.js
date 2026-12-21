@@ -151,3 +151,17 @@ document.addEventListener('click',e=>{
   const bb=a.parentElement&&a.parentElement.querySelector('.bb');if(bb)bb.textContent=pickL(ANKA_TAP);
   if(typeof openNestFrom==='function')openNestFrom(a);
 });
+
+/* Pil dostu: ekranda görünmeyen (kaydırılıp geçilmiş ya da gizli sayfadaki) Anka'ların
+   animasyonları durur, ekrana gelince kaldığı yerden sürer. SVG içindeki animasyonlar
+   her karede yeniden yerleşim istediği için, örneğin 14 Anka'lı mağaza boşta bile işlemciyi yoruyordu. */
+(function(){
+  if(!('IntersectionObserver' in window)||!('MutationObserver' in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.target.isConnected){io.unobserve(e.target);return}
+    e.target.classList.toggle('ak-off',!e.isIntersecting)}),{rootMargin:'120px'});
+  const watch=s=>{if(!s.__akIO){s.__akIO=1;io.observe(s)}};
+  const scan=n=>{if(n.nodeType!==1)return;if(n.matches('svg.anka'))watch(n);n.querySelectorAll('svg.anka').forEach(watch)};
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(scan))).observe(document.documentElement,{childList:true,subtree:true});
+  scan(document.documentElement);
+})();

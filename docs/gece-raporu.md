@@ -36,12 +36,14 @@ Düzeltilen hatalar:
 - Art arda ikinci yanlışta "Doğru cevap:" yerine Anka cesaret veriyor, doğru cevap altında "Doğrusu:" ile yazıyor.
 
 ### 4. Performans ve erişilebilirlik
+- **Pil:** Anka'nın SVG animasyonları boşta bile her karede yeniden yerleşim yaptırıyor. Artık ekranda görünmeyen (kaydırılıp geçilmiş) Anka'lar duruyor, ekrana gelince kaldığı yerden devam ediyor. 14 Anka'lı Mağaza boştayken işlemci yükü saniyede 507 ms'den 198 ms'ye indi. Görünen Anka'ya dokunulmadı. Daha fazlası için Anka'nın animasyonlarını SVG dışına taşımak gerekir; bu, gece için riskli bulduğum daha büyük bir iş.
 - Açılışta yüklenen görseller 552 KB'tan 57 KB'a indi (`logo.png` 401→34 KB, `anka-bas` 151→23 KB, JPG'ye çevrildi). Güncelleme paketi de küçüldü.
 - **Koyu tema:** Atölye ve Görevler başlıkları neredeyse okunmuyordu (kontrast 2.8). Artık 6.5.
 - **Mağaza:** Seçili sekmenin yazısı silikti (koyu temada 1.97). Düzeldi.
 - Su tankı ve Mancınık kartlarında, koyu temadaki ünite bandında ve mağaza etiketlerinde kontrast WCAG AA seviyesine çıktı.
 - Koyu temada kilitli deney kartları artık koyu: karanlık ekranda göz almıyor.
 - Ünite rehberi düğmesine ekran okuyucu adı eklendi.
+- Derste Tab ile bir şıkka gelip Enter'a basınca şık seçiliyor (önceden doğrudan "Kontrol et" çalışıyordu). Fareyle kullanım değişmedi.
 - Masaüstünde iki kez görünen "Anka'nın yuvası" bağlantısı teke indi. Profilde "Deneyim puanı (DP)" yazısı üç satıra taşmıyor.
 
 ## Senin bakman gerekenler
