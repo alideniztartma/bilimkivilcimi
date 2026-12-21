@@ -825,7 +825,7 @@ function openCert(ui){
     <p style="font-family:'JetBrains Mono',monospace;font-size:.85rem">${d} · Antioch Rising #10947 · Hatay</p></div>
     ${S.name?'':'<p>Belgede adının yazması için profilinde adını yaz.</p>'}
     ${framed?'':`<button class="b3" type="button" id="cprint">${ic('printer',18)} Yazdır</button>`}<button class="b3 ghost" type="button" id="cclose">Kapat</button>`,true);
-  const p=$('#cprint');if(p)p.onclick=()=>{try{window.print()}catch(e){}};$('#cclose').onclick=closeModal;
+  const p=$('#cprint');if(p)p.onclick=()=>bkPrint('Sertifika');$('#cclose').onclick=closeModal;
 }
 /* BK2: anonim kimlik + ders, deney ve etkinlik özetleri. Öğretmen tablosu, yönetici paneli ve otomatik istatistik aynı biçimi kullanır. */
 function progressObj(){

@@ -65,6 +65,26 @@ public class AnkaPlugin extends Plugin {
     call.resolve();
   }
 
+  /* Yazdır: WebView'in görünen sayfasını Android'in yazdırma ekranına gönderir (yazıcı ya da PDF olarak kaydet).
+     WebView window.print() desteklemediği için öğretmen kâğıtları ve sertifikalar buradan yazdırılır.
+     Sayfadaki @media print kuralları geçerlidir: yalnızca kâğıt ya da sertifika basılır. */
+  @PluginMethod
+  public void yazdir(PluginCall call) {
+    final String ad = call.getString("ad", "BilimKivilcimi");
+    getActivity().runOnUiThread(() -> {
+      try {
+        android.print.PrintManager pm = (android.print.PrintManager) getActivity().getSystemService(android.content.Context.PRINT_SERVICE);
+        android.print.PrintDocumentAdapter adapter = getBridge().getWebView().createPrintDocumentAdapter(ad);
+        android.print.PrintAttributes attrs = new android.print.PrintAttributes.Builder()
+            .setMediaSize(android.print.PrintAttributes.MediaSize.ISO_A4).build();
+        pm.print(ad, adapter, attrs);
+        call.resolve();
+      } catch (Exception e) {
+        call.reject("Yazdırma açılamadı: " + e.getMessage());
+      }
+    });
+  }
+
   @PermissionCallback
   private void notifCb(PluginCall call) { notifState(call); }
 }

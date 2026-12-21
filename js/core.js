@@ -75,6 +75,18 @@ function haptic(k){if(!S||S.vib===false)return;try{const d=k==='bad'?[18,40,18]:
 ['ok','bad','win'].forEach(k=>{const f=sfx[k];sfx[k]=(...a)=>{haptic(k);return f(...a)}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button,a[href],[role="button"],[data-node],.node,label,summary');if(t&&!t.disabled)haptic('tap')},true);
 
+/* Yazdır: tarayıcıda window.print(). Android uygulamasında WebView window.print() desteklemez;
+   Anka eklentisinin yazdir() metodu Android'in yazdırma ekranını açar (yazıcı ya da PDF).
+   Eski APK'larda (yalnızca web dosyaları güncellenmişse) metod yoktur: ne yapılacağını söyle. */
+function bkPrint(ad){
+  const native=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform();
+  if(!native){try{window.print()}catch(e){}return}
+  const A=Capacitor.Plugins&&Capacitor.Plugins.Anka;
+  const no=()=>toast('Bu sürümde yazdırma yok. Uygulamayı güncelle ya da web sürümünü bilgisayarda aç.');
+  if(!A||typeof A.yazdir!=='function'){no();return}
+  try{Promise.resolve(A.yazdir({ad:ad||'BilimKivilcimi'})).catch(no)}catch(e){no()}
+}
+
 /* Sesli okuma */
 const nativeTTS=()=>{try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech||null}catch(e){return null}};
 const canSpeak=!!nativeTTS()||('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined');

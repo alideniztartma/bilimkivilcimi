@@ -44,7 +44,7 @@ function renderTeacher(){
     <ol style="margin:10px 0 0;padding-left:20px;display:grid;gap:6px"><li>GitHub sayfasındaki yeşil <b>Code › Download ZIP</b> düğmesiyle bütün klasörü indirin ve USB belleğe kopyalayın.</li><li>Sınıftaki bilgisayarda klasörü açıp <b>index.html</b> dosyasına çift tıklayın.</li><li>Kodlama yolu, atölye, 6 deney ve rozetler internet olmadan çalışır. Yalnızca yazı tipleri internet varken daha güzel görünür.</li></ol></div></div>`;
   const pl=$('#plans');pl.addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b){plan=+b.dataset.plan;planRender()}});
   planRender();
-  const pb=$('#printBtn');if(pb)pb.onclick=()=>{document.body.classList.add('print-paper');try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove('print-paper'),500)};
+  const pb=$('#printBtn');if(pb)pb.onclick=()=>{document.body.classList.add('print-paper');bkPrint('Etkinlik kagidi');setTimeout(()=>document.body.classList.remove('print-paper'),500)};
   clsWire();clsRender();
 }
 function planRender(){
