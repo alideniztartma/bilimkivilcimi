@@ -65,3 +65,13 @@ test('uzaktan duyuru (live.json) Öğren sayfasında görünür ve kapatılabili
   await page.waitForTimeout(200);
   hataYok(hatalar);
 });
+
+test('bozuk kayıtla açılış çökmez, alanlar onarılır', async ({ page }) => {
+  const hatalar = await hazirla(page, { done: null, wrong: null, pet: 5, xp: '12', gems: null, day: [] });
+  await ac(page, 'ogren');
+  for (const h of ['yuva', 'gorevler', 'magaza', 'profil', 'defter', 'ogren']) { await page.evaluate(x => { location.hash = x; }, h); await page.waitForTimeout(200); }
+  const s = await page.evaluate(() => ({ done: S.done, wrong: S.wrong, food: S.pet.food, xp: S.xp, gems: S.gems, day: Array.isArray(S.day) }));
+  expect(s).toEqual({ done: {}, wrong: {}, food: 70, xp: 0, gems: 50, day: false });
+  await expect(page.locator('#path .node').first()).toBeVisible();
+  hataYok(hatalar);
+});

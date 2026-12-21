@@ -21,10 +21,11 @@ Düzeltilen hatalar:
 - **Yazdırma (Android uygulaması):** Android WebView `window.print()` desteklemediği için APK'da "Yazdır" düğmeleri hiçbir şey yapmıyordu. Artık Android'in yazdırma ekranı açılıyor: yazıcıya gönderilebilir ya da PDF olarak kaydedilebilir. Yeni APK kurulmadan, yalnızca otomatik güncellemeyle yeni dosyaları almış eski uygulamalarda "Uygulamayı güncelle" mesajı çıkıyor.
 - **Yuva oyunları:** Dar ekranda oyun adı iki satıra kırılıyordu. Düzeldi.
 - **Uzaktan duyurular:** `live.json` ile gönderilen duyurular hiç görünmüyordu: kod, artık var olmayan bir sayfa öğesine ekliyordu. Artık Öğren sayfasının en üstünde görünüyor, kapatılabiliyor. Şerit rengi de koyulaştırıldı, yazı okunuyor.
+- **Bozuk kayıt:** Telefondaki kayıtta bir alan bozulursa (ör. `done:null`) uygulama açılışta çöküyor, boş ekranda kalıyordu. Yükleyici bozuk alanları onarmak için bir yedek tutuyordu ama o yedeği de kayıtla eziyordu. Düzeldi; bunu denetleyen bir test eklendi.
 - **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
 
 ### 2. Otomatik testler
-- `tests/` klasöründe 17 Playwright testi var: veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma ve uzaktan duyuru.
+- `tests/` klasöründe 18 Playwright testi var: veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru ve bozuk kayıt.
 - `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
 - `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
 

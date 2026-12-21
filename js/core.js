@@ -13,7 +13,7 @@ const DEF=()=>({v:1,name:'',goal:20,xp:0,gems:50,hearts:5,heartAt:null,streak:0,
   lab:{tasks:{},notes:{},found:{},seen:{},st:{},ask:{}},cat:{},field:'yazilim',wear:{head:null,face:null,neck:null},pet:{food:70,joy:70,t:Date.now(),inv:{misir:3},fed:0,pets:0},uid:newUid(),tok:newUid()+newUid()+newUid(),share:true,syncH:'',day:newDay()});
 let S=DEF(),_saveWarn=false;
 const isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
-try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1){const d=DEF();S=Object.assign(d,r);
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1){const d=DEF();S=Object.assign(DEF(),r);/* d el değmeden kalmalı: bozuk alanlar ondan onarılır */
   ['day','done','chests','trophies','badges','owned','wrong','draw','dailyDone','wear','pet'].forEach(k=>{S[k]=isObj(r[k])?Object.assign(d[k],r[k]):d[k]});
   S.lab=Object.assign(d.lab,isObj(r.lab)?r.lab:{});['tasks','notes','found','seen','st','ask'].forEach(k=>{if(!isObj(S.lab[k]))S.lab[k]={}});
   if(!Array.isArray(S.days))S.days=[];
