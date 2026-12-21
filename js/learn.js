@@ -379,6 +379,9 @@ function renderHead(){
   else if(MODES[L.mode].hearts){h.className='lhearts';h.innerHTML=`${fi('heart',26)}<span>${S.hearts}</span>`}
   else{h.className='lhearts inf';h.innerHTML=fi('inf',28)}
   const bar=$('#lbar');
+  /* Ekran okuyucu: ilerleme ve kalan kalp/süre */
+  if(L.mode==='speed'){const s=Math.max(0,Math.ceil((L.end-Date.now())/1000));bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',60);bar.setAttribute('aria-valuenow',Math.min(60,s));bar.setAttribute('aria-valuetext',s+' saniye kaldı');h.setAttribute('role','timer');h.setAttribute('aria-label',s+' saniye kaldı')}
+  else{bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',L.total);bar.setAttribute('aria-valuenow',Math.min(L.done,L.total));bar.setAttribute('aria-valuetext',Math.min(L.done,L.total)+' / '+L.total);h.setAttribute('role','img');h.setAttribute('aria-label',MODES[L.mode].hearts?S.hearts+' kalp':'Sınırsız kalp')}
   if(L.mode==='speed'){bar.innerHTML=`<i class="on" style="background:var(--terra);width:${Math.max(0,(L.end-Date.now())/600)}%"></i>`;bar.style.display='block';$('i',bar).style.height='16px'}
   else{bar.style.display='';if(L._pd!=null&&L.done>L._pd)L._ft=Date.now();L._pd=L.done;const fr=L._ft&&Date.now()-L._ft<900;bar.innerHTML=Array.from({length:L.total},(_,i)=>`<i class="${i<L.done?'on':''} ${i===L.done&&L.state!=='end'?'now':''}${fr&&i===L.done-1?' fresh':''}"></i>`).join('')}
 }
