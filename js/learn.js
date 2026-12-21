@@ -514,6 +514,8 @@ function heartsOut(inLesson){
 /* Ders sonunda ilgili laboratuvar oyunu (lesson.lab = EXPS kimliği); geçersizse düğme yok */
 function labBtn(){const id=L&&L.lesson&&L.lesson.lab,x=typeof id==='string'&&typeof EXPS!=='undefined'&&EXPS.find(e=>e.id===id);
   return x?`<button class="b3 ghost labgo" type="button" id="goLab" data-lab="${esc(x.id)}">${ic(x.icon||'flask',20)} Laboratuvarda oyna: ${esc(x.title)}</button>`:''}
+/* Hata defterinde kalan soru sayısı: içerik güncellenip artık var olmayan sorular sayılmaz (yoksa defter hiç 'tertemiz' olmazdı) */
+const wrongLeft=()=>Object.keys(S.wrong).filter(id=>EXBYID[id]).length;
 function finish(){
   clearInterval(timerI);
   const m=L.mode,secs=Math.round((Date.now()-L.t0)/1000),acc=(()=>{/* Doğruluk: cevaplanan sorular üzerinden (seviye sınavı ve erken biten kupa sınavında soru sayısı baştan belli değil) */
@@ -533,7 +535,7 @@ function finish(){
     gems=(first?5:2)+(perfect?2:0)+(gv&&first?10:0)+(L.bonus||0);
     if(gv&&first&&typeof robotNewPart==='function')extra=robotNewPart()+extra;extra+=labBtn()}
   else if(m==='practice'){xp=5;S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;S.day.lessons++;title='Alıştırma bitti!';sub='+1 kalp kazandın.'}
-  else if(m==='mistakes'){xp=5;S.day.lessons++;const left=Object.keys(S.wrong).length;title='Hatalarını düzelttin!';sub=left?`Defterinde ${left} soru kaldı.`:'Hata defterin tertemiz!'}
+  else if(m==='mistakes'){xp=5;S.day.lessons++;const left=wrongLeft();title='Hatalarını düzelttin!';sub=left?`Defterinde ${left} soru kaldı.`:'Hata defterin tertemiz!'}
   else if(m==='daily'){const fresh=!S.dailyDone[today];if(fresh){xp=10;gems=15;S.dailyDone[today]=1}title='Günün bulmacası çözüldü!';sub=fresh?'Yarın yeni bir bulmaca gelecek.':'Bugünün ödülünü daha önce almıştın.'}
   else if(m==='speed'){xp=Math.min(20,L.score);const rec=L.score>S.speedBest;if(rec)S.speedBest=L.score;title=rec&&L.score>0?'Yeni rekor!':'Süre doldu!';sub=`60 saniyede ${L.score} doğru cevap. En iyi skorun: ${S.speedBest}.`;mood=L.score?'cheer':'wow'}
   else if(m==='place'&&typeof placeFinish==='function'){const r=placeFinish();xp=r.xp;gems=r.gems;title=r.title;sub=r.sub;mood=r.mood}
@@ -633,7 +635,7 @@ function renderQuests(){
 /* ================= ATÖLYE ================= */
 function dailyPuzzle(){return DAILY[dayNum(dkey())%DAILY.length]}
 function renderHub(){
-  const anyDone=ALL_LESSONS.some(l=>S.done[l.id]),nWrong=Object.keys(S.wrong).length,dDone=!!S.dailyDone[dkey()];
+  const anyDone=ALL_LESSONS.some(l=>S.done[l.id]),nWrong=wrongLeft(),dDone=!!S.dailyDone[dkey()];
   const drawn=Object.keys(S.draw).length,gl=GLOSS.filter(g=>glossOpen(g)).length;
   const gm=(id,href,col,icon,t,sub,dis)=>(href?'<a href="'+href+'"':'<button type="button" id="'+id+'"'+(dis?' disabled':''))+' class="gmc"><span class="gmc-i" style="background:'+col+'">'+ic(icon,26)+'</span><span><b>'+t+'</b><small>'+sub+'</small></span></'+(href?'a':'button')+'>';
   $('#pgHub').innerHTML='<div class="atl-head"><div><h1>Atölye ve Laboratuvar</h1><p class="sub">Bir deneye dokun, dene ve yıldız topla.</p></div><span class="atl-stars">'+STAR(20)+' '+labAllStars()+' yıldız</span></div>'
