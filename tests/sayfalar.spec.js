@@ -76,6 +76,28 @@ test('bozuk kayıtla açılış çökmez, alanlar onarılır', async ({ page }) 
   hataYok(hatalar);
 });
 
+test('klavye: pencere ve ders odağı kendi içinde tutar', async ({ page }, info) => {
+  test.skip(info.project.name !== 'masaustu', 'Klavye masaüstünde denenir');
+  const hatalar = await hazirla(page, { done: { u1l1: 2 } });
+  await ac(page);
+  const odak = () => page.evaluate(() => { const a = document.activeElement; return a.closest('#mbox') ? 'pencere' : a.closest('#lesson') ? 'ders' : a.closest('.guide') ? 'rehber' : 'baska'; });
+  /* Pencere: Tab içeride döner, Escape ile kapanınca odak açan düğmeye döner */
+  await page.focus('[data-guide]');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#modal')).toBeVisible();
+  for (let i = 0; i < 6; i++) { await page.keyboard.press('Tab'); expect(await odak()).toBe('pencere'); }
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#modal')).toBeHidden();
+  expect(await odak()).toBe('rehber');
+  /* Ders: arka sayfa devre dışı, Tab dersin içinde kalır; kapanınca arka sayfa geri gelir */
+  await page.evaluate(() => startMode('lesson', { lesson: ALL_LESSONS[1] }));
+  expect(await page.evaluate(() => document.querySelector('.app').inert)).toBe(true);
+  for (let i = 0; i < 4; i++) { await page.keyboard.press('Tab'); expect(await odak()).toBe('ders'); }
+  await page.evaluate(() => closeLesson());
+  expect(await page.evaluate(() => document.querySelector('.app').inert)).toBe(false);
+  hataYok(hatalar);
+});
+
 test.describe('yatay telefon (844×390)', () => {
   test.use({ viewport: { width: 844, height: 390 } });
   test('ders, laboratuvar ve yuva oyunu ekrana sığıyor', async ({ page }, info) => {
