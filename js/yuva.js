@@ -26,7 +26,7 @@ const NEST_SVG=(()=>{SEED=23;
 
 const YV={sel:null,moodT:0,prevT:0,dizzyT:0,feedTs:[],justWoke:0,tray:null,slot:'head',sleep:false,busy:false,pet:0,music:false,drag:null};
 function clearNestTimers(){clearTimeout(YV.moodT);YV.moodT=0;clearTimeout(YV.prevT);YV.prevT=0;clearTimeout(YV.dizzyT);YV.dizzyT=0;YV.feedTs.forEach(clearTimeout);YV.feedTs=[];YV.busy=false}
-function petTick(){const p=S.pet,now=Date.now(),h=(now-(p.t||now))/3.6e6;if(h>.02){p.food=Math.max(0,p.food-h*4);p.joy=Math.max(0,p.joy-h*3);p.t=now}else if(!p.t)p.t=now}
+function petTick(){const p=S.pet,now=Date.now();if(p.t>now)p.t=now;/* saat geri alındıysa */const h=(now-(p.t||now))/3.6e6;if(h>.02){p.food=Math.max(0,p.food-h*4);p.joy=Math.max(0,p.joy-h*3);p.t=now}else if(!p.t)p.t=now}
 function petMood(){const p=S.pet;if(YV.sleep)return'sleep';if(p.food<25||p.joy<20)return'sad';return'happy'}
 function petLine(){const p=S.pet;if(YV.sleep)return'Zzz… Uyandırmak için pencereye dokun.';
   if(p.food<25)return'Karnım guruldadı… Sepetten bir şey getirir misin?';if(p.joy<20)return'Biraz oynayalım mı? Beni okşar mısın?';
