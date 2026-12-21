@@ -473,7 +473,8 @@ $('#lbtn').addEventListener('click',mainBtn);
 document.addEventListener('keydown',e=>{
   if(!$('#modal').hidden){if(e.key==='Escape'&&!$('#mbox').dataset.lockbg)closeModal();return}
   if($('#lesson').hidden||!L)return;
-  if(e.key==='Enter'){e.preventDefault();mainBtn();return}
+  /* Klavyeyle bir şıkka/düğmeye gelinmişse Enter onu seçsin; başka yerde Kontrol et/Devam */
+  if(e.key==='Enter'){const t=e.target;if(t&&t.closest&&t.closest('#lesson button:not(#lbtn)')&&!t.disabled&&t.matches(':focus-visible'))return;e.preventDefault();mainBtn();return}
   if(e.key==='Escape'){askQuit();return}
   if(L.state==='q'&&L.cur&&L.cur.key&&/^[1-9]$/.test(e.key)&&e.target.tagName!=='INPUT')L.cur.key(e.key);
 });
