@@ -58,7 +58,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Koyu tema:** Atölye ve Görevler başlıkları neredeyse okunmuyordu (kontrast 2.8). Artık 6.5.
 - **Mağaza:** Seçili sekmenin yazısı silikti (koyu temada 1.97). Düzeldi.
 - Su tankı ve Mancınık kartlarında, koyu temadaki ünite bandında ve mağaza etiketlerinde kontrast WCAG AA seviyesine çıktı.
-- Kilitli deney kartlarının yazısı soluktu (kontrast 2.6); artık okunuyor (5.0). Koyu temada bu kartlar artık koyu: karanlık ekranda göz almıyor. Otomatik erişilebilirlik denetiminde (axe, WCAG AA) 11 sayfanın açık ve koyu temasında hiç ihlal kalmadı.
+- Kilitli deney kartlarının yazısı soluktu (kontrast 2.6); artık okunuyor (5.0). Koyu temada bu kartlar artık koyu: karanlık ekranda göz almıyor. Otomatik erişilebilirlik denetiminde (axe, WCAG AA) 11 sayfada ve 9 ayrı durumda (açılır pencereler, cevap geri bildirimi, ders sonu, deney, tanışma), açık ve koyu temada hiç ihlal kalmadı.
 - Ünite rehberi düğmesine ekran okuyucu adı eklendi.
 - Ders ilerleme çubuğu ekran okuyucuya kaçta kaç olduğunu söylüyor (önceden yalnızca "Ders ilerlemesi" diyordu). Kalp ve hızlı tur süresi de okunuyor ("5 kalp", "59 saniye kaldı"). Cevaptan sonraki "İşte bu!" / "Doğru cevap: …" geri bildirimi artık ekran okuyucuya duyuruluyor.
 - **Ders ve deney ekranı (klavye ve ekran okuyucu):** Ders ya da laboratuvar deneyi açıkken Tab tuşu ve ekran okuyucu, arkada kalan ana sayfada geziniyordu. Artık arka sayfa devre dışı kalıyor, odak derse ya da deneye geçiyor.
@@ -70,7 +70,9 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Canlı içerik:** "Okula hazırlanma" düzeltmesi yerleşik ders verisinde. Bu dersi yönetici panelinden düzenleyip yayınladıysan, yayındaki eski sürüm görünmeye devam eder. Yönetici panelinden o soruyu kontrol et.
 - **Kullanılmayan görseller:** `img/ekran-laboratuvar.jpg`, `ekran-mancinik.jpg` ve `ekran-yol.jpg` (220 KB) kodda hiçbir yerde kullanılmıyor ama APK'ya ve güncelleme paketine giriyor. Canlı içerikte de kullanılmıyorsa silinebilir. Silmedim.
 - Bu rapor dosyası (`docs/gece-raporu.md`) yalnızca bilgi için. `main`'e almadan önce silebilirsin.
-- **Telefonda denenecek:** Android'de yazdırma özelliğini (Öğretmenler için › bir ders planı › Etkinlik kâğıdını yazdır, ve Profil › Sertifika) test APK'sında gerçek telefonda dene. Ben yalnızca derlendiğini ve tarayıcıdaki mantığı doğrulayabildim.
+- **Telefonda denenecek:** Test APK'sında gerçek telefonda şunları dene; ben yalnızca derlendiğini ve tarayıcıdaki mantığı doğrulayabildim:
+  - Yazdırma: Öğretmenler için › bir ders planı › Etkinlik kâğıdını yazdır, ve Profil › Sertifika.
+  - Sesli okuma uyarısı: Türkçe sesi olmayan bir telefonda hoparlör düğmesi.
 
 ## Nasıl denenir
 1. GitHub › Releases › `apk-test` sayfasından "Anka TEST" APK'sını telefona kur. Asıl uygulamanın yanına ayrı kurulur.
