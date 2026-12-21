@@ -50,7 +50,7 @@ Düzeltilen hatalar:
 - Su tankı ve Mancınık kartlarında, koyu temadaki ünite bandında ve mağaza etiketlerinde kontrast WCAG AA seviyesine çıktı.
 - Koyu temada kilitli deney kartları artık koyu: karanlık ekranda göz almıyor.
 - Ünite rehberi düğmesine ekran okuyucu adı eklendi.
-- Ders ilerleme çubuğu ekran okuyucuya kaçta kaç olduğunu söylüyor (önceden yalnızca "Ders ilerlemesi" diyordu). Kalp ve hızlı tur süresi de okunuyor ("5 kalp", "59 saniye kaldı").
+- Ders ilerleme çubuğu ekran okuyucuya kaçta kaç olduğunu söylüyor (önceden yalnızca "Ders ilerlemesi" diyordu). Kalp ve hızlı tur süresi de okunuyor ("5 kalp", "59 saniye kaldı"). Cevaptan sonraki "İşte bu!" / "Doğru cevap: …" geri bildirimi artık ekran okuyucuya duyuruluyor.
 - Derste Tab ile bir şıkka gelip Enter'a basınca şık seçiliyor (önceden doğrudan "Kontrol et" çalışıyordu). Fareyle kullanım değişmedi.
 - Masaüstünde iki kez görünen "Anka'nın yuvası" bağlantısı teke indi. Profilde "Deneyim puanı (DP)" yazısı üç satıra taşmıyor.
 
