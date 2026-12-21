@@ -367,7 +367,7 @@ function startMode(mode,o={}){
   else if(mode==='place')ex=typeof placeStart==='function'?placeStart(o):null;
   if(!ex||!ex.length){toast('Önce birkaç ders bitirmelisin.');return}
   L=Object.assign({mode,queue:ex,total:mode==='speed'?0:mode==='place'?o.total:ex.length,done:0,misses:0,first:new Set(),combo:0,maxCombo:0,t0:Date.now(),robotOK:0,cur:null,state:'q',score:0,gradable:gradables(ex).length},o);
-  $('#lesson').hidden=false;document.body.style.overflow='hidden';
+  $('#lesson').hidden=false;document.body.style.overflow='hidden';lessonBg(true);
   $('#lclose').innerHTML=ic('x',28);
   if(mode==='speed'){L.end=Date.now()+60000;clearInterval(timerI);timerI=setInterval(tickTimer,250)}
   renderHead();if(L.lesson&&L.lesson.gorev&&(mode==='lesson'||mode==='preview'))showGorev();else showEx();
@@ -490,7 +490,10 @@ function askQuit(){
   if(!L||L.state==='end'||L.mode==='preview'){closeLesson();return}
   openModal(`${anka('sad',100,undefined,'act-shake')}<h2>${ANKA.quit}</h2><p>Şimdi çıkarsan bu turdaki ilerlemen kaybolur.</p><button class="b3" type="button" id="mstay">Devam et</button><button class="b3 ghost" type="button" id="mquit" style="--oc:var(--garnet)">Çık</button>`);
   $('#mstay').onclick=closeModal;$('#mquit').onclick=()=>{closeModal();closeLesson()}}
-function closeLesson(){clearInterval(timerI);clearTimeout(L&&L.momT);$('#lbtn').style.visibility='';if(canSpeak)stopSpeak();$('#lesson').hidden=true;document.body.style.overflow='';L=null;renderAll();scrollCur()}
+/* Ders açıkken arkadaki sayfa klavyeden ve ekran okuyucudan gizlenir, odak derse geçer */
+function lessonBg(on){['.app','#tabNav'].forEach(q=>{const e=$(q);if(e)e.inert=on});
+  if(on){const ls=$('#lesson');if(!ls.contains(document.activeElement))try{ls.focus({preventScroll:true})}catch(e){}}}
+function closeLesson(){clearInterval(timerI);clearTimeout(L&&L.momT);$('#lbtn').style.visibility='';if(canSpeak)stopSpeak();$('#lesson').hidden=true;document.body.style.overflow='';lessonBg(false);L=null;renderAll();scrollCur()}
 function heartsOut(inLesson){
   const can=ALL_LESSONS.some(l=>S.done[l.id]),mins=S.heartAt?Math.max(1,Math.ceil((S.heartAt+HEART_MS-Date.now())/60000)):5;
   openModal(`${anka('sad',100)}<h2>Kalbin kalmadı</h2><p>Üzülme! Kalp kazanmanın ücretsiz yolu var. Ya da ${mins} dakika sonra yeni bir kalp gelir.</p>
