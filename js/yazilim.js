@@ -240,6 +240,7 @@ const YAZ=[
   {t:'type',q:'Robot saniyede 2 metre gidiyor. 3 saniyede kaç metre gider?',a:['6','altı','alti'],tip:'2 × 3 = 6 metre.'},
   {t:'fill',q:'Robot topu görünce toplayıcıyı çalıştırsın.',code:'Sürekli tekrarla:\n    Eğer kamera topu görüyorsa:\n        Toplayıcıyı ___',opts:['çalıştır','durdur','sil'],a:0},
   {t:'line',q:'Robot 1 m/s hızla 3 metre gidip durmalı. Hangi satır hatalı?',lines:['Motor hızı = 1 m/s','5 saniye ileri git','Dur'],a:[1],tip:'3 metre için 3 saniye yeter.'},
+  {t:'ayir',q:'Maçta kim yapıyor? Robotun kendi programı mı (otonom), sürücü mü?',kutular:['Otonom','Sürücülü'],ogeler:[['Robot topu kendi bulur',0],['Kumandayla dönüş',1],['Program 2 sn ileri gider',0],['Düğmeye basıp atış',1],['Duvarı görünce kendi durur',0],['Sürücü geri çeker',1]],tip:'Otonomda robot programı ve sensörleriyle kendi karar verir. Sürücülü kısımda kararı kumandayı tutan insan verir.'},
   {t:'type',boss:true,q:'Otonom 15 saniye sürüyor. Robot her 5 saniyede bir top atıyor. Kaç top atar?',a:['3','üç','uc'],tip:'15 ÷ 5 = 3.'}
  ]},
  {id:'yz4',rev:2,title:'Görev: Robot maçı',desc:'Öğrendiklerinle robotu yarıştır.',ex:[
