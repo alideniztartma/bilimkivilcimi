@@ -21,6 +21,7 @@ Düzeltilen hatalar:
 - **Yazdırma (Android uygulaması):** Android WebView `window.print()` desteklemediği için APK'da "Yazdır" düğmeleri hiçbir şey yapmıyordu. Artık Android'in yazdırma ekranı açılıyor: yazıcıya gönderilebilir ya da PDF olarak kaydedilebilir. Yeni APK kurulmadan, yalnızca otomatik güncellemeyle yeni dosyaları almış eski uygulamalarda "Uygulamayı güncelle" mesajı çıkıyor.
 - **Yatay telefon:** Ders ekranında üst çubuk, konuşma balonu ve alt düğme alanı yüksekliğin üçte ikisini kaplıyordu; robot ızgarası ve devreler kesiliyordu. Kısa yatay ekranlarda bunlar küçülüyor, robot ızgarası ekrana sığıyor.
 - **Yatay telefonda ana sayfa:** Yapışkan ünite başlığı yolun üçte birini örtüyordu; yatayda inceliyor.
+- **Yatay telefonda tanışma:** "Ne öğrenmek istersin?" adımında yalnızca Yazılım görünüyor, Mekanik ve Elektronik aşağıda gizli kalıyordu. Seçenekler artık yan yana.
 - **Yatay telefonda pencereler:** Açılır pencerelerde Anka ve boşluklar küçüldü, düğmeler görünür alanda kalıyor.
 - **Yuva oyunları kısa ekranda:** Yatay telefonda ve 1024×600 yatay tablette oyun alanı ekrandan taşıyordu; sepet görünmüyor, tuval dokunmayı yakaladığı için sayfa da kaydırılamıyordu. Kısa ekranlarda oyun artık tam ekran açılıyor. Oyun görünmeyen bir alanda açılırsa her karede hata atan çizim döngüsü de düzeldi.
 - **Yatay telefon ve tablette laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Yatay telefonda ve 1024×600 gibi kısa yatay tablette deney sağda tam yükseklikte, görev ve araçlar solda.

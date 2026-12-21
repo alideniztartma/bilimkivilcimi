@@ -1414,3 +1414,15 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
 @media (max-height:620px){
   .ngame{position:fixed;inset:0;z-index:45;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 }
+/* Yatay telefon: tanışma ekranında seçenekler yan yana (yoksa yalnızca ilki görünüyor, diğerleri gizli kalıyordu) */
+@media (orientation:landscape) and (max-height:520px){
+  .onb{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .otop{min-height:44px}
+  .obody{max-width:900px}
+  .ohead{margin:2px 0 10px}
+  .ohead .anka,.oank.sm .anka{width:72px}
+  .oank .anka{width:120px}
+  .obub{padding:10px 16px;font-size:1.1rem}
+  .oopts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .oopt{min-height:56px;padding:10px 14px}
+}
