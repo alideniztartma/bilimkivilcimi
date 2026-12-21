@@ -46,6 +46,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - 3, 5 ve 8 doğru kombolarında her seferinde aynı cümle yerine 3 farklı cümle var.
 - **Yeni "küllerinden doğ" anı:** Yanlıştan hemen sonra doğru yapan çocuğa Anka "Gördün mü? Küllerinden doğdun!" gibi cümleler söylüyor.
 - **Otonom robot dersi:** Etkileşimli alıştırması olmayan tek dersti. "Otonom mu, sürücülü mü?" kutulara ayırma alıştırması eklendi.
+- Derste 5 ya da daha fazla doğru serisi yapan çocuk, ders sonu ekranında "En uzun seri: 7 doğru" şeridini görüyor.
 - Art arda ikinci yanlışta "Doğru cevap:" yerine Anka cesaret veriyor, doğru cevap altında "Doğrusu:" ile yazıyor.
 
 ### 5. Performans ve erişilebilirlik

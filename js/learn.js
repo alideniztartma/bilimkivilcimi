@@ -556,6 +556,8 @@ function finish(){
   const chips=[];
   if(gems)chips.push(`<span class="dsxk gem">${fi('gem',20)} +${gems} taş</span>`);
   if(firstToday)chips.push(`<span class="dsxk fire">${fi('flame',20)} ${S.streak} gün seri</span>`);
+  /* Uzun doğru serisi ders sonunda da kutlanır */
+  if(L.maxCombo>=5&&m!=='speed')chips.push(`<span class="dsxk combo">${fi('bolt',20)} En uzun seri: ${L.maxCombo} doğru</span>`);
   if(goalHit)chips.push(`<span class="dsxk goal">${ic('target',20)} Hedef tamam</span>`);
   qDone.forEach(q=>chips.push(`<span class="dsxk quest">${ic('chest',20)} Görev: ${esc(q.name)} +${q.gems}</span>`));
   newB.forEach(id=>{const bd=BADGES.find(x=>x.id===id);if(bd)chips.push(`<span class="dsxk badge">${ic(bd.icon,20)} Rozet: ${esc(bd.name)}</span>`)});

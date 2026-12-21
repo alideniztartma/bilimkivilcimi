@@ -155,7 +155,7 @@ body.xp-on .mtab{display:none!important}
 .dsks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;max-width:440px;margin-top:2px}
 .dsxk{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:var(--raised);border:2px solid var(--line);font-weight:800;font-size:clamp(.72rem,1.8vh,.85rem);line-height:1.15;opacity:0;transform:translateY(10px) scale(.9);animation:dsxChip .4s var(--t,1.6s) cubic-bezier(.25,1.5,.45,1) forwards;max-width:100%;white-space:nowrap}
 .dsxk svg{flex:none;width:16px;height:16px}
-.dsxk.gem{color:var(--olive-ts)}.dsxk.fire{color:var(--ember)}.dsxk.goal{color:var(--terra)}.dsxk.quest{color:var(--rust)}.dsxk.badge{color:#3E8FB5}.dsxk.grow{color:var(--ember)}
+.dsxk.gem{color:var(--olive-ts)}.dsxk.fire{color:var(--ember)}.dsxk.goal{color:var(--terra)}.dsxk.quest{color:var(--rust)}.dsxk.badge{color:#3E8FB5}.dsxk.grow{color:var(--ember)}.dsxk.combo{color:var(--rust)}
 .dsx-extra{display:grid;justify-items:center;gap:10px;animation:dsxFade .4s 1.8s both}
 @keyframes dsxIn{0%{opacity:0;transform:scale(.4) translateY(40px)}100%{opacity:1;transform:none}}
 @keyframes dsxFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
