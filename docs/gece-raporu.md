@@ -45,7 +45,6 @@ Düzeltilen hatalar:
 - **Canlı içerik:** "Okula hazırlanma" düzeltmesi yerleşik ders verisinde. Bu dersi yönetici panelinden düzenleyip yayınladıysan, yayındaki eski sürüm görünmeye devam eder. Yönetici panelinden o soruyu kontrol et.
 - **Kullanılmayan görseller:** `img/ekran-laboratuvar.jpg`, `ekran-mancinik.jpg` ve `ekran-yol.jpg` (220 KB) kodda hiçbir yerde kullanılmıyor ama APK'ya ve güncelleme paketine giriyor. Canlı içerikte de kullanılmıyorsa silinebilir. Silmedim.
 - Bu rapor dosyası (`docs/gece-raporu.md`) yalnızca bilgi için. `main`'e almadan önce silebilirsin.
-
 - **Telefonda denenecek:** Android'de yazdırma özelliğini (Öğretmenler için › bir ders planı › Etkinlik kâğıdını yazdır, ve Profil › Sertifika) test APK'sında gerçek telefonda dene. Ben yalnızca derlendiğini ve tarayıcıdaki mantığı doğrulayabildim.
 
 ## Nasıl denenir
