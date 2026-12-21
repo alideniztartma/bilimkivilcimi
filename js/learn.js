@@ -82,7 +82,7 @@ function renderPath(){if(typeof petTick==='function')petTick();
 function uHeadIn(F,u,ui,k,soonT){const L0=F.title.toLocaleUpperCase('tr');
   if(soonT!=null)return `<div class="uin"><div><span class="lbl">${L0} · ${k}. ÜNİTE · YAKINDA</span><h2>${esc(soonT)}</h2><p>Bu ünite hazırlanıyor.</p></div><span class="guide" aria-hidden="true">${ic('lock',22)}</span></div>`;
   return `<div class="uin"><div><span class="lbl">${L0} · ${k}. ÜNİTE</span><h2>${u.title}</h2><p>${u.desc}</p></div>
-      <div class="ubtns">${!unitDone(ui)&&!S.trophies[ui]?`<button class="guide" type="button" data-skip="${ui}" aria-label="${u.title} ünitesini atla">${ic('bolt',22)}<span>Atla</span></button>`:''}<button class="guide" type="button" data-guide="${ui}">${ic('book',22)}<span>Rehber</span></button></div></div>`}
+      <div class="ubtns">${!unitDone(ui)&&!S.trophies[ui]?`<button class="guide" type="button" data-skip="${ui}" aria-label="${u.title} ünitesini atla">${ic('bolt',22)}<span>Atla</span></button>`:''}<button class="guide" type="button" data-guide="${ui}" aria-label="${u.title} ünite rehberi">${ic('book',22)}<span>Rehber</span></button></div></div>`}
 /* Kaydırma casusu: yapışkan kartın altından geçen üniteyi bulur, kartın rengini ve içeriğini ona çevirir.
    Aktif ders ekrandan çıkınca sağ altta küçük bir dönüş düğmesi gösterir. */
 let unitSpyR=0;
@@ -843,7 +843,7 @@ function renderProfile(){
   <div class="sec-h">İstatistikler</div>
   <div class="tiles">
     <div class="card tile"><span style="color:var(--ember)">${fi('flame',30)}</span><div><b>${S.streak}</b><span>Günlük seri</span></div></div>
-    <div class="card tile"><span style="color:var(--ember)">${fi('bolt',30)}</span><div data-dp role="button" tabindex="0"><b>${S.xp}</b><span>Toplam deneyim puanı (DP)</span></div></div>
+    <div class="card tile"><span style="color:var(--ember)">${fi('bolt',30)}</span><div data-dp role="button" tabindex="0"><b>${S.xp}</b><span>Deneyim puanı (DP)</span></div></div>
     <div class="card tile"><span style="color:var(--olive)">${ic('book',30)}</span><div><b>${Object.keys(S.done).length}/${ALL_LESSONS.length}</b><span>Bitirilen ders</span></div></div>
     <div class="card tile"><span style="color:var(--terra)">${ic('trophy',30)}</span><div><b>${Object.keys(S.trophies).length}/${U.length}</b><span>Kupa</span></div></div>
     <div class="card tile"><span style="color:var(--olive)">${ic('flask',30)}</span><div><b>${labDoneCount()}/${labTotal()}</b><span>Deney bölümü</span></div></div>
