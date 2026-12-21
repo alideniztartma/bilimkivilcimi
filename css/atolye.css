@@ -166,12 +166,12 @@ body.xp-on .mtab{display:none!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stn.locked{background:#3A3428;--ss:#26231B;color:#B8AB8E}:root:not([data-theme="light"]) .stn.locked .stn-s{color:#B8AB8E}}
 :root[data-theme="dark"] .stn.locked{background:#3A3428;--ss:#26231B;color:#B8AB8E}:root[data-theme="dark"] .stn.locked .stn-s{color:#B8AB8E}
 
-/* Yatay telefon: deney alanı sağda tam yükseklikte, görev ve araçlar solda (yoksa sahne pul kadar kalıyordu) */
-@media (orientation:landscape) and (max-height:520px){
+/* Yatay telefon ve kısa yatay tablet: deney alanı sağda tam yükseklikte, görev ve araçlar solda (yoksa sahne pul kadar kalıyordu) */
+@media (orientation:landscape) and (max-height:640px){
   .xp{display:grid;grid-template-columns:minmax(250px,36%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
   .xp-top{grid-column:1;grid-row:1;padding-top:calc(6px + env(safe-area-inset-top))}
-  .xp-goal{grid-column:1;grid-row:2;align-self:start;margin:2px 8px 4px 14px;padding:8px 8px 8px 12px;overflow:auto;max-height:100%;box-sizing:border-box}
+  .xp-goal{grid-column:1;grid-row:2;align-self:start;width:auto;max-width:none;margin:2px 8px 4px 14px;padding:8px 8px 8px 12px;overflow:auto;max-height:100%;box-sizing:border-box}
   .xp-goal .xg-anka{display:none}
-  .xp-tray{grid-column:1;grid-row:3;padding:6px 8px 8px 14px;min-height:0}
+  .xp-tray{grid-column:1;grid-row:3;width:auto;max-width:none;margin:0;padding:6px 8px 8px 14px;min-height:0}
   .xp-stage{grid-column:2;grid-row:1/4;margin:8px 10px 8px 0;max-width:none;width:auto}
 }
