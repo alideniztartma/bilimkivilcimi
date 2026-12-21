@@ -106,10 +106,13 @@ addEventListener('scroll',()=>unitSpy(),{passive:true});{const _m=$('#main');if(
 /* Patika: her ünitede düğümleri bağlayan kıvrımlı yol. Geçilen kısım dolu renkli, sıradaki derse giden parça akar, kalanı noktalı.
    Konumlar offsetTop/offsetLeft ile ölçülür (giriş animasyonundaki transform ölçümü bozmaz); --dx yatay kaymayı ekler. */
 function drawTrail(){const P=$('#path');if(!P)return;
-  $$('.nodes',P).forEach(box=>{const old=$('.trail',box);if(old)old.remove();if(!box.offsetHeight)return;
+  /* Önce hepsini sil, sonra hepsini ölç, en sonda hepsini ekle: kutu başına ayrı ayrı sil-ölç-ekle
+     tarayıcıyı her kutuda bütün sayfayı yeniden yerleştirmeye zorluyordu (yavaş tabletlerde açılışın ~1/3'ü) */
+  const boxes=$$('.nodes',P);boxes.forEach(box=>{const old=$('.trail',box);if(old)old.remove()});
+  const svgs=boxes.map(box=>{if(!box.offsetHeight)return null;
     const pts=$$('.nw',box).map(w=>{const b=$('.node',w);if(!b)return null;const dx=parseFloat(w.style.getPropertyValue('--dx'))||0;
       return{x:w.offsetLeft+b.offsetLeft+b.offsetWidth/2+dx,y:w.offsetTop+b.offsetTop+b.offsetHeight/2,st:b.classList.contains('done')?2:b.classList.contains('cur')||b.classList.contains('ready')?1:0}}).filter(Boolean);
-    if(pts.length<2)return;
+    if(pts.length<2)return null;
     const seg=(a,b)=>{const m=(a.y+b.y)/2;return `C${a.x.toFixed(1)} ${m.toFixed(1)} ${b.x.toFixed(1)} ${m.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`};
     const d=(i,j)=>{let s=`M${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`;for(let k=i;k<j;k++)s+=seg(pts[k],pts[k+1]);return s};
     let last=-1;pts.forEach((p,i)=>{if(p.st===2)last=i});const nxt=pts.findIndex((p,i)=>i>last&&p.st===1);
@@ -124,7 +127,8 @@ function drawTrail(){const P=$('#path');if(!P)return;
     let svg=`<svg class="trail" aria-hidden="true" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><mask id="${mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g fill="#000">${holes}</g></mask></defs><g mask="url(#${mid})"><path class="tr-all" d="${d(0,pts.length-1)}"/>`;
     if(last>0)svg+=`<path class="tr-done" d="${d(0,last)}"/>`;
     if(last>=0&&nxt===last+1)svg+=`<path class="tr-next" d="${d(last,nxt)}"/>`;
-    box.insertAdjacentHTML('afterbegin',svg+'</g></svg>');})}
+    return svg+'</g></svg>'});
+  boxes.forEach((box,i)=>{if(svgs[i])box.insertAdjacentHTML('afterbegin',svgs[i])})}
 {let tT=0,lw=0;const ro=typeof ResizeObserver==='function'?new ResizeObserver(()=>{const P=$('#path');const w=P?P.offsetWidth:0;if(w===lw&&$('.trail',P))return;lw=w;clearTimeout(tT);tT=setTimeout(drawTrail,60)}):null;
  const p=$('#path');if(ro&&p)ro.observe(p);addEventListener('hashchange',()=>setTimeout(drawTrail,80))}
 function mobileQuests(){const n=Object.keys(S.day.claimed).length;
