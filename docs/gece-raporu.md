@@ -1,0 +1,48 @@
+# Gece çalışması raporu (21-22 Aralık 2026)
+
+Dal: `claude/gece-iyilestirme` · `main`'e ve kullanıcılara dokunulmadı. Her gönderim "Anka TEST" APK'sı üretir (Releases › `apk-test`).
+
+## Yapılanlar
+
+### 1. Hata avı
+Otomatik tarayıcıyla taranan yerler:
+- 81 dersin 546 alıştırması tek tek açıldı: hata yok.
+- Doğru cevap ekranda gerçekten tıklandı (mc, boşluk doldurma, satır, sıralama, resme dokunma): hepsi doğru sayılıyor.
+- Bütün dersler, 20 kupa sınavı, alıştırma, hata avı, günün bulmacası ve hızlı tur baştan sona bitirildi: hata yok.
+- 30 laboratuvar bölümü açılıp rastgele sürükle-bırak yapıldı: hata yok.
+- 4 farklı ekranda 1600 rastgele dokunma: hata yok.
+- Dosyadan açılış (USB, file://): sorunsuz.
+
+Düzeltilen hatalar:
+- **Titreşim:** Tarayıcıda, kullanıcı ekrana dokunmadan titreşim çağrılıyordu ve konsola 18 hata düşüyordu. Artık ilk dokunuşu bekliyor. APK'daki Haptics yolu değişmedi.
+- **"Okula hazırlanma" sorusu (Algoritma ünitesi):** Satırlar "1" / ". Uyan" diye ikiye bölünüyor, numara iki kez görünüyordu. Düzeldi.
+- **320 px telefonlar:** "Proje hakkında" kartı ekrandan taşıyordu. Düzeldi.
+
+### 2. Otomatik testler
+- `tests/` klasöründe 13 Playwright testi var: veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar ve rastgele dokunma.
+- `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
+- `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
+
+### 3. Dersler daha eğlenceli
+- "Biliyor muydun?" bilgileri alan başına 4'ten 14'e çıktı (Harezmî, Ada Lovelace, Hatay'daki Titus Tüneli, Arduino, LED...). Hepsi bir kez görünmeden aynısı tekrar gelmiyor.
+- 3, 5 ve 8 doğru kombolarında her seferinde aynı cümle yerine 3 farklı cümle var.
+- **Yeni "küllerinden doğ" anı:** Yanlıştan hemen sonra doğru yapan çocuğa Anka "Gördün mü? Küllerinden doğdun!" gibi cümleler söylüyor.
+- Art arda ikinci yanlışta "Doğru cevap:" yerine Anka cesaret veriyor, doğru cevap altında "Doğrusu:" ile yazıyor.
+
+### 4. Performans ve erişilebilirlik
+- Açılışta yüklenen görseller 552 KB'tan 57 KB'a indi (`logo.png` 401→34 KB, `anka-bas` 151→23 KB, JPG'ye çevrildi). Güncelleme paketi de küçüldü.
+- **Koyu tema:** Atölye ve Görevler başlıkları neredeyse okunmuyordu (kontrast 2.8). Artık 6.5.
+- **Mağaza:** Seçili sekmenin yazısı silikti (koyu temada 1.97). Düzeldi.
+- Su tankı ve Mancınık kartlarında, koyu temadaki ünite bandında ve mağaza etiketlerinde kontrast WCAG AA seviyesine çıktı.
+- Koyu temada kilitli deney kartları artık koyu: karanlık ekranda göz almıyor.
+- Ünite rehberi düğmesine ekran okuyucu adı eklendi.
+- Masaüstünde iki kez görünen "Anka'nın yuvası" bağlantısı teke indi. Profilde "Deneyim puanı (DP)" yazısı üç satıra taşmıyor.
+
+## Senin bakman gerekenler
+- **Canlı içerik:** "Okula hazırlanma" düzeltmesi yerleşik ders verisinde. Bu dersi yönetici panelinden düzenleyip yayınladıysan, yayındaki eski sürüm görünmeye devam eder. Yönetici panelinden o soruyu kontrol et.
+- **Kullanılmayan görseller:** `img/ekran-laboratuvar.jpg`, `ekran-mancinik.jpg` ve `ekran-yol.jpg` (220 KB) kodda hiçbir yerde kullanılmıyor ama APK'ya ve güncelleme paketine giriyor. Canlı içerikte de kullanılmıyorsa silinebilir. Silmedim.
+- Bu rapor dosyası (`docs/gece-raporu.md`) yalnızca bilgi için. `main`'e almadan önce silebilirsin.
+
+## Nasıl denenir
+1. GitHub › Releases › `apk-test` sayfasından "Anka TEST" APK'sını telefona kur. Asıl uygulamanın yanına ayrı kurulur.
+2. Beğenirsen `claude/gece-iyilestirme` dalını `main`'e birleştir. Ancak o zaman kullanıcılara gider.
