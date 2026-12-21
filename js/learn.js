@@ -491,7 +491,7 @@ function askQuit(){
   openModal(`${anka('sad',100,undefined,'act-shake')}<h2>${ANKA.quit}</h2><p>Şimdi çıkarsan bu turdaki ilerlemen kaybolur.</p><button class="b3" type="button" id="mstay">Devam et</button><button class="b3 ghost" type="button" id="mquit" style="--oc:var(--garnet)">Çık</button>`);
   $('#mstay').onclick=closeModal;$('#mquit').onclick=()=>{closeModal();closeLesson()}}
 /* Ders açıkken arkadaki sayfa klavyeden ve ekran okuyucudan gizlenir, odak derse geçer */
-function lessonBg(on){['.app','#tabNav'].forEach(q=>{const e=$(q);if(e)e.inert=on});
+function lessonBg(on){if(!on&&$('#xp'))return;/* laboratuvar hâlâ açıksa arka sayfa kapalı kalsın */['.app','#tabNav'].forEach(q=>{const e=$(q);if(e)e.inert=on});
   if(on){const ls=$('#lesson');if(!ls.contains(document.activeElement))try{ls.focus({preventScroll:true})}catch(e){}}}
 function closeLesson(){clearInterval(timerI);clearTimeout(L&&L.momT);$('#lbtn').style.visibility='';if(canSpeak)stopSpeak();$('#lesson').hidden=true;document.body.style.overflow='';lessonBg(false);L=null;renderAll();scrollCur()}
 function heartsOut(inLesson){
