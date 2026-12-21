@@ -17,9 +17,12 @@ Düzeltilen hatalar:
 - **Titreşim:** Tarayıcıda, kullanıcı ekrana dokunmadan titreşim çağrılıyordu ve konsola 18 hata düşüyordu. Artık ilk dokunuşu bekliyor. APK'daki Haptics yolu değişmedi.
 - **"Okula hazırlanma" sorusu (Algoritma ünitesi):** Satırlar "1" / ". Uyan" diye ikiye bölünüyor, numara iki kez görünüyordu. Düzeldi.
 - **320 px telefonlar:** "Proje hakkında" kartı ekrandan taşıyordu. Düzeldi.
+- **Yazdırma (web):** Her öğretmen etkinlik kâğıdı 3 sayfa çıkıyordu (1 kâğıt + 2 boş sayfa). Başarı sertifikası ise iki sayfaya bölünüp ortadan kesiliyordu. İkisi de artık tek sayfa. Bunu denetleyen bir test de eklendi.
+- **Yazdırma (Android uygulaması):** Android WebView `window.print()` desteklemediği için APK'da "Yazdır" düğmeleri hiçbir şey yapmıyordu. Artık Android'in yazdırma ekranı açılıyor: yazıcıya gönderilebilir ya da PDF olarak kaydedilebilir. Yeni APK kurulmadan, yalnızca otomatik güncellemeyle yeni dosyaları almış eski uygulamalarda "Uygulamayı güncelle" mesajı çıkıyor.
+- **Yuva oyunları:** Dar ekranda oyun adı iki satıra kırılıyordu. Düzeldi.
 
 ### 2. Otomatik testler
-- `tests/` klasöründe 13 Playwright testi var: veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar ve rastgele dokunma.
+- `tests/` klasöründe 15 Playwright testi var: veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma ve yazdırma.
 - `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
 - `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
 
@@ -42,6 +45,8 @@ Düzeltilen hatalar:
 - **Canlı içerik:** "Okula hazırlanma" düzeltmesi yerleşik ders verisinde. Bu dersi yönetici panelinden düzenleyip yayınladıysan, yayındaki eski sürüm görünmeye devam eder. Yönetici panelinden o soruyu kontrol et.
 - **Kullanılmayan görseller:** `img/ekran-laboratuvar.jpg`, `ekran-mancinik.jpg` ve `ekran-yol.jpg` (220 KB) kodda hiçbir yerde kullanılmıyor ama APK'ya ve güncelleme paketine giriyor. Canlı içerikte de kullanılmıyorsa silinebilir. Silmedim.
 - Bu rapor dosyası (`docs/gece-raporu.md`) yalnızca bilgi için. `main`'e almadan önce silebilirsin.
+
+- **Telefonda denenecek:** Android'de yazdırma özelliğini (Öğretmenler için › bir ders planı › Etkinlik kâğıdını yazdır, ve Profil › Sertifika) test APK'sında gerçek telefonda dene. Ben yalnızca derlendiğini ve tarayıcıdaki mantığı doğrulayabildim.
 
 ## Nasıl denenir
 1. GitHub › Releases › `apk-test` sayfasından "Anka TEST" APK'sını telefona kur. Asıl uygulamanın yanına ayrı kurulur.
