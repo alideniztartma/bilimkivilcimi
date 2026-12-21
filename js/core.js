@@ -111,11 +111,17 @@ let toastT;
 function toast(h,ms){const t=$('#toast');t.innerHTML=h;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||1800)}
 /* Bildirime dokununca hemen kapanır */
 document.addEventListener('click',e=>{if(e.target.closest('#toast')){clearTimeout(toastT);$('#toast').classList.remove('show')}});
-function openModal(html,wide){$('#mbox').className='mbox'+(wide?' wide':'');$('#mbox').innerHTML=html;{const m=$('#modal');clearTimeout(m._ct);m.classList.remove('closing')}$('#modal').hidden=false;const f=$('#mbox button,#mbox input');if(f)setTimeout(()=>f.focus(),30)}
+/* Klavye: pencere kapanınca odak, pencereyi açan öğeye döner; açıkken Tab pencerenin içinde döner */
+let modalRet=null;
+function modalRestore(){const r=modalRet;modalRet=null;const ls=$('#lesson');if(ls&&!ls.hidden&&!(r&&ls.contains(r))){/* ders açıksa arkadaki sayfaya dönme, dersin düğmesine dön */const l=$('#lbtn'),b=l&&!l.disabled?l:$('#lbody button:not([disabled])');if($('#modal').hidden&&b&&!ls.contains(document.activeElement))try{b.focus({preventScroll:true})}catch(e){}return}if(r&&r.isConnected&&$('#modal').hidden&&r.getClientRects().length&&!/^(INPUT|TEXTAREA|SELECT)$/.test(r.tagName))try{r.focus({preventScroll:true})}catch(e){}}
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||$('#modal').hidden)return;
+  const f=[...document.querySelectorAll('#mbox button,#mbox [href],#mbox input,#mbox select,#mbox textarea,#mbox [tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
+  const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}});
+function openModal(html,wide){if($('#modal').hidden){const a=document.activeElement;modalRet=a&&a!==document.body&&!a.closest('#modal')?a:null}$('#mbox').className='mbox'+(wide?' wide':'');$('#mbox').innerHTML=html;{const m=$('#modal');clearTimeout(m._ct);m.classList.remove('closing')}$('#modal').hidden=false;const f=$('#mbox button,#mbox input');if(f)setTimeout(()=>f.focus(),30)}
 function closeModal(){const m=$('#modal');delete $('#mbox').dataset.lockbg;
-  if(m.hidden||reduce){m.hidden=true;return}
+  if(m.hidden||reduce){m.hidden=true;modalRestore();return}
   /* Kapanış animasyonu: kısa süre sonra gerçekten gizlenir; bu arada yeniden açılırsa openModal iptal eder */
-  m.classList.add('closing');clearTimeout(m._ct);m._ct=setTimeout(()=>{if(m.classList.contains('closing')){m.hidden=true;m.classList.remove('closing')}},170)}
+  m.classList.add('closing');clearTimeout(m._ct);m._ct=setTimeout(()=>{if(m.classList.contains('closing')){m.hidden=true;m.classList.remove('closing');modalRestore()}},170)}
 document.addEventListener('DOMContentLoaded',()=>{$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!$('#mbox').dataset.lockbg)closeModal()})});
 function confetti(){
   if(reduce)return;const c=$('#fx'),x=c.getContext('2d');const ls=$('#lesson'),host=ls&&!ls.hidden?ls:document.body;if(c.parentNode!==host)host.appendChild(c);c.classList.toggle('fx-in',host===ls);c.width=innerWidth;c.height=innerHeight;
