@@ -93,9 +93,14 @@ function bkPrint(ad){
 const nativeTTS=()=>{try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech||null}catch(e){return null}};
 const canSpeak=!!nativeTTS()||('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined');
 function stopSpeak(){try{const T=nativeTTS();if(T){const r=T.stop();if(r&&r.catch)r.catch(()=>{})}}catch(e){}try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
+/* Telefonda Türkçe ses paketi ya da metin okuma motoru yoksa eklenti reddeder: düğme sessiz kalmasın, bir kez söyle.
+   (Durdurma bu reddi tetiklemez; yalnızca dil desteklenmiyor / motor yok hatalarında uyarılır.) */
+let ttsWarned=false;
+function ttsFail(e){const m=String(e&&(e.message||e.errorMessage)||e||'');if(ttsWarned||!/not supported|not available|not yet initialized/i.test(m))return;ttsWarned=true;
+  try{toast(/supported/i.test(m)?'Telefonunda Türkçe ses yok. Telefon ayarlarında "Metin okuma" bölümünden Türkçe sesi indirebilirsin.':'Telefonunda metin okuma özelliği bulunamadı.',4500)}catch(_){}}
 function speak(text){if(!canSpeak)return;const t=strip(text).replace(/_{3}/g,'boşluk');
   const T=nativeTTS();
-  if(T){try{const r=T.stop();const go=()=>{const q=T.speak({text:t,lang:'tr-TR',rate:.95,pitch:1,volume:1});if(q&&q.catch)q.catch(()=>{})};if(r&&r.then)r.then(go,go);else go()}catch(e){}return}
+  if(T){try{const r=T.stop();const go=()=>{const q=T.speak({text:t,lang:'tr-TR',rate:.95,pitch:1,volume:1});if(q&&q.catch)q.catch(ttsFail)};if(r&&r.then)r.then(go,go);else go()}catch(e){}return}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.95;
   const v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const spkBtn=t=>canSpeak?`<button class="spk" type="button" data-say="${esc(strip(t))}" aria-label="Sesli oku">${ic('vol',20)}</button>`:'';

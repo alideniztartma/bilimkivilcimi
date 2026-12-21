@@ -25,6 +25,7 @@ Düzeltilen hatalar:
 - **Uzaktan duyurular:** `live.json` ile gönderilen duyurular hiç görünmüyordu: kod, artık var olmayan bir sayfa öğesine ekliyordu. Artık Öğren sayfasının en üstünde görünüyor, kapatılabiliyor. Şerit rengi de koyulaştırıldı, yazı okunuyor.
 - **Bozuk kayıt:** Telefondaki kayıtta bir alan bozulursa (ör. `done:null`) uygulama açılışta çöküyor, boş ekranda kalıyordu. Yükleyici bozuk alanları onarmak için bir yedek tutuyordu ama o yedeği de kayıtla eziyordu. Düzeldi; bunu denetleyen bir test eklendi.
 - **Kalp yenilenmesi:** Tabletin saati ileri alınıp geri getirilirse kalp sayacı gelecekte kalıyor, kalpler günlerce yenilenmiyordu. Düzeldi; yuvadaki açlık sayacına da aynı koruma eklendi. (Seri, seri koruyucu ve gün geçişi senaryolarını da denedim; onlarda sorun yok.)
+- **Sesli okuma (Android):** Telefonda Türkçe ses paketi ya da metin okuma motoru yoksa hoparlör düğmesi hiçbir şey yapmıyordu. Artık bir kez "Telefonunda Türkçe ses yok. Telefon ayarlarında 'Metin okuma' bölümünden Türkçe sesi indirebilirsin." diyor. (Eklentinin kaynak kodundan hangi hatalarda reddettiğini doğruladım; sahte eklentiyle denedim, gerçek telefonda denenmedi.)
 - **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
 
 ### 2. Yatay telefon ve tablet
