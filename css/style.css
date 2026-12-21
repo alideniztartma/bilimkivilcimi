@@ -576,6 +576,7 @@ details.more[open]>summary{margin-bottom:12px}
 .crit b{display:block}
 .crit small{color:var(--muted);font-size:.93rem;font-weight:600}
 .meet{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.meet>div{min-width:0}.meet a{overflow-wrap:anywhere}
 textarea.codes{width:100%;font:500 .9rem/1.4 var(--mono);padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--tessera);color:var(--ink)}
 
 /* Sertifika */
