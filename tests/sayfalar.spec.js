@@ -52,3 +52,16 @@ test('rastgele dokunmalar uygulamayı bozmuyor', async ({ page }) => {
   }
   hataYok(hatalar);
 });
+
+test('uzaktan duyuru (live.json) Öğren sayfasında görünür ve kapatılabilir', async ({ page }) => {
+  const hatalar = await hazirla(page); await ac(page);
+  await page.evaluate(() => bkLiveTest({ tema: 'kar', duyuru: { id: 'test-1', baslik: 'Duyuru:', metin: 'Yarın bilim şenliği var!' } }));
+  await expect(page.locator('#liveBanner')).toContainText('bilim şenliği');
+  await page.locator('#liveBanner .live-ban-x').click();
+  await expect(page.locator('#liveBanner')).toHaveCount(0);
+  /* Efekt kapandıktan sonra ekran boyutu değişse de hata olmamalı */
+  await page.evaluate(() => bkLiveTest({ tema: '' }));
+  await page.setViewportSize({ width: 700, height: 500 });
+  await page.waitForTimeout(200);
+  hataYok(hatalar);
+});

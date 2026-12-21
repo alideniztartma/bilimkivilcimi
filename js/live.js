@@ -2,10 +2,11 @@
 (function(){
   const URL='https://raw.githubusercontent.com/alideniztartma/bilimkivilcimi/main/live.json';
   const KEY='bk_live_v1',DISM='bk_live_dism';
-  let cur=null,raf=0,cvs=null,ctx=null,parts=[];
+  let cur=null,raf=0,cvs=null,ctx=null,parts=[],onResize=null;
 
   function stopFx(){
     if(raf){cancelAnimationFrame(raf);raf=0}
+    if(onResize){window.removeEventListener('resize',onResize);onResize=null}
     if(cvs){cvs.remove();cvs=null;ctx=null}
     parts=[];
     document.documentElement.removeAttribute('data-live-tema');
@@ -26,7 +27,7 @@
     let W=0,H=0;
     const resize=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cvs.width=W*d;cvs.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
     resize();
-    window.addEventListener('resize',resize,{passive:true});
+    onResize=resize;window.addEventListener('resize',resize,{passive:true});
     const n=kind==='kar'?42:28;
     const cols=['#E8B53A','#D9822B','#7E9B56','#E66B5B','#FBF6EA'];
     for(let i=0;i<n;i++){
@@ -80,7 +81,8 @@
     if(!d||!d.metin)return;
     const id=String(d.id||d.metin);
     try{if(localStorage.getItem(DISM)===id)return}catch(_){}
-    const pg=document.getElementById('pgLearn');
+    /* Öğren sayfasında yol haritasının üstü (#path yeniden çizilir, şerit onun dışında durur) */
+    const pg=document.querySelector('section[data-page="ogren"]');
     if(!pg)return;
     const el=document.createElement('div');
     el.id='liveBanner';

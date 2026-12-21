@@ -30,6 +30,7 @@ Düzeltilen hatalar:
 - "Biliyor muydun?" bilgileri alan başına 4'ten 14'e çıktı (Harezmî, Ada Lovelace, Hatay'daki Titus Tüneli, Arduino, LED...). Hepsi bir kez görünmeden aynısı tekrar gelmiyor.
 - 3, 5 ve 8 doğru kombolarında her seferinde aynı cümle yerine 3 farklı cümle var.
 - **Yeni "küllerinden doğ" anı:** Yanlıştan hemen sonra doğru yapan çocuğa Anka "Gördün mü? Küllerinden doğdun!" gibi cümleler söylüyor.
+- **Otonom robot dersi:** Etkileşimli alıştırması olmayan tek dersti. "Otonom mu, sürücülü mü?" kutulara ayırma alıştırması eklendi.
 - Art arda ikinci yanlışta "Doğru cevap:" yerine Anka cesaret veriyor, doğru cevap altında "Doğrusu:" ile yazıyor.
 
 ### 4. Performans ve erişilebilirlik
