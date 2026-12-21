@@ -862,7 +862,7 @@ function renderProfile(){
   <div class="tiles">
     <div class="card tile"><span style="color:var(--ember)">${fi('flame',30)}</span><div><b>${S.streak}</b><span>Günlük seri</span></div></div>
     <div class="card tile"><span style="color:var(--ember)">${fi('bolt',30)}</span><div data-dp role="button" tabindex="0"><b>${S.xp}</b><span>Deneyim puanı (DP)</span></div></div>
-    <div class="card tile"><span style="color:var(--olive)">${ic('book',30)}</span><div><b>${Object.keys(S.done).length}/${ALL_LESSONS.length}</b><span>Bitirilen ders</span></div></div>
+    <div class="card tile"><span style="color:var(--olive)">${ic('book',30)}</span><div><b>${ALL_LESSONS.filter(l=>S.done[l.id]).length}/${ALL_LESSONS.length}</b><span>Bitirilen ders</span></div></div>
     <div class="card tile"><span style="color:var(--terra)">${ic('trophy',30)}</span><div><b>${Object.keys(S.trophies).length}/${U.length}</b><span>Kupa</span></div></div>
     <div class="card tile"><span style="color:var(--olive)">${ic('flask',30)}</span><div><b>${labDoneCount()}/${labTotal()}</b><span>Deney bölümü</span></div></div>
     <div class="card tile"><span style="color:var(--ember)">${ic('pen',30)}</span><div><b>${CHAL.filter(c=>S.draw[c.id]).length}/${CHAL.length}</b><span>Çizim</span></div></div>
