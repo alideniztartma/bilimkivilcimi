@@ -19,33 +19,36 @@ Düzeltilen hatalar:
 - **320 px telefonlar:** "Proje hakkında" kartı ekrandan taşıyordu. Düzeldi.
 - **Yazdırma (web):** Her öğretmen etkinlik kâğıdı 3 sayfa çıkıyordu (1 kâğıt + 2 boş sayfa). Başarı sertifikası ise iki sayfaya bölünüp ortadan kesiliyordu. İkisi de artık tek sayfa. Bunu denetleyen bir test de eklendi.
 - **Yazdırma (Android uygulaması):** Android WebView `window.print()` desteklemediği için APK'da "Yazdır" düğmeleri hiçbir şey yapmıyordu. Artık Android'in yazdırma ekranı açılıyor: yazıcıya gönderilebilir ya da PDF olarak kaydedilebilir. Yeni APK kurulmadan, yalnızca otomatik güncellemeyle yeni dosyaları almış eski uygulamalarda "Uygulamayı güncelle" mesajı çıkıyor.
-- **Yatay telefon:** Ders ekranında üst çubuk, konuşma balonu ve alt düğme alanı yüksekliğin üçte ikisini kaplıyordu; robot ızgarası ve devreler kesiliyordu. Kısa yatay ekranlarda bunlar küçülüyor, robot ızgarası ekrana sığıyor.
-- **Yatay telefonda ana sayfa:** Yapışkan ünite başlığı yolun üçte birini örtüyordu; yatayda inceliyor.
-- **Yatay telefonda tanışma:** "Ne öğrenmek istersin?" adımında yalnızca Yazılım görünüyor, Mekanik ve Elektronik aşağıda gizli kalıyordu. Seçenekler artık yan yana.
-- **Yatay telefonda pencereler:** Açılır pencerelerde Anka ve boşluklar küçüldü, düğmeler görünür alanda kalıyor.
-- **Yuva oyunları kısa ekranda:** Yatay telefonda ve 1024×600 yatay tablette oyun alanı ekrandan taşıyordu; sepet görünmüyor, tuval dokunmayı yakaladığı için sayfa da kaydırılamıyordu. Kısa ekranlarda oyun artık tam ekran açılıyor. Oyun görünmeyen bir alanda açılırsa her karede hata atan çizim döngüsü de düzeldi.
-- **Yatay telefon ve tablette laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Yatay telefonda ve 1024×600 gibi kısa yatay tablette deney sağda tam yükseklikte, görev ve araçlar solda.
 - **Robot ızgarası:** Yıldızın olduğu sütun diğerlerinden geniş çiziliyordu. Sütunlar artık eşit.
 - **Ders sonu ekranı:** Anka, boyutunu belirleyen kural hiç işlemediği için hep 190 px çiziliyordu. Yatay ekranda "Kusursuz ders!" yazısının üstüne biniyor, dikeyde ayakları başlığa değiyordu. Artık kendine ayrılan alana sığıyor.
 - **Yuva oyunları:** Dar ekranda oyun adı iki satıra kırılıyordu. Düzeldi.
 - **Uzaktan duyurular:** `live.json` ile gönderilen duyurular hiç görünmüyordu: kod, artık var olmayan bir sayfa öğesine ekliyordu. Artık Öğren sayfasının en üstünde görünüyor, kapatılabiliyor. Şerit rengi de koyulaştırıldı, yazı okunuyor.
 - **Bozuk kayıt:** Telefondaki kayıtta bir alan bozulursa (ör. `done:null`) uygulama açılışta çöküyor, boş ekranda kalıyordu. Yükleyici bozuk alanları onarmak için bir yedek tutuyordu ama o yedeği de kayıtla eziyordu. Düzeldi; bunu denetleyen bir test eklendi.
-- **Kalp yenilenmesi:** Tabletin saati ileri alınıp geri getirilirse kalp sayacı gelecekte kalıyor, kalpler günlerce yenilenmiyordu. Düzeldi. (Seri, seri koruyucu ve gün geçişi senaryolarını da denedim; onlarda sorun yok.)
+- **Kalp yenilenmesi:** Tabletin saati ileri alınıp geri getirilirse kalp sayacı gelecekte kalıyor, kalpler günlerce yenilenmiyordu. Düzeldi; yuvadaki açlık sayacına da aynı koruma eklendi. (Seri, seri koruyucu ve gün geçişi senaryolarını da denedim; onlarda sorun yok.)
 - **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
 
-### 2. Otomatik testler
+### 2. Yatay telefon ve tablet
+Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi kısa yatay tablette birçok ekran sığmıyordu. Hepsi yatay ekran testiyle de korunuyor.
+- **Ders ekranı:** Üst çubuk, konuşma balonu ve alt düğme alanı yüksekliğin üçte ikisini kaplıyordu; robot ızgarası ve devreler kesiliyordu. Artık bunlar küçülüyor, robot ızgarası ekrana sığıyor.
+- **Ana sayfa:** Yapışkan ünite başlığı yolun üçte birini örtüyordu; yatayda inceliyor.
+- **Tanışma:** "Ne öğrenmek istersin?" adımında yalnızca Yazılım görünüyor, Mekanik ve Elektronik aşağıda gizli kalıyordu. Seçenekler artık yan yana.
+- **Açılır pencereler:** Açılır pencerelerde Anka ve boşluklar küçüldü, düğmeler görünür alanda kalıyor.
+- **Yuva oyunları:** Oyun alanı ekrandan taşıyordu; sepet görünmüyor, tuval dokunmayı yakaladığı için sayfa da kaydırılamıyordu. Kısa ekranlarda oyun artık tam ekran açılıyor. Oyun görünmeyen bir alanda açılırsa her karede hata atan çizim döngüsü de düzeldi.
+- **Laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Artık deney sağda tam yükseklikte, görev ve araçlar solda.
+
+### 3. Otomatik testler
 - `tests/` klasöründe 15 Playwright testi var (telefon ve masaüstü boyutunda toplam 20 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt ve yatay ekran.
 - `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
 - `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
 
-### 3. Dersler daha eğlenceli
+### 4. Dersler daha eğlenceli
 - "Biliyor muydun?" bilgileri alan başına 4'ten 14'e çıktı (Harezmî, Ada Lovelace, Hatay'daki Titus Tüneli, Arduino, LED...). Hepsi bir kez görünmeden aynısı tekrar gelmiyor.
 - 3, 5 ve 8 doğru kombolarında her seferinde aynı cümle yerine 3 farklı cümle var.
 - **Yeni "küllerinden doğ" anı:** Yanlıştan hemen sonra doğru yapan çocuğa Anka "Gördün mü? Küllerinden doğdun!" gibi cümleler söylüyor.
 - **Otonom robot dersi:** Etkileşimli alıştırması olmayan tek dersti. "Otonom mu, sürücülü mü?" kutulara ayırma alıştırması eklendi.
 - Art arda ikinci yanlışta "Doğru cevap:" yerine Anka cesaret veriyor, doğru cevap altında "Doğrusu:" ile yazıyor.
 
-### 4. Performans ve erişilebilirlik
+### 5. Performans ve erişilebilirlik
 - **Pil:** Anka'nın SVG animasyonları boşta bile her karede yeniden yerleşim yaptırıyor. Artık ekranda görünmeyen (kaydırılıp geçilmiş) Anka'lar duruyor, ekrana gelince kaldığı yerden devam ediyor. 14 Anka'lı Mağaza boştayken işlemci yükü saniyede 507 ms'den 198 ms'ye indi. Ders ekranı açıkken arkada örtülü kalan sayfanın Anka'ları da duruyor (ders sırasında 203 → 125 ms). Görünen Anka'ya dokunulmadı. Daha fazlası için Anka'nın animasyonlarını SVG dışına taşımak gerekir; bu, gece için riskli bulduğum daha büyük bir iş.
 - Açılışta yüklenen görseller 552 KB'tan 57 KB'a indi (`logo.png` 401→34 KB, `anka-bas` 151→23 KB, JPG'ye çevrildi). Güncelleme paketi de küçüldü.
 - **Koyu tema:** Atölye ve Görevler başlıkları neredeyse okunmuyordu (kontrast 2.8). Artık 6.5.
