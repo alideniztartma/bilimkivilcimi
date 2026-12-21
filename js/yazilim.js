@@ -33,7 +33,7 @@ const YAZ=[
   {t:'info',h:'Hata avı',p:'Programdaki yanlışa <b>hata</b> denir. Hatayı bulup düzeltmeye <b>hata ayıklama</b> denir.'},
   {t:'tahmin',once:'yzHata1',sonra:'yzHata2',q:'Robot üç kez "İleri git" yapıyor. Yıldıza ulaşır mı?',opts:['Evet, ulaşır','Hayır, geçip gider'],a:1,neden:'Robot yıldızın yanından geçip gidiyor. Aşağı dönmeyi unuttuk. İşte bir hata!',tip:'Programı komut komut izlersen yanlışı görürsün.'},
   {t:'mc',q:'İngilizcede programdaki hataya bir böceğin adı verilir. Hangisi?',opts:['Bug','Cat','Ant'],a:0,tip:'Üç harfli: bug (böcek).'},
-  {t:'line',q:'Okula hazırlanma listesinde hangi adım yanlış yerde?',lines:['1. Uyan','2. Okula git','3. Giyin ve çantanı al','4. Ayakkabını giy'],a:[1],tip:'Okula gitmek en sona gelir; önce giyinip hazırlanmalısın.'},
+  {t:'line',plain:true,q:'Okula hazırlanma listesinde hangi adım yanlış yerde?',lines:['Uyan','Okula git','Giyin ve çantanı al','Ayakkabını giy'],a:[1],tip:'Okula gitmek en sona gelir; önce giyinip hazırlanmalısın.'},
   {t:'robot',boss:true,q:'Duvarın etrafından dolaşıp yıldıza ulaş.',map:['.....','.R#..','..*..','.....','.....'],dir:1,max:8,tip:'Sağa dön, bir adım in, sola dön ve yıldıza git!'}
  ]},
  {id:'u1l4',rev:2,title:'Görev: Kayıp künefe',ex:[
