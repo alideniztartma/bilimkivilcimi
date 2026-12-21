@@ -141,6 +141,7 @@ body.xp-on .mtab{display:none!important}
 .dsx:has(.dsx-extra) .dsxk{padding:4px 9px;font-size:clamp(.68rem,1.55dvh,.8rem)}
 .dsx .rb-new{padding:8px 12px!important;gap:10px!important}
 .dsx .rb-new svg{width:54px!important;height:54px!important}
+.dsx .ds-ank{grid-template-rows:100%}
 .dsx .ds-ank .anka{height:100%;width:auto}
 .dsx-h{margin:0;font:800 clamp(1.5rem,min(7.5vw,4.6vh),2.3rem)/1.1 var(--body);letter-spacing:-.02em;color:var(--ember)}
 .dsx-sub{margin:0;max-width:420px;color:var(--muted);font-weight:700;font-size:clamp(.82rem,2vh,1rem);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;animation:dsxFade .5s .35s both}

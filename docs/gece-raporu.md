@@ -26,6 +26,7 @@ Düzeltilen hatalar:
 - **Yuva oyunları kısa ekranda:** Yatay telefonda ve 1024×600 yatay tablette oyun alanı ekrandan taşıyordu; sepet görünmüyor, tuval dokunmayı yakaladığı için sayfa da kaydırılamıyordu. Kısa ekranlarda oyun artık tam ekran açılıyor. Oyun görünmeyen bir alanda açılırsa her karede hata atan çizim döngüsü de düzeldi.
 - **Yatay telefon ve tablette laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Yatay telefonda ve 1024×600 gibi kısa yatay tablette deney sağda tam yükseklikte, görev ve araçlar solda.
 - **Robot ızgarası:** Yıldızın olduğu sütun diğerlerinden geniş çiziliyordu. Sütunlar artık eşit.
+- **Ders sonu ekranı:** Anka, boyutunu belirleyen kural hiç işlemediği için hep 190 px çiziliyordu. Yatay ekranda "Kusursuz ders!" yazısının üstüne biniyor, dikeyde ayakları başlığa değiyordu. Artık kendine ayrılan alana sığıyor.
 - **Yuva oyunları:** Dar ekranda oyun adı iki satıra kırılıyordu. Düzeldi.
 - **Uzaktan duyurular:** `live.json` ile gönderilen duyurular hiç görünmüyordu: kod, artık var olmayan bir sayfa öğesine ekliyordu. Artık Öğren sayfasının en üstünde görünüyor, kapatılabiliyor. Şerit rengi de koyulaştırıldı, yazı okunuyor.
 - **Bozuk kayıt:** Telefondaki kayıtta bir alan bozulursa (ör. `done:null`) uygulama açılışta çöküyor, boş ekranda kalıyordu. Yükleyici bozuk alanları onarmak için bir yedek tutuyordu ama o yedeği de kayıtla eziyordu. Düzeldi; bunu denetleyen bir test eklendi.
