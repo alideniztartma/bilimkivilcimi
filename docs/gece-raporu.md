@@ -22,6 +22,7 @@ Düzeltilen hatalar:
 - **Yatay telefon:** Ders ekranında üst çubuk, konuşma balonu ve alt düğme alanı yüksekliğin üçte ikisini kaplıyordu; robot ızgarası ve devreler kesiliyordu. Kısa yatay ekranlarda bunlar küçülüyor, robot ızgarası ekrana sığıyor.
 - **Yatay telefonda ana sayfa:** Yapışkan ünite başlığı yolun üçte birini örtüyordu; yatayda inceliyor.
 - **Yatay telefonda pencereler:** Açılır pencerelerde Anka ve boşluklar küçüldü, düğmeler görünür alanda kalıyor.
+- **Yuva oyunları kısa ekranda:** Yatay telefonda ve 1024×600 yatay tablette oyun alanı ekrandan taşıyordu; sepet görünmüyor, tuval dokunmayı yakaladığı için sayfa da kaydırılamıyordu. Kısa ekranlarda oyun artık tam ekran açılıyor. Oyun görünmeyen bir alanda açılırsa her karede hata atan çizim döngüsü de düzeldi.
 - **Yatay telefonda laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Yatay ekranda deney sağda tam yükseklikte, görev ve araçlar solda.
 - **Robot ızgarası:** Yıldızın olduğu sütun diğerlerinden geniş çiziliyordu. Sütunlar artık eşit.
 - **Yuva oyunları:** Dar ekranda oyun adı iki satıra kırılıyordu. Düzeldi.

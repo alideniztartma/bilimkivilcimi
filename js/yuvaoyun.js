@@ -103,8 +103,11 @@ function gameCanvas(){
   const p=$('#ngPlay'),c=document.createElement('canvas');p.appendChild(c);
   const fit=()=>{if(!NG||!p.isConnected)return;const r=p.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(2.5,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;c.style.width=r.width+'px';c.style.height=r.height+'px';
     const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);NG.W=r.width;NG.H=r.height};
-  NG.onResize=fit;addEventListener('resize',fit);fit();return c}
-function gameLoop(step){let last=performance.now();const f=now=>{if(!NG||NG.over)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!document.hidden)step(dt);NG.raf=requestAnimationFrame(f)};NG.raf=requestAnimationFrame(f)}
+  NG.onResize=fit;addEventListener('resize',fit);fit();
+  /* Oyun görünmeyen bir alanda açıldıysa boyut sonradan gelir: o zamana kadar döngü bekler (bkz. gameLoop) */
+  if(!NG.W&&typeof ResizeObserver==='function'){const ro=new ResizeObserver(()=>{fit();if(NG&&NG.W)ro.disconnect()});ro.observe(p);const st=NG.stop;NG.stop=()=>{ro.disconnect();if(st)st()}}
+  return c}
+function gameLoop(step){let last=performance.now();const f=now=>{if(!NG||NG.over)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!document.hidden&&NG.W>0&&NG.H>0)step(dt);NG.raf=requestAnimationFrame(f)};NG.raf=requestAnimationFrame(f)}
 function drawPops(x,list,dt){for(let i=list.length-1;i>=0;i--){const p=list[i];p.y+=p.vy*dt;p.a-=dt*1.1;if(p.a<=0){list.splice(i,1);continue}x.save();x.globalAlpha=Math.max(0,p.a);x.font='800 22px Manrope,system-ui,sans-serif';x.textAlign='center';x.lineWidth=4;x.strokeStyle='#FBF6EA';x.strokeText(p.t,p.x,p.y);x.fillStyle=p.c;x.fillText(p.t,p.x,p.y);x.restore()}}
 function drawBg(x,W,H){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#F7E7C6');g.addColorStop(.72,'#EED3A0');g.addColorStop(.72,'#C9A26B');g.addColorStop(1,'#A8743F');x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle='rgba(163,70,31,.08)';for(let i=0;i<W;i+=26)for(let j=0;j<H*.7;j+=26)if(((i+j)/26)%2===0)x.fillRect(i+3,j+3,20,20)}

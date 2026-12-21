@@ -1409,3 +1409,8 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
   .mbox{padding:16px 20px;gap:10px}
   .mbox>.anka:first-child{width:64px;height:auto;margin-left:auto;margin-right:auto}
 }
+/* Kısa ekranlar (yatay telefon, 1024×600 yatay tablet): yuva oyunu tam ekran açılır.
+   Yoksa oyun alanı ekrandan taşıyor, sepet görünmüyordu; tuval dokunmayı yakaladığı için kaydırılamıyordu da. */
+@media (max-height:620px){
+  .ngame{position:fixed;inset:0;z-index:45;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+}
