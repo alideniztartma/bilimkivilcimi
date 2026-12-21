@@ -1398,3 +1398,10 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
   .fb h3{font-size:1.25rem}
   .fb .fa{margin:-14px 0 -4px;max-width:56px;height:auto}
 }
+/* Yatay telefon: yapışkan ünite başlığı inceltildi, yol görünsün */
+@media (orientation:landscape) and (max-height:520px){
+  .uhead-pin{top:6px;margin-top:10px}
+  .uhead-pin .uin{padding:8px 14px}
+  .uhead-pin .uin h2{font-size:1.25rem;margin:2px 0 0}
+  .uhead-pin .uin p{display:none}
+}

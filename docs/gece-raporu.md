@@ -20,6 +20,7 @@ Düzeltilen hatalar:
 - **Yazdırma (web):** Her öğretmen etkinlik kâğıdı 3 sayfa çıkıyordu (1 kâğıt + 2 boş sayfa). Başarı sertifikası ise iki sayfaya bölünüp ortadan kesiliyordu. İkisi de artık tek sayfa. Bunu denetleyen bir test de eklendi.
 - **Yazdırma (Android uygulaması):** Android WebView `window.print()` desteklemediği için APK'da "Yazdır" düğmeleri hiçbir şey yapmıyordu. Artık Android'in yazdırma ekranı açılıyor: yazıcıya gönderilebilir ya da PDF olarak kaydedilebilir. Yeni APK kurulmadan, yalnızca otomatik güncellemeyle yeni dosyaları almış eski uygulamalarda "Uygulamayı güncelle" mesajı çıkıyor.
 - **Yatay telefon:** Ders ekranında üst çubuk, konuşma balonu ve alt düğme alanı yüksekliğin üçte ikisini kaplıyordu; robot ızgarası ve devreler kesiliyordu. Kısa yatay ekranlarda bunlar küçülüyor, robot ızgarası ekrana sığıyor.
+- **Yatay telefonda ana sayfa:** Yapışkan ünite başlığı yolun üçte birini örtüyordu; yatayda inceliyor.
 - **Yatay telefonda laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Yatay ekranda deney sağda tam yükseklikte, görev ve araçlar solda.
 - **Robot ızgarası:** Yıldızın olduğu sütun diğerlerinden geniş çiziliyordu. Sütunlar artık eşit.
 - **Yuva oyunları:** Dar ekranda oyun adı iki satıra kırılıyordu. Düzeldi.
