@@ -1,4 +1,5 @@
 /* #BilimKıvılcımı · Atölye: istasyonlar, oyunlar ve tam ekran deney ekranı */
+.xp:focus{outline:none}
 
 /* ---------- Atölye sayfası ---------- */
 .atl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}

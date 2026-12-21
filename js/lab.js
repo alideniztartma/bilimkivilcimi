@@ -44,7 +44,9 @@ const expOpen=i=>i<3||EXPS.filter(x=>labExpDone(x.id)>0).length>=i-1;
 let GM=null;
 function unmountExp(){if(!GM)return;cancelAnimationFrame(GM.raf);GM.timers.forEach(clearTimeout);try{GM.ro&&GM.ro.disconnect()}catch(e){}
   document.removeEventListener('pointermove',GM.dmove);document.removeEventListener('pointerup',GM.dup);document.removeEventListener('pointercancel',GM.dup);
-  try{if(canSpeak)stopSpeak()}catch(e){}const el=$('#xp');if(el)el.remove();document.body.classList.remove('xp-on');GM=null}
+  try{if(canSpeak)stopSpeak()}catch(e){}const el=$('#xp');if(el)el.remove();document.body.classList.remove('xp-on');xpBg(false);GM=null}
+/* Deney açıkken arkadaki sayfa klavyeden ve ekran okuyucudan gizlenir */
+function xpBg(on){if(!on&&!$('#lesson').hidden)return;['.app','#tabNav'].forEach(q=>{const e=$(q);if(e)e.inert=on})}
 function gLater(fn,ms){if(!GM)return;const me=GM,id=setTimeout(()=>{if(GM===me)fn()},ms);GM.timers.push(id);return id}
 const ARR='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const STAR=n=>`<svg viewBox="0 0 24 24" width="${n}" height="${n}" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z"/></svg>`;
@@ -63,7 +65,7 @@ function renderExp(id){
    <div class="xp-stage" id="xpStage"><canvas id="xpCv" role="img" aria-label="${esc(x.title)} deney alanı"></canvas><div class="xp-hand" id="xpHand" hidden></div><div class="xp-msg" id="xpMsg" hidden></div></div>
    <div class="xp-tray" id="xpTray"></div>
    <div class="xp-win" id="xpWin" hidden></div>`;
-  document.body.appendChild(el);document.body.classList.add('xp-on');
+  document.body.appendChild(el);document.body.classList.add('xp-on');xpBg(true);el.tabIndex=-1;try{el.focus({preventScroll:true})}catch(e){}
   const cv=$('#xpCv');
   GM={x,lv,cv,c:cv.getContext('2d'),W:400,H:600,sc:1,raf:0,t:0,fx:[],timers:[],over:false,sel:null,drag:null,hand:null,handT:0,sh:0,flash:0,tipT:'',mood:'think'};
   const G=gApi();GM.G=G;
