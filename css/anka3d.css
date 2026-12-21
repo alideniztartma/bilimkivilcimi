@@ -291,3 +291,5 @@
 
 /* Ekran dışındaki Anka durur (anka.js) */
 .anka.ak-off,.anka.ak-off *{animation-play-state:paused!important}
+/* Ders ekranı açıkken arkada kalan (tamamen örtülü) sayfanın Anka'ları da durur */
+body:has(#lesson:not([hidden])) .app .anka,body:has(#lesson:not([hidden])) .app .anka *{animation-play-state:paused!important}
