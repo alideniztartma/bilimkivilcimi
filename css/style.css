@@ -1079,6 +1079,7 @@ section.pg-in>*:nth-child(2){animation-delay:.03s}section.pg-in>*:nth-child(3){a
 .nghud{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#FBF6EA;border-bottom:3px solid #2F2E24}
 .nghud .nround{width:40px;height:40px}
 .ngname{margin-right:auto;font:700 1.15rem/1.1 var(--display);color:#2F2E24}
+@media (max-width:400px){.ngname{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.nghud .nchip small{display:none}}
 .ngplay{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none}
 .ngplay canvas{display:block;touch-action:none}
 .nghint{display:none!important}
