@@ -975,6 +975,9 @@ section.pg-in>*:nth-child(2){animation-delay:.03s}section.pg-in>*:nth-child(3){a
   .app,.page{padding:0!important;margin:0!important}
   #certPrint,#paper,#notebookPrint{position:absolute;left:0;top:0;width:100%;border-color:#2F3A28;box-shadow:none}
   .modal{background:none}
+  /* Gizlenen öğeler yer kaplamasın: yalnızca yazdırılan kâğıt ve onu saran kutular kalsın (yoksa sona boş sayfalar ekleniyordu) */
+  body *:not(:has(#paper,#certPrint,#notebookPrint)):not(#paper,#paper *,#certPrint,#certPrint *,#notebookPrint,#notebookPrint *){display:none!important}
+  html,body,.app,.center,.modal,.mbox{height:auto!important;min-height:0!important;overflow:visible!important}
 }
 
 /* ===== Alan seçici (üst çubuktaki küçük düğme) ===== */
