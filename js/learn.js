@@ -544,7 +544,7 @@ function finish(){
     extra=pass?`<button class="b3 ghost" type="button" id="openCertNow">${ic('cert',20)} Sertifikayı aç</button>`:''}
   addXP(xp);S.gems+=gems;
   S.day.combo=Math.max(S.day.combo,L.maxCombo);S.day.robot+=L.robotOK;if(perfect&&m==='lesson')S.day.perfect++;
-  const firstToday=xp>0&&touchStreak();
+  const bestBefore=S.best|0,firstToday=xp>0&&touchStreak();
   const goalHit=S.day.xp>=S.goal&&S.day.xp-xp<S.goal;
   const qDone=questCheck();
   const newB=[...badgeSet()].filter(b=>!before.has(b));newB.forEach(b=>S.badges[b]=dkey());
@@ -558,7 +558,9 @@ function finish(){
   const card=(cls,lab,icon,val,i)=>`<div class="dsc dsc-${cls}" style="--i:${i}"><small>${lab}</small><b>${icon}<span class="dsn">${val}</span></b></div>`;
   const chips=[];
   if(gems)chips.push(`<span class="dsxk gem">${fi('gem',20)} +${gems} taş</span>`);
-  if(firstToday)chips.push(`<span class="dsxk fire">${fi('flame',20)} ${S.streak} gün seri</span>`);
+  /* Seri kilometre taşları ve yeni seri rekoru kısa bir sözle kutlanır */
+  if(firstToday){const ms={3:'Ateş yaktın!',7:'Tam bir hafta!',14:'İki hafta!',30:'Koca bir ay!',50:'Muhteşem!',100:'Efsane!'}[S.streak]||(bestBefore>=3&&S.streak>bestBefore?'Yeni rekor!':'');
+    chips.push(`<span class="dsxk fire">${fi('flame',20)} ${S.streak} gün seri${ms?' · '+ms:''}</span>`)}
   /* Uzun doğru serisi ders sonunda da kutlanır */
   if(L.maxCombo>=5&&m!=='speed')chips.push(`<span class="dsxk combo">${fi('bolt',20)} En uzun seri: ${L.maxCombo} doğru</span>`);
   if(goalHit)chips.push(`<span class="dsxk goal">${ic('target',20)} Hedef tamam</span>`);
