@@ -123,7 +123,11 @@ const ANKA={
   hello:['Merhaba! Hazır mısın?','Hadi biraz kod yazalım!','Bugün neler öğreneceğiz?','Kanatlarımı açtım, başlayalım!'],
   ok:['Harika!','Süpersin!','Aynen öyle!','Mükemmel!','Ateş gibisin!','Bravo!','Çok iyi!','İşte bu!','Tüylerim diken diken oldu!','Beynin kıvılcım saçıyor!','Bunu robotlar bile bilmiyordu!','Kanatlarım alkışlıyor!','Profesör gibisin!'],
   bad:['Sorun değil, tekrar deneriz.','Anka kuşları hep yeniden kalkar!','Hata yapmak öğrenmenin parçası.','Bir dahakine olacak!','Az kaldı, pes etmek yok!','Hop! Ben de bunu ilk seferde karıştırmıştım.','Tüylerim biraz karıştı ama sorun yok!','Bu soru çok sinsiydi, haklısın!'],
-  combo3:'3 doğru üst üste! Alev aldın!',combo5:'5 doğru üst üste! Durdurulamıyorsun!',combo8:'8 doğru! Gerçek bir anka gibi uçuyorsun!',
+  combo3:['3 doğru üst üste! Alev aldın!','3 doğru üst üste! Kıvılcım parladı!','Üç tane bildin! Isınıyoruz!'],
+  combo5:['5 doğru üst üste! Durdurulamıyorsun!','5 doğru! Kanatların alev alev!','Beş doğru! Beynin turbo modunda!'],
+  combo8:['8 doğru! Gerçek bir anka gibi uçuyorsun!','8 doğru üst üste! Efsane oluyorsun!','Sekiz doğru! Gökyüzü bile sana dar!'],
+  /* Yanlıştan hemen sonra doğru: Anka küllerinden doğar */
+  comeback:['Gördün mü? Küllerinden doğdun!','Bir düştün, şimdi uçuyorsun!','İşte yeniden yükseliş!','Hatadan öğrendin, şimdi doğru!','Pes etmedin, kazandın!'],
   path:['Sıradaki ders seni bekliyor!','Hadi, bir ders daha!','Kıvılcımı büyütelim!','Birlikte yükselelim!','Bunu yapabilirsin!'],
   lab:['Önce tahmin et, sonra dene. Bilim insanları böyle çalışır!','Deney yaparken hata diye bir şey yok, sadece yeni bilgi var.','Ölçümünü kaydetmeyi unutma!'],
   quit:'Gitme! Kıvılcımımız sönmesin.'
