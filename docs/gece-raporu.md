@@ -31,7 +31,7 @@ Düzeltilen hatalar:
 - **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
 
 ### 2. Otomatik testler
-- `tests/` klasöründe 14 Playwright testi var (telefon ve masaüstü boyutunda toplam 19 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru ve bozuk kayıt.
+- `tests/` klasöründe 15 Playwright testi var (telefon ve masaüstü boyutunda toplam 20 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt ve yatay ekran.
 - `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
 - `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
 

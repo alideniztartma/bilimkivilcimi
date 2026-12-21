@@ -75,3 +75,31 @@ test('bozuk kayıtla açılış çökmez, alanlar onarılır', async ({ page }) 
   await expect(page.locator('#path .node').first()).toBeVisible();
   hataYok(hatalar);
 });
+
+test.describe('yatay telefon (844×390)', () => {
+  test.use({ viewport: { width: 844, height: 390 } });
+  test('ders, laboratuvar ve yuva oyunu ekrana sığıyor', async ({ page }, info) => {
+    test.skip(info.project.name !== 'telefon', 'tek ekran boyutu yeterli');
+    const hatalar = await hazirla(page);
+    await ac(page, 'ogren');
+    /* Robot alıştırması: ızgara ve Çalıştır düğmesi görünür alanda */
+    await page.evaluate(() => { const l = ALL_LESSONS[0]; const i = l.ex.findIndex(x => x.t === 'robot'); startMode('preview', { lesson: { ...l, ex: [l.ex[i]] } }); });
+    await page.waitForTimeout(600);
+    const d = await page.evaluate(() => { const g = document.querySelector('.rgrid').getBoundingClientRect(), f = document.querySelector('#lfoot').getBoundingClientRect(), b = document.querySelector('#lbtn').getBoundingClientRect(); return { gridBottom: g.bottom, footTop: f.top, btn: b.bottom <= innerHeight }; });
+    expect(d.btn).toBe(true);
+    expect(d.gridBottom).toBeLessThanOrEqual(d.footTop + 1);
+    await page.evaluate(() => closeLesson());
+    /* Laboratuvar: deney alanı ekran yüksekliğinin çoğunu alıyor */
+    await page.evaluate(() => { location.hash = 'lab-devre'; });
+    await page.waitForTimeout(900);
+    expect(await page.evaluate(() => document.querySelector('#xpStage').getBoundingClientRect().height)).toBeGreaterThan(300);
+    /* Yuva oyunu tam ekran */
+    await page.evaluate(() => { location.hash = 'yuva'; });
+    await page.waitForTimeout(700);
+    await page.evaluate(() => gameOpen('corn'));
+    await page.waitForTimeout(700);
+    const g = await page.evaluate(() => { const r = document.querySelector('#nGame').getBoundingClientRect(); return [r.top, r.bottom, innerHeight]; });
+    expect(g[0]).toBeGreaterThanOrEqual(0); expect(g[1]).toBeLessThanOrEqual(g[2] + 1);
+    hataYok(hatalar);
+  });
+});
