@@ -69,6 +69,8 @@ function touchStreak(){const today=dkey();if(S.lastDay===today)return false;
 function haptic(k){if(!S||S.vib===false)return;try{const d=k==='bad'?[18,40,18]:k==='ok'||k==='win'?[10,30,12]:k==='heavy'?14:k==='type'?4:5;
   const H=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Haptics;
   if(H){if(Array.isArray(d)){Promise.resolve(H.vibrate({duration:d[0]})).catch(()=>{});setTimeout(()=>{try{Promise.resolve(H.vibrate({duration:d[2]})).catch(()=>{})}catch(_){}},d[0]+d[1])}else Promise.resolve(H.vibrate({duration:d})).catch(()=>{});return}
+  /* Tarayıcı, kullanıcı sayfaya dokunmadan titreşime izin vermez ve konsola hata yazar: ilk dokunuşa kadar bekle */
+  if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;
   if(navigator.vibrate)navigator.vibrate(d)}catch(e){}}
 ['ok','bad','win'].forEach(k=>{const f=sfx[k];sfx[k]=(...a)=>{haptic(k);return f(...a)}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button,a[href],[role="button"],[data-node],.node,label,summary');if(t&&!t.disabled)haptic('tap')},true);
