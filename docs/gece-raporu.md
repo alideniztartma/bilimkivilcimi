@@ -20,9 +20,11 @@ Düzeltilen hatalar:
 - **Yazdırma (web):** Her öğretmen etkinlik kâğıdı 3 sayfa çıkıyordu (1 kâğıt + 2 boş sayfa). Başarı sertifikası ise iki sayfaya bölünüp ortadan kesiliyordu. İkisi de artık tek sayfa. Bunu denetleyen bir test de eklendi.
 - **Yazdırma (Android uygulaması):** Android WebView `window.print()` desteklemediği için APK'da "Yazdır" düğmeleri hiçbir şey yapmıyordu. Artık Android'in yazdırma ekranı açılıyor: yazıcıya gönderilebilir ya da PDF olarak kaydedilebilir. Yeni APK kurulmadan, yalnızca otomatik güncellemeyle yeni dosyaları almış eski uygulamalarda "Uygulamayı güncelle" mesajı çıkıyor.
 - **Yuva oyunları:** Dar ekranda oyun adı iki satıra kırılıyordu. Düzeldi.
+- **Uzaktan duyurular:** `live.json` ile gönderilen duyurular hiç görünmüyordu: kod, artık var olmayan bir sayfa öğesine ekliyordu. Artık Öğren sayfasının en üstünde görünüyor, kapatılabiliyor. Şerit rengi de koyulaştırıldı, yazı okunuyor.
+- **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
 
 ### 2. Otomatik testler
-- `tests/` klasöründe 15 Playwright testi var: veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma ve yazdırma.
+- `tests/` klasöründe 17 Playwright testi var: veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma ve uzaktan duyuru.
 - `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
 - `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
 
