@@ -178,8 +178,8 @@ function openGuide(ui){const u=U[ui];
 async function openChest(n){
   const g=15+(n.ui*5);
   openModal(`<div id="chestA" style="color:var(--ember)">${ic('chest',110)}</div><h2>Hazine sandığı!</h2><p>Açmak için dokun.</p><button class="b3 ember" type="button" id="mok">Aç</button>`);
-  $('#mok').onclick=async()=>{const a=$('#chestA');if(a.animate&&!reduce)a.animate([{transform:'rotate(0)'},{transform:'rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'scale(1.2)'}],{duration:500});
-    await sleep(450);S.chests[n.id]=1;S.gems+=g;save();sfx.coin();confetti();
+  $('#mok').onclick=async e=>{/* Hızlı çift dokunuş ödülü iki kez vermesin */if(S.chests[n.id]||e.currentTarget.disabled)return;e.currentTarget.disabled=true;const a=$('#chestA');if(a.animate&&!reduce)a.animate([{transform:'rotate(0)'},{transform:'rotate(-10deg)'},{transform:'rotate(10deg)'},{transform:'scale(1.2)'}],{duration:500});
+    await sleep(450);if(S.chests[n.id])return;S.chests[n.id]=1;S.gems+=g;save();sfx.coin();confetti();
     $('#mbox').innerHTML=`<div style="color:var(--olive)">${fi('gem',90)}</div><h2>+${g} mozaik taşı</h2><p>Taşlarla mağazadan kalp, seri koruyucu ve Anka'ya aksesuar alabilirsin.</p><button class="b3" type="button" id="mok2">Harika!</button>`;
     $('#mok2').onclick=()=>{closeModal();renderAll()};$('#mok2').focus()};
 }

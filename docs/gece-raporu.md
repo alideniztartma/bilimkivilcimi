@@ -26,6 +26,7 @@ Düzeltilen hatalar:
 - **Bozuk kayıt:** Telefondaki kayıtta bir alan bozulursa (ör. `done:null`) uygulama açılışta çöküyor, boş ekranda kalıyordu. Yükleyici bozuk alanları onarmak için bir yedek tutuyordu ama o yedeği de kayıtla eziyordu. Düzeldi; bunu denetleyen bir test eklendi.
 - **Açılış ekranı:** Uygulamadaki logo ekranını kaldıran kod `main.js`'in sonundaydı. Açılışta herhangi bir hata olursa (yukarıdaki bozuk kayıt gibi) çocuk logoda sonsuza dek takılı kalıyordu. Artık 6 saniye sonra her durumda kalkıyor. Normal açılış değişmedi (yine 0,7 saniye).
 - **Kalp yenilenmesi:** Tabletin saati ileri alınıp geri getirilirse kalp sayacı gelecekte kalıyor, kalpler günlerce yenilenmiyordu. Düzeldi; yuvadaki açlık sayacına da aynı koruma eklendi. (Seri, seri koruyucu ve gün geçişi senaryolarını da denedim; onlarda sorun yok.)
+- **Hazine sandığı:** "Aç" düğmesine yarım saniye içinde birkaç kez dokunulunca ödül her dokunuşta veriliyordu (15 taşlık sandıktan 45 taş). Artık bir kez veriliyor; bunu denetleyen bir test eklendi. (Mağaza, kalp satın alma ve görev ödüllerini de aynı açıdan denedim; onlarda sorun yok.)
 - **Hata defteri:** Bir soru canlı içerikte değiştirilip silinirse, defterde sayılmaya devam ediyordu; çocuk bütün hatalarını düzeltse bile "Defterinde 2 soru kaldı" yazıyordu. Artık yalnızca var olan sorular sayılıyor. Profildeki "Bitirilen ders" sayısı da aynı nedenle 83/81 gibi görünebiliyordu; düzeldi.
 - **Sesli okuma (Android):** Telefonda Türkçe ses paketi ya da metin okuma motoru yoksa hoparlör düğmesi hiçbir şey yapmıyordu. Artık bir kez "Telefonunda Türkçe ses yok. Telefon ayarlarında 'Metin okuma' bölümünden Türkçe sesi indirebilirsin." diyor. (Eklentinin kaynak kodundan hangi hatalarda reddettiğini doğruladım; sahte eklentiyle denedim, gerçek telefonda denenmedi.)
 - **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
@@ -40,7 +41,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Artık deney sağda tam yükseklikte, görev ve araçlar solda.
 
 ### 3. Otomatik testler
-- `tests/` klasöründe 17 Playwright testi var (telefon ve masaüstü boyutunda toplam 22 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt, açılış ekranı yedeği, klavye odağı ve yatay ekran.
+- `tests/` klasöründe 18 Playwright testi var (telefon ve masaüstü boyutunda toplam 24 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt, sandık ödülü, açılış ekranı yedeği, klavye odağı ve yatay ekran.
 - `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
 - `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
 

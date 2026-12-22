@@ -111,6 +111,19 @@ test('uygulamada açılış ekranı, main.js hata verse de kalkar', async ({ pag
   expect(await page.evaluate(() => window.__gizle)).toBeGreaterThan(0);
 });
 
+test('hazine sandığı hızlı çift dokunuşta ödülü bir kez verir', async ({ page }) => {
+  const hatalar = await hazirla(page, { gems: 100, done: { u1l1: 1, u1l2: 1, u1l3: 1, u1l4: 1, u1l5: 1, u1l6: 1 } });
+  await ac(page);
+  const sandik = page.locator('#path .node.k-chest.ready').first();
+  await sandik.scrollIntoViewIfNeeded();
+  await sandik.click();
+  await expect(page.locator('#mok')).toBeVisible();
+  await page.evaluate(() => { const b = document.querySelector('#mok'); b.click(); b.click(); b.click(); });
+  await expect(page.locator('#mok2')).toBeVisible();
+  expect(await page.evaluate(() => S.gems)).toBe(115);
+  hataYok(hatalar);
+});
+
 test.describe('yatay telefon (844×390)', () => {
   test.use({ viewport: { width: 844, height: 390 } });
   test('ders, laboratuvar ve yuva oyunu ekrana sığıyor', async ({ page }, info) => {
