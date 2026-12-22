@@ -8,7 +8,7 @@ Dal: `claude/gece-iyilestirme` · `main`'e ve kullanıcılara dokunulmadı. Her 
 Otomatik tarayıcıyla taranan yerler:
 - 81 dersin 546 alıştırması tek tek açıldı: hata yok.
 - Doğru cevap ekranda gerçekten tıklandı (mc, boşluk doldurma, satır, sıralama, resme dokunma): hepsi doğru sayılıyor.
-- Bütün dersler, 20 kupa sınavı, alıştırma, hata avı, günün bulmacası ve hızlı tur baştan sona bitirildi: hata yok.
+- Bütün dersler, 20 kupa sınavı, alıştırma, hata avı, günün bulmacası, hızlı tur ve üç alanın seviye sınavı baştan sona bitirildi: hata yok.
 - 30 laboratuvar bölümü açılıp rastgele sürükle-bırak yapıldı: hata yok.
 - 4 farklı ekranda 1600 rastgele dokunma: hata yok.
 - Dosyadan açılış (USB, file://): sorunsuz.
@@ -45,7 +45,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Artık deney sağda tam yükseklikte, görev ve araçlar solda.
 
 ### 3. Otomatik testler
-- `tests/` klasöründe 19 Playwright testi var (telefon ve masaüstü boyutunda toplam 25 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt, sandık ödülü, açılış ekranı yedeği, klavye odağı ve yatay ekran.
+- `tests/` klasöründe 20 Playwright testi var (telefon ve masaüstü boyutunda toplam 26 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, seviye sınavı, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt, sandık ödülü, açılış ekranı yedeği, klavye odağı ve yatay ekran.
 - `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
 - `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
 

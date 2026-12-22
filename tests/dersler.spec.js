@@ -97,3 +97,30 @@ test('kalpler bitince ders durur ve uyarı açılır', async ({ page }) => {
   expect(acik).toBe(true);
   hataYok(hatalar);
 });
+
+test('seviye sınavı: her alanda hep doğru bütün üniteleri geçer, hep yanlış baştan başlatır', async ({ page }) => {
+  const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
+  const sonuc = await page.evaluate(async () => {
+    const bekle = ms => new Promise(r => setTimeout(r, ms)); const out = [];
+    async function oyna(ok, field) {
+      S.done = {}; S.field = field; startMode('place', { field }); if (!L) return field + ': başlamadı';
+      let adim = 0, baslik = '';
+      while (L && adim++ < 300) {
+        if (L.state === 'q' && L.cur) { const c = L.cur.check; L.cur.ready = () => true; L.cur.check = async () => { try { await c(); } catch (e) {} return { ok }; }; }
+        if (L.state === 'end') { baslik = ($('.dsx-h') || {}).textContent; if (L.endStep) L.endStep(); await bekle(20); if (L) closeLesson(); break; }
+        $('#lbtn').disabled = false; await mainBtn(); await bekle(2);
+      }
+      if (L) { closeLesson(); return field + ': bitmedi'; }
+      if (!$('#modal').hidden) closeModal();
+      const tum = ALL_LESSONS.filter(l => l.field === field).every(l => S.done[l.id]);
+      return field + ' ' + ok + ': ' + baslik + ' ' + (ok ? tum : Object.keys(S.done).length);
+    }
+    for (const f of FIELDS) { out.push(await oyna(true, f.id)); out.push(await oyna(false, f.id)); }
+    return out;
+  });
+  for (const f of ['yazilim', 'mekanik', 'elektronik']) {
+    expect(sonuc).toContain(f + ' true: Hepsini biliyorsun! true');
+    expect(sonuc).toContain(f + ' false: Baştan başlayalım! 0');
+  }
+  hataYok(hatalar);
+});
