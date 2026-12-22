@@ -120,7 +120,7 @@ test('320 px telefonda hiçbir sayfa yana kaymıyor', async ({ page }, info) => 
   for (const h of sayfalar) {
     await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(350);
     const sw = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, ($('#main') || document.body).scrollWidth));
-    if (sw > 320) tasan.push(h + ': ' + sw);
+    if (sw > 320) tasan.push(h + ': ' + sw + ' ' + await page.evaluate(() => [...document.querySelectorAll('section:not([hidden]) *, #main *')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > 320.5).slice(-4).map(e => e.tagName + '.' + (e.className.baseVal ?? e.className) + '@' + e.getBoundingClientRect().right.toFixed(1)).join(' ')));
   }
   expect(tasan).toEqual([]);
   hataYok(hatalar);
