@@ -178,3 +178,21 @@ test.describe('yatay telefon (844×390)', () => {
     hataYok(hatalar);
   });
 });
+
+test('ders balonu yapışkan ünite başlığının altında kalmıyor', async ({ page }, info) => {
+  test.skip(info.project.name !== 'telefon', 'Telefon düzeni');
+  const hatalar = await hazirla(page, { name: 'Test', done: { u1l1: 2, u1l2: 2, u1l3: 2, u1l4: 2 } }); await ac(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const n = await page.evaluate(() => document.querySelectorAll('#path .nw').length);
+  const kotu = [];
+  for (let i = 0; i < Math.min(n, 14); i++) for (const yer of [40, 90, 140, 'ust']) {
+    await page.evaluate(([i, yer]) => { closePops(); const w = document.querySelectorAll('#path .nw')[i], r = w.getBoundingClientRect(), sc = document.getElementById('main'); const S = sc.scrollHeight > sc.clientHeight + 5 && getComputedStyle(sc).overflowY !== 'visible' ? sc : window; const mt = document.querySelector('.mtab'), alt = mt && mt.offsetHeight ? mt.getBoundingClientRect().top : innerHeight; S.scrollBy(0, yer === 'ust' ? r.top - 200 : r.bottom - alt + yer); }, [i, yer]);
+    await page.waitForTimeout(120);
+    await page.evaluate(i => { const w = document.querySelectorAll('#path .nw')[i]; (w.querySelector('button') || w).click(); }, i);
+    await page.waitForTimeout(200);
+    const v = await page.evaluate(() => { const p = document.querySelector('.pop'); if (!p) return null; const r = p.getBoundingClientRect(); let ust = 0; document.querySelectorAll('.uhead-pin,.mtop').forEach(h => { if (h.offsetHeight && getComputedStyle(h).position === 'sticky') { const q = h.getBoundingClientRect(); if (q.top < innerHeight / 2) ust = Math.max(ust, q.bottom); } }); return r.top < ust - 1 ? Math.round(r.top) + '<' + Math.round(ust) : null; });
+    if (v) kotu.push(i + yer + ' ' + v);
+  }
+  expect(kotu).toEqual([]);
+  hataYok(hatalar);
+});

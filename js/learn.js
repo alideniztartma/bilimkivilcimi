@@ -141,7 +141,14 @@ function popIn(w,html,cls,color){const p=document.createElement('div');p.classNa
   /* Alt menüye veya ekranın altına taşıyorsa baloncuğu düğümün üstünde aç */
   const m=10,mt=document.querySelector('.mtab'),bot=(mt&&mt.offsetHeight?mt.getBoundingClientRect().top:window.innerHeight)-m;
   let r=p.getBoundingClientRect();
-  if(r.bottom>bot){p.classList.add('up');r=p.getBoundingClientRect()}
+  /* Üstte yapışkan ünite başlığı ve üst çubuk varsa baloncuk onların altında kalmasın */
+  let tl=m;$$('.uhead-pin,.mtop').forEach(h=>{if(!h.offsetHeight)return;const q=h.getBoundingClientRect();if(q.top<window.innerHeight/2&&getComputedStyle(h).position==='sticky')tl=Math.max(tl,q.bottom+m)});
+  if(r.bottom>bot){p.classList.add('up');const u=p.getBoundingClientRect();
+    /* Yukarıda da yer yoksa aşağıda bırakıp sayfayı kaydır */
+    if(u.top<tl)p.classList.toggle('up',false);else r=u}
+  const dy=r.bottom>bot?Math.min(r.bottom-bot,r.top-tl):r.top<tl?r.top-tl:0;
+  const sc=document.getElementById('main'),sx=sc&&sc.scrollHeight>sc.clientHeight&&/auto|scroll/.test(getComputedStyle(sc).overflowY)?sc:window;
+  if(dy)sx.scrollBy({top:dy,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   /* Kutucuk yanlardan taşmasın: kenara yaslanınca içini kaydır, oku düğümde bırak */
   const vw=document.documentElement.clientWidth;let s=0;
   if(r.right>vw-m)s=vw-m-r.right;if(r.left+s<m)s=m-r.left;
