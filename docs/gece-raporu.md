@@ -66,6 +66,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Ders ve deney ekranı (klavye ve ekran okuyucu):** Ders ya da laboratuvar deneyi açıkken Tab tuşu ve ekran okuyucu, arkada kalan ana sayfada geziniyordu. Artık arka sayfa devre dışı kalıyor, odak derse ya da deneye geçiyor.
 - **Açılır pencereler (klavye):** Tab tuşu pencerenin arkasındaki sayfaya kaçıyordu; artık pencerenin içinde dönüyor. Pencere kapanınca odak, pencereyi açan düğmeye dönüyor (derste ise dersin içine).
 - Derste Tab ile bir şıkka gelip Enter'a basınca şık seçiliyor (önceden doğrudan "Kontrol et" çalışıyordu). Fareyle kullanım değişmedi.
+- Derste şıklara uzun basınca yazı seçilip menü açılmıyor (çocuklar sık uzun basar). Soru metni seçilebilir kalıyor.
 - Masaüstünde iki kez görünen "Anka'nın yuvası" bağlantısı teke indi. Profilde "Deneyim puanı (DP)" yazısı üç satıra taşmıyor.
 
 ## Senin bakman gerekenler
