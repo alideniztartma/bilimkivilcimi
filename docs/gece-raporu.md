@@ -66,7 +66,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Mağaza:** Seçili sekmenin yazısı silikti (koyu temada 1.97). Düzeldi.
 - Su tankı ve Mancınık kartlarında, koyu temadaki ünite bandında ve mağaza etiketlerinde kontrast WCAG AA seviyesine çıktı.
 - Kilitli deney kartlarının yazısı soluktu (kontrast 2.6); artık okunuyor (5.0). Koyu temada bu kartlar artık koyu: karanlık ekranda göz almıyor. Otomatik erişilebilirlik denetiminde (axe, WCAG AA) 11 sayfada ve 9 ayrı durumda (açılır pencereler, cevap geri bildirimi, ders sonu, deney, tanışma), açık ve koyu temada hiç ihlal kalmadı.
-- Ünite rehberi düğmesine ekran okuyucu adı eklendi.
+- Ünite rehberi düğmesine ekran okuyucu adı eklendi. Eşleştirme alıştırmasında eksik olan "Sesli oku" düğmesi eklendi; artık bütün alıştırma türlerinde var.
 - Ders ilerleme çubuğu ekran okuyucuya kaçta kaç olduğunu söylüyor (önceden yalnızca "Ders ilerlemesi" diyordu). Kalp ve hızlı tur süresi de okunuyor ("5 kalp", "59 saniye kaldı"). Cevaptan sonraki "İşte bu!" / "Doğru cevap: …" geri bildirimi artık ekran okuyucuya duyuruluyor.
 - **Ders ve deney ekranı (klavye ve ekran okuyucu):** Ders ya da laboratuvar deneyi açıkken Tab tuşu ve ekran okuyucu, arkada kalan ana sayfada geziniyordu. Artık arka sayfa devre dışı kalıyor, odak derse ya da deneye geçiyor.
 - **Açılır pencereler (klavye):** Tab tuşu pencerenin arkasındaki sayfaya kaçıyordu; artık pencerenin içinde dönüyor. Pencere kapanınca odak, pencereyi açan düğmeye dönüyor (derste ise dersin içine).
