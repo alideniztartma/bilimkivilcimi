@@ -35,7 +35,9 @@ Düzeltilen hatalar:
 - **Sesli okuma (Android):** Telefonda Türkçe ses paketi ya da metin okuma motoru yoksa hoparlör düğmesi hiçbir şey yapmıyordu. Artık bir kez "Telefonunda Türkçe ses yok. Telefon ayarlarında 'Metin okuma' bölümünden Türkçe sesi indirebilirsin." diyor. (Eklentinin kaynak kodundan hangi hatalarda reddettiğini doğruladım; sahte eklentiyle denedim, gerçek telefonda denenmedi.)
 - **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
 
-### 2. Yatay telefon ve tablet
+#- **Eski tabletler (güncellenmemiş Android WebView, Chrome 108 öncesi):** Ekran yüksekliği için kullanılan `dvh` birimini tanımayan WebView'de Anka'nın yuvası bomboş görünüyordu (yükseklik sıfıra düşüyordu), ders ve sayfa düzeni de kayıyordu. Bu birimi kullanan 30 kurala `vh` yedeği eklendi; eski WebView benzetimiyle denendi, yeni cihazlarda görünüm aynı. `color-mix` ve `:has` olmadan da ekranlar düzgün.
+
+## 2. Yatay telefon ve tablet
 Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi kısa yatay tablette birçok ekran sığmıyordu. Hepsi yatay ekran testiyle de korunuyor.
 - **Ders ekranı:** Üst çubuk, konuşma balonu ve alt düğme alanı yüksekliğin üçte ikisini kaplıyordu; robot ızgarası ve devreler kesiliyordu. Artık bunlar küçülüyor, robot ızgarası ekrana sığıyor.
 - **Ana sayfa:** Yapışkan ünite başlığı yolun üçte birini örtüyordu; yatayda inceliyor.

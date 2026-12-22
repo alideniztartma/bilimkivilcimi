@@ -48,7 +48,7 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 
 /* ---------- Stil: yalnız bir kez eklenir. Önek xk- (mevcut sınıflarla çakışmaz) ---------- */
 (function(){if(document.getElementById('xk-css'))return;const st=document.createElement('style');st.id='xk-css';st.textContent=`
-.xk-w{display:grid;gap:clamp(6px,1.3dvh,12px);min-width:0}
+.xk-w{display:grid;gap:clamp(6px,1.3vh,12px);gap:clamp(6px,1.3dvh,12px);min-width:0}
 .xk-stage{position:relative;background:${BG};border:2px solid var(--line);border-radius:12px;padding:6px;overflow:hidden}
 .xk-sv{position:relative}
 .xk-sv>svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
@@ -175,7 +175,7 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 /* tahmin */
 .xk-tf{position:relative;margin:0;padding:40px 14px 14px;background:${BG};border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 20px rgba(47,46,36,.08)}
 .xk-fi{width:100%;display:grid;place-items:center}
-.xk-tf svg{width:100%;max-width:560px;height:auto;max-height:clamp(185px,31dvh,290px);object-fit:contain;display:block;overflow:visible;filter:drop-shadow(0 4px 10px rgba(47,46,36,.12))}
+.xk-tf svg{width:100%;max-width:560px;height:auto;max-height:clamp(185px,31vh,290px);max-height:clamp(185px,31dvh,290px);object-fit:contain;display:block;overflow:visible;filter:drop-shadow(0 4px 10px rgba(47,46,36,.12))}
 .xk-tf .xk-q{position:absolute;right:12px;top:9px;min-width:34px;height:34px;padding:0 8px;display:grid;place-items:center;border-radius:50%;background:var(--terra);color:var(--on-terra);font:800 1rem/1 var(--body);box-shadow:0 3px 0 var(--rust)}
 .xk-tf.xk-tense{animation:xkTense .8s ease-in both}
 .xk-tf.xk-tense .xk-q{animation:xkBeat .2s ease-in-out infinite alternate}

@@ -133,13 +133,13 @@ body.xp-on .mtab{display:none!important}
 
 /* ---------- Ders sonu: tek ekran ---------- */
 .lbody:has(.dsx){overflow-y:auto!important;align-items:stretch}
-.dsx{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(5px,1.2dvh,11px);padding:6px 0 8px;min-height:100%;box-sizing:border-box}
-.dsx .ds-ank{width:auto;height:clamp(84px,var(--dah,20dvh),180px);aspect-ratio:25/23;flex:none;animation:dsxIn .7s cubic-bezier(.3,1.5,.5,1) both}
-.dsx:has(.dsx-extra){gap:clamp(4px,.95dvh,8px)}
-.dsx:has(.dsx-extra) .ds-ank{height:clamp(74px,13.5dvh,124px)}
+.dsx{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(5px,1.2vh,11px);gap:clamp(5px,1.2dvh,11px);padding:6px 0 8px;min-height:100%;box-sizing:border-box}
+.dsx .ds-ank{width:auto;height:clamp(84px,var(--dah,20vh),180px);height:clamp(84px,var(--dah,20dvh),180px);aspect-ratio:25/23;flex:none;animation:dsxIn .7s cubic-bezier(.3,1.5,.5,1) both}
+.dsx:has(.dsx-extra){gap:clamp(4px,.95vh,8px);gap:clamp(4px,.95dvh,8px)}
+.dsx:has(.dsx-extra) .ds-ank{height:clamp(74px,13.5vh,124px);height:clamp(74px,13.5dvh,124px)}
 .dsx:has(.dsx-extra) .dsx-h{font-size:clamp(1.32rem,6vw,1.8rem)}
-.dsx:has(.dsx-extra) .dsx-sub{font-size:clamp(.76rem,1.65dvh,.88rem)}
-.dsx:has(.dsx-extra) .dsxk{padding:4px 9px;font-size:clamp(.68rem,1.55dvh,.8rem)}
+.dsx:has(.dsx-extra) .dsx-sub{font-size:clamp(.76rem,1.65vh,.88rem);font-size:clamp(.76rem,1.65dvh,.88rem)}
+.dsx:has(.dsx-extra) .dsxk{padding:4px 9px;font-size:clamp(.68rem,1.55vh,.8rem);font-size:clamp(.68rem,1.55dvh,.8rem)}
 .dsx .rb-new{padding:8px 12px!important;gap:10px!important}
 .dsx .rb-new svg{width:54px!important;height:54px!important}
 .dsx .ds-ank{grid-template-rows:100%}

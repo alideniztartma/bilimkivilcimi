@@ -409,7 +409,7 @@
 .story p{font:500 1.05rem/1.55 var(--body);margin-top:14px;text-align:left}
 
 /* ===== Oyunlaştırma: önce dene bandı, Anka'nın büyümesi, yumurta ===== */
-.oynaband{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:clamp(5px,1dvh,9px) 12px;margin-bottom:0;border-radius:8px;background:linear-gradient(90deg,var(--olive),#6E8B3D);color:#FFF6E6;box-shadow:0 4px 0 #3A4A2C;font:800 .9rem/1 var(--body);letter-spacing:.12em;animation:bossIn .6s cubic-bezier(.3,1.6,.5,1) both}
+.oynaband{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:clamp(5px,1vh,9px) 12px;padding:clamp(5px,1dvh,9px) 12px;margin-bottom:0;border-radius:8px;background:linear-gradient(90deg,var(--olive),#6E8B3D);color:#FFF6E6;box-shadow:0 4px 0 #3A4A2C;font:800 .9rem/1 var(--body);letter-spacing:.12em;animation:bossIn .6s cubic-bezier(.3,1.6,.5,1) both}
 .oynaband span{background:rgba(255,255,255,.22);padding:4px 8px;border-radius:20px;letter-spacing:0;font-weight:700}
 .nbird .anka{width:calc(min(58cqw,46cqh,440px) * var(--grow,1))}
 .nbird.is-egg .egg{width:min(30cqw,26cqh,230px);height:auto;transform-origin:50% 95%;animation:eggWob 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(60,30,10,.18))}
