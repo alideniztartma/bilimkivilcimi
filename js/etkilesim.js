@@ -820,7 +820,8 @@ EXT.hizli={btn:'Sonucu gör',
   const burst=()=>{if(RM())return;for(let j=0;j<6;j++){const p=document.createElement('span');p.className='xk-hzp';p.innerHTML=fl;p.style.left=(20+Math.random()*60)+'%';p.style.setProperty('--dx',(Math.random()*80-40).toFixed(0)+'px');p.style.animationDelay=(j*35)+'ms';st.appendChild(p);setTimeout(()=>{if(p.parentNode)p.parentNode.removeChild(p)},900)}};
   const setCombo=()=>{cbn.textContent=combo>1?'x'+combo:String(combo);cb.classList.toggle('on',combo>1);W.classList.toggle('xk-fire',combo>=3);
    if(combo>1&&!RM()){cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump')}};
-  const tick=()=>{if(!el.isConnected){clearInterval(tm);return}const left=Math.max(0,T-(performance.now()-t0));bar.style.width=(left/T*100)+'%';sn.textContent=Math.ceil(left/1000);
+  let hid=0;/* uygulama arka plandayken süre durur */
+  const tick=()=>{if(!el.isConnected){clearInterval(tm);return}if(document.hidden){hid=hid||performance.now();return}if(hid){t0+=performance.now()-hid;hid=0}const left=Math.max(0,T-(performance.now()-t0));bar.style.width=(left/T*100)+'%';sn.textContent=Math.ceil(left/1000);
    W.classList.toggle('xk-lo',left<3000);if(left<=0)finish(true)};
   const start=()=>{if(run||fin)return;run=true;st.innerHTML='';btns().forEach(b=>b.disabled=false);snd('whoosh');showCard();t0=performance.now();tm=setInterval(tick,100);tick()};
   const answer=s=>{if(!run||fin)return;const k=K[i],d=card();if(!k||!d)return;const ok=k[1]===s;res.push({k,s,ok});
