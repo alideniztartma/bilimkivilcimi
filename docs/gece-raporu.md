@@ -34,11 +34,11 @@ Düzeltilen hatalar:
 - **Hata defteri:** Bir soru canlı içerikte değiştirilip silinirse, defterde sayılmaya devam ediyordu; çocuk bütün hatalarını düzeltse bile "Defterinde 2 soru kaldı" yazıyordu. Artık yalnızca var olan sorular sayılıyor. Profildeki "Bitirilen ders" sayısı da aynı nedenle 83/81 gibi görünebiliyordu; düzeldi.
 - **Sesli okuma (Android):** Telefonda Türkçe ses paketi ya da metin okuma motoru yoksa hoparlör düğmesi hiçbir şey yapmıyordu. Artık bir kez "Telefonunda Türkçe ses yok. Telefon ayarlarında 'Metin okuma' bölümünden Türkçe sesi indirebilirsin." diyor. (Eklentinin kaynak kodundan hangi hatalarda reddettiğini doğruladım; sahte eklentiyle denedim, gerçek telefonda denenmedi.)
 - **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
-
-#- **Eski tabletler (güncellenmemiş Android WebView, Chrome 108 öncesi):** Ekran yüksekliği için kullanılan `dvh` birimini tanımayan WebView'de Anka'nın yuvası bomboş görünüyordu (yükseklik sıfıra düşüyordu), ders ve sayfa düzeni de kayıyordu. Bu birimi kullanan 30 kurala `vh` yedeği eklendi; eski WebView benzetimiyle denendi, yeni cihazlarda görünüm aynı. `color-mix` ve `:has` olmadan da ekranlar düzgün.
+- **Gece yarısı:** Gece yarısından önce başlayıp sonra biten ders, puanını dünün günlük hedefine yazıyordu; bugünün hedefi boş görünüyordu. Artık bitiş anındaki güne yazılıyor (seri hesabı değişmedi).
+- **Eski tabletler (güncellenmemiş Android WebView, Chrome 108 öncesi):** Ekran yüksekliği için kullanılan `dvh` birimini tanımayan WebView'de Anka'nın yuvası bomboş görünüyordu (yükseklik sıfıra düşüyordu), ders ve sayfa düzeni de kayıyordu. Bu birimi kullanan 30 kurala `vh` yedeği eklendi; eski WebView benzetimiyle denendi, yeni cihazlarda görünüm aynı. `color-mix` ve `:has` olmadan da ekranlar düzgün.
 - **Çok eski WebView (Chrome 80 öncesi):** Uygulamanın kodu bu sürümlerde hiç çalışmıyor; önce boş ekran kalıyordu. Artık Anka'lı bir "Bir güncelleme gerekiyor" ekranı çıkıyor ve Play Store'dan *Android System WebView* ile *Chrome*'un güncellenmesini söylüyor.
 
-## 2. Yatay telefon ve tablet
+### 2. Yatay telefon ve tablet
 Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi kısa yatay tablette birçok ekran sığmıyordu. Hepsi yatay ekran testiyle de korunuyor.
 - **Ders ekranı:** Üst çubuk, konuşma balonu ve alt düğme alanı yüksekliğin üçte ikisini kaplıyordu; robot ızgarası ve devreler kesiliyordu. Artık bunlar küçülüyor, robot ızgarası ekrana sığıyor.
 - **Ana sayfa:** Yapışkan ünite başlığı yolun üçte birini örtüyordu; yatayda inceliyor.
