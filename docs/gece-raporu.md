@@ -83,6 +83,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 ## Senin bakman gerekenler
 - **Canlı içerik:** "Okula hazırlanma" düzeltmesi yerleşik ders verisinde. Bu dersi yönetici panelinden düzenleyip yayınladıysan, yayındaki eski sürüm görünmeye devam eder. Yönetici panelinden o soruyu kontrol et.
 - **Kullanılmayan görseller:** `img/ekran-laboratuvar.jpg`, `ekran-mancinik.jpg` ve `ekran-yol.jpg` (220 KB) kodda hiçbir yerde kullanılmıyor ama APK'ya ve güncelleme paketine giriyor. Canlı içerikte de kullanılmıyorsa silinebilir. Silmedim.
+- **Büyük yazı tipi (karar senin):** Android'de sistem yazı boyutu büyütülmüşse WebView uygulamadaki yazıları da büyütür (`textZoom`). Kodda buna dair bir ayar yok, yani büyük yazı tipli tabletlerde bazı ekranlar sıkışabilir. `MainActivity`'de `getBridge().getWebView().getSettings().setTextZoom(100)` ile sabitlenebilir, ama bu, görme güçlüğü olan çocukların seçtiği büyük yazıyı da yok sayar. Erişilebilirliği etkilediği için dokunmadım; bir tablette sistem yazı boyutunu en büyüğe alıp bakmanı öneririm.
 - Bu rapor dosyası (`docs/gece-raporu.md`) yalnızca bilgi için. `main`'e almadan önce silebilirsin.
 - **Telefonda denenecek:** Test APK'sında gerçek telefonda şunları dene; ben yalnızca derlendiğini ve tarayıcıdaki mantığı doğrulayabildim:
   - Yazdırma: Öğretmenler için › bir ders planı › Etkinlik kâğıdını yazdır, ve Profil › Sertifika.
