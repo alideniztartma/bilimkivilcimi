@@ -202,7 +202,7 @@ function renderAdmin(){
   <div class="agrid">
     ${can('veri')?`<div class="card apanel"><h3>Kodla veri ekle <small>internetsiz sınıflar için</small></h3>
       <p class="muted" style="font-size:.92rem">İnternete hiç bağlanmayan sınıfların öğrenci kodlarını (BK1 ya da BK2) yapıştırın ya da öğretmenlerin <b>sınıf dosyalarını</b> seçin.</p>
-      <textarea class="codes" id="admIn" rows="3" placeholder="BK2.eyJ2Ijoy..."></textarea>
+      <textarea class="codes" id="admIn" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="BK2.eyJ2Ijoy..."></textarea>
       <div class="abtns"><button class="b3 sm" type="button" id="admAddBtn">Kodları ekle</button>
         <label class="b3 ghost sm" style="cursor:pointer">${ic('notebook',16)} Dosya seç<input id="admFile" type="file" accept=".json,.txt,.csv" multiple hidden></label>
         <button class="b3 ghost sm" type="button" id="admSelf">Bu cihazdaki öğrenci</button>

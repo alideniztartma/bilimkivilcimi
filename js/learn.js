@@ -297,7 +297,7 @@ function buildEx0(ex,ch){
     o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.lr',el).forEach(x=>{const i=+x.dataset.i;x.classList.toggle('ok',ex.a.includes(i));x.classList.toggle('bad',i===sel&&!ex.a.includes(i))});
       return{ok:ex.a.includes(sel),ans:'"'+ex.lines[ex.a[0]].trim()+'" ('+(ex.a[0]+1)+'. satır)',mono:!ex.plain,tip:ex.tip}};return o}
   if(ex.t==='type'){
-    el.innerHTML=qHead(ex,top)+`<input class="tin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabını buraya yaz" aria-label="Cevabın">`;
+    el.innerHTML=qHead(ex,top)+`<input class="tin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" enterkeyhint="done" placeholder="Cevabını buraya yaz" aria-label="Cevabın">`;
     const inp=$('input',el);inp.addEventListener('input',()=>ch());setTimeout(()=>inp.focus(),60);
     o.ready=()=>inp.value.trim().length>0;
     o.check=()=>{inp.disabled=true;return{ok:ex.a.map(norm).includes(norm(inp.value)),ans:ex.a[0][0].toLocaleUpperCase('tr')+ex.a[0].slice(1),tip:ex.tip}};return o}

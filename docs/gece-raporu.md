@@ -67,6 +67,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Açılır pencereler (klavye):** Tab tuşu pencerenin arkasındaki sayfaya kaçıyordu; artık pencerenin içinde dönüyor. Pencere kapanınca odak, pencereyi açan düğmeye dönüyor (derste ise dersin içine).
 - Derste Tab ile bir şıkka gelip Enter'a basınca şık seçiliyor (önceden doğrudan "Kontrol et" çalışıyordu). Fareyle kullanım değişmedi.
 - Derste şıklara uzun basınca yazı seçilip menü açılmıyor (çocuklar sık uzun basar). Soru metni seçilebilir kalıyor.
+- Öğretmen sayfasındaki öğrenci kodu kutusunda ve derslerdeki yazma kutusunda telefon klavyesinin otomatik düzeltmesi kapalı; kodlar ve cevaplar bozulmuyor.
 - Masaüstünde iki kez görünen "Anka'nın yuvası" bağlantısı teke indi. Profilde "Deneyim puanı (DP)" yazısı üç satıra taşmıyor.
 
 ## Senin bakman gerekenler

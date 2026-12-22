@@ -35,7 +35,7 @@ function renderTeacher(){
   <div class="card" style="margin-top:22px"><p class="eyebrow">Sınıf takibi</p><h2 style="margin:8px 0 6px">Öğrencilerinizin ilerlemesi</h2>
     <p class="muted" style="max-width:70ch">Her öğrenci <b>Profil › Öğretmenine göster</b> bölümündeki kodu size gönderir. Kodları aşağıya yapıştırın, her satıra bir kod. Tablo yalnızca bu cihazda saklanır. <b>Sınıf dosyasını indir</b> ile tabloyu proje yöneticisine gönderebilirsiniz; yönetici paneli bu dosyayı okur.</p>
     <label for="clsIn" style="display:block;font-weight:800;margin:14px 0 6px">Öğrenci kodları</label>
-    <textarea class="codes" id="clsIn" rows="4" placeholder="BK1.eyJuIjoiRWxhIiwieCI6..."></textarea>
+    <textarea class="codes" id="clsIn" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="BK1.eyJuIjoiRWxhIiwieCI6..."></textarea>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><button class="b3 sm" type="button" id="clsAdd">Kodları ekle</button><button class="b3 ghost sm" type="button" id="clsCsv">Tabloyu kopyala</button><button class="b3 ghost sm" type="button" id="clsFile">${ic('save',16)} Sınıf dosyasını indir</button><button class="b3 ghost sm" type="button" id="clsClr">Tabloyu temizle</button><span class="muted" id="clsMsg" role="status" style="font-size:.9rem"></span></div>
     <div class="sumtiles" id="clsSum"></div><div class="tscroll" style="margin-top:14px;max-height:none"><table class="dtable" id="clsTbl"></table></div></div>
   <div class="card" style="margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start">
