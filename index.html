@@ -34,7 +34,9 @@
 </head>
 <body>
 <div id="boot" role="presentation"><div class="bt-disk"><img class="bt-anka" src="img/anka-bas.jpg" width="144" height="144" alt=""></div><div class="bt-name"><b>#</b>BilimKıvılcımı</div><div class="bt-team" lang="en">Antioch Rising #10947</div></div>
-<script>(function(){var b=document.getElementById('boot');if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){b.remove();return}document.documentElement.style.background='#D9822B';window.__bootT=Date.now()})()</script>
+<script>(function(){var b=document.getElementById('boot');if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){b.remove();return}document.documentElement.style.background='#D9822B';window.__bootT=Date.now();
+/* Yedek: açılışta bir betik hata verirse açılış ekranı sonsuza dek kalmasın (normalde main.js 0,7 sn'de kaldırır) */
+setTimeout(function(){var x=document.getElementById('boot');if(x){x.classList.add('out');document.documentElement.style.background='';setTimeout(function(){if(x.parentNode)x.remove()},340)}try{var SP=window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;if(SP)SP.hide()}catch(e){}},6000)})()</script>
 
 <div class="app">
   <aside class="side" aria-label="Menü">
