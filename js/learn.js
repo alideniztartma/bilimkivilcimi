@@ -525,6 +525,8 @@ function finish(){
   const m=L.mode,secs=Math.round((Date.now()-L.t0)/1000),acc=(()=>{/* Doğruluk: cevaplanan sorular üzerinden (seviye sınavı ve erken biten kupa sınavında soru sayısı baştan belli değil) */
     const a=L.ans&&L.ans.size?L.ans:null;if(!a)return 100;let bad=0;a.forEach(e=>{if(L.first.has(e))bad++});return Math.round((a.size-bad)/a.size*100)})();
   const perfect=L.gradable>0&&L.first.size===0;
+  /* Bu ders üniteyi bitiriyor mu? (bitirirse kupa sınavının açıldığı söylenir) */
+  const uiL=m==='lesson'&&L.lesson?U.findIndex(u=>u.lessons.some(x=>x.id===L.lesson.id)):-1,unitWas=uiL>=0&&unitDone(uiL);
   const before=new Set(Object.keys(S.badges)),today=dkey();
   let xp=0,gems=0,title='Ders tamamlandı!',sub='',mood='cheer',extra='';
   /* Düzenleyicideki önizleme: ödül, seri ve ilerleme yok */
@@ -567,6 +569,7 @@ function finish(){
   /* Seri kilometre taşları ve yeni seri rekoru kısa bir sözle kutlanır */
   if(firstToday){const ms={3:'Ateş yaktın!',7:'Tam bir hafta!',14:'İki hafta!',30:'Koca bir ay!',50:'Muhteşem!',100:'Efsane!'}[S.streak]||(bestBefore>=3&&S.streak>bestBefore?'Yeni rekor!':'');
     chips.push(`<span class="dsxk fire">${fi('flame',20)} ${S.streak} gün seri${ms?' · '+ms:''}</span>`)}
+  if(uiL>=0&&!unitWas&&unitDone(uiL)&&!S.trophies[uiL])chips.push(`<span class="dsxk cup">${ic('trophy',20)} Ünite bitti! Kupa sınavı açıldı</span>`);
   /* Uzun doğru serisi ders sonunda da kutlanır */
   if(L.maxCombo>=5&&m!=='speed')chips.push(`<span class="dsxk combo">${fi('bolt',20)} En uzun seri: ${L.maxCombo} doğru</span>`);
   if(goalHit)chips.push(`<span class="dsxk goal">${ic('target',20)} Hedef tamam</span>`);
