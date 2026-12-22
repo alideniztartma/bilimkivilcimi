@@ -139,6 +139,8 @@ a{color:var(--terra)}
 .b3.ember{--c:var(--ember);--cd:#A35F1A;--oc:#2F2E24}
 .b3.garnet{--c:var(--garnet);--cd:#5C1A14;--oc:var(--raised)}
 .b3.warn{--c:color-mix(in srgb,var(--garnet) 70%,var(--terra));--cd:#5C2219;--oc:var(--raised)}
+/* Renkli düğmeler de kapalıyken kapalı görünsün (varyant renkleri .b3:disabled'ı eziyordu: dolu kalpte "Dolu" düğmesi basılabilir gibi duruyordu) */
+.b3.olive:disabled,.b3.ember:disabled,.b3.garnet:disabled,.b3.warn:disabled,.b3.ghost:disabled{--c:var(--sand);--cd:var(--sand);--oc:var(--muted)}
 .b3.sm{min-height:40px;padding:8px 14px;font-size:.8rem}
 .b3.wide{width:100%}
 .card{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:18px;box-shadow:var(--shadow)}
