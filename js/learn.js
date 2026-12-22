@@ -390,8 +390,12 @@ function renderHead(){
   else{bar.style.display='';if(L._pd!=null&&L.done>L._pd)L._ft=Date.now();L._pd=L.done;const fr=L._ft&&Date.now()-L._ft<900;bar.innerHTML=Array.from({length:L.total},(_,i)=>`<i class="${i<L.done?'on':''} ${i===L.done&&L.state!=='end'?'now':''}${fr&&i===L.done-1?' fresh':''}"></i>`).join('')}
 }
 function tickTimer(){if(!L||L.mode!=='speed'){clearInterval(timerI);return}
+  if(L.pauseAt)return;
   const s=Math.ceil((L.end-Date.now())/1000);renderHead();if(s<=5&&s>0&&L.lastTick!==s){L.lastTick=s;sfx.tick()}
   if(Date.now()>=L.end&&L.state!=='end'){clearInterval(timerI);finish()}}
+/* Hızlı tur: uygulama arka plandayken (bildirim, telefon çağrısı) süre durur, dönünce kaldığı yerden sürer */
+document.addEventListener('visibilitychange',()=>{if(!L||L.mode!=='speed'||L.state==='end')return;
+  if(document.hidden){if(!L.pauseAt)L.pauseAt=Date.now()}else if(L.pauseAt){L.end+=Date.now()-L.pauseAt;L.pauseAt=0;renderHead()}});
 /* Büyük meydan okuma (boss): sınavda ve hızlı turda yok */
 const bossOn=ex=>!!(ex&&ex.boss&&L&&L.mode!=='exam'&&L.mode!=='speed'&&L.mode!=='place');
 const bossGem=()=>L.mode==='lesson'||L.mode==='preview';
