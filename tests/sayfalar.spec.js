@@ -111,6 +111,21 @@ test('uygulamada açılış ekranı, main.js hata verse de kalkar', async ({ pag
   expect(await page.evaluate(() => window.__gizle)).toBeGreaterThan(0);
 });
 
+test('320 px telefonda hiçbir sayfa yana kaymıyor', async ({ page }, info) => {
+  test.skip(info.project.name !== 'telefon', 'Bir kez denemek yeter');
+  await page.setViewportSize({ width: 320, height: 640 });
+  const hatalar = await hazirla(page, { name: 'Abdurrahmanşahverdioğluu', done: { u1l1: 2 }, xp: 12345, gems: 9999, streak: 123 }); await ac(page);
+  const sayfalar = await page.evaluate(() => [...new Set(PAGES.map(x => x[0]).concat(['lab', 'defter', 'cizim', 'sozluk', 'ogretmen', 'hakkinda', 'gorevler']))]);
+  const tasan = [];
+  for (const h of sayfalar) {
+    await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(350);
+    const sw = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, ($('#main') || document.body).scrollWidth));
+    if (sw > 320) tasan.push(h + ': ' + sw);
+  }
+  expect(tasan).toEqual([]);
+  hataYok(hatalar);
+});
+
 test('çok eski WebView: boş ekran yerine güncelleme mesajı', async ({ page }, info) => {
   test.skip(info.project.name !== 'telefon', 'Bir kez denemek yeter');
   await hazirla(page, { name: 'Test' }); await ac(page);
