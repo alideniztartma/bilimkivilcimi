@@ -1,5 +1,6 @@
 # Google Play için imzalı App Bundle (.aab) derler.
-# Yalnızca elle çalışır: GitHub > Actions > "Google Play paketi" > Run workflow.
+# main'e her gönderimde çalışır (elle de çalıştırılabilir). PLAY_SERVICE_ACCOUNT_JSON sırrı
+# tanımlıysa paketi Play'e kendisi yükler; tanımlı değilse yalnızca taslak sürüme koyar.
 # Play sürümünde kendi kendini güncelleme (www.zip) yoktur; güncellemeler Play Store'dan gelir.
 #
 # Gerekli repo sırları (Settings > Secrets and variables > Actions):
@@ -7,10 +8,21 @@
 #   PLAY_KEYSTORE_PASS  anahtar deposu şifresi
 #   PLAY_KEY_ALIAS      anahtar adı (ör. upload)
 #   PLAY_KEY_PASS       anahtar şifresi
+#   PLAY_SERVICE_ACCOUNT_JSON  (isteğe bağlı) Play Console hizmet hesabının JSON anahtarı: otomatik yükleme
+# İsteğe bağlı repo değişkenleri (Settings > Secrets and variables > Actions > Variables):
+#   PLAY_TRACK   internal (varsayılan), alpha, beta ya da production
+#   PLAY_STATUS  completed (varsayılan) ya da draft (uygulama Play'de henüz yayınlanmadıysa draft olmalı)
 name: Google Play paketi
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', 'tests/**', '**.md']
+
+concurrency:
+  group: play
+  cancel-in-progress: false
 
 permissions:
   contents: write   # AAB'yi taslak (gizli) sürüme koymak için
@@ -35,6 +47,13 @@ jobs:
           K: ${{ secrets.PLAY_KEYSTORE_B64 }}
         run: |
           if [ -z "$K" ]; then echo "::error::PLAY_KEYSTORE_B64 sırrı yok. Repo ayarlarından yükleme anahtarını ekleyin."; exit 1; fi
+
+      - name: Play'e yükleme sırrı var mı?
+        id: sa
+        env:
+          J: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$J" ]; then echo "var=1" >> "$GITHUB_OUTPUT"; else echo "::notice::PLAY_SERVICE_ACCOUNT_JSON yok: paket Play'e yüklenmeyecek, yalnızca taslak sürüme konacak."; fi
 
       - name: Web dosyalarını uygulamaya kopyala
         run: |
@@ -136,3 +155,13 @@ jobs:
             --title "Play AAB ${GITHUB_RUN_NUMBER} (sürüm kodu $((GITHUB_RUN_NUMBER + 100)))" \
             --notes "Kapalı test için imzalı paket. Taslaktır, herkese açık değildir." \
             "$GITHUB_WORKSPACE"/BilimKivilcimi-play-*.aab
+
+      - name: Google Play'e yükle
+        if: steps.sa.outputs.var == '1'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.antiochrising.bilimkivilcimi
+          releaseFiles: BilimKivilcimi-play-*.aab
+          track: ${{ vars.PLAY_TRACK || 'internal' }}
+          status: ${{ vars.PLAY_STATUS || 'completed' }}
