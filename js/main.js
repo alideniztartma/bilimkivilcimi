@@ -41,6 +41,8 @@ function doRoute(){
   document.title=(h==='ogren'?'':(h.startsWith('lab-')?EXPS.find(x=>'lab-'+x.id===h).title:(PAGES.find(p=>p[0]===h)||[0,{cizim:'Çizim atölyesi',sozluk:'Sözlük',lab:'Laboratuvar',defter:'Deney defterim',ogretmen:'Öğretmenler için',hakkinda:'Proje hakkında',yonetici:'Yönetici paneli',}[h]])[1])+' · ')+'#BilimKıvılcımı';
   window.scrollTo(0,0);{const _m=$('#main');if(_m)_m.scrollTop=0}if(h==='ogren')scrollCur();
   if(!S.onb&&h==='ogren'&&$('#modal').hidden)onboard();
+  /* "Sıradaki derse dön" oku yalnızca Öğren sayfasında (uygulama başka sayfada açılınca da) */
+  if(typeof unitSpy==='function')unitSpy(true);
 }
 addEventListener('hashchange',route);
 function scrollCur(){if(page!=='ogren')return;requestAnimationFrame(()=>{const c=$('.node.cur');if(c&&c.getBoundingClientRect().top>innerHeight*.7)c.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})}
