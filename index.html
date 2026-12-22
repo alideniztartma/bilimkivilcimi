@@ -95,6 +95,13 @@ setTimeout(function(){var x=document.getElementById('boot');if(x){x.classList.ad
 <canvas id="fx" aria-hidden="true"></canvas>
 <noscript><p style="padding:20px;font:700 1.1rem sans-serif">#BilimKıvılcımı'nın çalışması için JavaScript'in açık olması gerekiyor.</p></noscript>
 
+<script>/* Çok eski WebView/tarayıcı (Chrome 80 öncesi): uygulama dosyaları çalışmaz. Boş ekran yerine ne yapılacağını söyle. ES5 ile yazıldı. */
+(function(){var ok=true;try{ok=new Function('var a={};return a?.b??1')()===1}catch(e){ok=false}if(ok&&(!Array.prototype.flatMap||!String.prototype.matchAll))ok=false;if(ok)return;window.__eski=true;
+document.addEventListener('DOMContentLoaded',function(){var n=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform();var b=document.getElementById('boot');if(b&&b.parentNode)b.parentNode.removeChild(b);document.documentElement.style.background='';
+try{var SP=n&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;if(SP){var r=SP.hide();if(r&&r.catch)r.catch(function(){})}}catch(e){}
+var d=document.createElement('div');d.id='eski';d.setAttribute('role','alert');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:#FBF8F2;color:#2F2E24;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;font:17px/1.5 sans-serif';
+d.innerHTML='<img src="img/anka-bas.jpg" width="120" height="120" alt="" style="border-radius:50%;margin-bottom:18px"><b style="font-size:21px;margin-bottom:8px">Bir güncelleme gerekiyor</b><span style="max-width:420px">'+(n?'Bu cihazdaki <b>Android System WebView</b> çok eski, uygulama açılamıyor. Play Store\'dan <b>Android System WebView</b> ve <b>Chrome</b> uygulamalarını güncelleyip tekrar aç.':'Tarayıcın çok eski, uygulama açılamıyor. Tarayıcını güncelleyip sayfayı yeniden aç.')+'</span>';
+document.body.appendChild(d)})})();</script>
 <script src="js/build.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/anka.js"></script>
