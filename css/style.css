@@ -397,7 +397,11 @@ code{font-family:var(--mono);font-size:.9em;background:var(--tessera);border:1px
 .lines-pick{display:grid;gap:6px;background:var(--code);padding:10px;border-radius:4px}
 .lr{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:2px solid transparent;border-radius:2px;background:rgba(255,255,255,.04);color:var(--code-ink);font:500 1rem/1.4 var(--mono);white-space:pre;cursor:pointer}
 .lr.plain{font:700 1rem/1.4 var(--body);white-space:normal}
-.lr span{color:#A9B98F;font:500 .85rem/1 var(--mono)}
+.lr>span:first-child{color:#A9B98F;font:500 .85rem/1 var(--mono)}
+/* Satırın kodu tek parça: renklendirilmiş kelimeler (<i>) ızgarada ayrı hücrelere dağılıp satırı üçe bölüyordu */
+.lr>.lt{min-width:0}
+/* Büyük yazı tipinde uzun bir kelime ("Tahterevallinin") soru balonunu itip hoparlör düğmesini ekrandan çıkarmasın */
+.qbub h2{min-width:0;overflow-wrap:break-word}
 .lr:hover{background:rgba(255,255,255,.08)}
 .lr[aria-pressed="true"]{border-color:#F0A04B;background:rgba(240,160,75,.14)}
 .tin{width:100%;font:700 1.4rem/1.2 var(--body);padding:16px 18px;border:1px solid var(--line);border-bottom-width:4px;border-radius:4px;background:var(--raised);color:var(--ink)}

@@ -291,7 +291,7 @@ function buildEx0(ex,ch){
       return{ok:sel===ex.a,ans:ex.spots[ex.a][2]||(ex.a+1)+'. nokta',tip:ex.tip}};return o}
   if(ex.t==='line'){
     let sel=-1;
-    el.innerHTML=`${top}<div class="qh">${mini('think')}<div class="qbub"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div></div><div class="lines-pick">${ex.lines.map((t,i)=>`<button class="lr ${ex.plain?'plain':''}" type="button" data-i="${i}" aria-pressed="false"><span>${i+1}</span>${ex.plain?esc(t):hl(t)}</button>`).join('')}</div>`;
+    el.innerHTML=`${top}<div class="qh">${mini('think')}<div class="qbub"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div></div><div class="lines-pick">${ex.lines.map((t,i)=>`<button class="lr ${ex.plain?'plain':''}" type="button" data-i="${i}" aria-pressed="false"><span>${i+1}</span><span class="lt">${ex.plain?esc(t):hl(t)}</span></button>`).join('')}</div>`;
     el.addEventListener('click',e=>{const b=e.target.closest('.lr');if(!b||o.done)return;sel=+b.dataset.i;$$('.lr',el).forEach(x=>x.setAttribute('aria-pressed',x===b));ch();autoCheck(o)});
     o.key=k=>{const n=+k;if(n>=1&&n<=ex.lines.length)$$('.lr',el)[n-1].click()};
     o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.lr',el).forEach(x=>{const i=+x.dataset.i;x.classList.toggle('ok',ex.a.includes(i));x.classList.toggle('bad',i===sel&&!ex.a.includes(i))});
