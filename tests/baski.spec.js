@@ -21,8 +21,8 @@ test.describe('yazdırma', () => {
     hataYok(hatalar);
   });
 
-  test('sertifika tek sayfa', async ({ page }) => {
-    const hatalar = await hazirla(page, { name: 'Ela', trophies: { 0: '2026-12-20' } }); await ac(page, 'profil');
+  for (const ad of ['Ela', 'Abdurrahmanşahverdioğluu']) test('sertifika tek sayfa: ' + ad, async ({ page }) => {
+    const hatalar = await hazirla(page, { name: ad, trophies: { 0: '2026-12-20' } }); await ac(page, 'profil');
     await page.evaluate(() => openCert(0));
     await expect(page.locator('#certPrint')).toBeVisible();
     await page.emulateMedia({ media: 'print' });
