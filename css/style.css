@@ -584,6 +584,8 @@ textarea.codes{width:100%;font:500 .9rem/1.4 var(--mono);padding:12px;border:1px
 .certbox{width:100%;background:#FBF6EA;color:#2F2E24;border:10px solid #2F3A28;outline:4px solid #A3461F;outline-offset:-16px;padding:34px 26px;text-align:center;display:grid;gap:10px;justify-items:center}
 .certbox h2{font:700 2rem/1.1 "Zilla Slab",Georgia,serif;letter-spacing:.04em;color:#A3461F}
 .certbox .nm{font:700 2.1rem/1.1 "Zilla Slab",Georgia,serif;border-bottom:2px solid #D8C7A4;padding:0 20px 6px}
+/* Uzun, boşluksuz adlar sertifikayı ve düğmeleri ekrandan taşırmasın */
+.certbox{min-width:0;max-width:100%}.certbox .nm{max-width:100%;overflow-wrap:anywhere}.amsg .bub{min-width:0;overflow-wrap:anywhere}
 .certbox p{color:#6B604A}
 .certbox img{width:84px;height:84px}
 

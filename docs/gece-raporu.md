@@ -21,6 +21,7 @@ Düzeltilen hatalar:
 - **Yazdırma (Android uygulaması):** Android WebView `window.print()` desteklemediği için APK'da "Yazdır" düğmeleri hiçbir şey yapmıyordu. Artık Android'in yazdırma ekranı açılıyor: yazıcıya gönderilebilir ya da PDF olarak kaydedilebilir. Yeni APK kurulmadan, yalnızca otomatik güncellemeyle yeni dosyaları almış eski uygulamalarda "Uygulamayı güncelle" mesajı çıkıyor.
 - **Robot ızgarası:** Yıldızın olduğu sütun diğerlerinden geniş çiziliyordu. Sütunlar artık eşit.
 - **Ders sonu ekranı:** Anka, boyutunu belirleyen kural hiç işlemediği için hep 190 px çiziliyordu. Yatay ekranda "Kusursuz ders!" yazısının üstüne biniyor, dikeyde ayakları başlığa değiyordu. Artık kendine ayrılan alana sığıyor.
+- **Uzun isimler:** Boşluksuz uzun bir ad (24 harf) yazılınca sertifika ve "Yazdır" düğmesi ekrandan taşıyor, 320 px telefonda ana sayfadaki Anka balonu da taşıyordu. Artık ad satıra kırılıyor.
 - **"Sıradaki derse dön" oku:** Uygulama Öğren dışında bir sayfada açılınca (ör. Profil) sağ alttaki ok o sayfada asılı kalıyor, dokununca hiçbir şey yapmıyordu. Artık yalnızca Öğren sayfasında görünüyor.
 - **Yuva oyunları:** Dar ekranda oyun adı iki satıra kırılıyordu. Düzeldi.
 - **Uzaktan duyurular:** `live.json` ile gönderilen duyurular hiç görünmüyordu: kod, artık var olmayan bir sayfa öğesine ekliyordu. Artık Öğren sayfasının en üstünde görünüyor, kapatılabiliyor. Şerit rengi de koyulaştırıldı, yazı okunuyor.
