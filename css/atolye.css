@@ -51,6 +51,8 @@
 .gmc-i{width:50px;height:50px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#FBF6EA}
 .gmc b{display:block;font-size:.98rem;line-height:1.15}
 .gmc small{display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-top:2px}
+/* Kart yazısı daralabilsin: 320 px'te "Günün bulmacası" kartın dışına 1 px taşıyordu */
+.gmc>span{min-width:0;overflow-wrap:break-word}
 
 /* ---------- Tam ekran deney ---------- */
 body.xp-on{overflow:hidden}

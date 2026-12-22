@@ -16,7 +16,7 @@ Otomatik tarayıcıyla taranan yerler:
 Düzeltilen hatalar:
 - **Titreşim:** Tarayıcıda, kullanıcı ekrana dokunmadan titreşim çağrılıyordu ve konsola 18 hata düşüyordu. Artık ilk dokunuşu bekliyor. APK'daki Haptics yolu değişmedi.
 - **"Okula hazırlanma" sorusu (Algoritma ünitesi):** Satırlar "1" / ". Uyan" diye ikiye bölünüyor, numara iki kez görünüyordu. Düzeldi.
-- **320 px telefonlar:** "Proje hakkında" kartı ve gizlilik sayfasındaki uzun GitHub bağlantısı ekrandan taşıyordu; Atölye, Laboratuvar ve Deney defteri sayfaları da başlık yüzünden 1 px yana kayıyordu. Düzeldi.
+- **320 px telefonlar:** "Proje hakkında" kartı ve gizlilik sayfasındaki uzun GitHub bağlantısı ekrandan taşıyordu; Atölye, Laboratuvar ve Deney defteri sayfaları da başlık ve "Günün bulmacası" kartı yüzünden 1 px yana kayıyordu. Düzeldi.
 - **Yazdırma (web):** Her öğretmen etkinlik kâğıdı 3 sayfa çıkıyordu (1 kâğıt + 2 boş sayfa). Başarı sertifikası ise iki sayfaya bölünüp ortadan kesiliyordu. İkisi de artık tek sayfa. Bunu denetleyen bir test de eklendi.
 - **Yazdırma (Android uygulaması):** Android WebView `window.print()` desteklemediği için APK'da "Yazdır" düğmeleri hiçbir şey yapmıyordu. Artık Android'in yazdırma ekranı açılıyor: yazıcıya gönderilebilir ya da PDF olarak kaydedilebilir. Yeni APK kurulmadan, yalnızca otomatik güncellemeyle yeni dosyaları almış eski uygulamalarda "Uygulamayı güncelle" mesajı çıkıyor.
 - **Robot ızgarası:** Yıldızın olduğu sütun diğerlerinden geniş çiziliyordu. Sütunlar artık eşit.

@@ -119,8 +119,10 @@ test('320 px telefonda hiçbir sayfa yana kaymıyor', async ({ page }, info) => 
   const tasan = [];
   for (const h of sayfalar) {
     await page.evaluate(h => { location.hash = h; }, h); await page.waitForTimeout(350);
+    /* scrollWidth tam sayıya yuvarlanır: yarım piksellik taşma yerelde görünmeyip CI'da 321 çıkıyordu, gerçek kenarlara bakılır */
+    const t = await page.evaluate(() => [...document.querySelectorAll('section:not([hidden]) *, #main *')].filter(e => e.getClientRects().length && getComputedStyle(e).position !== 'fixed' && e.getBoundingClientRect().right > 320.05 && !(() => { for (let a = e.parentElement; a && a.id !== 'main' && a !== document.body; a = a.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowX)) return true; return false; })()).slice(-3).map(e => e.tagName + '.' + (e.className.baseVal ?? e.className) + '@' + e.getBoundingClientRect().right.toFixed(2)).join(' '));
     const sw = await page.evaluate(() => Math.max(document.documentElement.scrollWidth, ($('#main') || document.body).scrollWidth));
-    if (sw > 320) tasan.push(h + ': ' + sw + ' ' + await page.evaluate(() => [...document.querySelectorAll('section:not([hidden]) *, #main *')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > 320.5).slice(-4).map(e => e.tagName + '.' + (e.className.baseVal ?? e.className) + '@' + e.getBoundingClientRect().right.toFixed(1)).join(' ')));
+    if (sw > 320 || t) tasan.push(h + ': ' + sw + ' ' + t);
   }
   expect(tasan).toEqual([]);
   hataYok(hatalar);
