@@ -4,9 +4,9 @@
    Örnek: Mekanik'e en başa gelecek yeni bir temel ünite U.push({..., field:'mekanik', ord:5.1}) ile eklenir. */
 'use strict';
 const UORD=U.map((u,ui)=>({u,ui})).sort((a,b)=>((a.u.ord??a.ui)-(b.u.ord??b.ui))||(a.ui-b.ui));
-const ALL_LESSONS=UORD.flatMap(({u})=>u.lessons.map(l=>Object.assign(l,{field:u.field})));
+const ALL_LESSONS=UORD.flatMap(({u})=>u.lessons.map(l=>Object.assign(l,{field:u.field},u.ilk?{ilk:true}:{})));
 const EXBYID={};
-U.forEach((u,ui)=>u.lessons.forEach(l=>l.ex.forEach((e,i)=>{e.id=l.id+'-'+i;e.ui=ui;EXBYID[e.id]=e})));
+U.forEach((u,ui)=>u.lessons.forEach(l=>l.ex.forEach((e,i)=>{e.id=l.id+'-'+i;e.ui=ui;if(u.ilk)e.ilk=true;EXBYID[e.id]=e})));
 const UNIT_BADGE=U.map(u=>u.badge);
 const fieldOf=id=>FIELDS.find(f=>f.id===id)||FIELDS[0];
 const fieldUnits=fid=>UORD.filter(x=>x.u.field===fid);

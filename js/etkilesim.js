@@ -1502,5 +1502,5 @@ EXT.canli={btn:'Çalıştır',hintFirst:true,
  }};
 
 /* Testler için iç yardımcılar (denetim betikleri kullanır) */
-Object.defineProperty(EXT,'_t',{value:{dvSim,isLoad,MAT,SAHNE,hedefOf,CSAHNE,cnNorm,cnSim,cnMsg},enumerable:false});
+Object.defineProperty(EXT,'_t',{value:{SND,dvSim,isLoad,MAT,SAHNE,hedefOf,CSAHNE,cnNorm,cnSim,cnMsg},enumerable:false});
 })();

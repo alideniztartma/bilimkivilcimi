@@ -26,10 +26,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-amsg]');if
 const chestId=u=>u.lessons.some(l=>l.id===u.id+'c'||l.id===u.id+'t')?u.id+'-sandik':u.id+'c';
 function allNodes(){const out=[];U.forEach((u,ui)=>{u.lessons.forEach((l,li)=>{out.push({k:'lesson',ui,li,id:l.id,l});if(li===1)out.push({k:'chest',ui,id:chestId(u),after:l.id})});out.push({k:'trophy',ui,id:u.id+'t'})});return out}
 const curField=()=>FIELDS.some(f=>f.id===S.field)?S.field:'yazilim';
-const curLesson=(fid=curField())=>ALL_LESSONS.find(l=>l.field===fid&&!S.done[l.id]);
+/* Sıradaki ders. İlk Adım dersleri (ilk) yeni başlayanlar içindir: alanda daha ileri bir ders bitirmiş çocuk geri çekilmez, isterse açıp oynar */
+const curLesson=(fid=curField())=>{const a=ALL_LESSONS.filter(l=>l.field===fid),ileri=a.some(l=>!l.ilk&&S.done[l.id]);
+  return a.find(l=>!S.done[l.id]&&!(ileri&&l.ilk))||a.find(l=>!S.done[l.id])};
 const unitDone=ui=>U[ui].lessons.every(l=>S.done[l.id]);
 function nodeState(n){
-  if(n.k==='lesson'){if(S.done[n.id])return'done';const c=curLesson(U[n.ui].field);return c&&c.id===n.id?'cur':'lock'}
+  if(n.k==='lesson'){if(S.done[n.id])return'done';const c=curLesson(U[n.ui].field);return c&&c.id===n.id?'cur':n.l.ilk&&c&&!c.ilk?'acik':'lock'}
   if(n.k==='chest')return S.chests[n.id]?'open':S.done[n.after]?'ready':'lock';
   return S.trophies[n.ui]?'done':unitDone(n.ui)?'ready':'lock';
 }
@@ -61,7 +63,7 @@ function renderPath(){if(typeof petTick==='function')petTick();
       const st=nodeState(n),dx=OFF[i%8]*(k%2?1:-1);
       let inner,lbl;
       const gv=n.k==='lesson'&&/^Görev/.test(n.l.title);
-      if(n.k==='lesson'){inner=st==='done'?ic('check',30):st==='cur'?(gv?ic('flag',30):n.l.ex.some(e=>e.t==='robot')?ic('robot',30):fi('star',30)):ic(gv?'flag':'lock',24);lbl=n.l.title}
+      if(n.k==='lesson'){inner=st==='done'?ic('check',30):st==='cur'?(gv?ic('flag',30):n.l.ex.some(e=>e.t==='robot'||e.sahne==='yol')?ic('robot',30):fi('star',30)):st==='acik'?fi('star',26):ic(gv?'flag':'lock',24);lbl=n.l.title}
       else if(n.k==='chest'){inner=ic('chest',54);lbl='Hazine sandığı'}
       else{inner=ic('trophy',54);lbl=k+'. ünite kupası'}
       h+=`<div class="nw" style="--dx:${dx}px;--i:${gi++}" data-node="${n.id}">
@@ -358,7 +360,7 @@ const MODES={
 function gradables(ex){return ex.filter(e=>e.t!=='info'&&e.t!=='story')}
 function startMode(mode,o={}){
   dayCheck();
-  if(mode==='lesson'&&S.hearts<=0)return heartsOut(false);
+  if(mode==='lesson'&&S.hearts<=0&&!(o.lesson&&o.lesson.ilk))return heartsOut(false);
   let ex;
   if(mode==='lesson'||mode==='preview')ex=o.lesson.ex.slice();
   /* Önce oyna, sonra öğren: ders bilgi kartıyla başlıyorsa ve hemen ardından bir tahmin ya da deney varsa onu öne al.
@@ -384,15 +386,17 @@ function showGorev(){const g=L.lesson.gorev,say=(g.h||'')+'. '+(g.p||'');L.state
   $('#lbody').innerHTML=`<div class="gorev"><div class="gv-ank">${anka('wave',150,undefined,'act-enter')}</div><div class="gv-card"><span class="lbl gv-tag">${ic('target',16)} GÖREV</span><h2>${icSafe(g.h||L.lesson.title)}</h2>${g.p?`<p>${icSafe(g.p)}</p>`:''}${spkBtn(say)}</div></div>`;
   const btn=$('#lbtn');btn.className='b3 ember';btn.textContent='Göreve başla';btn.disabled=false;sfx.chirp();
   if(canSpeak)stopSpeak();if(S.tts)setTimeout(()=>{if(L&&L.state==='gorev')speak(say)},250)}
+/* Kalp yalnızca normal derslerde gider: İlk Adım'da çocuk korkmadan denesin */
+const kalpli=()=>!!(L&&MODES[L.mode].hearts&&!(L.lesson&&L.lesson.ilk));
 function renderHead(){
   const h=$('#lhearts');
   if(L.mode==='speed'){const s=Math.max(0,Math.ceil((L.end-Date.now())/1000));h.className='ltimer'+(s<=10?' low':'');h.innerHTML=`0:${String(s).padStart(2,'0')}`}
-  else if(MODES[L.mode].hearts){h.className='lhearts';h.innerHTML=`${fi('heart',26)}<span>${S.hearts}</span>`}
+  else if(kalpli()){h.className='lhearts';h.innerHTML=`${fi('heart',26)}<span>${S.hearts}</span>`}
   else{h.className='lhearts inf';h.innerHTML=fi('inf',28)}
   const bar=$('#lbar');
   /* Ekran okuyucu: ilerleme ve kalan kalp/süre */
   if(L.mode==='speed'){const s=Math.max(0,Math.ceil((L.end-Date.now())/1000));bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',60);bar.setAttribute('aria-valuenow',Math.min(60,s));bar.setAttribute('aria-valuetext',s+' saniye kaldı');h.setAttribute('role','timer');h.setAttribute('aria-label',s+' saniye kaldı')}
-  else{bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',L.total);bar.setAttribute('aria-valuenow',Math.min(L.done,L.total));bar.setAttribute('aria-valuetext',Math.min(L.done,L.total)+' / '+L.total);h.setAttribute('role','img');h.setAttribute('aria-label',MODES[L.mode].hearts?S.hearts+' kalp':'Sınırsız kalp')}
+  else{bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',L.total);bar.setAttribute('aria-valuenow',Math.min(L.done,L.total));bar.setAttribute('aria-valuetext',Math.min(L.done,L.total)+' / '+L.total);h.setAttribute('role','img');h.setAttribute('aria-label',kalpli()?S.hearts+' kalp':'Sınırsız kalp')}
   if(L.mode==='speed'){bar.innerHTML=`<i class="on" style="background:var(--terra);width:${Math.max(0,(L.end-Date.now())/600)}%"></i>`;bar.style.display='block';$('i',bar).style.height='16px'}
   else{bar.style.display='';if(L._pd!=null&&L.done>L._pd)L._ft=Date.now();L._pd=L.done;const fr=L._ft&&Date.now()-L._ft<900;bar.innerHTML=Array.from({length:L.total},(_,i)=>`<i class="${i<L.done?'on':''} ${i===L.done&&L.state!=='end'?'now':''}${fr&&i===L.done-1?' fresh':''}"></i>`).join('')}
 }
@@ -419,7 +423,7 @@ function showEx(){
   btn.textContent=L.cur.btnText?L.cur.btnText:ex.t==='story'?'Maceraya başla':ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':(typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].btn)||'Kontrol et';
   btn.disabled=!L.cur.ready();
   if(canSpeak)stopSpeak();
-  if(S.tts&&L.cur.speech)setTimeout(()=>{if(L&&L.cur&&L.queue[0]===ex)speak(L.cur.speech)},250);
+  if((S.tts||iaSesli(ex))&&L.cur.speech)setTimeout(()=>{if(L&&L.cur&&L.queue[0]===ex)speak(L.cur.speech)},250);
   addHint(L.cur.ex,ex);
   if(typeof flowAssist==='function')flowAssist(L.cur,L);
 }
@@ -432,7 +436,7 @@ async function mainBtn(){
     L.cur.el.classList.add('lock-ui');
     if(r.silent){advance(true);return}
     const ok=r.ok,free=!ok&&!!ex.oyna;L.lastOk=ok||free;(L.ans=L.ans||new Set()).add(ex);
-    if(ex.t==='match'&&L.cur.miss)L.first.add(ex);
+    if((ex.t==='match'||ex.t==='evet'||ex.t==='sira')&&L.cur.miss)L.first.add(ex);
     /* Boss ilk denemede doğruysa +3 mozaik taşı: derste bitişte eklenir, önizlemede yalnızca gösterilir */
     const bonus=ok&&bossOn(ex)&&bossGem()&&!L.first.has(ex)?3:0;if(bonus){L.bonus=(L.bonus||0)+bonus;setTimeout(()=>{if(L)sfx.coin()},300)}
     const comeback=ok&&(L.wrongRun||0)>0&&L.mode!=='speed';if(ok){L.wrongRun=0;L.combo++;L.maxCombo=Math.max(L.maxCombo,L.combo);if(r.robot)L.robotOK++;sfx.ok();
@@ -441,7 +445,7 @@ async function mainBtn(){
     else if(free){L.combo=0;sfx.tap()}
     else{const firstMiss=!L.first.has(ex);L.combo=0;L.wrongRun=(L.wrongRun||0)+1;L.misses++;L.first.add(ex);sfx.bad();
       if(ex.id&&EXBYID[ex.id]&&L.mode!=='place')S.wrong[ex.id]=1;
-      if(MODES[L.mode].hearts&&firstMiss){S.hearts=Math.max(0,S.hearts-1);if(!S.heartAt)S.heartAt=Date.now();renderStats()}
+      if(kalpli()&&firstMiss){S.hearts=Math.max(0,S.hearts-1);if(!S.heartAt)S.heartAt=Date.now();renderStats()}
       save();renderHead()}
     if(L.mode==='speed'){advance(ok);return}
     if(L.mode==='exam'&&typeof bossHit==='function')bossHit(ok);
@@ -451,7 +455,7 @@ async function mainBtn(){
     if(free){$('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>Güzel tahmin! Şimdi nedenini öğrenelim.</h3>${r.ans?`<p>Doğrusu: ${esc(r.ans)}</p>`:''}${r.tip?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;btn.textContent='Devam';btn.className='b3 warn';btn.disabled=false;L.state='fb';btn.focus();return}
     $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot||enc?pickL(ANKA.bad):'Doğru cevap:'}</h3>${ok&&typeof funLine==='function'?funLine():''}${!ok&&r.ans?(r.mono?`${enc&&!r.robot?'<p>Doğrusu:</p>':''}<pre>${esc(r.ans)}</pre>`:`<p>${enc&&!r.robot?'Doğrusu: ':''}${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc')?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
     btn.textContent=ok?'Devam':'Anladım';btn.className='b3 '+(ok?'olive':'garnet');btn.disabled=false;L.state='fb';btn.focus();
-    if(!ok&&MODES[L.mode].hearts&&S.hearts<=0)L.state='dead';
+    if(!ok&&kalpli()&&S.hearts<=0)L.state='dead';
   }else if(L.state==='fb')advance(L.lastOk);
   else if(L.state==='moment'){clearTimeout(L.momT);$('#lbtn').style.visibility='';showEx()}
   else if(L.state==='gorev'){sfx.tap();showEx()}
@@ -920,7 +924,7 @@ function renderProfile(){
   swH('#sSound',()=>!!S.sound,v=>S.sound=v);
   swH('#sAnlik',()=>S.anlik===true,v=>S.anlik=v);
   swH('#sVib',()=>S.vib!==false,v=>{S.vib=v;if(v)haptic('heavy')});
-  swH('#sTts',()=>!!S.tts,v=>{S.tts=v;if(v)speak('Sesli okuma açık.')});
+  swH('#sTts',()=>!!S.tts,v=>{S.tts=v;S.ttsYok=!v;if(v)speak('Sesli okuma açık.')});
   swH('#sShare',()=>!!S.share,v=>S.share=v);
   {const st=$('#sTheme');if(st)st.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(S.theme===v)return;sfx.tap();S.theme=v;save();$$('button',st).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyTheme(b)}};
   segH('#sGoal',v=>S.goal=+v);
@@ -1027,7 +1031,7 @@ function onboard(){
       const hb=el.querySelector('.ohead .obub');if(hb&&ch&&FIELD_LINE[st.field]){hb.textContent=FIELD_LINE[st.field];typeBubbles(el.querySelector('.ohead'))}return}
     const g=e.target.closest('[data-og]');if(g){st.goal=+g.dataset.og;pickOpt(g);return}
     const os=e.target.closest('[data-os]');if(os){st.start=os.dataset.os;pickOpt(os);return}
-    const t=e.target.closest('[data-ot]');if(t){S.tts=t.dataset.ot==='1';st.ttsSet=true;pickOpt(t);if(S.tts)speak('Tamam, soruları sesli okuyacağım.')}});
+    const t=e.target.closest('[data-ot]');if(t){S.tts=t.dataset.ot==='1';S.ttsYok=!S.tts;st.ttsSet=true;pickOpt(t);if(S.tts)speak('Tamam, soruları sesli okuyacağım.')}});
   view();
   /* Uygulamada açılış ekranı varken Anka konuşmaya başlamasın: ekran kalkınca baştan çiz */
   if(bootOn()){const w=setInterval(()=>{if(bootOn())return;clearInterval(w);if(el.isConnected&&st.i===0)view()},60)}

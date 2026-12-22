@@ -30,6 +30,11 @@ u8l3:[
  {t:'kod',dil:'py',q:'Puanları topla: ekranda 10 çıksın. Kutuları izle!',kod:'puanlar = [3, 5, 2]\ntoplam = {0}\nfor p in puanlar:\n    toplam = toplam + p\nprint(toplam)',sec:[['0','1','3']],hedef:{cikti:['10']},tip:'Toplam kutusu 0\'dan başlamalı.'}],
 u8l4:[
  {t:'kod',dil:'py',q:'Bütün vidaları say: ekranda 40 çıksın.',kod:'vidalar = [12, 8, 20]\ntoplam = 0\nfor v in {0}:\n    toplam = toplam + v\nprint(toplam)',sec:[['vidalar','v','toplam']],hedef:{cikti:['40']},tip:'Döngü listenin kendisini dolaşır: for v in vidalar.'}],
+/* ===== Elektronik · Devre elemanları: yükler ve birimler (eskiden 2. dersteydi, başlangıç için zordu) ===== */
+ek07:[
+ {t:'info',fig:'ekYuk',h:'Minik yükler',p:'Her şey <b>atomlardan</b> oluşur. Atomun içinde minik yükler var.',adim:['Ortada artı (+) <b>protonlar</b>, çevrede eksi (−) <b>elektronlar</b> var.','<b>Zıt yükler çeker</b>, aynı yükler iter.','Elektronlar akınca <b>akım</b> olur. Birimi <b>amper (A)</b>.','Pilin itme gücü <b>gerilimdir</b>. Birimi <b>volt (V)</b>. Bir kalem pil 1,5 volttur.']},
+ {t:'match',q:'Eşleştir.',pairs:[['Elektron','Eksi yüklü'],['Proton','Artı yüklü'],['Volt','Pilin itme gücü'],['Amper','Akan elektrik']]},
+ {t:'type',q:'Kumandada 1,5 voltluk 2 pil art arda takılı. Toplam kaç volt?',a:['3','üç','uc'],tip:'1,5 + 1,5 = 3.'}],
 /* ===== Elektronik · Arduino ile Kodlama ===== */
 eka1:[
  {t:'kod',dil:'ino',q:'Kartı çalıştır: LED yanıp sönsün!',kod:'void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, {0});\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}',sec:[['HIGH','LOW','OUTPUT']],hedef:{yan:{13:3}},dongu:3,tip:'HIGH pini açar, LED yanar.'}],
@@ -45,6 +50,8 @@ ekag:[
  {t:'kod',dil:'ino',q:'Yayalar için zil 3 kez ötsün.',kod:'void setup() {\n  for (int i = 0; i < {0}; i++) {\n    tone(8, 880);\n    delay(200);\n    noTone(8);\n    delay(200);\n  }\n}\n\nvoid loop() {\n}',sec:[['3','2','8']],hedef:{ses:3},tip:'Döngü 3 tur dönmeli: i < 3.'}],
 /* ===== Mekanik · Robotun Mekanik Sistemleri ===== */
 mkr1:[
+ {t:'info',h:'Hızı hesapla',p:'<b>Hız = yol ÷ zaman</b>.',adim:['Robot 6 metreyi 2 saniyede gitti.','6 ÷ 2 = 3. Saniyede 3 metre gider.']},
+ {t:'type',q:'Robot 10 saniyede 50 metre gidiyor. Saniyede kaç metre gider? (sadece sayıyı yaz)',a:['5','beş'],tip:'50 ÷ 10 = 5.'},
  {t:'gear',q:'Motor dişlisi saat yönünde dönüyor. Tekerlek dişlisi hangi yöne döner?',teeth:[12,36],ask:'dir',target:1,first:1},
  {t:'kaydir',q:'Robot rampayı çıkamıyor. Gücü 3 katına çıkar!',sahne:'disli',bas:20,hedef:[60,60],tip:'Güç = diş ÷ 20. 60 dişte 3 kat güç olur.'}],
 mkr2:[
@@ -63,10 +70,14 @@ mk10:[
 mk11:[
  {t:'gear',q:'Üç dişli zincir gibi bağlı. Turuncu dişli hangi yöne döner?',teeth:[18,12,24],ask:'dir',target:2,first:1}],
 mk12:[
+ {t:'info',h:'Denge kuralı',p:'Artık hesaplayabiliriz: <b>ağırlık × uzaklık</b> iki tarafta eşit olmalı.',adim:['40 kg, 3. delik: 40 × 3 = 120.','Öteki taraf da 120 olursa denge olur.']},
  {t:'lever',q:'Köprü dengede kalsın. 40 kg yük solda 3. delikte. 30 kg nereye?',left:[40,3],right:30}],
 mkg4:[
  {t:'lever',q:'Kamyon köprünün solunda, 2. delikte, 60 kg. 40 kg karşı ağırlık nereye?',left:[60,2],right:40}],
 /* ===== Mekanik · Tasarım ve Mühendislik ===== */
+mk15:[
+ {t:'info',h:'Kuvveti ölçelim',p:'Kuvvetin birimi <b>newton</b>, kısaca <b>N</b>.',adim:['Bir elmayı elinde tutmak yaklaşık 1 N ister.','10 kiloluk kutuyu kaldırmak yaklaşık 100 N ister.']},
+ {t:'mc',q:'Hangisini kaldırmak daha çok newton ister?',opts:['Dolu sırt çantası','Bir elma','Bir tüy'],a:0,tip:'Ağır olan daha çok kuvvet ister.'}],
 mk13:[
  {t:'gear',q:'Dört dişli yan yana. Turuncu dişli hangi yöne döner?',teeth:[16,24,16,24],ask:'dir',target:3,first:-1}],
 mkg5:[

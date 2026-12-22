@@ -103,10 +103,10 @@ const KUPA={
 };
 /* Soruları sistemdeki diğer sorular gibi kaydet (hata defteri de bu sorularla çalışır) */
 U.forEach((u,ui)=>{if(u.kupa)KUPA[ui]=u.kupa});
-Object.entries(KUPA).forEach(([ui,list])=>list.forEach((e,i)=>{e.id='kupa-'+ui+'-'+i;e.ui=+ui;e.kupa=1;EXBYID[e.id]=e}));
+Object.entries(KUPA).forEach(([ui,list])=>list.forEach((e,i)=>{e.id='kupa-'+ui+'-'+i;e.ui=+ui;e.kupa=1;if(U[+ui]&&U[+ui].ilk)e.ilk=true;EXBYID[e.id]=e}));
 /* 8 soruluk sınav: bu ünitenin yeni soruları + derslerden 2 soru */
 function kupaQuestions(ui){
   const fresh=shuffle(KUPA[ui]||[]).slice(0,6);
-  const old=shuffle(gradables(U[ui].lessons.flatMap(l=>l.ex)).filter(e=>e.t!=='match'&&e.t!=='robot')).slice(0,8-fresh.length);
+  const old=shuffle(gradables(U[ui].lessons.flatMap(l=>l.ex)).filter(e=>!['match','robot','oyna','gor'].includes(e.t))).slice(0,8-fresh.length);
   return shuffle(fresh.concat(old));
 }

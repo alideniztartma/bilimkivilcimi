@@ -265,56 +265,56 @@ const ELK=[
 /* ===== 1. ÜNİTE ===== */
 {id:'ek1',field:'elektronik',icon:'bulb',ord:8.1,title:'Elektroniği Tanıyalım',desc:'Elektronik nedir?',badge:'Kıvılcım Kaşifi',
  guide:[{h:'Elektronik nedir?',p:'Elektronik, elektriği minik parçalarla yönetmektir. Telefon, bilgisayar ve robotlar böyle çalışır.'},
-        {h:'Elektrik ve akım',p:'Her şeyin içinde minik yükler vardır. Pil bu yükleri iter, kabloda akım oluşur.'},
-        {h:'Bu ünitede',p:'Elektroniği, akımı, gerilimi ve elektriği geçiren maddeleri öğreneceksin.'}],
+        {h:'Elektrik ve akım',p:'Pil elektriği iter, elektrik kabloda akar.'},
+        {h:'Bu ünitede',p:'Elektriğin nasıl aktığını ve nelerden geçtiğini öğreneceksin.'}],
  gloss:[
   ['Elektronik','Elektriği minik parçalarla yönetmek.','Telefon, bilgisayar, robot'],
   ['Elektron','Atomun içinde dönen eksi (−) yüklü minik parçacık.'],
-  ['Akım','Yüklerin kabloda akması. Birimi amper (A).'],
-  ['Gerilim','Pilin yükleri itme gücü. Birimi volt (V).','Kalem pil 1,5 V'],
+  ['Akım','Elektriğin kabloda akması. Birimi amper (A).'],
+  ['Gerilim','Pilin elektriği itme gücü. Birimi volt (V).','Kalem pil 1,5 V'],
   ['İletken','Elektriği geçiren madde.','Bakır, demir, alüminyum'],
   ['Yalıtkan','Elektriği geçirmeyen madde.','Plastik, lastik, tahta']],
  lessons:[
- {id:'ek01',rev:2,title:'Elektronik Nedir?',desc:'Elektronik nedir, nerede kullanılır?',ex:[
-  {t:'tahmin',once:'teElek',q:'Lambayı da telefonu da elektrik çalıştırır. Fark ne?',opts:['Telefon elektriği yönetir, karar verir','İkisi tamamen aynıdır'],a:0,neden:'Lamba sadece yanar ve söner. Telefon elektriği minik parçalarla yönetir. Buna <b>elektronik</b> denir.',tip:'Elektronik, elektriği akıllıca yönetmektir.'},
-  {t:'info',fig:'ekElektronik',h:'Elektronik nedir?',p:'<b>Elektronik</b>, elektriği minik parçalarla <b>yönetmektir</b>.',adim:['Duvardaki lamba sadece <b>açılır ve kapanır</b>.','Telefon dokunuşunu <b>anlar</b> ve karar verir.','Telefon, kumanda, robot: hepsi elektroniktir.']},
-  {t:'mc',q:'Elektronik ne yapar?',opts:['Elektriği yönetip cihazlara iş yaptırır','Bitkileri büyütür','Suyu dondurur'],a:0},
-  {t:'ayir',q:'Hangisi elektronik? Ayır.',kutular:['Elektronik','Elektronik değil'],ogeler:[['Akıllı telefon',0],['Kum saati',1],['Dijital saat',0],['Mum',1],['Oyun konsolu',0],['Kâğıt uçak',1]],tip:'Kum saati, mum ve kâğıt uçakta elektronik parça yok.'},
-  {t:'match',q:'Cihazı yaptığı işle eşleştir.',pairs:[['Uzaktan kumanda','Televizyona ışıkla mesaj yollar'],['Dijital termometre','Ateşini ölçer'],['Trafik ışığı','Sırayla renk değiştirir'],['Oyun konsolu','Oyunu ekranda oynatır']]},
+ {id:'ek01',rev:3,title:'Elektronik Nedir?',desc:'Elektronik nedir, nerede var?',ex:[
+  {t:'tahmin',once:'teElek',q:'Lamba da telefon da elektrikle çalışır. Hangisi seni anlar?',opts:['Telefon','Lamba'],a:0,neden:'Telefona dokununca seni anlar ve iş yapar. Böyle akıllı aletlere elektronik denir.',tip:'Telefon dokunuşunu anlar.'},
+  {t:'info',fig:'ekElektronik',h:'Elektronik nedir?',p:'Seni anlayan akıllı aletler <b>elektroniktir</b>.',adim:['Kumandanın tuşuna basarsın, televizyon açılır.','Telefon, robot, oyun konsolu: hepsi elektronik.']},
+  {t:'ayir',q:'Hangisi elektronik? Ayır.',kutular:['Elektronik','Elektronik değil'],ogeler:[['Telefon',0],['Mum',1],['Oyun konsolu',0],['Kâğıt uçak',1],['Dijital saat',0]],tip:'Mum ve kâğıt uçak elektrikle çalışmaz.'},
+  {t:'match',q:'Ne yapar? Eşleştir.',pairs:[['Kumanda','Televizyonu açar'],['Trafik ışığı','Renk değiştirir'],['Hesap makinesi','Hesap yapar']]},
+  {t:'mc',q:'Hangisi elektronik?',opts:['Robot','Top','Kaşık'],a:0},
  ]},
- {id:'ek02',rev:2,title:'Elektrik ve Elektrik Akımı',desc:'Yük, akım, gerilim ve enerji.',ex:[
-  {t:'tahmin',once:'ekYuk',q:'İki eksi (−) yük yan yana gelirse ne olur?',opts:['Birbirini iter','Birbirini çeker'],a:0,neden:'Aynı yükler iter, zıt yükler çeker. Mıknatıs gibi.',tip:'Aynı yükler iter.'},
-  {t:'info',fig:'ekYuk',h:'Minik yükler',p:'Her şey <b>atomlardan</b> oluşur. Atomun içinde minik yükler var.',adim:['Ortada artı (+) <b>protonlar</b>, çevrede eksi (−) <b>elektronlar</b> var.','<b>Zıt yükler çeker</b>, aynı yükler iter.','Elektronlar akınca elektrik oluşur. Pil elektriği iter; bu güce <b>volt (V)</b> denir. Bir kalem pil <b>1,5 volttur</b>.']},
-  {t:'mc',q:'Balonu saçına sürttün. Saçların balona doğru dikildi. Neden?',opts:['Balon ve saç zıt yüklendi, birbirini çekiyor','Saçlar korktu','Balon ağırlaştı'],a:0,tip:'Balon eksi, saç artı yüklendi. Zıtlar çeker.'},
-  {t:'match',q:'Eşleştir.',pairs:[['Elektron','Eksi yüklü minik parçacık'],['Proton','Artı yüklü parçacık'],['Zıt yükler','Birbirini çeker'],['Aynı yükler','Birbirini iter']]},
-  {t:'circuit',q:'Pervaneyi döndür. Motoru çalıştıran devreyi kur.',slots:['pil','motor'],parts:['pil','motor','plastik']},
-  {t:'kaydir',boss:true,q:'Lamba 4,5 V ister. Kaç pil takarsan tam parlak yanar ama bozulmaz?',sahne:'pil',bas:1,hedef:[3,3],tip:'3 pil × 1,5 V = 4,5 V. Az pil sönük, çok pil bozar.'}
+ {id:'ek02',rev:3,title:'Elektrik Akar',desc:'Elektrik kabloda su gibi akar.',ex:[
+  {t:'info',fig:'teDevre',h:'Elektrik akar',p:'Elektrik kabloda <b>su gibi akar</b>. Buna <b>akım</b> denir.',adim:['Pil elektriği <b>iter</b>.','Kablo elektriğin <b>yoludur</b>.','Lamba yanar, motor döner, zil çalar.']},
+  {t:'match',q:'Ne yapar? Eşleştir.',pairs:[['Pil','Elektriği iter'],['Kablo','Elektriğe yol olur'],['Lamba','Işık verir'],['Motor','Döner']]},
+  {t:'circuit',q:'Pervaneyi döndür. Parçalara dokun.',slots:['pil','motor'],parts:['pil','motor','plastik']},
+  {t:'mc',q:'Balonu saçına sürttün. Saçların havaya kalktı. Neden?',opts:['Balon elektriklendi, saçını çekiyor','Saçların korktu','Balon ağırlaştı'],a:0,tip:'Sürtünce balon elektriklenir. Dene, zararsızdır!'},
+  {t:'line',q:'Hangisi çok tehlikelidir?',lines:['Fenere pil takmak','Prize dokunmak','Kumandaya basmak'],a:[1],plain:true,tip:'Prizdeki elektrik çok güçlüdür. Asla dokunma.'},
+  {t:'kaydir',boss:true,q:'Pil ekle: lamba tam parlasın ama bozulmasın!',sahne:'pil',bas:1,hedef:[3,3],tip:'Az pil: sönük. Çok pil: bozulur. 3 pil tam yeter.'}
  ]},
- {id:'ek03',rev:2,title:'İletkenler ve Yalıtkanlar',desc:'Elektriği geçiren ve geçirmeyen maddeler.',ex:[
-  {t:'tahmin',once:'teIletken',q:'Plastik kaşığı devreye koyarsak lamba yanar mı?',opts:['Yanmaz','Yanar'],a:0,neden:'Plastik <b>yalıtkandır</b>. Elektrik içinden geçemez.',tip:'Plastik elektriği geçirmez.'},
-  {t:'info',fig:'teIletken',h:'Otoyol mu, duvar mı?',p:'Bazı maddeler elektrik için <b>otoyol</b>, bazıları <b>duvardır</b>.',adim:['<b>İletken</b>: elektrik geçer. Bakır, demir, alüminyum.','<b>Yalıtkan</b>: elektrik geçmez. Plastik, lastik, tahta, cam.','Kalemin ucu (grafit) de elektriği iletir.']},
+ {id:'ek03',rev:3,title:'İletkenler ve Yalıtkanlar',desc:'Elektrik nelerden geçer?',ex:[
+  {t:'tahmin',once:'teIletken',q:'Araya plastik kaşık koyarsak lamba yanar mı?',opts:['Yanmaz','Yanar'],a:0,neden:'Elektrik plastikten geçemez.',tip:'Plastik elektriği geçirmez.'},
+  {t:'info',fig:'teIletken',h:'Yol mu, duvar mı?',p:'Elektrik bazı şeylerden geçer, bazılarından geçemez.',adim:['Geçerse <b>iletken</b>: demir, bakır, metaller.','Geçmezse <b>yalıtkan</b>: plastik, tahta, cam.']},
   {t:'circuit',q:'Boşluğa bir şey koy, lamba yansın.',slots:['pil',['kasik','civi','bakir'],'lamba'],parts:['pil','lamba','silgi','kasik','tahta'],tip:'Ortaya metal bir şey koy.'},
-  {t:'devre',q:'Devrede boşluk var. Boşluğa doğru malzemeyi koy.',yap:'seri',kollar:[[{k:'lamba',id:'L1'},{k:'bosluk'}]],tepsi:['plastik','bakir','tahta'],hedef:{yanik:['L1']},tip:'Bakır iletir. Plastik ve tahta iletmez.'},
-  {t:'match',q:'Parçayı göreviyle eşleştir.',pairs:[['Bakır tel','Elektriği taşır'],['Plastik kılıf','Elektriği içeride tutar'],['Tornavidanın plastik sapı','Elini korur']]},
-  {t:'devre',boss:true,q:'İki lamba da yansın. İki boşluğa doğru malzemeyi koy.',yap:'paralel',kollar:[[{k:'lamba',id:'L1'},{k:'bosluk'}],[{k:'lamba',id:'L2'},{k:'bosluk'}]],tepsi:['plastik','bakir','cam','demir','tahta'],hedef:{yanik:['L1','L2']},tip:'Her kola bakır ya da demir koy.'}
+  {t:'ayir',q:'Elektrik geçer mi?',kutular:['Geçer','Geçmez'],ogeler:[['Çivi',0],['Metal para',0],['Silgi',1],['Tahta',1],['Bakır tel',0]],tip:'Metallerden geçer.'},
+  {t:'devre',q:'Boşluğa doğru malzemeyi koy.',yap:'seri',kollar:[[{k:'lamba',id:'L1'},{k:'bosluk'}]],tepsi:['plastik','bakir','tahta'],hedef:{yanik:['L1']},tip:'Bakır bir metaldir.'},
+  {t:'mc',q:'Kablonun dışı neden plastik?',opts:['Elektrik bizi çarpmasın diye','Güzel koksun diye','Ağır olsun diye'],a:0,tip:'Elektrik plastikten geçemez.'},
+  {t:'devre',boss:true,q:'İki lamba da yansın. İki boşluğu da doldur.',yap:'paralel',kollar:[[{k:'lamba',id:'L1'},{k:'bosluk'}],[{k:'lamba',id:'L2'},{k:'bosluk'}]],tepsi:['plastik','bakir','cam','demir','tahta'],hedef:{yanik:['L1','L2']},tip:'Bakır ve demir metaldir.'}
  ]},
- {id:'ekg1',rev:2,title:'Görev: Elektronik avı',desc:'Evdeki gizli elektronikleri bul.',ex:[
-  {t:'info',h:'Dedektif Anka göreve!',p:'Evdeki elektronikleri bul. İletkenleri ve yalıtkanları ayır.'},
-  {t:'line',q:'Mutfakta hangisi elektronik?',lines:['Tahta kaşık','Mikrodalga fırın','Porselen tabak','Cam bardak'],a:[1],plain:true},
-  {t:'match',q:'Eşyayı doğru grupla eşleştir.',pairs:[['Bakır tel','İletken'],['Plastik tarak','Yalıtkan'],['Uzaktan kumanda','Elektronik cihaz']]},
-  {t:'mc',q:'Şarj kablosunun dışı neden plastik?',opts:['Elektrik dışarı kaçmasın, bize çarpmasın','Güzel görünsün','Hafif olsun'],a:0},
-  {t:'type',q:'Kumandada 1,5 voltluk 2 pil art arda takılı. Toplam kaç volt?',a:['3','üç','uc'],tip:'1,5 + 1,5 = 3.'},
-  {t:'order',q:'Kumandayla kanal değiştirmeyi sırala.',lines:true,plain:true,items:['Tuşa bas','Kumanda görünmez ışık yollar','Televizyon ışığı okur','Kanal değişir']},
+ {id:'ekg1',rev:3,title:'Görev: Elektronik avı',desc:'Evdeki gizli elektronikleri bul.',ex:[
+  {t:'info',h:'Dedektif Anka göreve!',p:'Evde gizlenen elektronikleri bulalım!'},
+  {t:'line',q:'Mutfakta hangisi elektronik?',lines:['Tahta kaşık','Mikrodalga fırın','Tabak','Bardak'],a:[1],plain:true},
+  {t:'ayir',q:'Elektrik geçer mi?',kutular:['Geçer','Geçmez'],ogeler:[['Bakır tel',0],['Metal kaşık',0],['Plastik tarak',1],['Cam bardak',1]],tip:'Metallerden geçer.'},
+  {t:'mc',q:'Kumanda çalışmıyor, pili bitmiş. Ne yaparsın?',opts:['Bir büyükle yeni pil takarım','Suya atarım','Kumandaya bağırırım'],a:0},
+  {t:'order',q:'Kumandayla televizyon açmayı sırala.',lines:true,plain:true,items:['Kumandayı al','Tuşa bas','Televizyon açılır'],tip:'Önce kumandayı almalısın.'},
   {t:'circuit',boss:true,q:'Son deney: hangi eşya lambayı yakar?',slots:['pil',['civi','kasik','bakir'],'lamba'],parts:['pil','tahta','lamba','civi','plastik']}
  ]}
 ],
  kupa:[
-  {t:'mc',q:'Hangisi elektronik bir cihazdır?',opts:['Hesap makinesi','Tahta cetvel','Porselen tabak','Kâğıt uçak'],a:0},
-  {t:'mc',q:'Elektrik akımı nedir?',opts:['Yüklerin kabloda akması','Kablonun rengi','Pilin ağırlığı','Lambanın şekli'],a:0},
-  {t:'mc',q:'Akımın birimi nedir?',opts:['Amper','Volt','Metre','Gram'],a:0},
-  {t:'mc',q:'Hangisi iletkendir?',opts:['Demir anahtar','Plastik tarak','Tahta kaşık','Cam bardak'],a:0},
-  {t:'mc',q:'Kumaşa sürtülen tarak kâğıtları çekiyor. Neden?',opts:['Tarak elektrik yükü kazandı','Tarak mıknatıs oldu','Kâğıtlar ıslandı','Tarak ısındı'],a:0},
-  {t:'type',q:'Fenerde 1,5 voltluk 3 pil art arda takılı. Toplam kaç volt? (sadece sayıyı yaz)',a:['4,5','4.5','dört buçuk','dort bucuk']}
+  {t:'mc',q:'Hangisi elektronik bir alettir?',opts:['Hesap makinesi','Tahta cetvel','Tabak','Kâğıt uçak'],a:0},
+  {t:'mc',q:'Akım nedir?',opts:['Elektriğin akması','Kablonun rengi','Pilin ağırlığı','Lambanın şekli'],a:0},
+  {t:'mc',q:'Pil ne yapar?',opts:['Elektriği iter','Işığı söndürür','Kabloyu keser','Suyu ısıtır'],a:0},
+  {t:'mc',q:'Elektrik hangisinden geçer?',opts:['Demir anahtar','Plastik tarak','Tahta kaşık','Cam bardak'],a:0},
+  {t:'mc',q:'Duvarda kopuk bir kablo gördün. Ne yaparsın?',opts:['Dokunmam, bir büyüğe söylerim','Elimle tutarım','Su dökerim','Çekerim'],a:0},
+  {t:'mc',q:'Yalıtkan ne demek?',opts:['Elektrik geçmez','Elektrik geçer','Çok ağır','Çok parlak'],a:0}
  ]},
 
 /* ===== 2. ÜNİTE ===== */
@@ -330,8 +330,8 @@ const ELK=[
   ['Seri devre','Parçalar art arda, tek yolda bağlıdır.'],
   ['Paralel devre','Her parçanın kendi yolu vardır.','Evdeki lambalar']],
  lessons:[
- {id:'ek04',rev:2,lab:'devre',title:'Elektrik Devresinin Elemanları',desc:'Pil, kablo, anahtar ve alıcılar.',ex:[
-  {t:'tahmin',once:'teDevre',sonra:'teAnahtarAcik',q:'Lamba yanıyor. Anahtarı AÇARSAK ne olur?',opts:['Söner','Daha parlak yanar'],a:0,neden:'Açık anahtar yolda boşluk yapar. Elektrik dönemez, lamba söner.',tip:'Açık anahtar yolu keser.'},
+ {id:'ek04',rev:3,lab:'devre',title:'Elektrik Devresinin Elemanları',desc:'Pil, kablo, anahtar ve alıcılar.',ex:[
+  {t:'tahmin',once:'teDevre',sonra:'teAnahtarAcik',q:'Lamba yanıyor. Anahtar yolu keserse ne olur?',opts:['Söner','Daha parlak yanar'],a:0,neden:'Yol kopunca elektrik dönemez, lamba söner. Buna açık anahtar denir.',tip:'Açık anahtar yolu keser.'},
   {t:'info',fig:'teDevre',h:'Elektriğin yarış pisti',p:'<b>Devre</b> elektriğin pistidir. <b>Kapalı bir halka</b> olmalı.',adim:['Elektrik pilden çıkar, lambadan geçer, <b>pile döner</b>.','Pist koparsa lamba yanmaz.','<b>Anahtar</b> pisti açar ya da kapatır.']},
   {t:'devre',q:'Anahtarı kapat, lamba yansın.',yap:'seri',kollar:[[{k:'anahtar',acik:true},{k:'lamba',id:'L1'}]],hedef:{yanik:['L1']},tip:'Kapalı anahtar yolu tamamlar.'},
   {t:'spot',q:'Yolu açıp kapatan parçaya dokun.',img:'teAnahtarKapali',spots:[[76,92,'Pil'],[174,34,'Anahtar'],[272,90,'Lamba']],a:1},

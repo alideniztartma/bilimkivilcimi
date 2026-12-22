@@ -69,6 +69,16 @@ window.bkDogrula = function () {
         if (typeof FIG === 'object' && !FIG[ex.img]) ekle(yer, 'spot: görsel bulunamadı (' + ex.img + ')');
         if (!Array.isArray(ex.spots) || !idx(ex.a, ex.spots.length)) ekle(yer, 'spot: cevap (a) nokta aralığında değil');
         break;
+      case 'sec': case 'evet': case 'sira': case 'gor': {
+        const K = ex.kart; if (!Array.isArray(K) || K.length < 2 || K.length > 6) { ekle(yer, ex.t + ': 2-6 kart gerekli'); break; }
+        K.forEach(k => { if (bos(k[1])) ekle(yer, ex.t + ': kartın adı yok'); [k[0], ex.t === 'sec' ? k[2] : null].filter(Boolean).forEach(r => { if (!RES[String(r).split(':')[0]]) ekle(yer, ex.t + ': resim yok (' + r + ')'); }); });
+        if (tekrar(K.map(k => k[1]))) ekle(yer, ex.t + ': aynı adlı iki kart var');
+        if (ex.t === 'sec' && !idx(ex.a, K.length)) ekle(yer, 'sec: cevap (a) kart aralığında değil');
+        if (ex.t === 'evet' && (K.some(k => typeof k[2] !== 'boolean') || K.every(k => k[2]) || !K.some(k => k[2]))) ekle(yer, 'evet: hem doğru hem yanlış kart olmalı');
+        break; }
+      case 'oyna':
+        if (!OYN[ex.sahne]) { ekle(yer, 'oyna: sahne yok (' + ex.sahne + ')'); break; }
+        break;
       case 'robot':
         if (!Array.isArray(ex.map) || ex.map.length !== 5 || ex.map.some(r => r.length !== 5)) { ekle(yer, 'robot: harita 5x5 değil'); break; }
         if (!robotCozulur(ex)) ekle(yer, 'robot: bulmaca ' + ex.max + ' blokla çözülemiyor');
@@ -83,6 +93,11 @@ window.bkDogrula = function () {
     if (!l.ex.some(e => e.t !== 'info' && e.t !== 'story')) ekle(l.id, 'derste puanlanan alıştırma yok');
     l.ex.forEach((ex, i) => { exDogrula(ex, l.id + '#' + i); if (ex.id) { if (ids[ex.id]) ekle(l.id + '#' + i, 'alıştırma kimliği tekrar ediyor: ' + ex.id); ids[ex.id] = 1; } });
   });
+  /* İlk Adım: okuma bilmeyen çocuk için. Soru en çok 6 kelime; formül, birim, hesap yok */
+  U.filter(u => u.ilk).forEach(u => u.lessons.flatMap(l => l.ex).concat(u.kupa).forEach(e => {
+    if (String(e.q || '').split(/\s+/).length > 6) ekle(u.id, 'İlk Adım sorusu uzun: ' + e.q);
+    if (/\d|÷|×/.test([e.q, e.tip].join(' '))) ekle(u.id, 'İlk Adım sorusunda sayı/hesap var: ' + e.q);
+    if (!['sec', 'evet', 'sira', 'gor', 'oyna'].includes(e.t)) ekle(u.id, 'İlk Adım resimsiz tür: ' + e.t); }));
   const lids = ALL_LESSONS.map(l => l.id);
   if (tekrar(lids)) ekle('dersler', 'ders kimliği tekrar ediyor');
   if (typeof kupaQuestions === 'function') U.forEach((u, ui) => { let q; try { q = kupaQuestions(ui); } catch (e) { return ekle('kupa ' + u.id, 'soru üretilemedi: ' + e.message); }

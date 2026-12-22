@@ -231,58 +231,59 @@ Object.assign(FIG,{
 const MEK=[
 /* ===== 1. ÜNİTE ===== */
 {id:'mk1',field:'mekanik',icon:'bulb',ord:5.1,title:'Mekaniği Tanıyalım',desc:'Mekanik nedir?',badge:'Mekanik Kaşifi',
- guide:[{h:'Mekanik nedir?',p:'Mekanik, hareketi ve kuvvetleri inceler.'},
+ guide:[{h:'Mekanik nedir?',p:'Mekanik, şeylerin nasıl hareket ettiğini anlatır.'},
         {h:'Her yerde',p:'Kapı kolu, bisiklet, oyuncak araba ve robotlar mekanikle çalışır.'},
         {h:'Bu ünitede',p:'Kuvveti, hareketi ve dengeyi öğreneceksin.'}],
  gloss:[
-  ['Mekanik','Hareketi ve kuvvetleri inceleyen bilim.'],
-  ['Kuvvet','İtme ya da çekme. Newton (N) ile ölçülür.','Kapıyı itmek bir kuvvettir.'],
+  ['Mekanik','Şeylerin nasıl hareket ettiğini anlatan bilim.'],
+  ['Kuvvet','İtme ya da çekme.','Kapıyı itmek bir kuvvettir.'],
   ['Hareket','Bir cismin yerinin değişmesi.'],
-  ['Hız','Belli bir sürede gidilen yol.','Saatte 60 km giden araba'],
-  ['Denge','Kuvvetler eşit olunca cismin devrilmeden durması.']],
+  ['Hız','Ne kadar çabuk gidildiği.','Tavşan hızlı, kaplumbağa yavaş'],
+  ['Denge','Devrilmeden, iki yana eğilmeden durmak.']],
  lessons:[
- {id:'mk01',rev:2,title:'Mekanik Nedir?',desc:'Mekanik ne demek, nerede var?',ex:[
-  {t:'info',fig:'tmMakine',h:'Mekanik nedir?',p:'<b>Mekanik</b>, hareketi ve <b>kuvvetleri</b> inceler. Topun neden yuvarlandığını mekanik anlatır.'},
-  {t:'tahmin',once:'mkItme',sonra:'mkItmeS',q:'Top ve küpü aynı güçle itiyoruz. Hangisi daha uzağa gider?',opts:['Top','Küp','İkisi aynı yere'],a:0,neden:'Top yuvarlanır, kolay gider. Küp yerde kayar ve çabuk durur. Robotlarda bu yüzden tekerlek var.',tip:'Yuvarlanan cisim, kayan cisimden kolay gider.'},
-  {t:'mc',q:'Mekanik neyi inceler?',opts:['Hareketi ve kuvvetleri','Bitkilerin büyümesini','Yıldızların rengini'],a:0},
-  {t:'match',q:'Her şeyi yaptığı işle eşleştir.',pairs:[['Bisiklet','Pedalı tekerleğe aktarır'],['Makas','Kâğıdı keser'],['Kapı kolu','Kilidi açar'],['Salıncak','İleri geri sallanır']]},
+ {id:'mk01',rev:3,title:'Mekanik Nedir?',desc:'Mekanik ne demek, nerede var?',ex:[
+  {t:'info',fig:'tmMakine',h:'Mekanik nedir?',p:'Makas nasıl keser? Bisiklet nasıl gider? Bunu <b>mekanik</b> anlatır.'},
+  {t:'tahmin',once:'mkItme',sonra:'mkItmeS',q:'İkisini de aynı güçle itiyoruz. Hangisi uzağa gider?',opts:['Top','Küp','İkisi aynı yere'],a:0,neden:'Top yuvarlanır, kolay gider. Küp yere sürtünür, çabuk durur.',tip:'Yuvarlanan şey kolay gider.'},
+  {t:'ayir',q:'Hareket eden parçası var mı?',kutular:['Var','Yok'],ogeler:[['Bisiklet',0],['Makas',0],['Kapı kolu',0],['Taş',1],['Yastık',1]],tip:'Bisikletin tekeri döner. Taşta dönen bir şey yok.'},
+  {t:'match',q:'Ne yapar? Eşleştir.',pairs:[['Bisiklet','Gider'],['Makas','Keser'],['Salıncak','Sallanır']]},
+  {t:'mc',q:'Mekanik neyi anlatır?',opts:['Nasıl hareket ettiğini','Nasıl koktuğunu','Hangi renk olduğunu'],a:0},
  ]},
- {id:'mk02',rev:2,lab:'atis',title:'Kuvvet Nedir?',desc:'İtme, çekme ve kuvvetin etkileri.',ex:[
-  {t:'info',fig:'tmKuvvet',h:'İtmek ve çekmek',p:'<b>Kuvvet</b>, itmek ya da çekmektir. Birimi <b>newton</b>, kısaca N.'},
-  {t:'match',q:'Olayı kuvvetin etkisiyle eşleştir.',pairs:[['Duran topa vurmak','Harekete geçirir'],['Kalecinin topu tutması','Durdurur'],['Topa kafa vurmak','Yönünü değiştirir'],['Hamuru sıkmak','Şeklini değiştirir']]},
-  {t:'mc',q:'Yerçekimi de bir kuvvettir. Topu bırakınca ne olur?',opts:['Yere düşer','Havada kalır','Yukarı uçar'],a:0,tip:'Dünya her şeyi kendine çeker. Buna yerçekimi denir.'},
-  {t:'tahmin',once:'mkKutuEsit',sonra:'mkKutuEsitS',q:'İki robot kutuyu eşit kuvvetle, ZIT yönden itiyor. Kutu ne yapar?',opts:['Yerinde kalır','Sağa kayar','Sola kayar'],a:0,neden:'Eşit ve zıt kuvvetler birbirini götürür. Kutu kıpırdamaz.',tip:'Eşit ve zıt kuvvetler birbirini götürür.'},
-  {t:'fill',q:'Boşluğu doldur.',code:'Kuvvetin birimi ___ (N)',opts:['newton','metre','kilogram'],a:0},
+ {id:'mk02',rev:3,lab:'atis',title:'Kuvvet Nedir?',desc:'İtmek ve çekmek.',ex:[
+  {t:'info',fig:'tmKuvvet',h:'İtmek ve çekmek',p:'İtmek ve çekmek birer <b>kuvvettir</b>.'},
+  {t:'ayir',q:'İtmek mi, çekmek mi?',kutular:['İtmek','Çekmek'],ogeler:[['Topa vurmak',0],['Zile basmak',0],['Halat oyunu',1],['Çekmeceyi açmak',1]],tip:'Senden uzağa: itmek. Sana doğru: çekmek.'},
+  {t:'mc',q:'Topu elinden bıraktın. Ne olur?',opts:['Yere düşer','Havada kalır','Yukarı uçar'],a:0,tip:'Dünya her şeyi aşağı çeker. Buna yerçekimi denir.'},
+  {t:'match',q:'Ne olur? Eşleştir.',pairs:[['Duran topa vurdum','Hareket etti'],['Giden topu tuttum','Durdu'],['Hamuru sıktım','Şekli değişti']]},
+  {t:'tahmin',once:'mkKutuEsit',sonra:'mkKutuEsitS',q:'İki robot kutuyu iki yandan eşit itiyor. Kutu ne yapar?',opts:['Yerinde kalır','Sağa kayar','Sola kayar'],a:0,neden:'İkisi de aynı güçte. Kutu kıpırdamaz.',tip:'Eşit iterlerse kutu kıpırdamaz.'},
+  {t:'fill',q:'Boşluğu doldur.',code:'İtmek bir ___',opts:['kuvvettir','renktir','sestir'],a:0},
  ]},
- {id:'mk03',rev:2,lab:'kaldirac',title:'Hareket ve Denge',desc:'Hareket, hız ve denge.',ex:[
-  {t:'info',fig:'mkHareket',h:'Hareket ve hız',p:'Yeri değişen cisim <b>hareket</b> eder. <b>Hız = yol ÷ zaman</b>.'},
-  {t:'type',q:'Bir robot 10 saniyede 50 metre gidiyor. Saniyede kaç metre gider? (sadece sayıyı yaz)',a:['5','beş'],tip:'50 ÷ 10 = 5.'},
-  {t:'mc',q:'İki koşucu aynı yolu koşuyor. Ali 20, Ece 25 saniyede bitiriyor. Kim daha hızlı?',opts:['Ali','Ece','İkisi eşit'],a:0,tip:'Aynı yolu kısa sürede giden daha hızlıdır.'},
-  {t:'fill',q:'Hız formülünü tamamla.',code:'hız = yol ÷ ___',opts:['zaman','ağırlık','renk'],a:0},
-  {t:'tahmin',once:'mkDevril',sonra:'mkDevrilS',q:'Zemin eğiliyor. Hangi robot önce devrilir?',opts:['Dar ve uzun robot','Geniş ve alçak robot','İkisi aynı anda'],a:0,neden:'Dar ve uzun robotun ağırlığı yukarıda, tabanı dar. Biraz eğilince devrilir.',tip:'Tabanı geniş ve alçak olan cisim dengede kalır.'},
-  {t:'lever',q:'Solda 30 kg\'lık Ece 2. delikte. 30 kg\'lık Can\'ı sağda nereye oturtursun?',left:[30,2],right:30},
+ {id:'mk03',rev:3,lab:'kaldirac',title:'Hareket ve Denge',desc:'Hızlı, yavaş ve dengede.',ex:[
+  {t:'info',fig:'mkHareket',h:'Hareket ve denge',p:'Yeri değişen şey <b>hareket</b> eder. Devrilmeden duran şey <b>dengededir</b>.'},
+  {t:'order',q:'En yavaştan en hızlıya sırala.',lines:true,plain:true,items:['Kaplumbağa','Koşan çocuk','Araba','Uçak'],tip:'Kaplumbağa en yavaş, uçak en hızlı.'},
+  {t:'mc',q:'Ali ile Ece aynı yolu koştu. Ali önce bitirdi. Kim hızlı?',opts:['Ali','Ece','İkisi eşit'],a:0,tip:'Aynı yolu önce bitiren daha hızlıdır.'},
+  {t:'tahmin',once:'mkDevril',sonra:'mkDevrilS',q:'Yer eğiliyor. Hangi robot önce devrilir?',opts:['Dar ve uzun robot','Geniş ve alçak robot','İkisi aynı anda'],a:0,neden:'Dar ve uzun robot kolay devrilir. Geniş ve alçak robot yere sağlam basar.',tip:'Geniş ve alçak olan zor devrilir.'},
+  {t:'lever',q:'Ece solda, 2. delikte. Can da 30 kg. Can nereye otursun?',left:[30,2],right:30,tip:'Ağırlıkları aynı. Ortaya uzaklıkları da aynı olsun.'},
  ]},
- {id:'mkg1',rev:2,title:'Görev: Oyun parkı',desc:'Parktaki her şey mekanik!',ex:[
-  {t:'info',h:'Parka gidiyoruz!',p:'Anka ile Hatay\'daki oyun parkındayız. Salıncaktan kaydırağa her şey mekanik!'},
-  {t:'match',q:'Oyuncağı içindeki mekanikle eşleştir.',pairs:[['Salıncak','İleri geri hareket'],['Tahterevalli','Denge'],['Kaydırak','Yerçekimiyle kayma'],['Dönme dolap','Dönme hareketi']]},
-  {t:'mc',q:'Salıncakta seni ileri iten nedir?',opts:['Bir kuvvet (itme)','Rüzgârın rengi','Hiçbir şey'],a:0},
-  {t:'type',q:'Kaydıraktan 4 metreyi 2 saniyede kaydın. Saniyede kaç metre?',a:['2','iki'],tip:'4 ÷ 2 = 2.'},
-  {t:'lever',q:'Ayşe (30 kg) solda 4. delikte. Tahterevallinin dengede olması için Mert (40 kg) nereye oturmalı?',left:[30,4],right:40,tip:'Denge için iki tarafta da ağırlık × uzaklık aynı olmalı: 30 × 4 = 120.'},
-  {t:'line',q:'Hangisinde topa kuvvet uygulanmıyor?',lines:['Topa vurmak','Topu tutmak','Topa sadece bakmak','Topu fırlatmak'],a:[2],plain:true},
-  {t:'order',boss:true,q:'Salıncakta sallanmayı sırala.',lines:true,plain:true,items:['Salıncağa otur','Ayaklarınla geriye it','Bacaklarını ileri uzat','Salıncak ileri gider']}
+ {id:'mkg1',rev:3,title:'Görev: Oyun parkı',desc:'Parktaki her şey mekanik!',ex:[
+  {t:'info',h:'Parka gidiyoruz!',p:'Anka ile oyun parkındayız. Haydi oynayalım!'},
+  {t:'match',q:'Oyuncak ne yapar? Eşleştir.',pairs:[['Salıncak','İleri geri gider'],['Kaydırak','Aşağı kaydırır'],['Dönme dolap','Döner']]},
+  {t:'mc',q:'Salıncağı ileri ne götürür?',opts:['İtmek','Bakmak','Beklemek'],a:0},
+  {t:'mc',q:'Kaydıraktan seni aşağı ne çeker?',opts:['Yerçekimi','Mıknatıs','Rüzgâr'],a:0,tip:'Dünya her şeyi aşağı çeker.'},
+  {t:'lever',q:'İkizler 20 kilo. Biri 3. delikte. Öteki nereye otursun?',left:[20,3],right:20,tip:'Ağırlıkları aynı. Ortaya uzaklıkları da aynı olsun.'},
+  {t:'line',q:'Hangisinde topa kuvvet yok?',lines:['Topa vurmak','Topu tutmak','Topa sadece bakmak','Topu fırlatmak'],a:[2],plain:true},
+  {t:'order',boss:true,q:'Kaydırakta kaymayı sırala.',lines:true,plain:true,items:['Merdivene çık','Yukarıda otur','Kendini bırak','Aşağıya kay']}
  ]}
 ],
  kupa:[
-  {t:'mc',q:'Hangisi bir kuvvet örneğidir?',opts:['Kapıyı itmek','Kitap okumak','Şarkı dinlemek','Uyumak'],a:0},
-  {t:'mc',q:'Kuvvetin birimi nedir?',opts:['Newton','Metre','Saniye','Litre'],a:0},
-  {t:'mc',q:'Bir araba 100 metreyi 20 saniyede gidiyor. Saniyede kaç metre gider?',opts:['5','20','100','2000'],a:0},
-  {t:'mc',q:'Topu yere düşüren kuvvet hangisi?',opts:['Yerçekimi','Rüzgâr','Mıknatıs','Sürtünme'],a:0},
+  {t:'mc',q:'Hangisi bir kuvvettir?',opts:['Kapıyı itmek','Kitap okumak','Şarkı dinlemek','Uyumak'],a:0},
+  {t:'mc',q:'Halat oyununda ne yaparsın?',opts:['Çekerim','İterim','Uyurum','Boyarım'],a:0},
+  {t:'mc',q:'Hangisi en yavaş gider?',opts:['Salyangoz','Bisiklet','Araba','Uçak'],a:0},
+  {t:'mc',q:'Elmayı ağaçtan yere ne düşürür?',opts:['Yerçekimi','Rüzgârın sesi','Mıknatıs','Işık'],a:0},
   {t:'mc',q:'Hangi masa daha zor devrilir?',opts:['Geniş ve alçak masa','Dar ve yüksek masa','Tek ayaklı masa','Hepsi aynı'],a:0},
-  {t:'type',q:'Aynı yöne 25 N ve 15 N itiliyor. Toplam kaç N?',a:['40','kırk','kirk']}
+  {t:'mc',q:'Giden arabayı durdurmak için ne gerekir?',opts:['Kuvvet','Renk','Müzik','Hiçbir şey'],a:0}
  ]},
 /* ===== 2. ÜNİTE ===== */
 {id:'mk2',field:'mekanik',icon:'lever',ord:5.2,title:'Kuvvet ve Basit Makineler',desc:'Kuvveti nasıl daha iyi kullanırız?',badge:'Kuvvet Ustası',
- guide:[{h:'Basit makineler',p:'Basit makineler ağır yükü kolay kaldırmamızı sağlar. Kuvvetin yönünü ya da büyüklüğünü değiştirirler.'},
+ guide:[{h:'Basit makineler',p:'Ağır yükü kolayca kaldırmamıza yardım ederler.'},
         {h:'Bedava kazanç yok',p:'Az kuvvet harcarsın ama daha uzun yol gidersin.'},
         {h:'Bu ünitede',p:'Kaldıraç, makara, eğik düzlem, çıkrık ve vidayı öğreneceksin.'}],
  gloss:[
@@ -294,47 +295,46 @@ const MEK=[
   ['Eğik düzlem','Yükü yukarı çıkarmak için rampa.'],
   ['Çıkrık','Büyük bir kolu küçük bir silindire bağlayan makine.','Kuyu çıkrığı']],
  lessons:[
- {id:'mk04',rev:2,lab:'kaldirac',title:'Kaldıraçlar',desc:'Destek noktası, kuvvet kolu, yük kolu.',ex:[
-  {t:'info',fig:'mkKaldirac',h:'Kaldıraç',p:'<b>Kaldıraç</b>, bir noktada dönen çubuktur. Bu noktaya <b>destek noktası</b> denir.',adim:['Kuvvet ile destek arası <b>kuvvet kolu</b>dur.','Yük ile destek arası <b>yük kolu</b>dur.']},
-  {t:'match',q:'Kaldıracın parçalarını eşleştir.',pairs:[['Destek noktası','Çubuğun döndüğü yer'],['Kuvvet kolu','Kuvvet ile destek arası'],['Yük kolu','Yük ile destek arası']]},
-  {t:'spot',q:'Kaldıracın destek noktasına dokun.',img:'mkKaldirac',spots:[[60,100,'Yük'],[120,150,'Destek noktası'],[312,92,'Kuvvet']],a:1,tip:'Çubuğun üzerinde döndüğü üçgen.'},
-  {t:'tahmin',once:'mkTahtA',sonra:'mkTahtB',q:'Solda 2 kg, 4 birim uzakta. Sağdaki 1 kg\'ı 8 birim uzağa koyarsak ne olur?',opts:['Denge olur','Sol taraf yine iner','Sağ taraf iner'],a:0,neden:'Sol: 2 × 4 = 8. Sağ: 1 × 8 = 8. Eşit olunca denge olur.',tip:'Ağırlık × uzaklık eşitse denge olur.'},
-  {t:'kaydir',q:'1 kg\'lık kutuyu kaydır: tahterevalliyi dengele!',sahne:'kaldirac',bas:2,hedef:[8,8],tip:'Sol: 2 × 4 = 8. Sağ da 8 olmalı: 1 × 8.'},
-  {t:'lever',q:'Kaldıracı dengele: 20 kg\'lık ağırlığı sağda hangi deliğe koyarsın?',left:[30,2],right:20},
+ {id:'mk04',rev:3,lab:'kaldirac',title:'Kaldıraçlar',desc:'Tahterevalli gibi çubuklar.',ex:[
+  {t:'info',fig:'tmTahterevalli',h:'Kaldıraç',p:'Tahterevalli bir <b>kaldıraçtır</b>: ortasından dönen bir çubuk.',adim:['Döndüğü yere <b>destek noktası</b> denir.','Desteğe <b>uzak</b> oturan daha kolay kaldırır.']},
+  {t:'spot',q:'Destek noktasına dokun.',img:'mkKaldirac',spots:[[60,100,'Yük'],[120,150,'Destek noktası'],[312,92,'Kuvvet']],a:1,tip:'Çubuğun üzerinde döndüğü üçgen.'},
+  {t:'tahmin',once:'mkTahtA',sonra:'mkTahtB',q:'Sol taraf ağır. Sağdaki kutuyu daha UZAĞA koyarsak ne olur?',opts:['Denge olur','Sol taraf yine iner','Kutu uçar'],a:0,neden:'Hafif kutu desteğe uzak olunca ağır kutuyu dengeler.',tip:'Uzakta olan daha çok bastırır.'},
+  {t:'kaydir',q:'Hafif kutuyu kaydır, denge olsun!',sahne:'kaldirac',bas:2,hedef:[8,8],tip:'Kutuyu destekten uzağa götür.'},
+  {t:'ayir',q:'Hangisi kaldıraç?',kutular:['Kaldıraç','Değil'],ogeler:[['Tahterevalli',0],['Makas',0],['Fındıkkıran',0],['Top',1],['Halı',1]],tip:'Kaldıraç bir noktada döner.'},
+  {t:'lever',q:'Yavru köpek 10 kg, abisi 20 kg. Yavru nereye otursun?',left:[20,1],right:10,tip:'Yavru yarısı kadar ağır. İki kat uzağa otursun.'},
  ]},
- {id:'mk05',rev:2,title:'Makaralar',desc:'Sabit ve hareketli makara.',ex:[
-  {t:'info',fig:'mkMakara',h:'Makara',p:'<b>Makara</b>, üzerinden ip geçen tekerlektir. <b>Sabit makara</b> yerinden oynamaz, sadece kuvvetin <b>yönünü</b> değiştirir.'},
-  {t:'mc',q:'Bayrak direğinde ipi aşağı çekince bayrak yukarı çıkar. Burada hangi makara var?',opts:['Sabit makara','Hareketli makara','Makara yok'],a:0},
-  {t:'fill',q:'Sabit makarayla 30 N yük kaldırıyorsun. Kaç N çekersin?',code:'kuvvet = ___ N',opts:['30','15','60'],a:0,tip:'Sabit makara kuvveti azaltmaz.'},
-  {t:'tahmin',once:'mkHMak',sonra:'mkHMakS',q:'80 N\'luk yükü hareketli makarayla kaldırıyoruz. İpi kaç N ile çekeriz?',opts:['40 N','80 N','160 N'],a:0,neden:'Yükü iki ip birlikte taşır. Her ip yarısını çeker: 80 ÷ 2 = 40 N.',tip:'Hareketli makara kuvveti yarıya indirir.'},
-  {t:'spot',q:'Kuvveti yarıya indiren makaraya dokun.',img:'mkMakara',spots:[[90,78,'Sabit makara'],[270,120,'Hareketli makara']],a:1,tip:'Yükle birlikte yukarı çıkan makara.'},
-  {t:'match',q:'Makara türlerini eşleştir.',pairs:[['Sabit makara','Yönü değiştirir'],['Hareketli makara','Kuvveti yarıya indirir'],['Palanga','Çok makara, kuvvet çok azalır']]},
+ {id:'mk05',rev:3,title:'Makaralar',desc:'İple yük kaldıran tekerlek.',ex:[
+  {t:'info',fig:'mkMakara',h:'Makara',p:'<b>Makara</b>, üzerinden ip geçen tekerlektir.',adim:['<b>Sabit makara</b> yerinde durur. İpi aşağı çekersin, yük yukarı çıkar.','<b>Hareketli makara</b> yükle birlikte çıkar. İşini kolaylaştırır.']},
+  {t:'mc',q:'Bayrağın ipini aşağı çektin. Bayrak ne yapar?',opts:['Yukarı çıkar','Aşağı iner','Yerinde durur'],a:0,tip:'Direğin tepesinde sabit makara var.'},
+  {t:'tahmin',once:'mkHMak',sonra:'mkHMakS',q:'Aynı yükü hareketli makarayla kaldırıyoruz. Nasıl olur?',opts:['Daha kolay','Aynı','Daha zor'],a:0,neden:'Yükü iki ip birlikte taşır. Sen yalnızca yarısını çekersin.',tip:'Yükü iki ip paylaşır.'},
+  {t:'spot',q:'İşi kolaylaştıran makaraya dokun.',img:'mkMakara',spots:[[90,78,'Sabit makara'],[270,120,'Hareketli makara']],a:1,tip:'Yükle birlikte yukarı çıkan makara.'},
+  {t:'match',q:'Eşleştir.',pairs:[['Sabit makara','Yönü değiştirir'],['Hareketli makara','İşi kolaylaştırır'],['İp','Yükü çeker']]},
  ]},
- {id:'mk06',rev:2,title:'Eğik Düzlem ve Diğer Basit Makineler',desc:'Rampa, çıkrık ve vida.',ex:[
-  {t:'info',fig:'mkEgik',h:'Eğik düzlem',p:'<b>Eğik düzlem</b> bir rampadır. Rampa uzun ve yatıksa az kuvvet gerekir, ama yol uzar. <b>Vida</b> da bir çubuğun etrafına sarılmış rampa gibidir.'},
-  {t:'tahmin',once:'mkRampaIki',sonra:'mkRampaIkiS',q:'Kutuyu aynı yüksekliğe çıkaracağız. Hangi rampada daha az kuvvet gerekir?',opts:['Uzun ve yatık rampa','Kısa ve dik rampa','İkisi aynı'],a:0,neden:'Yatık rampada yol uzun ama kuvvet az. Dik rampada yol kısa ama kuvvet çok.',tip:'Uzun yol, az kuvvet.'},
-  {t:'kaydir',q:'Rampa açısını ayarla: kutuyu 30 N\'dan az kuvvetle çek!',sahne:'rampa',bas:45,hedef:[5,15],tip:'Açı küçülünce kuvvet azalır, yol uzar. 15° ve altında kuvvet 30 N\'un altına iner.'},
-  {t:'mc',q:'Engelli rampası neden uzun ve yatıktır?',opts:['Tekerlekli sandalye az kuvvetle çıksın diye','Daha çok yer kaplasın diye','Süs olsun diye'],a:0},
-  {t:'info',fig:'mkCikrik',h:'Çıkrık',p:'<b>Çıkrık</b>, büyük bir kolu küçük bir silindire bağlar. Kol büyük daire çizer, bu yüzden az kuvvet yeter.'},
-  {t:'kaydir',boss:true,q:'Robotun motoru en fazla 60 N çeker. Rampayı en kısa yap ama robot çıkabilsin!',sahne:'rampa',bas:5,hedef:[35,35],tip:'Açı büyüdükçe yol kısalır ama kuvvet artar. 35°\'de 57 N: motor yeter. 40°\'de 64 N: yetmez.'}
+ {id:'mk06',rev:3,title:'Rampa ve Çıkrık',desc:'Rampa, çıkrık ve vida.',ex:[
+  {t:'info',fig:'mkEgik',h:'Rampa',p:'<b>Rampa</b> eğik bir yoldur. Bilim insanları ona <b>eğik düzlem</b> der.',adim:['Yatık rampa: yol uzun ama <b>kolay</b>.','Dik rampa: yol kısa ama <b>zor</b>.']},
+  {t:'tahmin',once:'mkRampaIki',sonra:'mkRampaIkiS',q:'Kutuyu yukarı çıkaracağız. Hangi rampa daha kolay?',opts:['Uzun ve yatık rampa','Kısa ve dik rampa','İkisi aynı'],a:0,neden:'Yatık rampada yol uzun ama iş kolay. Dik rampada yol kısa ama iş zor.',tip:'Yatık rampa daha kolaydır.'},
+  {t:'kaydir',q:'Rampayı yatır, kutuyu kolayca çek!',sahne:'rampa',bas:45,hedef:[5,15],tip:'Açı küçülünce rampa yatar, çekmek kolaylaşır.'},
+  {t:'mc',q:'Tekerlekli sandalye rampası neden yatıktır?',opts:['Kolay çıkılsın diye','Süs olsun diye','Yer kaplasın diye'],a:0},
+  {t:'info',fig:'mkCikrik',h:'Çıkrık',p:'<b>Çıkrık</b> kuyudan su çeker. Kolu çevirirsin, ip sarılır, kova çıkar.'},
+  {t:'ayir',boss:true,q:'Rampa mı, kaldıraç mı?',kutular:['Rampa','Kaldıraç'],ogeler:[['Kaydırak',0],['Yokuş yol',0],['Tahterevalli',1],['Makas',1],['Fındıkkıran',1]],tip:'Rampa eğik yoldur. Kaldıraç bir noktada döner.'}
  ]},
- {id:'mkg2',rev:2,title:'Görev: Taşınma günü',desc:'Basit makinelerle ağır eşyaları taşı.',ex:[
-  {t:'info',h:'Ağır işler!',p:'Komşumuz taşınıyor, eşyalar çok ağır. Basit makineler bize yardım edecek!'},
-  {t:'match',q:'İşi doğru basit makineyle eşleştir.',pairs:[['Kamyona koli çıkarmak','Eğik düzlem'],['Bayrağı direğe çekmek','Sabit makara'],['Taşı yerinden oynatmak','Kaldıraç'],['Kuyudan su çekmek','Çıkrık']]},
-  {t:'type',q:'Hareketli makarayla 120 N\'luk koliyi kaldırıyorsun. Kaç N çekersin?',a:['60','altmış','altmis'],tip:'120 ÷ 2 = 60.'},
-  {t:'mc',q:'Rampayı iki kat uzattık. Ne olur?',opts:['Daha az kuvvet gerekir, yol uzar','Daha çok kuvvet gerekir','Hiçbir şey değişmez'],a:0},
-  {t:'fill',q:'Kaldıraçla 200 N\'luk dolabı kaldır. Yük kolu 1 m, kuvvet kolu 4 m.',code:'kuvvet × 4 = 200 × 1\nkuvvet = ___ N',opts:['50','800','200'],a:0},
-  {t:'lever',q:'60 kg\'lık dolap solda 2. delikte. 30 kg\'lık ağırlığı nereye koyarsın?',left:[60,2],right:30},
-  {t:'mc',boss:true,q:'Basit makinelerin en büyük faydası ne?',opts:['Az kuvvetle büyük iş yapmak','İşi daha uzun sürdürmek','Eşyaları hafifletmek'],a:0}
+ {id:'mkg2',rev:3,title:'Görev: Taşınma günü',desc:'Ağır eşyaları kolayca taşı.',ex:[
+  {t:'info',h:'Ağır işler!',p:'Komşumuz taşınıyor. Eşyalar çok ağır, yardım edelim!'},
+  {t:'match',q:'Hangi iş için ne kullanırsın?',pairs:[['Kamyona koli çıkarmak','Rampa'],['Bayrağı çekmek','Makara'],['Kuyudan su çekmek','Çıkrık']]},
+  {t:'mc',q:'Koli çok ağır. Hangi makara işini kolaylaştırır?',opts:['Hareketli makara','Sabit makara','Boyalı makara'],a:0,tip:'Hareketli makarada yükü iki ip taşır.'},
+  {t:'mc',q:'Rampayı uzattık, daha yatık oldu. Ne değişir?',opts:['Çıkarmak kolaylaşır','Çıkarmak zorlaşır','Hiçbir şey'],a:0},
+  {t:'mc',q:'Dolabı kaldıraçla kaldırıyorsun. Çubuğun neresine basarsın?',opts:['Destekten en uzak yere','Desteğin tam üstüne','Hiç basmam'],a:0,tip:'Uzaktan basmak daha kolaydır.'},
+  {t:'lever',q:'Dolap 60 kg, 1. delikte. 30 kg\'lık yük nereye?',left:[60,1],right:30,tip:'Yük yarısı kadar ağır. İki kat uzağa koy.'},
+  {t:'mc',boss:true,q:'Basit makineler ne işe yarar?',opts:['İşi kolaylaştırır','İşi zorlaştırır','Eşyayı boyar'],a:0}
  ]}
 ],
  kupa:[
-  {t:'mc',q:'Kaldıracın döndüğü noktaya ne denir?',opts:['Destek noktası','Yük kolu','Makara','Kasnak'],a:0},
-  {t:'mc',q:'Sabit makara ne işe yarar?',opts:['Kuvvetin yönünü değiştirir','Kuvveti yarıya indirir','Yükü hafifletir','Yolu kısaltır'],a:0},
-  {t:'mc',q:'Hangi rampa daha az kuvvet ister?',opts:['Uzun ve yatık','Kısa ve dik','Dikey','İkisi aynı'],a:0},
-  {t:'mc',q:'Kavanoz kapağı hangi basit makinedir?',opts:['Vida','Kaldıraç','Makara','Çıkrık'],a:0},
-  {t:'mc',q:'Hareketli makarayla 1 m kaldırmak için ipi kaç m çekersin?',opts:['2','1','0,5','4'],a:0},
-  {t:'type',q:'Yük 90 N, yük kolu 1 m, kuvvet kolu 3 m. Kaç N kuvvet gerekir?',a:['30','otuz']}
+  {t:'mc',q:'Kaldıracın döndüğü yere ne denir?',opts:['Destek noktası','İp','Rampa','Kova'],a:0},
+  {t:'mc',q:'Sabit makara ne yapar?',opts:['Çekme yönünü değiştirir','Yükü boyar','Yükü tartar','İpi keser'],a:0},
+  {t:'mc',q:'Hangi rampa daha kolay çıkılır?',opts:['Uzun ve yatık','Kısa ve dik','Duvar gibi dik','İkisi aynı'],a:0},
+  {t:'mc',q:'Kuyudan suyu kolayca ne çeker?',opts:['Çıkrık','Makas','Top','Halı'],a:0},
+  {t:'mc',q:'Tahterevallide hafif çocuk ağır arkadaşını nasıl dengeler?',opts:['Ortadan uzağa oturur','Ortaya oturur','Şarkı söyler','İner'],a:0},
+  {t:'mc',q:'Hangisi kaldıraçtır?',opts:['Makas','Kaydırak','Top','Bardak'],a:0}
  ]},
 /* ===== 3. ÜNİTE ===== */
 {id:'mk3',field:'mekanik',icon:'gear',title:'Dişliler ve Hareket Aktarımı',desc:'Hareket bir parçadan ötekine nasıl geçer?',badge:'Dişli Ustası',

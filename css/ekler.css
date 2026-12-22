@@ -545,3 +545,8 @@
   .nest.pou .ntray{bottom:102px}
   .nest.pou .nsay.picsay{top:clamp(112px,27%,200px)}
 }
+
+/* ---------- İlk Adım üniteleri (21-23) ve açık ama zorunlu olmayan ders düğümü ---------- */
+:root{--u21:#B5532A;--u21d:#73311A;--u22:#A8701E;--u22d:#66420F;--u23:#3E6E8E;--u23d:#234257}
+.node.acik{background:color-mix(in srgb,var(--c) 34%,var(--sand));color:var(--ink);box-shadow:5px 5px 0 color-mix(in srgb,var(--c) 45%,#8b7a56)}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.node.acik{background:var(--gold)}}
