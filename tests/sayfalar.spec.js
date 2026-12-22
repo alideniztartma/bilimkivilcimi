@@ -98,6 +98,19 @@ test('klavye: pencere ve ders odağı kendi içinde tutar', async ({ page }, inf
   hataYok(hatalar);
 });
 
+test('uygulamada açılış ekranı, main.js hata verse de kalkar', async ({ page }, info) => {
+  test.skip(info.project.name !== 'telefon', 'Bir kez denemek yeter');
+  await page.addInitScript(() => { window.__gizle = 0; window.Capacitor = { isNativePlatform: () => true, Plugins: { SplashScreen: { hide: () => { window.__gizle++; return Promise.resolve(); } } } }; });
+  await page.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+  await page.route(/main\.js/, async r => { const res = await r.fetch(); r.fulfill({ response: res, body: 'throw new Error("bozuk");' + await res.text() }); });
+  page.on('pageerror', () => {});
+  await page.goto('index.html');
+  await page.waitForTimeout(1000);
+  await expect(page.locator('#boot')).toHaveCount(1);
+  await expect(page.locator('#boot')).toHaveCount(0, { timeout: 8000 });
+  expect(await page.evaluate(() => window.__gizle)).toBeGreaterThan(0);
+});
+
 test.describe('yatay telefon (844×390)', () => {
   test.use({ viewport: { width: 844, height: 390 } });
   test('ders, laboratuvar ve yuva oyunu ekrana sığıyor', async ({ page }, info) => {
