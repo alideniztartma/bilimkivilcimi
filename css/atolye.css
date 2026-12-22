@@ -6,7 +6,7 @@
 .atl-head h1{margin:0;font:700 2.1rem/1.05 'Zilla Slab',Georgia,serif;color:var(--rust)}
 .atl-head .sub{margin:4px 0 0}
 /* 320 px: "Laboratuvar" ile yıldız etiketi yan yana sığsın (sayfa 1 px yana kayıyordu) */
-@media (max-width:340px){.atl-head h1{font-size:1.8rem}}
+@media (max-width:340px){.atl-head h1{font-size:1.8rem;overflow-wrap:break-word}.atl-head>:first-child{min-width:0}}
 .atl-stars{display:inline-flex;align-items:center;gap:6px;background:#2F2E24;color:#FBF6EA;border-radius:999px;padding:8px 14px;font-weight:800;white-space:nowrap}
 .atl-stars svg,.stn-st svg{fill:#EBC27A}
 .stg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 6px}
