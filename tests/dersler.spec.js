@@ -124,3 +124,21 @@ test('seviye sınavı: her alanda hep doğru bütün üniteleri geçer, hep yanl
   }
   hataYok(hatalar);
 });
+
+test('"hangi satır" alıştırmalarında kod satırları tek parça görünüyor', async ({ page }) => {
+  const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
+  const bolunen = await page.evaluate(() => {
+    const out = [];
+    for (const l of ALL_LESSONS) for (const e of l.ex) if (e.t === 'line' && !e.plain) {
+      if (L) closeLesson(); startMode('preview', { lesson: { id: 'x', title: 'x', ex: [e] } });
+      document.querySelectorAll('.lr').forEach((r, i) => {
+        const tek = parseFloat(getComputedStyle(r).lineHeight) || 22;
+        if (r.getBoundingClientRect().height > tek * 2 + 24) out.push(e.id + ' #' + (i + 1) + ': ' + e.lines[i]);
+      });
+    }
+    if (L) closeLesson();
+    return out;
+  });
+  expect(bolunen).toEqual([]);
+  hataYok(hatalar);
+});

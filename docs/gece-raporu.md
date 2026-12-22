@@ -50,7 +50,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Artık deney sağda tam yükseklikte, görev ve araçlar solda.
 
 ### 3. Otomatik testler
-- `tests/` klasöründe 22 Playwright testi var (telefon ve masaüstü boyutunda toplam 28 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, seviye sınavı, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt, sandık ödülü, açılış ekranı yedeği, eski WebView uyarısı, 320 px taşma, klavye odağı ve yatay ekran.
+- `tests/` klasöründe 23 Playwright testi var (telefon ve masaüstü boyutunda toplam 29 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, seviye sınavı, kod satırlarının tek parça görünmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt, sandık ödülü, açılış ekranı yedeği, eski WebView uyarısı, 320 px taşma, klavye odağı ve yatay ekran.
 - `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
 - `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
 
