@@ -36,7 +36,7 @@ Düzeltilen hatalar:
 - **Kar/konfeti efekti:** Efekt kapandıktan sonra ekran döndürülünce hata veriyordu. Düzeldi.
 - **Gece yarısı:** Gece yarısından önce başlayıp sonra biten ders, puanını dünün günlük hedefine yazıyordu; bugünün hedefi boş görünüyordu. Artık bitiş anındaki güne yazılıyor (seri hesabı değişmedi).
 - **Eski tabletler (güncellenmemiş Android WebView, Chrome 108 öncesi):** Ekran yüksekliği için kullanılan `dvh` birimini tanımayan WebView'de Anka'nın yuvası bomboş görünüyordu (yükseklik sıfıra düşüyordu), ders ve sayfa düzeni de kayıyordu. Bu birimi kullanan 30 kurala `vh` yedeği eklendi; eski WebView benzetimiyle denendi, yeni cihazlarda görünüm aynı. `color-mix` ve `:has` olmadan da ekranlar düzgün.
-- **Çok eski WebView (Chrome 80 öncesi):** Uygulamanın kodu bu sürümlerde hiç çalışmıyor; önce boş ekran kalıyordu. Artık Anka'lı bir "Bir güncelleme gerekiyor" ekranı çıkıyor ve Play Store'dan *Android System WebView* ile *Chrome*'un güncellenmesini söylüyor.
+- **Çok eski WebView (Chrome 88 öncesi):** Chrome 80 öncesinde uygulamanın kodu hiç çalışmıyor, boş ekran kalıyordu; 80–87 arasında da ders ekranı açılmıyor, yuva ve robot ızgarası bozuk çıkıyordu (benzetimle gördüm). Artık Anka'lı bir "Bir güncelleme gerekiyor" ekranı çıkıyor ve Play Store'dan *Android System WebView* ile *Chrome*'un güncellenmesini söylüyor.
 
 ### 2. Yatay telefon ve tablet
 Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi kısa yatay tablette birçok ekran sığmıyordu. Hepsi yatay ekran testiyle de korunuyor.
