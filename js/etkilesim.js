@@ -48,6 +48,7 @@ let tickT=0;const tickS=()=>{const n=performance.now();if(n-tickT>55){tickT=n;sn
 
 /* ---------- Stil: yalnız bir kez eklenir. Önek xk- (mevcut sınıflarla çakışmaz) ---------- */
 (function(){if(document.getElementById('xk-css'))return;const st=document.createElement('style');st.id='xk-css';st.textContent=`
+.xk-sade .xk-rd,.xk-sade .xk-sc,.xk-sade .xk-val b{display:none}
 .xk-w{display:grid;gap:clamp(6px,1.3vh,12px);gap:clamp(6px,1.3dvh,12px);min-width:0}
 .xk-stage{position:relative;background:${BG};border:2px solid var(--line);border-radius:12px;padding:6px;overflow:hidden}
 .xk-sv{position:relative}
@@ -599,7 +600,7 @@ const SAHNE={
   read(v){const sp=100*20/v,tq=v/20;return [{l:'Çıkış hızı',v:nf(sp,0)+' tur/dk',p:sp/250,c:''},{l:'Güç',v:'× '+nf(tq,2),p:tq/3,c:''},{l:'Oran',v:'20 : '+v,p:v/60,c:''}]},
   msg(v){return v<20?['','Küçük çıkış dişlisi: hızlı döner ama gücü az.']:v===20?['','Eşit dişliler: hız da güç de aynı kalır.']:['','Büyük çıkış dişlisi: yavaş döner ama güçlüdür.']}},
 
- kaldirac:{min:1,max:8,step:1,bas:2,ad:'1 kg\'ın uzaklığı',fmt:v=>v+' birim',H:196,
+ kaldirac:{min:1,max:8,step:1,bas:2,ad:'Hafif kutunun yeri',fmt:v=>v+' birim',H:196,
   ip:'Denge için iki tarafta ağırlık × uzaklık eşit olmalı. Sol taraf: 2 kg × 4 = 8.',
   draw(v){const P=180,py=116,u=18;
    let s=`<rect x="0" y="168" width="${W}" height="28" fill="#E3D3B0"/><path d="M${P} ${py+2}L${P-22} 168H${P+22}Z" fill="${C.terra}" stroke="${C.ink}" stroke-width="2.5" stroke-linejoin="round"/>`;
@@ -705,18 +706,23 @@ const SAHNE={
 const KS=new WeakMap();
 /* hedef: [a,b] (uçlar dahil); tek sayı ya da [a] de kabul edilir */
 const hedefOf=(ex,S0)=>{let h=ex.hedef;if(h==null)h=[S0.min,S0.max];else if(!Array.isArray(h))h=[h,h];else if(h.length<2)h=[h[0],h[0]];return h.slice(0,2).map(Number).sort((a,b)=>a-b)};
+/* sade:true → başlangıç dersleri: sahnede birim ve hesap yazmaz, göstergeler gizlenir, durum tek kısa cümledir */
+const SADE={kaldirac:v=>v===8?['ok','Denge!']:v>5?['warn','Az kaldı, biraz daha uzağa.']:['warn','Sol taraf ağır basıyor.'],
+ rampa:v=>v<=15?['ok','Çok kolay çekiliyor!']:v<=30?['','Biraz daha kolay.']:['warn','Rampa çok dik, zor çekiliyor.'],
+ pil:v=>v>=5?['bad','Çok pil! Lamba bozuldu.']:v===4?['warn','Çok parlak, lamba ısınıyor.']:v===3?['ok','Tam parladı!']:['warn','Pil az, lamba sönük.']};
+const sadeSvg=svg=>svg.querySelectorAll('text').forEach(t=>{if(/\d\s*(V|N|J|°|m)(?![a-zçğıöşü])|°|×|sürtünme/.test(t.textContent))t.remove()});
 EXT.kaydir={btn:'Kontrol et',
  hint(ex){const S0=SAHNE[ex.sahne],st=KS.get(ex);if(!S0)return 'Kaydırıcıyı oynat ve sahnede ne değiştiğine bak.';
   const h=hedefOf(ex,S0);let d='';
   if(st){d=st.v<h[0]?'Değeri biraz artır. ':st.v>h[1]?'Değeri biraz azalt. ':'Şu anki değer iyi görünüyor. Sahneye bak ve kontrol et. '}
-  return d+S0.ip},
+  return d+(ex.sade?ex.tip||'':S0.ip)},
  build(ex,c){const {el,o}=c,S0=SAHNE[ex.sahne];
   if(!S0){el.innerHTML=c.qHead(ex,c.top)+`<p class="xk-st warn">Bu deney sahnesi bulunamadı (${esc(String(ex.sahne))}).</p>`;o.ready=()=>true;o.check=()=>({ok:true,tip:''});return}
   const snap=x=>cl(Math.round((+x-S0.min)/S0.step)*S0.step+S0.min,S0.min,S0.max);
   const h=hedefOf(ex,S0);
   let v=snap(ex.bas!=null?ex.bas:S0.bas),moved=false;const mem={},state={v};KS.set(ex,state);
   const pc=x=>((x-S0.min)/(S0.max-S0.min)*100).toFixed(2)+'%';
-  el.innerHTML=c.qHead(ex,c.top)+`<div class="xk-w xk-ky">
+  el.innerHTML=c.qHead(ex,c.top)+`<div class="xk-w xk-ky${ex.sade?' xk-sade':''}">
    <div class="xk-stage"><div class="xk-sv"><svg viewBox="0 0 ${W} ${S0.H}" role="img" aria-label="Deney sahnesi"></svg></div></div>
    <p class="xk-st" role="status" aria-live="polite"></p>
    <div class="xk-ctl"><div class="xk-val"><span class="lbl">${esc(S0.ad)}</span><b class="num"></b></div>
@@ -728,11 +734,11 @@ EXT.kaydir={btn:'Kontrol et',
   const svg=$('.xk-sv>svg',el),rg=$('.xk-rg',el),st=$('.xk-st',el),rd=$('.xk-rd',el),tr=$('.xk-tr',el),vb=$('.xk-val b',el);
   const set=(nv,user)=>{nv=snap(nv);const pv=v;
    if(user){if(o.done)return;if(nv===pv){return}moved=true;if(S0.ev)S0.ev(pv,nv,mem);tickS()}
-   v=nv;state.v=v;svg.innerHTML=S0.draw(v,mem);if(S0.anim)S0.anim(svg,v,0,mem);
+   v=nv;state.v=v;svg.innerHTML=S0.draw(v,mem);if(ex.sade)sadeSvg(svg);if(S0.anim)S0.anim(svg,v,0,mem);
    rg.value=v;rg.setAttribute('aria-valuetext',S0.fmt(v));vb.textContent=S0.fmt(v);tr.style.setProperty('--p',pc(v));
    $$('.xk-pm',el).forEach(b=>b.disabled=o.done||(+b.dataset.d<0?v<=S0.min:v>=S0.max));
-   const [k,t]=S0.msg(v);st.className='xk-st '+k;st.textContent=t;
-   rd.innerHTML=S0.read(v).map(m=>`<div class="xk-m ${m.c}"><span>${esc(m.l)}</span><b>${esc(m.v)}</b>${m.p==null?'':`<i><u style="--p:${(cl(m.p,0,1)*100).toFixed(1)}%"></u></i>`}</div>`).join('');
+   const [k,t]=ex.sade&&SADE[ex.sahne]?SADE[ex.sahne](v):S0.msg(v);st.className='xk-st '+k;st.textContent=t;
+   if(!ex.sade)rd.innerHTML=S0.read(v).map(m=>`<div class="xk-m ${m.c}"><span>${esc(m.l)}</span><b>${esc(m.v)}</b>${m.p==null?'':`<i><u style="--p:${(cl(m.p,0,1)*100).toFixed(1)}%"></u></i>`}</div>`).join('');
    if(user)c.ch()};
   rg.addEventListener('input',()=>set(+rg.value,true));
   el.addEventListener('click',e=>{const b=e.target.closest('.xk-pm');if(b&&!o.done)set(v+ +b.dataset.d*S0.step,true)});
@@ -746,7 +752,7 @@ EXT.kaydir={btn:'Kontrol et',
    const ok=v>=h[0]&&v<=h[1];
    tr.insertAdjacentHTML('beforeend',`<span class="xk-band" style="left:${pc(h[0])};width:calc(${pc(h[1])} - ${pc(h[0])});min-width:12px;${h[0]===h[1]?'transform:translateX(-6px)':''}" aria-hidden="true"></span>`);
    const rng=h[0]===h[1]?S0.fmt(h[0]):`${S0.fmt(h[0])} – ${S0.fmt(h[1])}`;
-   return {ok,ans:ok?'':`${S0.ad}: ${rng} olmalı. Sen ${S0.fmt(v)} seçtin.`,tip:ex.tip}};
+   return {ok,ans:ok?'':ex.sade?(v<h[0]?'Biraz daha artırmalıydın.':'Biraz daha azaltmalıydın.'):`${S0.ad}: ${rng} olmalı. Sen ${S0.fmt(v)} seçtin.`,tip:ex.tip}};
  }};
 
 /* =====================================================================

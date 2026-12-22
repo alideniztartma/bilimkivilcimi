@@ -140,7 +140,7 @@ Object.assign(FIG,{
 const mkPul=(cx,cy,r,cls,dur)=>`<g class="${cls||''}" style="transform-origin:${cx}px ${cy}px;${dur?`animation-duration:${dur}s`:''}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${GK.sand}" stroke="${GK.ink}" stroke-width="3"/><path d="M${cx-r+5} ${cy}H${cx+r-5}M${cx} ${cy-r+5}V${cy+r-5}" stroke="${GK.ink}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="5" fill="${GK.ember}" stroke="${GK.ink}" stroke-width="2"/></g>`;
 const mkArrowL=(x1,x2,y,w)=>`<path d="M${x1} ${y}H${x2+8}" stroke="${GK.terra}" stroke-width="${w||5}" stroke-linecap="round"/><path d="M${x2+12} ${y-9}L${x2} ${y}L${x2+12} ${y+9}Z" fill="${GK.terra}"/>`;
 const mkSee=(m1,l1,m2,l2,etiket)=>{const u=16,rot=Math.max(-12,Math.min(12,(m2*l2-m1*l1)*1.2));
- const bx=(m,l,sg,c)=>{const s=18+m*8,x=180+sg*l*u;return `<rect x="${x-s/2}" y="${140-s}" width="${s}" height="${s}" rx="4" fill="${c}" stroke="${GK.ink}" stroke-width="2.5"/>${gt(x,140-s/2+4,m+' kg',{s:11})}${gt(x,168,l+' birim',{s:11,c:'#6B604A'})}`};
+ const bx=(m,l,sg,c)=>{const s=18+m*8,x=180+sg*l*u;return `<rect x="${x-s/2}" y="${140-s}" width="${s}" height="${s}" rx="4" fill="${c}" stroke="${GK.ink}" stroke-width="2.5"/>${gt(x,140-s/2+4,m>1?'Ağır':'Hafif',{s:m>1?11:9})}${sg>0?gt(x,168,l>4?'uzak':'yakın',{s:12,c:'#6B604A'}):''}`};
  return `<svg viewBox="0 0 360 210"><path d="M20 196H340" stroke="${GK.line}" stroke-width="4" stroke-linecap="round"/><g transform="rotate(${rot} 180 145)"><rect x="30" y="140" width="300" height="10" rx="4" fill="${GK.gold}" stroke="${GK.ink}" stroke-width="2"/>${bx(m1,l1,-1,GK.steel)}${bx(m2,l2,1,GK.blue)}</g><path d="M158 196L202 196L180 150Z" fill="${GK.rust}" stroke="${GK.ink}" stroke-width="2" stroke-linejoin="round"/>${gt(180,30,etiket,{s:14,c:GK.terra})}</svg>`};
 const mkDevril=dus=>`<svg viewBox="0 0 360 240">${gt(180,22,dus?'Dar ve uzun robot devrildi':'Zemin yavaşça eğiliyor',{s:14,c:GK.terra})}
  <g transform="rotate(22 180 140)"><rect x="30" y="140" width="300" height="12" rx="4" fill="${GK.sand}" stroke="${GK.ink}" stroke-width="2.5"/>
@@ -154,20 +154,20 @@ const mkItme=son=>{const bx=son?292:76,kx=son?116:76;return `<svg viewBox="0 0 3
  ${son?'':tmArrow(8,44,66)+tmArrow(8,44,146)}
  ${gt(330,50,'Top',{s:12,a:'end'})}${gt(330,130,'Küp',{s:12,a:'end'})}
  ${son?gt(bx-10,108,'Çok uzağa gitti',{s:12,c:GK.green})+gt(kx+20,192,'Çabuk durdu',{s:12,c:GK.red}):''}</svg>`};
-const mkKutuEsit=son=>`<svg viewBox="0 0 360 200">${gt(180,30,son?'Toplam kuvvet: 0 N':'İki robot, eşit kuvvet, zıt yön',{s:14,c:GK.terra})}
+const mkKutuEsit=son=>`<svg viewBox="0 0 360 200">${gt(180,30,son?'Kutu kıpırdamadı!':'İki robot eşit güçle itiyor',{s:14,c:GK.terra})}
  <path d="M10 150H350" stroke="${GK.line}" stroke-width="4" stroke-linecap="round"/>
  ${mkBox(150,100,60,50,'Kutu',GK.gold)}${tmArrow(50,146,125)}${mkArrowL(310,214,125)}
- ${gt(98,106,'50 N',{s:13})}${gt(262,106,'50 N',{s:13})}${son?gt(180,182,'Kuvvetler birbirini götürdü: kutu yerinde',{s:12,c:GK.green}):''}</svg>`;
+ ${son?gt(180,182,'İki taraf da eşit güçte: kutu yerinde',{s:12,c:GK.green}):''}</svg>`;
 const mkKutuAyni=son=>{const x=son?210:150;return `<svg viewBox="0 0 360 200">${gt(180,30,son?'Toplam kuvvet: 30 + 20 = 50 N':'İki robot aynı yönde itiyor',{s:14,c:GK.terra})}
  <path d="M10 150H350" stroke="${GK.line}" stroke-width="4" stroke-linecap="round"/>
  ${mkBox(x,100,60,50,'Kutu',GK.gold)}${tmArrow(x-110,x-4,112)}${tmArrow(x-90,x-4,138)}
  ${gt(x-60,100,'30 N',{s:13})}${gt(x-60,166,'20 N',{s:13})}${son?gt(180,190,'Kuvvetler toplandı: kutu kolayca kaydı',{s:12,c:GK.green}):''}</svg>`};
 const mkHMak=son=>`<svg viewBox="0 0 360 240"><path d="M30 28H330" stroke="${GK.ink}" stroke-width="6" stroke-linecap="round"/>
  <path d="M140 28V120" stroke="${GK.ink}" stroke-width="2.5"/><path d="M220 120V60" stroke="${GK.ink}" stroke-width="2.5"/>
- ${tmPulley(180,120,40,2.4)}<path d="M180 120V172" stroke="${GK.ink}" stroke-width="3"/>${mkBox(148,172,64,42,'80 N',GK.steel)}
- ${mkArrowU(220,90,48)}${gt(236,70,son?'Çekme: 40 N':'Çekme: ? N',{s:14,a:'start',c:GK.terra})}
+ ${tmPulley(180,120,40,2.4)}<path d="M180 120V172" stroke="${GK.ink}" stroke-width="3"/>${mkBox(148,172,64,42,'Yük',GK.steel)}
+ ${mkArrowU(220,90,48)}${gt(236,70,son?'Yarı güç yeter':'Ne kadar güç?',{s:14,a:'start',c:GK.terra})}
  ${gt(70,100,'Hareketli',{s:12,a:'start'})}${gt(70,116,'makara',{s:12,a:'start'})}
- ${son?gt(180,232,'İp 2 m çekilir, yük 1 m çıkar',{s:12,c:GK.green}):''}</svg>`;
+ ${son?gt(180,232,'Yükü iki ip paylaştı',{s:12,c:GK.green}):''}</svg>`;
 const mkRampaIki=son=>`<svg viewBox="0 0 360 220">${gt(180,24,'Kutuyu aynı yüksekliğe çıkaracağız',{s:13,c:GK.terra})}
  <path d="M20 170H120V70Z" fill="${GK.sand}" stroke="${GK.ink}" stroke-width="3" stroke-linejoin="round"/><path d="M180 170H340V70Z" fill="${GK.sand}" stroke="${GK.ink}" stroke-width="3" stroke-linejoin="round"/>
  <g transform="translate(30 160) rotate(-45)">${mkBox(0,-26,26,26,'',GK.gold)}</g><g transform="translate(192 162.6) rotate(-32)">${mkBox(0,-26,26,26,'',GK.gold)}</g>
@@ -299,7 +299,7 @@ const MEK=[
   {t:'info',fig:'tmTahterevalli',h:'Kaldıraç',p:'Tahterevalli bir <b>kaldıraçtır</b>: ortasından dönen bir çubuk.',adim:['Döndüğü yere <b>destek noktası</b> denir.','Desteğe <b>uzak</b> oturan daha kolay kaldırır.']},
   {t:'spot',q:'Destek noktasına dokun.',img:'mkKaldirac',spots:[[60,100,'Yük'],[120,150,'Destek noktası'],[312,92,'Kuvvet']],a:1,tip:'Çubuğun üzerinde döndüğü üçgen.'},
   {t:'tahmin',once:'mkTahtA',sonra:'mkTahtB',q:'Sol taraf ağır. Sağdaki kutuyu daha UZAĞA koyarsak ne olur?',opts:['Denge olur','Sol taraf yine iner','Kutu uçar'],a:0,neden:'Hafif kutu desteğe uzak olunca ağır kutuyu dengeler.',tip:'Uzakta olan daha çok bastırır.'},
-  {t:'kaydir',q:'Hafif kutuyu kaydır, denge olsun!',sahne:'kaldirac',bas:2,hedef:[8,8],tip:'Kutuyu destekten uzağa götür.'},
+  {t:'kaydir',q:'Hafif kutuyu kaydır, denge olsun!',sahne:'kaldirac',sade:true,bas:2,hedef:[8,8],tip:'Kutuyu destekten uzağa götür.'},
   {t:'ayir',q:'Hangisi kaldıraç?',kutular:['Kaldıraç','Değil'],ogeler:[['Tahterevalli',0],['Makas',0],['Fındıkkıran',0],['Top',1],['Halı',1]],tip:'Kaldıraç bir noktada döner.'},
   {t:'lever',q:'Yavru köpek 10 kg, abisi 20 kg. Yavru nereye otursun?',left:[20,1],right:10,tip:'Yavru yarısı kadar ağır. İki kat uzağa otursun.'},
  ]},
@@ -313,7 +313,7 @@ const MEK=[
  {id:'mk06',rev:3,title:'Rampa ve Çıkrık',desc:'Rampa, çıkrık ve vida.',ex:[
   {t:'info',fig:'mkEgik',h:'Rampa',p:'<b>Rampa</b> eğik bir yoldur. Bilim insanları ona <b>eğik düzlem</b> der.',adim:['Yatık rampa: yol uzun ama <b>kolay</b>.','Dik rampa: yol kısa ama <b>zor</b>.']},
   {t:'tahmin',once:'mkRampaIki',sonra:'mkRampaIkiS',q:'Kutuyu yukarı çıkaracağız. Hangi rampa daha kolay?',opts:['Uzun ve yatık rampa','Kısa ve dik rampa','İkisi aynı'],a:0,neden:'Yatık rampada yol uzun ama iş kolay. Dik rampada yol kısa ama iş zor.',tip:'Yatık rampa daha kolaydır.'},
-  {t:'kaydir',q:'Rampayı yatır, kutuyu kolayca çek!',sahne:'rampa',bas:45,hedef:[5,15],tip:'Açı küçülünce rampa yatar, çekmek kolaylaşır.'},
+  {t:'kaydir',q:'Rampayı yatır, kutuyu kolayca çek!',sahne:'rampa',sade:true,bas:45,hedef:[5,15],tip:'Açı küçülünce rampa yatar, çekmek kolaylaşır.'},
   {t:'mc',q:'Tekerlekli sandalye rampası neden yatıktır?',opts:['Kolay çıkılsın diye','Süs olsun diye','Yer kaplasın diye'],a:0},
   {t:'info',fig:'mkCikrik',h:'Çıkrık',p:'<b>Çıkrık</b> kuyudan su çeker. Kolu çevirirsin, ip sarılır, kova çıkar.'},
   {t:'ayir',boss:true,q:'Rampa mı, kaldıraç mı?',kutular:['Rampa','Kaldıraç'],ogeler:[['Kaydırak',0],['Yokuş yol',0],['Tahterevalli',1],['Makas',1],['Fındıkkıran',1]],tip:'Rampa eğik yoldur. Kaldıraç bir noktada döner.'}

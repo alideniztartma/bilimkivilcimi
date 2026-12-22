@@ -288,7 +288,7 @@ const ELK=[
   {t:'circuit',q:'Pervaneyi döndür. Parçalara dokun.',slots:['pil','motor'],parts:['pil','motor','plastik']},
   {t:'mc',q:'Balonu saçına sürttün. Saçların havaya kalktı. Neden?',opts:['Balon elektriklendi, saçını çekiyor','Saçların korktu','Balon ağırlaştı'],a:0,tip:'Sürtünce balon elektriklenir. Dene, zararsızdır!'},
   {t:'line',q:'Hangisi çok tehlikelidir?',lines:['Fenere pil takmak','Prize dokunmak','Kumandaya basmak'],a:[1],plain:true,tip:'Prizdeki elektrik çok güçlüdür. Asla dokunma.'},
-  {t:'kaydir',boss:true,q:'Pil ekle: lamba tam parlasın ama bozulmasın!',sahne:'pil',bas:1,hedef:[3,3],tip:'Az pil: sönük. Çok pil: bozulur. 3 pil tam yeter.'}
+  {t:'kaydir',boss:true,q:'Pil ekle: lamba tam parlasın ama bozulmasın!',sahne:'pil',sade:true,bas:1,hedef:[3,3],tip:'Az pil: sönük. Çok pil: bozulur. 3 pil tam yeter.'}
  ]},
  {id:'ek03',rev:3,title:'İletkenler ve Yalıtkanlar',desc:'Elektrik nelerden geçer?',ex:[
   {t:'tahmin',once:'teIletken',q:'Araya plastik kaşık koyarsak lamba yanar mı?',opts:['Yanmaz','Yanar'],a:0,neden:'Elektrik plastikten geçemez.',tip:'Plastik elektriği geçirmez.'},
