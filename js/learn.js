@@ -521,7 +521,7 @@ function labBtn(){const id=L&&L.lesson&&L.lesson.lab,x=typeof id==='string'&&typ
 /* Hata defterinde kalan soru sayısı: içerik güncellenip artık var olmayan sorular sayılmaz (yoksa defter hiç 'tertemiz' olmazdı) */
 const wrongLeft=()=>Object.keys(S.wrong).filter(id=>EXBYID[id]).length;
 function finish(){
-  clearInterval(timerI);
+  clearInterval(timerI);dayCheck();/* gece yarısını geçen ders bugünün hedefine yazılsın */
   const m=L.mode,secs=Math.round((Date.now()-L.t0)/1000),acc=(()=>{/* Doğruluk: cevaplanan sorular üzerinden (seviye sınavı ve erken biten kupa sınavında soru sayısı baştan belli değil) */
     const a=L.ans&&L.ans.size?L.ans:null;if(!a)return 100;let bad=0;a.forEach(e=>{if(L.first.has(e))bad++});return Math.round((a.size-bad)/a.size*100)})();
   const perfect=L.gradable>0&&L.first.size===0;
