@@ -11,7 +11,7 @@ function ankaMsg(){
   else if(S.hearts<=0){mood='sad';txt='Kalplerin bitti. Atölyede <b>alıştırma</b> yaparak kalp kazanabilirsin.';cta=['Atölye','#atolye']}
   else if(typeof streakLostToday==='function'&&streakLostToday()){mood='sad';txt=`<b>${S.lost.n} günlük</b> serin söndü, Anka çok üzgün. Bir ders yap, yeni seri başlasın!`;cta=cur?['Derse başla','lesson']:['Atölye','#atolye']}
   else if(S.lastDay!==t&&S.streak>0){mood='sad';txt=`Serin <b>${S.streak} gün</b>! Bugün bir ders yapmazsan söner.`;cta=cur?['Derse başla','lesson']:['Atölye','#atolye']}
-  else if(S.day.xp<S.goal){mood='happy';txt=`Bugünkü hedefine <b>${S.goal-S.day.xp} DP</b> kaldı. Hadi devam!`;cta=cur?['Devam et','lesson']:['Atölye','#atolye']}
+  else if(S.day.xp<S.goal){mood='happy';/* Günün ilk ziyaretinde saate göre selam */const hr=new Date().getHours(),hi=S.day.xp?'':hr>=5&&hr<12?'Günaydın! ':hr>=18&&hr<22?'İyi akşamlar! ':'';txt=`${hi}Bugünkü hedefine <b>${S.goal-S.day.xp} DP</b> kaldı. Hadi devam!`;cta=cur?['Devam et','lesson']:['Atölye','#atolye']}
   else if(!S.dailyDone[t]){mood='think';txt='Günün bulmacasını çözdün mü? <b>15 mozaik taşı</b> seni bekliyor.';cta=['Bulmaca','daily']}
   else{mood='cheer';txt='Bugünkü hedefini tamamladın! Laboratuvarda deney yapmaya ne dersin?';cta=['Laboratuvar','#lab']}
   return `<div class="card amsg">${anka(mood,84,undefined,'act-enter')}<div class="bub">${txt}</div>${cta?(cta[1][0]==='#'?`<a class="b3 sm" href="${cta[1]}">${cta[0]}</a>`:`<button class="b3 sm" type="button" data-amsg="${cta[1]}">${cta[0]}</button>`):''}<button class="x" type="button" data-amsg="hide" aria-label="Mesajı kapat">${ic('x',18)}</button></div>`;

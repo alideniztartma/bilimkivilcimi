@@ -50,6 +50,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Otonom robot dersi:** Etkileşimli alıştırması olmayan tek dersti. "Otonom mu, sürücülü mü?" kutulara ayırma alıştırması eklendi.
 - Derste 5 ya da daha fazla doğru serisi yapan çocuk, ders sonu ekranında "En uzun seri: 7 doğru" şeridini görüyor.
 - Ders sonundaki seri şeridi kilometre taşlarını kutluyor: "7 gün seri · Tam bir hafta!", 30 günde "Koca bir ay!", eski rekor geçilince "Yeni rekor!".
+- Ana sayfada Anka, günün ilk ziyaretinde saate göre "Günaydın!" ya da "İyi akşamlar!" diyor.
 - Art arda ikinci yanlışta "Doğru cevap:" yerine Anka cesaret veriyor, doğru cevap altında "Doğrusu:" ile yazıyor.
 
 ### 5. Performans ve erişilebilirlik
