@@ -50,7 +50,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - **Laboratuvar:** Deney alanı görev kartı ile araç şeridi arasında pul kadar kalıyordu. Artık deney sağda tam yükseklikte, görev ve araçlar solda.
 
 ### 3. Otomatik testler
-- `tests/` klasöründe 23 Playwright testi var (telefon ve masaüstü boyutunda toplam 29 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, seviye sınavı, kod satırlarının tek parça görünmesi, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt, sandık ödülü, açılış ekranı yedeği, eski WebView uyarısı, 320 px taşma, klavye odağı ve yatay ekran.
+- `tests/` klasöründe 24 Playwright testi var (telefon ve masaüstü boyutunda toplam 30 çalıştırma): veri doğrulama, alıştırmalar, doğru cevaplar, bütün derslerin bitirilmesi, seviye sınavı, kod satırlarının tek parça görünmesi, kaldıraç/devre klavye kullanımı, kalp bitince durma, sayfalar, laboratuvar, rastgele dokunma, yazdırma, uzaktan duyuru, bozuk kayıt, sandık ödülü, açılış ekranı yedeği, eski WebView uyarısı, 320 px taşma, klavye odağı ve yatay ekran.
 - `tests/veri-dogrula.js`: cevap anahtarı şık aralığında mı, aynı metinli şık var mı, eşleştirme belirsiz mi, robot bulmacası verilen blok sayısıyla çözülebiliyor mu?
 - `.github/workflows/test.yml`: testler her gönderimde GitHub'da çalışıyor (yaklaşık 3 dakika). APK derlemez, sürüm yayınlamaz.
 
@@ -77,6 +77,7 @@ Uygulamanın ekran yönü kilitli değil, ama yatay telefonda ve 1024×600 gibi 
 - Ders ilerleme çubuğu ekran okuyucuya kaçta kaç olduğunu söylüyor (önceden yalnızca "Ders ilerlemesi" diyordu). Kalp ve hızlı tur süresi de okunuyor ("5 kalp", "59 saniye kaldı"). Cevaptan sonraki "İşte bu!" / "Doğru cevap: …" geri bildirimi artık ekran okuyucuya duyuruluyor.
 - **Ders ve deney ekranı (klavye ve ekran okuyucu):** Ders ya da laboratuvar deneyi açıkken Tab tuşu ve ekran okuyucu, arkada kalan ana sayfada geziniyordu. Artık arka sayfa devre dışı kalıyor, odak derse ya da deneye geçiyor.
 - **Açılır pencereler (klavye):** Tab tuşu pencerenin arkasındaki sayfaya kaçıyordu; artık pencerenin içinde dönüyor. Pencere kapanınca odak, pencereyi açan düğmeye dönüyor (derste ise dersin içine).
+- **Kaldıraç ve devre alıştırmaları (klavye):** Kaldıraçtaki deliklere ve devredeki yuvalara Tab ile gelip Enter'a basınca hata atılıyor, kaldıraç alıştırması klavyeyle hiç oynanamıyordu (SVG öğesinde `.click()` yok). Düzeldi. Bütün alıştırma türlerini yalnızca klavyeyle tek tek denedim; diğerleri çalışıyor.
 - Derste Tab ile bir şıkka gelip Enter'a basınca şık seçiliyor (önceden doğrudan "Kontrol et" çalışıyordu). Fareyle kullanım değişmedi.
 - Derste şıklara uzun basınca yazı seçilip menü açılmıyor (çocuklar sık uzun basar). Soru metni seçilebilir kalıyor.
 - Öğretmen sayfasındaki öğrenci kodu kutusunda ve derslerdeki yazma kutusunda telefon klavyesinin otomatik düzeltmesi kapalı; kodlar ve cevaplar bozulmuyor.

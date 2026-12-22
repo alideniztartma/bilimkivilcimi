@@ -142,3 +142,16 @@ test('"hangi satır" alıştırmalarında kod satırları tek parça görünüyo
   expect(bolunen).toEqual([]);
   hataYok(hatalar);
 });
+
+test('kaldıraç ve devre alıştırmaları klavyeyle (Enter) hatasız oynanıyor', async ({ page }) => {
+  const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
+  for (const [t, sec] of [['lever', '.lvpeg'], ['circuit', '.cslot']]) {
+    await page.evaluate(t => { if (L) closeLesson(); const e = ALL_LESSONS.flatMap(l => l.ex).find(e => e.t === t); startMode('preview', { lesson: { id: 'x', title: 'x', ex: [e] } }); }, t);
+    await page.waitForTimeout(300);
+    await page.locator('#lesson ' + sec).first().focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(200);
+  }
+  await page.evaluate(() => { if (L) closeLesson(); });
+  hataYok(hatalar);
+});

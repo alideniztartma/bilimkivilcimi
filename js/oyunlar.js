@@ -44,7 +44,7 @@ const PLAY_T={
     ch()};
   el.innerHTML=qHead(ex,top)+`<figure class="lfig cfig"><svg class="cboard" viewBox="0 0 360 220"></svg></figure><div class="ctray" aria-label="Parçalar"></div>`;
   let sel=-1;
-  el.addEventListener('keydown',e=>{if(o.done)return;if(e.key==='Enter'||e.key===' '){const s=e.target.closest('.cslot');if(s){e.preventDefault();s.click()}}});
+  el.addEventListener('keydown',e=>{if(o.done)return;if(e.key==='Enter'||e.key===' '){const s=e.target.closest('.cslot');if(s){e.preventDefault();s.dispatchEvent(new MouseEvent('click',{bubbles:true}))/* SVG öğesinde .click() yok */}}});
   el.addEventListener('click',e=>{if(o.done)return;
     const b=e.target.closest('.pt[data-p]');if(b){const free=sel>=0&&fill[sel]<0?sel:fill.indexOf(-1);if(free<0)return;fill[free]=+b.dataset.p;sel=-1;sfx.tap();draw();if(fill.every(x=>x>=0)&&o.ready())autoCheck(o);return}
     const s=e.target.closest('.cslot');if(s){const i=+s.dataset.s;if(fill[i]>=0){fill[i]=-1;sfx.tap();sel=i;draw()}else{sel=i;$$('.cslot',el).forEach(g=>g.classList.toggle('sel',+g.dataset.s===i))}}});
@@ -98,7 +98,7 @@ const PLAY_T={
       ${sel?'':`<g transform="translate(${cx+max*U+2} 40)">${gt(0,0,m2+' kg',{s:12,c:GK.terra})}${gt(0,16,'nereye?',{s:11,w:600,c:'#6B604A'})}</g>`}`;
     ch()};
   el.innerHTML=qHead(ex,top)+`<figure class="lfig lvfig"><svg class="lvsvg" viewBox="0 0 360 190"></svg></figure><p class="lvnote">Sağdaki deliklerden birine dokun.</p>`;
-  el.addEventListener('keydown',e=>{if(o.done)return;if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.lvpeg');if(g){e.preventDefault();g.click()}}});
+  el.addEventListener('keydown',e=>{if(o.done)return;if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.lvpeg');if(g){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))/* SVG öğesinde .click() yok */}}});
   el.addEventListener('click',e=>{const g=e.target.closest('.lvpeg');if(!g||o.done)return;sel=+g.dataset.d;sfx.tap();draw();autoCheck(o)});
   draw();
   o.ready=()=>sel!==null;
