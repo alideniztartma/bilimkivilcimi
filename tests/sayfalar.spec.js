@@ -111,6 +111,16 @@ test('uygulamada açılış ekranı, main.js hata verse de kalkar', async ({ pag
   expect(await page.evaluate(() => window.__gizle)).toBeGreaterThan(0);
 });
 
+test('çok eski WebView: boş ekran yerine güncelleme mesajı', async ({ page }, info) => {
+  test.skip(info.project.name !== 'telefon', 'Bir kez denemek yeter');
+  await hazirla(page, { name: 'Test' }); await ac(page);
+  await expect(page.locator('#eski')).toHaveCount(0);
+  await page.addInitScript(() => { const o = CSS.supports; CSS.supports = (a, b) => a === 'aspect-ratio' ? false : o.call(CSS, a, b); });
+  await page.reload();
+  await expect(page.locator('#eski')).toBeVisible();
+  await expect(page.locator('#eski')).toContainText('güncelle');
+});
+
 test('hazine sandığı hızlı çift dokunuşta ödülü bir kez verir', async ({ page }) => {
   const hatalar = await hazirla(page, { gems: 100, done: { u1l1: 1, u1l2: 1, u1l3: 1, u1l4: 1, u1l5: 1, u1l6: 1 } });
   await ac(page);
