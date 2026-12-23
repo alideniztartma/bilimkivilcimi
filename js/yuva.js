@@ -145,7 +145,7 @@ function mzTick(){const s=MZ.song,mel=s.mel.split(' '),bass=s.bass.split(' '),e=
     const dk=s.drum[i%s.drum.length];if(dk&&dk!=='.')mzDrum(dk,t);
     if(s.vox&&s.vox[i]){const b=MZ.vox[s.vox[i]];if(b){const src=AC.createBufferSource(),g=AC.createGain();src.buffer=b;g.gain.value=1.5;src.connect(g);g.connect(MZ.out);src.start(t)}}
     MZ.step++;MZ.next+=e}}
-function startTune(){if(!S.sound)return false;
+function startTune(){if(S.music===false)return false;
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{});
     mzLoadVox();stopTune(true);MZ.songI=(MZ.songI+1)%SONGS.length;MZ.song=SONGS[MZ.songI];
     MZ.out=AC.createGain();MZ.out.gain.value=0;MZ.out.gain.linearRampToValueAtTime(.55,AC.currentTime+.3);MZ.out.connect(AC.destination);
@@ -154,8 +154,9 @@ function stopTune(now){clearInterval(MZ.t);MZ.t=null;const o=MZ.out;MZ.out=null;
 let musicT=null;
 function stopMusic(){YV.music=false;clearInterval(musicT);stopTune();const r=$('#pgNest .nrad');if(r){r.classList.remove('playing');r.setAttribute('aria-pressed','false');r.setAttribute('aria-label','Radyo: müzik aç, Anka dans etsin')}}
 function toggleMusic(){if(YV.sleep){nestSay('Şşş… Anka uyuyor.');return}if(YV.music){stopMusic();nestBird(petMood(),'act-nod');nestSay('Ne güzel danstı!');return}
+  if(S.music===false){nestSay('Müzik kapalı. Profil’den açabilirsin.');return}
   YV.music=true;{const r=$('#pgNest .nrad');r.classList.add('playing');r.setAttribute('aria-pressed','true');r.setAttribute('aria-label','Radyo çalıyor. Durdurmak için dokun.')}closeTray();nestBird('cheer','act-dance');addJoy(5);
-  const name=startTune();nestSay(name?'♪ '+name+' çalıyor. Hadi dans edelim!':'Ses kapalı, Profil\'den açabilirsin. Ben yine de dans ediyorum!');
+  const name=startTune();nestSay(name?'♪ '+name+' çalıyor. Hadi dans edelim!':'Müzik çalamadı. Ben yine de dans ediyorum!');
   const notes=()=>{const r=$('#pgNest .nrad');if(!r||!YV.music){stopMusic();return}const b=r.getBoundingClientRect();heartsAt(b.left+b.width/2,b.top+10,2,'nnote');const s=$('#nBird svg.anka');if(s&&!YV.busy)ankaAct(s,pick(['dance','wiggle','jump','spin']))}
   notes();musicT=setInterval(notes,1300)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&YV.music)stopMusic()});
@@ -174,9 +175,11 @@ function feed(id,from){const it=SHOP.find(i=>i.id===id),p=S.pet;if(YV.busy||!it)
     const b=$('#nBird');if(b){const r=b.getBoundingClientRect();heartsAt(r.left+r.width/2,r.top+r.height*.3,3)}},reduce?300:1500))}
 function buyItem(id,inNest){const it=SHOP.find(i=>i.id===id);if(!it||S.gems<it.price){if(inNest){nestSay('Bunun için '+(it?it.price:'')+' mozaik taşı lazım. Ders yaparak mozaik taşı kazanabilirsin!');nestBird('sad');sfx.bad();return false}toast(fi('gem',20)+' Yeterli mozaik taşın yok. Ders yaparak mozaik taşı kazanabilirsin.');sfx.bad();return false}
   S.gems-=it.price;if(it.food)S.pet.inv[id]=(S.pet.inv[id]||0)+1;else if(it.cos){S.owned[id]=1;S.wear[it.slot]=id}save();sfx.coin();renderStats();nestBars();return true}
-function openTray(k){if(YV.sleep){nestSay('Anka uyuyor. Önce pencereye dokunup uyandır.');return}if(YV.tray===k){closeTray();return}YV.tray=k;sfx.tap();trayRender();
+function openTray(k){if(YV.sleep){nestSay('Anka uyuyor. Önce pencereye dokunup uyandır.');return}if(YV.tray===k){closeTray();return}closeTray();YV.tray=k;sfx.tap();trayRender();
   nestSay(k==='food'?'Bir yiyeceği bana sürükle ya da dokun!':'Hangisini giyeyim?')}
-function closeTray(){YV.tray=null;YV.sel=null;const t=$('#nTray');if(t){t.hidden=true;t.innerHTML=''}$$('#pgNest .nobj').forEach(o=>o.classList.remove('on'))}
+function closeTray(){const restore=YV.tray==='wear'&&YV.sel;YV.tray=null;YV.sel=null;clearTimeout(YV.prevT);YV.prevT=0;const t=$('#nTray');if(t){t.hidden=true;t.innerHTML=''}$$('#pgNest .nobj').forEach(o=>o.classList.remove('on'));nestTrayLayout();if(restore&&!YV.sleep&&!YV.busy)nestBird(petMood())}
+function nestTrayLayout(){const sc=$('#nScene'),t=$('#nTray');if(!sc||!t)return;const open=!t.hidden;sc.classList.toggle('tray-open',open);sc.style.setProperty('--tray-height',(open?t.offsetHeight:0)+'px')}
+addEventListener('resize',nestTrayLayout);
 const needTxt=pr=>S.gems>=pr?'':`<em class="nneed">${pr} mozaik taşı gerekli</em>`;
 const priceTag=pr=>`<span class="nprice ${S.gems>=pr?'':'no'}">${fi('gem',12)} ${pr}</span>`;
 const trayRow=h=>`<div class="ntwrap"><div class="ntrow">${h}</div><span class="nthint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>`;
@@ -184,17 +187,19 @@ function trayRender(){const t=$('#nTray');if(!t||!YV.tray)return;const p=S.pet;t
   $$('#pgNest .nobj').forEach(o=>o.classList.toggle('on',o.dataset.nobj===YV.tray));
   const keep=t.querySelector('.ntrow'),sl=keep?keep.scrollLeft:0;
   if(YV.tray==='food'){t.innerHTML=`<div class="nth"><b>Sepet</b><span>Sürükle ya da dokun</span><button type="button" class="nx" data-nclose aria-label="Kapat">${ic('x',18)}</button></div>`+trayRow(FOODS().map(f=>{const n=p.inv[f.id]||0;
-      return `<button type="button" class="nti ${n?'':'empty'}" ${n?`data-food="${f.id}"`:`data-nbuy="${f.id}"`} aria-label="${f.name}${n?', '+n+' tane var':', '+(S.gems>=f.price?'satın al '+f.price+' mozaik taşı':f.price+' mozaik taşı gerekli')}">${foodIcon(f.id,54)}${n?`<span class="ncnt">×${n}</span>`:priceTag(f.price)}<small>${f.name}</small>${n?'':needTxt(f.price)}</button>`}).join(''))}
+      return `<button type="button" class="nti ${n?'':'empty'}" ${n?`data-food="${f.id}"`:`data-nfoodpre="${f.id}"`} aria-label="${f.name}${n?', '+n+' tane var':', önizle, '+f.price+' mozaik taşı'}">${foodIcon(f.id,54)}${n?`<span class="ncnt">×${n}</span>`:priceTag(f.price)}<small>${f.name}</small>${n?'':'<em class="nneed ok">Önizle</em>'}</button>`}).join(''))}
   else{t.innerHTML=`<div class="nth"><b>Dolap</b><span class="nslots">${Object.entries(SLOTS).map(([k,n])=>`<button type="button" data-nslot="${k}" aria-pressed="${YV.slot===k}">${n}</button>`).join('')}</span><button type="button" class="nx" data-nclose aria-label="Kapat">${ic('x',18)}</button></div>`+trayRow(WEARS().filter(w=>w.slot===YV.slot).map(w=>{const own=S.owned[w.id],on=S.wear[w.slot]===w.id,sel=!own&&YV.sel===w.id,can=S.gems>=w.price;
-      return `<button type="button" class="nti wr ${own?'':'empty'} ${on?'on':''} ${sel?'sel':''}" ${own?`data-wear="${w.id}"`:`data-npre="${w.id}"`} aria-pressed="${on}" aria-label="${w.name}${own?(on?', takılı':', giy'):(sel?(can?', satın al '+w.price+' mozaik taşı':', '+w.price+' mozaik taşı gerekli'):', önizle')}">${anka('happy',58,w.id)}${own?(on?`<span class="ncnt">${ic('check',12)}</span>`:''):priceTag(w.price)}<small>${w.name}</small>${own?'':sel?(can?'<em class="nbuy">Satın al</em>':needTxt(w.price)):'<em class="nneed ok">Önizle</em>'}</button>`}).join(''))}
-  const r=t.querySelector('.ntrow');if(r){r.scrollLeft=sl;nthintUpd(r)}}
+      return `<button type="button" class="nti wr ${own?'':'empty'} ${on?'on':''} ${sel?'sel':''}" ${own?`data-wear="${w.id}"`:`data-npre="${w.id}"`} aria-pressed="${on}" aria-label="${w.name}${own?(on?', takılı':', giy'):(sel?(can?', satın al '+w.price+' mozaik taşı':', '+w.price+' mozaik taşı gerekli'):', önizle')}">${anka('happy',58,w.id)}${own?(on?`<span class="ncnt">${ic('check',12)}</span>`:''):priceTag(w.price)}<small>${w.name}</small>${own?'':sel?'<em class="nbuy">Seçildi</em>':'<em class="nneed ok">Önizle</em>'}</button>`}).join(''))}
+  const chosen=YV.sel&&SHOP.find(i=>i.id===YV.sel);
+  if(chosen&&(YV.tray==='food'?chosen.food:chosen.cos))t.insertAdjacentHTML('beforeend',`<div class="nconfirm"><span><b>${esc(chosen.name)}</b>${chosen.food?` · +${chosen.food.t} tokluk`:''}</span><button type="button" class="b3" data-nconfirm="${chosen.id}" ${S.gems<chosen.price?'disabled':''}>${fi('gem',13)} ${chosen.price} · Satın al</button></div>`);
+  const r=t.querySelector('.ntrow');if(r){r.scrollLeft=sl;nthintUpd(r)}nestTrayLayout()}
 function nthintUpd(r){const w=r&&r.parentElement;if(!w)return;w.classList.toggle('more',r.scrollWidth-r.clientWidth-r.scrollLeft>6)}
 document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('ntrow'))nthintUpd(e.target)},true);
-/* Dolap önizleme: Anka seçilen kıyafeti 2-3 saniye giymiş görünür */
+/* Dolap önizleme: açık seçim boyunca kıyafeti göster; satın alma ayrı onay düğmesidir. */
 function previewWear(id){const it=SHOP.find(i=>i.id===id);if(!it)return;const b=$('#nBird');if(!b)return;
   clearTimeout(YV.moodT);YV.moodT=0;
   const acc=['neck','face','head'].map(k=>k===it.slot?id:S.wear[k]).filter(Boolean);
-  ankaSwap(b,anka('wow',260,acc,'act-spin'));clearTimeout(YV.prevT);YV.prevT=setTimeout(()=>{YV.prevT=0;YV.sel=null;if(YV.tray==='wear')trayRender();if(!YV.busy&&!YV.sleep&&$('#nBird'))nestBird(petMood())},2600)}
+  ankaSwap(b,anka('wow',260,acc,'act-nod'));clearTimeout(YV.prevT);YV.prevT=0}
 /* yiyecek sürükleme */
 document.addEventListener('pointerdown',e=>{const f=e.target.closest('#pgNest [data-food]');if(!f||YV.busy)return;YV.drag={id:f.dataset.food,x0:e.clientX,y0:e.clientY,moved:false,el:null}});
 document.addEventListener('pointermove',e=>{const d=YV.drag;if(!d)return;const dx=e.clientX-d.x0,dy=e.clientY-d.y0;if(!d.moved&&Math.hypot(dx,dy)>8){if(Math.abs(dx)>Math.abs(dy)){YV.drag=null;return}d.moved=true;d.el=document.createElement('div');d.el.className='ndrag';d.el.innerHTML=foodIcon(d.id,64);document.body.appendChild(d.el);const b=$('#nBird');if(b)b.classList.add('want')}
@@ -206,14 +211,17 @@ document.addEventListener('click',e=>{
   if(!e.target.closest('#pgNest'))return;
   const o=e.target.closest('[data-nobj]');if(o){const k=o.dataset.nobj;if(k==='window'){sfx.tap();setSleep(!YV.sleep);return}if(k==='music'){toggleMusic();return}openTray(k);return}
   if(e.target.closest('[data-nclose]')){closeTray();return}
-  const sl=e.target.closest('[data-nslot]');if(sl){YV.slot=sl.dataset.nslot;YV.sel=null;sfx.tap();trayRender();return}
+  const sl=e.target.closest('[data-nslot]');if(sl){if(YV.sel)nestBird(petMood());YV.slot=sl.dataset.nslot;YV.sel=null;sfx.tap();trayRender();return}
   const m=e.target.closest('[data-nmeter]');if(m){sfx.tap();nestSay(m.dataset.nmeter==='food'?'Tok: karnımın ne kadar dolu olduğunu gösterir. Sepetten yiyecek verirsen dolar.':'Mutlu: ne kadar neşeli olduğumu gösterir. Beni okşa, oyun oyna ya da müzik aç, dolsun!');return}
-  const pv=e.target.closest('[data-npre]');if(pv){const it=SHOP.find(i=>i.id===pv.dataset.npre);
-    if(YV.sel===it.id){if(buyItem(it.id,true)){YV.sel=null;nestBird('wow','act-spin');nestSay('Yeni bir şey mi? Hemen giyiyorum!');trayRender()}return}
-    YV.sel=it.id;sfx.tap();previewWear(it.id);nestSay(it.name+' böyle görünüyor! '+(S.gems>=it.price?'Almak için tekrar dokun.':it.price+' mozaik taşı gerekli, ders yaparak kazanabilirsin.'));trayRender();return}
-  const b=e.target.closest('[data-nbuy]');if(b){const it=SHOP.find(i=>i.id===b.dataset.nbuy);if(buyItem(it.id,true)){if(it.cos){nestBird('wow','act-spin');nestSay('Yeni bir şey mi? Hemen giyiyorum!')}else nestSay(it.name+' sepete eklendi!');trayRender()}return}
-  const w=e.target.closest('[data-wear]');if(w){const it=SHOP.find(i=>i.id===w.dataset.wear);S.wear[it.slot]=S.wear[it.slot]===it.id?null:it.id;save();sfx.tap();
+  const pv=e.target.closest('[data-npre]');
+  if(pv){const it=SHOP.find(i=>i.id===pv.dataset.npre);if(!it)return;YV.sel=it.id;sfx.tap();previewWear(it.id);nestSay(it.name+' böyle görünüyor!');trayRender();return}
+  const fp=e.target.closest('[data-nfoodpre]');
+  if(fp){const it=SHOP.find(i=>i.id===fp.dataset.nfoodpre);if(!it)return;YV.sel=it.id;sfx.tap();nestSay(it.name+' sepete eklenebilir.');trayRender();return}
+  const b=e.target.closest('[data-nconfirm]');
+  if(b){const it=SHOP.find(i=>i.id===b.dataset.nconfirm);if(!it||YV.sel!==it.id||b.disabled)return;if(buyItem(it.id,true)){YV.sel=null;if(it.cos){nestBird('wow','act-nod');nestSay('Yeni bir şey mi? Hemen giyiyorum!')}else nestSay(it.name+' sepete eklendi!');trayRender()}return}
+  const w=e.target.closest('[data-wear]');if(w){const it=SHOP.find(i=>i.id===w.dataset.wear);YV.sel=null;S.wear[it.slot]=S.wear[it.slot]===it.id?null:it.id;save();sfx.tap();
     nestBird(S.wear[it.slot]?'wow':'happy','act-spin');nestSay(S.wear[it.slot]?pickL(['Nasıl görünüyorum?','Bu bana çok yakıştı!','Şimdi çok havalıyım!']):'Tamam, onu çıkardım.');trayRender();return}
+  const fd=e.target.closest('[data-food]');if(fd&&e.detail===0){feed(fd.dataset.food);return}
   if(YV.tray&&!e.target.closest('#nTray'))closeTray();
 });
 addEventListener('hashchange',()=>{if(location.hash!=='#yuva'){stopMusic();clearNestTimers();YV.drag=null;const b=$('#nBird');if(b)b.classList.remove('want','over')}});

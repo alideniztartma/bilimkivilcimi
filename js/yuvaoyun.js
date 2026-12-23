@@ -51,39 +51,41 @@ function nestVisit(){
 
 /* ---------- oyun kutusu ---------- */
 const GAMES=[
-  {id:'ball',name:'Top Yakala',desc:'Topu yukarı, Anka\'ya fırlat!',pic:()=>`<span style="color:#B7372A">${ic('ball',40)}</span>`},
-  {id:'corn',name:'Mısır Topla',desc:'Sepeti kaydır, taşlardan kaç!',pic:()=>foodIcon('misir',48)},
-  {id:'simon',name:'Sırayı Tekrarla',desc:'Renklerin sırasını hatırla!',pic:()=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="19" height="19" rx="3" fill="#D9822B"/><rect x="23" y="2" width="19" height="19" rx="3" fill="#4B5A3A"/><rect x="2" y="23" width="19" height="19" rx="3" fill="#B7372A"/><rect x="23" y="23" width="19" height="19" rx="3" fill="#E8B53A"/><g fill="#FBF6EA" font-size="11" font-weight="800" text-anchor="middle" font-family="Manrope,sans-serif"><text x="11.5" y="15.5">1</text><text x="32.5" y="15.5">2</text><text x="11.5" y="36.5">3</text><text x="32.5" y="36.5">4</text></g></svg>`}];
+  {id:'ball',name:'Top Yakala',desc:'Topu Anka’ya doğru yukarı kaydır ve bırak. 30 saniyede olabildiğince çok top yakalat!',pic:()=>`<span style="color:#B7372A">${ic('ball',40)}</span>`},
+  {id:'corn',name:'Mısır Topla',desc:'Sepeti sağa sola kaydır. Mısır +1, altın mısır +3, taş −2 puan.',pic:()=>foodIcon('misir',48)},
+  {id:'simon',name:'Sırayı Tekrarla',desc:'Anka’nın gösterdiği renkleri sırayla hatırla. Her tur bir renk eklenir.',pic:()=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="19" height="19" rx="3" fill="#D9822B"/><rect x="23" y="2" width="19" height="19" rx="3" fill="#4B5A3A"/><rect x="2" y="23" width="19" height="19" rx="3" fill="#B7372A"/><rect x="23" y="23" width="19" height="19" rx="3" fill="#E8B53A"/><g fill="#FBF6EA" font-size="11" font-weight="800" text-anchor="middle" font-family="Manrope,sans-serif"><text x="11.5" y="15.5">1</text><text x="32.5" y="15.5">2</text><text x="11.5" y="36.5">3</text><text x="32.5" y="36.5">4</text></g></svg>`}];
 function gamesTray(){const t=$('#nTray');if(!t)return;t.hidden=false;
   $$('#pgNest .nobj').forEach(o=>o.classList.toggle('on',o.dataset.nobj==='games'));
   const best=S.pet.best||{};
   t.innerHTML=`<div class="nth"><b>Oyunlar</b><span>Bir oyun seç</span><button type="button" class="nx" data-nclose aria-label="Kapat">${ic('x',18)}</button></div>
-  <div class="ntrow">${GAMES.map(g=>`<button type="button" class="nti ngi" data-ngame="${g.id}" aria-label="${g.name}. ${g.desc}">${g.pic()}<small>${g.name}</small>${best[g.id]?`<span class="nbest">${fi('star',11)} Rekor: ${best[g.id]}</span>`:''}</button>`).join('')}</div>`}
+  <div class="ntrow">${GAMES.map(g=>`<button type="button" class="nti ngi" data-ngame="${g.id}" aria-label="${g.name}. ${g.desc}">${g.pic()}<small>${g.name}</small>${best[g.id]?`<span class="nbest">${fi('star',11)} Rekor: ${best[g.id]}</span>`:''}</button>`).join('')}</div>`;nestTrayLayout()}
 
 /* ---------- oyun çerçevesi ---------- */
 let NG=null;
-function gameOpen(id){
+function gameOpen(id,retry=false){
   if(YV.sleep){nestSay('Anka uyuyor. Önce pencereye dokunup uyandır.');return}
   if(NG)gameClose();
   if(typeof clearNestTimers==='function')clearNestTimers();
   stopMusic();closeTray();
   const sc=$('#nScene');if(!sc)return;
-  const g=GAMES.find(x=>x.id===id);
+  const g=GAMES.find(x=>x.id===id);if(!g)return;
   sc.insertAdjacentHTML('beforeend',`<div class="ngame" id="nGame" role="dialog" aria-label="${g.name}">
     <div class="nghud"><button type="button" class="nround ngexit" id="ngX" aria-label="Oyundan çık">${ic('x',18)}<span>Çık</span></button>
       <b class="ngname">${g.name}</b>
       ${id==='simon'?'':`<span class="nchip" title="Kalan süre">${ic('timer',16)}<small>Süre</small><b id="ngT">30</b></span>`}
       <span class="nchip" title="${id==='simon'?'Tur':'Puan'}">${fi('star',16)}<small>${id==='simon'?'Tur':'Puan'}</small><b id="ngS">0</b></span></div>
     <div class="ngplay" id="ngPlay"></div>
-    <p class="nghint" id="ngHint"></p>
+    <p class="nghint" id="ngHint" aria-live="polite">${esc(g.desc)}</p>
     <div class="ngend" id="ngEnd" hidden></div></div>`);
   NG={id,score:0,t0:0,left:30,raf:0,timer:0,over:false,onResize:null};
   $('#ngX').onclick=()=>gameClose();
-  ({ball:ballGame,corn:cornGame,simon:simonGame})[id]();
+  const me=NG,begin=()=>{if(NG!==me||me.started)return;me.started=true;const intro=$('#ngIntro');if(intro)intro.remove();({ball:ballGame,corn:cornGame,simon:simonGame})[id]()};
+  if(retry)begin();
+  else{$('#ngPlay').insertAdjacentHTML('beforeend',`<div class="ngintro" id="ngIntro"><div class="ngcard">${g.pic()}<h3>${g.name}</h3><p>${esc(g.desc)}</p><button type="button" class="b3" id="ngStart">Başla</button></div></div>`);$('#ngStart').onclick=begin}
 }
 function gameClose(){if(!NG)return;cancelAnimationFrame(NG.raf);clearInterval(NG.timer);if(NG.onResize)removeEventListener('resize',NG.onResize);if(NG.stop)NG.stop();NG=null;const e=$('#nGame');if(e)e.remove();nestBird(petMood(),'act-nod')}
 function gameScore(d){NG.score=Math.max(0,NG.score+d);const s=$('#ngS');if(s){s.textContent=NG.score;s.parentElement.classList.remove('bump');void s.offsetWidth;s.parentElement.classList.add('bump')}}
-function gameTimer(onEnd){NG.left=30;const t=$('#ngT');NG.timer=setInterval(()=>{if(!NG||document.hidden)return;NG.left--;if(t)t.textContent=NG.left;if(NG.left<=5&&NG.left>0)sfx.tick&&sfx.tick();if(NG.left<=0){clearInterval(NG.timer);onEnd()}},1000)}
+function gameTimer(onEnd){const me=NG;me.left=30;const t=$('#ngT');me.timer=setInterval(()=>{if(NG!==me||me.over||document.hidden)return;me.left--;if(t)t.textContent=me.left;if(me.left<=5&&me.left>0)sfx.tick&&sfx.tick();if(me.left<=0){clearInterval(me.timer);onEnd()}},1000)}
 function gameEnd(unit){
   if(!NG||NG.over)return;NG.over=true;cancelAnimationFrame(NG.raf);clearInterval(NG.timer);if(NG.stop)NG.stop();
   const id=NG.id,sc=NG.score,best=S.pet.best[id]||0,rec=sc>best;if(rec)S.pet.best[id]=sc;
@@ -96,18 +98,18 @@ function gameEnd(unit){
     <div class="ngbtns"><button type="button" class="b3 ghost" id="ngHome">Yuvaya dön</button><button type="button" class="b3" id="ngAgain">Tekrar oyna</button></div></div>`;
   sfx.win();if(sc>0&&typeof confetti==='function'&&rec)confetti();
   $('#ngHome').onclick=()=>gameClose();
-  $('#ngAgain').onclick=()=>{if(!NG)return;const k=NG.id;gameClose();gameOpen(k)};
+  $('#ngAgain').onclick=()=>{if(!NG)return;const k=NG.id;gameClose();gameOpen(k,true)};
 }
 /* Tuval: oyun alanının boyutunda, keskin görünmesi için piksel yoğunluğuna göre */
 function gameCanvas(){
-  const p=$('#ngPlay'),c=document.createElement('canvas');p.appendChild(c);
-  const fit=()=>{if(!NG||!p.isConnected)return;const r=p.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(2.5,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;c.style.width=r.width+'px';c.style.height=r.height+'px';
+  const me=NG,p=$('#ngPlay'),c=document.createElement('canvas');p.appendChild(c);
+  const fit=()=>{if(NG!==me||me.over||!p.isConnected)return;const r=p.getBoundingClientRect();if(!r.width||!r.height)return;const d=Math.min(2.5,devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h;}c.style.width=r.width+'px';c.style.height=r.height+'px';
     const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);NG.W=r.width;NG.H=r.height};
   NG.onResize=fit;addEventListener('resize',fit);fit();
   /* Oyun görünmeyen bir alanda açıldıysa boyut sonradan gelir: o zamana kadar döngü bekler (bkz. gameLoop) */
-  if(!NG.W&&typeof ResizeObserver==='function'){const ro=new ResizeObserver(()=>{fit();if(NG&&NG.W)ro.disconnect()});ro.observe(p);const st=NG.stop;NG.stop=()=>{ro.disconnect();if(st)st()}}
+  if(typeof ResizeObserver==='function'){const ro=new ResizeObserver(fit);ro.observe(p);const st=NG.stop;NG.stop=()=>{ro.disconnect();if(st)st()}}
   return c}
-function gameLoop(step){let last=performance.now();const f=now=>{if(!NG||NG.over)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!document.hidden&&NG.W>0&&NG.H>0)step(dt);NG.raf=requestAnimationFrame(f)};NG.raf=requestAnimationFrame(f)}
+function gameLoop(step){const me=NG;let last=performance.now();const f=now=>{if(NG!==me||me.over)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!document.hidden&&NG.W>0&&NG.H>0)step(dt);if(NG===me&&!me.over)me.raf=requestAnimationFrame(f)};NG.raf=requestAnimationFrame(f)}
 function drawPops(x,list,dt){for(let i=list.length-1;i>=0;i--){const p=list[i];p.y+=p.vy*dt;p.a-=dt*1.1;if(p.a<=0){list.splice(i,1);continue}x.save();x.globalAlpha=Math.max(0,p.a);x.font='800 22px Manrope,system-ui,sans-serif';x.textAlign='center';x.lineWidth=4;x.strokeStyle='#FBF6EA';x.strokeText(p.t,p.x,p.y);x.fillStyle=p.c;x.fillText(p.t,p.x,p.y);x.restore()}}
 function drawBg(x,W,H){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#F7E7C6');g.addColorStop(.72,'#EED3A0');g.addColorStop(.72,'#C9A26B');g.addColorStop(1,'#A8743F');x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle='rgba(163,70,31,.08)';for(let i=0;i<W;i+=26)for(let j=0;j<H*.7;j+=26)if(((i+j)/26)%2===0)x.fillRect(i+3,j+3,20,20)}
@@ -134,6 +136,7 @@ function ballGame(){
     const L=Math.hypot(dx,dy),sp=NG.H*1.25;ball.vx=dx/L*sp;ball.vy=dy/L*sp;ball.fly=true;sfx.tap()};
   gameTimer(()=>gameEnd('top yakaladın'));
   gameLoop(dt=>{const W=NG.W,H=NG.H,aw=Math.min(W*.42,H*.36),ay=H*.12;
+    if(!Number.isFinite(ball.x)||!Number.isFinite(ball.y)||(!ball.fly&&(Math.abs(ball.x-W/2)>1||Math.abs(ball.y-(H-70))>1)))reset();
     if(Math.abs(aTarget-ax)<.02)aTarget=.2+Math.random()*.6;ax+=Math.sign(aTarget-ax)*Math.min(Math.abs(aTarget-ax),aSpeed*dt);
     moodT-=dt;if(moodT<=0)mood='happy';
     if(ball.fly){ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.spin+=dt*8;
@@ -262,7 +265,7 @@ document.addEventListener('click',e=>{
   if(!e.target.closest('#pgNest'))return;
   const t=e.target.closest('[data-nobj="games"]');
   if(t){e.stopPropagation();if(YV.sleep){nestSay('Anka uyuyor. Önce pencereye dokunup uyandır.');return}
-    if(YV.tray==='games'){closeTray();return}YV.tray='games';sfx.tap();gamesTray();nestSay('Hangi oyunu oynayalım?');return}
+    if(YV.tray==='games'){closeTray();return}closeTray();YV.tray='games';sfx.tap();gamesTray();nestSay('Hangi oyunu oynayalım?');return}
   const g=e.target.closest('[data-ngame]');if(g){e.stopPropagation();sfx.tap();gameOpen(g.dataset.ngame);return}
   if(e.target.closest('#nCam')){e.stopPropagation();if(YV.sleep){nestSay('Uyurken fotoğraf çekme, flaş beni uyandırır!');return}nestPhoto();return}
 },true);

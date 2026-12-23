@@ -1,5 +1,5 @@
 /* #BilimKıvılcımı · Atölye: tam ekran, dik, dokun ve sürükle deney oyunları.
-   6 deney, her birinde 5 kısa bölüm. Az yazı: kısa başlık, 1-2 adım, büyük resimler, el animasyonuyla ipucu.
+   6 deney, her birinde kısa bölümler. Az yazı: kısa başlık, 1-2 adım, büyük resimler, el animasyonuyla ipucu.
    Bölüm bitince tek cümlelik "neden?" ve küçük bir animasyon. Deney defteri, formül ve kaydırma çubuğu yok. */
 'use strict';
 
@@ -99,19 +99,22 @@ function renderExp(id){
     else if(a==='say'){try{stopSpeak();speak(x.levels[GM.lv].why)}catch(_){}}});
   GM.ro=new ResizeObserver(()=>fitCv());GM.ro.observe($('#xpStage'));fitCv();
   startLevel(lv);
-  let last=performance.now();
-  const loop=t=>{if(!GM)return;const dt=Math.min(.033,(t-last)/1000);last=t;if(!document.hidden){if(GM.over){if(GM.wc)try{winAnim(dt)}catch(err){console.error(err)}}else{GM.t+=dt;
-    try{GM.g.frame&&GM.g.frame(dt,GM.t);render(dt);handFrame(dt);if(GM.wc)winAnim(dt)}catch(err){console.error(err)}}}GM.raf=requestAnimationFrame(loop)};
+  const session=GM;let last=performance.now();
+  const loop=t=>{if(GM!==session)return;const dt=Math.min(.033,(t-last)/1000);last=t;if(!document.hidden){if(GM.over){if(GM.wc)try{winAnim(dt)}catch(err){console.error(err)}}else{GM.t+=dt;
+    try{GM.g.frame&&GM.g.frame(dt,GM.t);render(dt);handFrame(dt);if(GM.wc)winAnim(dt)}catch(err){console.error(err)}}}if(GM===session)GM.raf=requestAnimationFrame(loop)};
   GM.raf=requestAnimationFrame(loop);
 }
 function fitCv(){if(!GM)return;const st=$('#xpStage'),w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const d=Math.min(window.devicePixelRatio||1,2);
   GM.W=400;GM.H=Math.round(clamp(h/w*400,260,1000));const cw=Math.min(w,h*400/GM.H),ch=cw*GM.H/400;
   GM.cv.width=Math.round(cw*d);GM.cv.height=Math.round(ch*d);GM.cv.style.width=cw+'px';GM.cv.style.height=ch+'px';GM.cv.style.margin='0 auto';GM.sc=GM.cv.width/GM.W;
-  if(GM.g&&GM.g.layout)GM.g.layout(GM.W,GM.H)}
+  if(GM.g&&GM.g.layout)GM.g.layout(GM.W,GM.H);
+  // Resizing a canvas clears its pixels, including the final frame of a failed/won round.
+  // Keep that frame visible when the feedback text changes the size of the stage.
+  if(GM.over&&GM.g&&GM.g.draw)render(0)}
 function render(dt){
   const c=GM.c;c.setTransform(GM.sc,0,0,GM.sc,0,0);c.clearRect(0,0,GM.W,GM.H);
   if(GM.sh>0){c.translate((Math.random()-.5)*GM.sh,(Math.random()-.5)*GM.sh);GM.sh=Math.max(0,GM.sh-dt*36)}
-  c.save();GM.g.draw(c,GM.t,GM.W,GM.H);c.restore();
+  c.save();try{GM.g.draw(c,GM.t,GM.W,GM.H)}finally{c.restore()}
   GM.fx=GM.fx.filter(f=>(f.t+=dt)<f.life);
   GM.fx.forEach(f=>{const k=f.t/f.life;
     if(f.k==='t'){c.globalAlpha=k<.7?1:1-(k-.7)/.3;tx(c,f.s,f.x,f.y-k*40,{s:f.sz||22,c:f.col,st:K.cream,sw:5});c.globalAlpha=1}
@@ -149,10 +152,12 @@ function drawDots(){const x=GM.x;$('#xpDots').innerHTML=x.levels.map((l,i)=>{con
   return `<button type="button" class="xd ${i===GM.lv?'on':''} ${s?'won':''}" data-lv="${i}" ${op?'':'disabled'} aria-pressed="${i===GM.lv}" aria-label="${i+1}. bölüm${op?(s?', '+s+' yıldız':''):', kilitli'}"></button>`}).join('');
   $('#xpLvn').textContent=`Bölüm ${GM.lv+1}: ${x.levels[GM.lv].short||x.levels[GM.lv].title}`}
 function startLevel(i){
-  if(!GM)return;const x=GM.x;i=clamp(i,0,x.levels.length-1);GM.lv=i;GM.over=false;GM.fx=[];GM.timers.forEach(clearTimeout);GM.timers=[];GM.wc=null;
-  $('#xpWin').hidden=true;$('#xpWin').innerHTML='';$('#xpMsg').hidden=true;hideHand();selItem(null);
+  if(!GM)return;const x=GM.x;i=clamp(i,0,x.levels.length-1);GM.lv=i;GM.over=false;GM.fx=[];GM.t=0;GM.sh=0;GM.flash=0;
+  if(GM.cdrag!=null){try{GM.cv.releasePointerCapture(GM.cdrag)}catch(_){}GM.cdrag=null}
+  if(GM.drag&&GM.drag.ghost)GM.drag.ghost.remove();GM.drag=null;GM.timers.forEach(clearTimeout);GM.timers=[];GM.wc=null;
+  $('#xpWin').hidden=true;$('#xpWin').innerHTML='';$('#xpMsg').hidden=true;$('#xpMsg').innerHTML='';hideHand();selItem(null);
   GM.goalO={};GM.tipT='';GM.mood='think';drawDots();drawGoal();
-  GM.g.start(i,x.levels[i]);if(GM.g.layout)GM.g.layout(GM.W,GM.H);if(!reduce){GM.flash=.28;const st=$('#xpStage');if(st){st.classList.remove('xp-swap');void st.offsetWidth;st.classList.add('xp-swap')}}
+  GM.g.start(i,x.levels[i]);if(GM.g.layout)GM.g.layout(GM.W,GM.H);render(0);if(!reduce){GM.flash=.28;const st=$('#xpStage');if(st){st.classList.remove('xp-swap');void st.offsetWidth;st.classList.add('xp-swap')}}
   if(S.tts&&canSpeak){try{stopSpeak();speak(x.levels[i].title)}catch(e){}}
 }
 function gWin(stars){
@@ -174,44 +179,46 @@ function gWin(stars){
     setTimeout(()=>{const b=w.querySelector('.xw-next');if(b)try{b.focus({preventScroll:true})}catch(_){}},120)},700);
 }
 function winAnim(dt){const W=GM.wc;W.t+=dt;const c=W.c;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,300,150);try{GM.x.why&&GM.x.why(c,W.t,GM.lv)}catch(e){console.error(e)}}
-function gFail(msg){if(!GM||GM.over)return;GM.over=true;sfx.bad();haptic('bad');GM.mood='sad';GM.tipT=msg||'';drawGoal();
-  gLater(()=>{const m=$('#xpMsg');m.innerHTML=`<button class="xw-next" type="button" data-again>${ic('reset',24)} Tekrar dene</button>`;m.hidden=false},700)}
+function gFail(msg){if(!GM||GM.over)return;GM.over=true;hideHand();sfx.bad();haptic('bad');GM.mood='sad';GM.tipT='';drawGoal();
+  gLater(()=>{const m=$('#xpMsg');m.innerHTML=`<div class="xp-retry"><h3>Bir daha dene!</h3><p>${esc(msg||'Yeni bir denemede başarabilirsin.')}</p><button class="xw-next" type="button" data-again>${ic('reset',24)} Tekrar dene</button></div>`;m.hidden=false;const b=m.querySelector('[data-again]');if(b)b.focus({preventScroll:true})},350)}
 
 /* ================= DENEY 1: LAMBAYI YAK (DEVRE) ================= */
 function gauss(A,b,n){for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
     const d=A[i][i]||1e-12;for(let r=i+1;r<n;r++){const f=A[r][i]/d;if(!f)continue;for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
   const x=new Float64Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/(A[i][i]||1e-12)}return x}
 const RBAT=.05,LREF=1/(1.05*1.05);
+/* Simülasyon: bir pilli devrede motor ve zil, ampul gibi basitleştirilmiş elektrik yükleridir. */
+const LAB_LOAD=k=>['L','M','Z'].includes(k);
 /* e.k: B pil, L lamba, w kablo; diğerleri (boşluk ?, anahtar S) e.on açıksa kablo gibi */
 function solveCircuit(E){
   const id={};let n=0;const nid=p=>{const k=p[0]+','+p[1];if(id[k]==null)id[k]=n++;return id[k]};E.forEach(e=>{e.ia=nid(e.a);e.ib=nid(e.b)});
   const A=Array.from({length:n},()=>new Float64Array(n)),I=new Float64Array(n),add=(a,b,g)=>{A[a][a]+=g;A[b][b]+=g;A[a][b]-=g;A[b][a]-=g};
-  E.forEach(e=>{if(e.k==='B'){add(e.ia,e.ib,1/RBAT);I[e.ib]+=1/RBAT;I[e.ia]-=1/RBAT}else if(e.k==='L')add(e.ia,e.ib,1);else if(e.k==='w'||e.on)add(e.ia,e.ib,1000)});
+  E.forEach(e=>{if(e.k==='B'){add(e.ia,e.ib,1/RBAT);I[e.ib]+=1/RBAT;I[e.ia]-=1/RBAT}else if(LAB_LOAD(e.k))add(e.ia,e.ib,1);else if(e.k==='w'||e.on)add(e.ia,e.ib,1000)});
   for(let i=0;i<n;i++)A[i][i]+=1e-9;
   const g0=E.find(e=>e.k==='B').ia;for(let j=0;j<n;j++)A[g0][j]=0;A[g0][g0]=1;I[g0]=0;
   const v=gauss(A,I,n);
-  E.forEach(e=>{const dv=v[e.ia]-v[e.ib];e.I=e.k==='B'?(1-(v[e.ib]-v[e.ia]))/RBAT:e.k==='L'?dv:(e.k==='w'||e.on)?dv*1000:0;
-    if(e.k==='L'){const b=e.I*e.I/LREF;e.br=b;e.st=b<.1?'off':b<.6?'dim':b<=2.2?'full':'over'}});
-  const bat=E.find(e=>e.k==='B'),L={};E.filter(e=>e.k==='L').forEach(e=>L[e.name]=e.st);
+  E.forEach(e=>{const dv=v[e.ia]-v[e.ib];e.I=e.k==='B'?(1-(v[e.ib]-v[e.ia]))/RBAT:LAB_LOAD(e.k)?dv:(e.k==='w'||e.on)?dv*1000:0;
+    if(LAB_LOAD(e.k)){const b=e.I*e.I/LREF;e.br=b;e.st=b<.1?'off':b<.6?'dim':b<=2.2?'full':'over'}});
+  const bat=E.find(e=>e.k==='B'),L={};E.filter(e=>LAB_LOAD(e.k)).forEach(e=>L[e.name]=e.st);
   return{short:Math.abs(bat.I)>4,L,bat:bat.I}}
 const WIRE_ART='<svg viewBox="0 0 24 70" width="22" height="62" aria-hidden="true"><path d="M12 8v54" stroke="#D9822B" stroke-width="13" stroke-linecap="round"/><circle cx="12" cy="8" r="5" fill="#8C979C"/><circle cx="12" cy="62" r="5" fill="#8C979C"/></svg>';
 function mkDevre(G){
   const D={E:[],pieces:0,res:null,lit:0,okT:0,shorts:0,moves:0,smoke:0,box:null,s:60};
   const P=q=>({x:D.box.x+(q[0]-D.box.mx)*D.s,y:D.box.y+(q[1]-D.box.my)*D.s});
   const mid=e=>{const a=P(e.a),b=P(e.b);return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,a,b,vert:Math.abs(a.x-b.x)<1}};
-  function tray(){const L=G.L;G.tray(`<div class="xpt-row"><button type="button" class="xpi" data-drag="kablo" ${D.pieces?'':'disabled'}><span class="xpi-art">${WIRE_ART}</span><span class="xpi-n">Kablo</span><b class="xpi-c">${D.pieces}</b></button>
+  function tray(){const L=G.L;G.tray(`<div class="xpt-row">${L.n?`<button type="button" class="xpi" data-drag="kablo" ${D.pieces?'':'disabled'}><span class="xpi-art">${WIRE_ART}</span><span class="xpi-n">Kablo</span><b class="xpi-c">${D.pieces}</b></button>`:''}
     <div class="xpt-info"><b>${esc(L.infoT||'Elektrik bir yol arar')}</b><p>${esc(L.info||'Yol pilden çıkıp yine pile dönmeli. Boşluk varsa lamba yanmaz.')}</p></div></div>`)}
   function solve(){D.res=solveCircuit(D.E);
     if(D.res.short){D.shorts++;D.smoke=2.2;sfx.bad();haptic('bad');G.shake(9);const b=D.E.find(e=>e.k==='B'),m=mid(b);G.burst(m.x,m.y,['#7A705E','#A39882','#D8C7A4'],18,120,-60,true);
-      G.tip('Kısa devre! Elektrik lambaya uğramadan pile döndü. O kabloyu çıkar.','wow')}
+      G.tip('Kısa devre! Kablo lambayı atlayıp pilin iki ucunu bağladı. O kabloyu çıkar.','wow')}
     else if(G.L.ok(D.res)){D.okT=0;sfx.ok();G.tip('',' cheer'.trim())}
     else{const anyLit=Object.values(D.res.L).some(s=>s==='full'||s==='dim');
       if(D.pieces===0&&!anyLit&&!D.E.some(e=>e.k==='S'&&!e.on))G.tip('Bir yerde hâlâ boşluk var. Yolu takip et!','think');
       else if(Object.values(D.res.L).includes('dim'))G.tip('Lamba sönük yanıyor. Her lambaya kendi yolunu ver.','think');
       else G.tip('','think')}
-    const L=G.L,st=L.steps||[];let act=0;if(L.steps&&st.length>1){act=D.pieces===0?1:0}G.goal({active:act})}
+    const L=G.L,st=L.steps||[];let act=0;if(L.steps&&st.length>1){act=D.pieces===0?1:0;if(L.n===0)act=D.res.L.Motor==='full'?1:0;if(L.short==='Zil ve ışık')act=D.res.L.Zil==='full'&&D.res.L.Lamba==='full'?1:0}if(!D.res.short&&L.ok(D.res))act=st.length;G.goal({active:act})}
   return{
-    start(i,L){D.E=L.edges.map(e=>({a:[e[0],e[1]],b:[e[2],e[3]],k:e[4],on:e[4]==='S'?!!e[5]:false,name:e[4]==='L'?e[5]:(e[6]||''),user:false}));
+    start(i,L){D.E=L.edges.map(e=>({a:[e[0],e[1]],b:[e[2],e[3]],k:e[4],on:e[4]==='S'?!!e[5]:false,name:LAB_LOAD(e[4])?e[5]:(e[6]||''),user:false}));
       D.pieces=L.n;D.shorts=0;D.moves=0;D.okT=-1;D.lit=0;D.smoke=0;tray();D.box=null;this.layout(G.W,G.H);solve();
       if(L.hand){const slot=D.E.find(e=>e.k==='?');const m=mid(slot);G.hand({fromEl:'#xpTray [data-drag]',to:[m.x,m.y]})}},
     layout(W,H){const xs=D.E.flatMap(e=>[e.a[0],e.b[0]]),ys=D.E.flatMap(e=>[e.a[1],e.b[1]]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
@@ -224,7 +231,7 @@ function mkDevre(G){
         if(e.k==='?'&&e.on){e.on=false;D.pieces++;D.moves++;sfx.tap();tray();solve();return false}}return false},
     hover(){return false},
     frame(dt){if(D.smoke>0)D.smoke-=dt;
-      const lit=D.res&&!D.res.short&&Object.values(D.res.L).some(s=>s==='full'||s==='over');D.lit=lerp(D.lit,lit?1:0,Math.min(1,dt*4));
+      const lit=D.res&&!D.res.short&&D.E.some(e=>e.k==='L'&&['full','over'].includes(D.res.L[e.name]));D.lit=lerp(D.lit,lit?1:0,Math.min(1,dt*4));
       if(D.res&&!D.res.short&&G.L.ok(D.res)&&D.okT>=0&&!G.busy){D.okT+=dt;if(D.okT>1.1){const st=D.shorts===0&&D.moves<=G.L.n+(G.L.sw||0)+1?3:D.shorts<=1?2:1;G.win(st)}}},
     draw(c,t,W,H){
       /* Anka'nın odası: karanlık, lamba yanınca ısınıyor */
@@ -244,19 +251,20 @@ function mkDevre(G){
         if(e.k==='S'){const ax=lerp(a.x,b.x,.3),ay=lerp(a.y,b.y,.3),bx2=lerp(a.x,b.x,.7),by2=lerp(a.y,b.y,.7);seg(c,a.x,a.y,ax,ay,K.ember,12);seg(c,b.x,b.y,bx2,by2,K.ember,12);
           const ang=Math.atan2(by2-ay,bx2-ax)-(e.on?0:.55);const len=Math.hypot(bx2-ax,by2-ay);seg(c,ax,ay,ax+Math.cos(ang)*len,ay+Math.sin(ang)*len,K.ink,8);
           circ(c,ax,ay,8);blob(c,K.cream,3);circ(c,bx2,by2,8);blob(c,K.cream,3);circ(c,ax+Math.cos(ang)*len,ay+Math.sin(ang)*len,7);blob(c,K.terra,3);
-          tag(c,e.on?'Kapalı (Geçer)':'Açık (Kesik)',m.x+(m.vert?44:0),m.y+(m.vert?0:30),e.on?K.olive:K.garnet);return}
+          tag(c,e.on?'Kapalı (Geçer)':'Açık (Kesik)',m.x,m.y+30,e.on?K.olive:K.garnet);return}
         seg(c,a.x,a.y,b.x,b.y,e.user?'#E8A24A':K.ember,12);
         if(e.user){[a,b].forEach(q=>{circ(c,lerp(q.x,m.x,.18),lerp(q.y,m.y,.18),4);c.fillStyle=K.steel;c.fill()})}
         if(e.k==='B'){c.save();c.translate(m.x,m.y);if(!m.vert)c.rotate(Math.PI/2);const sk=D.smoke>0?Math.sin(t*50)*2:0;c.translate(sk,0);
           rr(c,-26,-36,52,72,10);blob(c,K.olive,4);rr(c,-26,-36,52,24,10);c.fillStyle=K.ember;c.fill();fillR(c,-9,-46,18,12,K.steel,3);c.strokeStyle=K.ink;c.lineWidth=3;rr(c,-9,-46,18,12,3);c.stroke();
           seg(c,-7,18,7,18,K.cream,4);seg(c,0,11,0,25,K.cream,4);c.restore();tag(c,'Pil',m.x-(m.vert?0:0),m.y+(m.vert?52:40));
           if(D.smoke>0){c.globalAlpha=Math.min(1,D.smoke)*.6;for(let k=0;k<3;k++){circ(c,m.x+Math.sin(t*3+k)*8,m.y-50-((t*40+k*20)%60),10+k*3);c.fillStyle='#8C8577';c.fill()}c.globalAlpha=1}}
+        if(e.k==='M'||e.k==='Z'){const st=R.L[e.name]||'off',on=!R.short&&st!=='off';c.save();c.translate(m.x,m.y);circ(c,0,0,23);blob(c,on?K.gold:K.steel,3);if(e.k==='M'){c.rotate(on?t*(st==='dim'?4:12):0);[-1,1].forEach(i=>{rr(c,i*8-4,-14,8,28,4);blob(c,K.olive,2)});circ(c,0,0,5);blob(c,K.ink,2)}else{tx(c,'♪',0,0,{s:27,c:K.ink});if(on){for(let j=0;j<2;j++){c.beginPath();c.arc(0,0,30+9*j,-.6,.6);c.strokeStyle=K.gold;c.lineWidth=3;c.stroke()}}}c.restore();tag(c,e.name,m.x,m.y+32);}
         if(e.k==='L'){const st=R.L[e.name]||'off',br=st==='full'||st==='over'?1:st==='dim'?.4:0,fl=br?(.9+.1*Math.sin(t*20)):0;
           if(br){c.globalAlpha=.35*br*fl;circ(c,m.x,m.y-6,60*br+10);c.fillStyle=K.glow;c.fill();c.globalAlpha=1}
           c.beginPath();c.moveTo(m.x,m.y-34);c.bezierCurveTo(m.x-28,m.y-34,m.x-28,m.y+2,m.x-12,m.y+10);c.lineTo(m.x+12,m.y+10);c.bezierCurveTo(m.x+28,m.y+2,m.x+28,m.y-34,m.x,m.y-34);
           blob(c,br?(br>.5?K.bulb:'#F3D9A0'):'#C9C2B0',4);fillR(c,m.x-12,m.y+10,24,12,K.steel,3);c.strokeStyle=K.ink;c.lineWidth=3;rr(c,m.x-12,m.y+10,24,12,3);c.stroke();
           c.beginPath();c.moveTo(m.x-7,m.y);c.lineTo(m.x-3,m.y-12);c.lineTo(m.x+3,m.y-4);c.lineTo(m.x+7,m.y-14);c.strokeStyle=br?K.ember:'#7A705E';c.lineWidth=2.5;c.stroke();
-          tag(c,e.name==='Lamba'?'Lamba':'Lamba '+e.name,m.x+(m.vert?40:0),m.y+(m.vert?0:36),K.ink,K.cream,undefined);}
+          tag(c,e.name==='Lamba'?'Lamba':'Lamba '+e.name,m.x,m.y+36,K.ink,K.cream,undefined);}
       });
       /* akan elektrik: kapalı yollarda kayan ışık noktaları */
       if(D.res&&!D.res.short){D.E.forEach(e=>{if(!(Math.abs(e.I||0)>.05))return;if(e.k==='?'&&!e.on)return;if(e.k==='S'&&!e.on)return;
@@ -308,7 +316,7 @@ function mkSu(G){
         $$('#xpTray .xpb').forEach(b=>b.disabled=true)}
       else if(a==='crate'&&S2.boat&&!S2.boat.sink&&!S2.boat.sail){const m=G.L.crates[+v];S2.boat.crates.push({m,y:-80,vy:0});S2.boat.load+=m;sfx.thud();boatTray();G.goal({active:S2.boat.load>=G.L.need?1:0})}
       else if(a==='sail'&&S2.boat&&!S2.boat.sink){const L=G.L,B=S2.boat;if(B.load<L.need){G.tip('Kaptan daha çok yük istiyor.','think');return}B.sail=.01;sfx.chirp();G.tray('')}},
-    down(p){const B=S2.boat;if(!B||B.sink||B.sail||!B.crates.length)return false;const tk=TK(),bx=(tk.x0+tk.x1)/2;if(Math.abs(p.x-bx)<100&&p.y<tk.surf+40){const c=B.crates.pop();B.load-=c.m;sfx.tap();boatTray()}return false},
+    down(p){const B=S2.boat;if(!B||B.sink||B.sail||!B.crates.length)return false;const tk=TK(),bx=(tk.x0+tk.x1)/2;if(Math.abs(p.x-bx)<100&&p.y<tk.surf+40){const c=B.crates.pop();B.load-=c.m;sfx.tap();boatTray();G.goal({active:B.load>=G.L.need?1:0})}return false},
     frame(dt,t){const tk=TK(),ld=LIQ[S2.liq].d;if(S2.pour>0)S2.pour-=dt;
       const sim=o=>{const r=o.r,sub=4,h=dt/sub;for(let k=0;k<sub;k++){const f=clamp((o.y+r-tk.surf)/(2*r),0,1);const acc=clamp(900*(1-f*ld/o.o.d),-1800,1800);o.vy=clamp(o.vy+acc*h,-650,650);if(f>0)o.vy*=1-Math.min(1,h*4.2);o.y+=o.vy*h;
         if(o.y>tk.bot-r){o.y=tk.bot-r;o.vy*=-.2}
@@ -349,9 +357,9 @@ function mkSu(G){
         tx(c,B.load+' kg',30,-74,{s:12});
         B.crates.forEach((cr,i)=>{const s=22+cr.m/12,cx=-76+((i*38)%152),cy=cr.y-Math.floor(i/4)*34;c.save();c.translate(cx+s/2,cy-s/2+6);rr(c,-s/2,-s/2,s,s,4);blob(c,K.wood,3);seg(c,-s/2,-s/2,s/2,s/2,K.woodD,2);c.restore()});
         c.beginPath();c.moveTo(-96,-30);c.lineTo(96,-30);c.lineTo(70,30);c.lineTo(-70,30);c.closePath();blob(c,K.terra,4);
-        seg(c,-88,-22,88,-22,K.cream,4);tx(c,'Su bu çizgiye gelirse gemi batar',0,6,{s:10,c:K.cream,w:700});
+        seg(c,-81,0,81,0,K.cream,4);tx(c,'Yük sınırı',0,16,{s:10,c:K.cream,w:700});
         c.restore();
-        tag(c,'Kaptan '+L.need+' kg istiyor',W/2,tk.top+16,K.ember,K.ink)}
+        tag(c,'Hedef '+L.need+' / en çok '+(L.cap-L.base)+' kg',W/2,tk.top+16,K.ember,K.ink)}
     }
   };
 }
@@ -375,14 +383,14 @@ function mkAtis(G){
     if(A.left<=0){G.fail('Taşlar bitti. Bir daha dene: biraz daha çek ya da yönü değiştir.');return}
     A.st='back';G.tip(A.lastX<A.towers.find(t=>!t.down).x?'Kısa kaldı! Daha çok geri çek.':'Fazla uzağa gitti. Biraz az çek.','think')}
   return{
-    start(i,L){A.worldW=L.worldW||600;A.left=L.stones||3;A.used=0;A.walls=(L.walls||[]).map(w=>({x:w.x,y:0,w:w.w,h:w.h}));A.hill=L.hill||null;A.blocks=[];A.towers=[];
+    start(i,L){A.worldW=L.worldW||600;A.left=L.stones||3;A.used=0;A.wait=0;A.lastX=0;A.walls=(L.walls||[]).map(w=>({x:w.x,y:0,w:w.w,h:w.h}));A.hill=L.hill||null;A.blocks=[];A.towers=[];
       (L.towers||[]).forEach((t,ti)=>{const base=t.base||0,T={x:t.x,down:false,blocks:[]};[0,1,2].forEach(k=>{const b={x:t.x-18,y:base+k*36,w:36,h:36,vx:0,vy:0,rot:0,vr:0,dyn:false,base,top:k===2,ti};T.blocks.push(b);A.blocks.push(b)});A.towers.push(T)});
       stoneHome();trayUp();A.st='intro';A.intro=0;A.cam=Math.max(0,A.worldW-520);A.pull=null;
       G.goal({title:L.title,steps:['Taşı geri çek','Bırak, kuleyi yık'],active:0});
       A.handNeed=!!L.hand;},
     down(p){if(A.st!=='aim'&&A.st!=='intro')return false;if(A.st==='intro'){A.cam=0;A.st='aim'}const w=S2W(p.x,p.y);if(Math.hypot(w.x-REST.x,w.y-REST.y)<70){A.pull={x:REST.x,y:REST.y};this.move(p);sfx.tap();return true}return false},
     move(p){if(!A.pull)return;const w=S2W(p.x,p.y);let dx=w.x-REST.x,dy=w.y-REST.y;const d=Math.hypot(dx,dy);if(d>MAXP){dx*=MAXP/d;dy*=MAXP/d}if(dx>10)dx=10;A.pull={x:REST.x+dx,y:REST.y+dy};A.stone.x=A.pull.x;A.stone.y=A.pull.y},
-    up(){if(!A.pull)return;const v=launchV(),pw=Math.hypot(v.vx,v.vy);if(pw<120){A.pull=null;stoneHome();return}
+    up(p){if(!A.pull)return;if(!p){A.pull=null;stoneHome();return}const v=launchV(),pw=Math.hypot(v.vx,v.vy);if(pw<120){A.pull=null;stoneHome();return}
       A.stone.vx=v.vx;A.stone.vy=v.vy;A.stone.fly=true;A.stone.rest=false;A.pull=null;A.left--;A.used++;A.st='fly';sfx.whoosh();haptic('tap');trayUp();G.goal({active:1})},
     frame(dt){const v=view(),vw=520;
       if(A.st==='intro'){A.intro+=dt;if(A.intro>.45)A.cam=lerp(A.cam,0,Math.min(1,dt*5.5));if(A.intro>1.15||A.cam<2){A.cam=0;A.st='aim';if(A.handNeed){A.handNeed=false;const s=W2S(REST.x,REST.y),e=W2S(REST.x-70,REST.y-50);G.hand({from:[s.x,s.y],to:[e.x,e.y]})}}}
@@ -436,19 +444,21 @@ function mkSarkac(G){
   const gv=()=>PLAN[P.pl].g;
   const geo=()=>{const W=G.W,H=G.H,ox=W/2,oy=70,px=(H-oy-120)/2.6;return{ox,oy,px,gy:H-36}};
   const seat=()=>{const g=geo();return{x:g.ox+Math.sin(P.th)*P.L*g.px,y:g.oy+Math.cos(P.th)*P.L*g.px}};
+  /* Küçük salınım yaklaşımı: ölçümden önce yaklaşık bir tam gidiş-dönüş süresi. */
+  const approx=()=>2*Math.PI*Math.sqrt(P.L/gv())*(1+AMP*AMP/16);
   function tray(){const run=P.mode==='run';G.tray(`<div class="xpt-row"><button type="button" class="xpb go" data-act="go"><b>${run?'Durdur':'Salla!'}</b><small>${run?'ölçülüyor':'bırak ve izle'}</small></button>
-    <div class="xpt-info"><b>Hedef: ${ntr(P.T,1)} saniye</b><p>${P.last?`Senin salıncağın: ${ntr(P.last,1)} sn. `:''}Uzun ip yavaş, kısa ip hızlı sallanır.</p></div></div>`)}
+    <div class="xpt-info"><b>Hedef: ${ntr(P.T,1)} sn / tur</b><p>${P.last?`Son ölçüm: ${ntr(P.last,1)} sn. `:''}Yukarı çek: hızlanır. Aşağı çek: yavaşlar.</p></div></div>`)}
   function hold(){P.mode='idle';P.th=AMP;P.w=0;P.t=0;P.cr=[];P.beats=0;P.beatT=P.bellT=-9}
   function finish(){const Tm=(P.cr[2]-P.cr[0])/2,err=Math.abs(Tm-P.T)/P.T;P.mode='after';P.last=Tm;P.tries++;tray();
     const st=err<=.03?3:err<=.06?2:err<=.1?1:0;
     if(st){sfx.ok();const s=seat();G.pop(s.x,s.y-60,st===3?'Tam ritim!':'Çok iyi!',K.olive,26);G.win(st)}
     else{sfx.bad();P.res=Tm<P.T?'fast':'slow';G.tip(Tm<P.T?'Çok hızlı! İpi uzat: salıncağı aşağı çek.':'Çok yavaş! İpi kısalt: salıncağı yukarı it.','think');G.goal({active:0})}}
   return{
-    start(i,L){P.pl=L.pl;P.T=L.T;P.L=L.L0;P.last=null;P.tries=0;P.res=null;hold();tray();G.goal({title:L.title,steps:['Salıncağı çekerek ipi ayarla','Salla, davulla aynı ritimde mi?'],active:0});
+    start(i,L){P.pl=L.pl;P.T=L.T;P.L=L.L0;P.last=null;P.tries=0;P.res=null;P.drag=false;hold();tray();G.goal({title:L.title,steps:['Salıncağın oturağını yukarı veya aşağı sürükle','Salla! Bir tam gidiş-dönüşü ölç'],active:0});
       if(L.intro)G.tip(L.intro,'wow');
       if(L.hand){const s=seat();G.hand({from:[s.x,s.y],to:[s.x,s.y+90]})}},
     act(a){if(a!=='go')return;if(P.mode==='run'){hold();tray();G.tip('Durdurdun. İpi ayarlayıp yeniden salla.','think');return}
-      hold();P.mode='run';P.res=null;tray();sfx.whoosh();G.goal({active:1});G.tip('Davul ile zil aynı anda mı çalıyor? İki ışığı izle.','think')},
+      hold();P.mode='run';P.res=null;tray();sfx.whoosh();G.goal({active:1});G.tip('Bir tur, salıncağın gidip başladığı yere dönmesidir. Ölçüm bitene kadar izle.','think')},
     frame(dt){
       if(P.mode==='run'||P.mode==='after'){const n=12,h=dt/n;for(let k=0;k<n;k++){const th0=P.th,w0=P.w;P.w+=-(gv()/P.L)*Math.sin(P.th)*h;P.th+=P.w*h;P.t+=h;
           if(P.mode!=='run')continue;if(th0>0&&P.th<=0)P.cr.push(P.t-h+h*th0/(th0-P.th));if(w0>0&&P.w<=0&&P.th>0){P.bellT=P.t;sfx.tick()}}
@@ -472,7 +482,8 @@ function mkSarkac(G){
       c.save();c.translate(s.x,s.y);c.rotate(-P.th);fillR(c,-30,-4,60,12,K.ember,4);c.strokeStyle=K.ink;c.lineWidth=3;rr(c,-30,-4,60,12,4);c.stroke();c.restore();
       drawAnka(c,P.mode==='run'?'happy':P.res?'wow':'think',s.x,s.y+2,58);
       if(P.mode!=='run'&&!P.drag&&!G.busy){c.globalAlpha=.55+.35*Math.sin(t*4);tag(c,'↕ çek',s.x,s.y+24,K.ink);c.globalAlpha=1}
-      tag(c,'İp: '+ntr(P.L,1)+' m',g.ox,g.oy+18,K.cream,K.ink);
+      tag(c,'İp: '+ntr(P.L,2)+' m',g.ox,g.oy+18,K.cream,K.ink);
+      const est=approx();tag(c,'Yaklaşık '+ntr(est,2)+' sn / tur',g.ox,24,Math.abs(est-P.T)/P.T<=.06?K.olive:K.ink);
       /* davul ve zil ışıkları */
       const lamp=(x,y,on,col,lab,icon)=>{const k=clamp(1-on/.3,0,1);if(k>0){c.globalAlpha=.3*k;circ(c,x,y,40);c.fillStyle=col;c.fill();c.globalAlpha=1}circ(c,x,y,26);blob(c,k>0?col:'#D8C7A4',4);tx(c,icon,x,y+1,{s:20,c:K.ink});tag(c,lab,x,y+42,K.ink)};
       lamp(46,g.gy-90,P.mode==='run'?P.t-P.beatT:9,K.ember,'Davul','♪');lamp(W-46,g.gy-90,P.mode==='run'?P.t-P.bellT:9,K.oliveL,'Salıncak','✦');
@@ -552,15 +563,16 @@ function mkIsik(G){
       if(ch==='r'||ch==='F'||ch==='/'){pts.push([x,y]);[dx,dy]=[-dy,-dx]}else if(ch==='l'||ch==='G'||ch==='\\'){pts.push([x,y]);[dx,dy]=[dy,dx]}}
     if(pts.length<2||pts[pts.length-1][0]!==x||pts[pts.length-1][1]!==y){}I.beam=pts;I.hit=hit}
   const nCry=()=>I.g.flat().filter(c=>c==='C').length;
-  function tray(){const L=G.L;G.tray(`<div class="xpt-row">${L.inv?`<div class="xpt-stones"><b class="xpi-c" style="position:static">${I.inv}</b><span>ayna kaldı</span></div>`:''}<div class="xpt-info"><b>${L.inv?'Boş kareye dokun: ayna koy':'Aynaya dokun: döner'}</b><p>Işık aynaya çarpınca yön değiştirir. Kristali ışıkla yak!</p></div></div>`)}
+  function tray(){const L=G.L;G.tray(`<div class="xpt-row">${L.inv?`<div class="xpt-stones"><b class="xpi-c" style="position:static">${I.inv}</b><span>ayna kaldı</span></div>`:''}<div class="xpt-info"><b>${L.inv?'Boş kareye dokun: ayna koy':'Aynaya dokun: döner'}</b><p>Işık aynada yön değiştirir. Tüm kristalleri yak!
+${L.inv?' Koyduğun aynaya tekrar dokun: çevir, bir daha dokun: kaldır.':''}</p></div></div>`)}
   return{
     start(i,L){I.g=L.grid.map(r=>r.split(''));I.rows=I.g.length;I.cols=I.g[0].length;I.inv=L.inv||0;I.moves=0;I.okT=-1;trace();tray();G.goal({title:L.title,steps:L.steps||['Aynalara dokunup çevir','Işığı kristale ulaştır'],active:0});
       if(L.hand){const g=geo();let mx=0,my=0;I.g.forEach((r,y)=>r.forEach((ch,x)=>{if(ch==='r'||ch==='l'){mx=x;my=y}}));G.hand({to:[g.x0+(mx+.5)*g.s,g.y0+(my+.5)*g.s]})}},
     down(p){if(G.busy||I.okT>=0)return false;const g=geo(),x=Math.floor((p.x-g.x0)/g.s),y=Math.floor((p.y-g.y0)/g.s),ch=cell(x,y);if(ch==null)return false;
       if(ch==='r'||ch==='l'){I.g[y][x]=ch==='r'?'l':'r';I.moves++;sfx.tick();haptic('tap')}
-      else if(G.L.inv&&(ch==='.'||ch==='/'||ch==='\\')){if(ch==='.'){if(!I.inv){G.tip('Aynan kalmadı. Bir aynaya dokunup kaldırabilirsin.','think');return false}I.g[y][x]='/';I.inv--}else if(ch==='/')I.g[y][x]='\\';else{I.g[y][x]='.';I.inv++}I.moves++;sfx.tap();tray()}
+      else if(G.L.inv&&(ch==='.'||ch==='/'||ch==='\\')){if(ch==='.'){if(!I.inv){G.tip('Aynan kalmadı. Eklediğin aynaya dokun: önce döner, sonra kalkar.','think');return false}I.g[y][x]='/';I.inv--}else if(ch==='/')I.g[y][x]='\\';else{I.g[y][x]='.';I.inv++}I.moves++;sfx.tap();tray()}
       else return false;
-      trace();if(I.hit.size>=nCry()){I.okT=0;sfx.ok();G.goal({active:1})}else{I.okT=-1;if(I.hit.size)G.tip('Bir kristal yandı! Diğerini de yak.','happy')}return false},
+      trace();if(I.hit.size>=nCry()){I.okT=0;sfx.ok();G.goal({active:1})}else{I.okT=-1;if(I.hit.size)G.tip(I.hit.size+' / '+nCry()+' kristal yandı. Kalanlara ışığı ulaştır.','happy')}return false},
     frame(dt){if(I.okT>=0&&!G.busy){I.okT+=dt;if(I.okT>.8){const o=G.L.opt||1,st=I.moves<=o?3:I.moves<=o+2?2:1;G.win(st)}}},
     draw(c,t,W,H){const g=geo(),s=g.s;
       c.fillStyle='#1E2230';c.fillRect(0,0,W,H);
@@ -593,15 +605,21 @@ const EXPS=[
    {title:'Tuzağa düşme!',short:'Kısa devre',steps:['Doğru boşluğa kablo koy','Kısa devreye dikkat'],n:1,info:'Kablo lambayı atlayıp pile dönerse kısa devre olur. Pil ısınır.',infoT:'Dikkat: kısa devre',
     edges:[[0,3,0,1,'B'],[0,1,2,1,'w'],[2,1,4,1,'L','Lamba'],[4,1,4,3,'w'],[4,3,2,3,'?',0],[2,3,0,3,'w'],[2,1,2,3,'?',0]],ok:s=>s.L.Lamba==='full'&&!s.short,winT:'Tuzağı geçtin!',why:'Elektrik lambanın içinden geçmeli. Lambayı atlayan kablo kısa devre yapar, pil ısınır ve tehlikelidir.'},
    {title:'İki lamba da parlasın',short:'Paralel',steps:['İki lambayı da tam parlak yak'],n:2,info:'Her lambaya pile giden kendi yolunu ver.',infoT:'İpucu',
-    edges:[[0,3,0,1,'B'],[0,1,2,1,'w'],[2,1,2,3,'L','A'],[2,1,4,1,'?',0],[4,1,4,3,'L','B'],[4,3,2,3,'?',0],[2,3,0,3,'w']],ok:s=>s.L.A==='full'&&s.L.B==='full',winT:'İki lamba da parlıyor!',why:'Her lambanın kendi yolu olunca ikisi de tam parlak yanar. Evlerdeki lambalar da böyle bağlıdır.'}
+    edges:[[0,3,0,1,'B'],[0,1,2,1,'w'],[2,1,2,3,'L','A'],[2,1,4,1,'?',0],[4,1,4,3,'L','B'],[4,3,2,3,'?',0],[2,3,0,3,'w']],ok:s=>s.L.A==='full'&&s.L.B==='full',winT:'İki lamba da parlıyor!',why:'Her lambanın kendi yolu olunca ikisi de tam parlak yanar. Evlerdeki lambalar da böyle bağlıdır.'},
+   {title:'Anka\'nın vantilatörü',short:'Motoru aç',steps:['Motorun anahtarını kapat','Lamba sönük kalsın'],n:0,sw:1,info:'Bu ekrandaki pilli bir simülasyondur. Motor çalışsın, ışık yanmasın.',infoT:'İki ayrı anahtar',
+    edges:[[0,5,0,1,'B'],[0,1,2,1,'w'],[2,1,4,1,'w'],[2,1,2,3,'M','Motor'],[2,3,2,5,'S',0],[4,1,4,3,'L','Lamba'],[4,3,4,5,'S',0],[4,5,2,5,'w'],[2,5,0,5,'w']],ok:s=>s.L.Motor==='full'&&s.L.Lamba==='off',winT:'Serin bir oda!',why:'Paralel kollardaki ayrı anahtarlar farklı parçaları bağımsız çalıştırabilir.'},
+   {title:'Gece atölyesi',short:'Işık ve motor',steps:['Eksik kabloyu tamamla','İki anahtarı da kapat'],n:1,sw:2,info:'Motorun ve lambanın ayrı yolları var. İkisini de çalıştır.',infoT:'İki görev',
+    edges:[[0,5,0,1,'B'],[0,1,2,1,'w'],[2,1,4,1,'?',0],[2,1,2,3,'M','Motor'],[2,3,2,5,'S',0],[4,1,4,3,'L','Lamba'],[4,3,4,5,'S',0],[4,5,2,5,'w'],[2,5,0,5,'w']],ok:s=>s.L.Motor==='full'&&s.L.Lamba==='full',winT:'Atölye çalışıyor!',why:'Kablo eksikse o koldaki yük çalışmaz. Yol tamamlanıp anahtar kapanınca elektrik geçer.'},
+   {title:'Atölyenin çağrı zili',short:'Zil ve ışık',steps:['Zil ve ışığı çalıştır','Motoru durdur'],n:1,sw:2,info:'Bu sanal pilli devrede hangi yolların açık veya kapalı olduğuna bak.',infoT:'Üç ayrı kol',
+    edges:[[0,5,0,1,'B'],[0,1,2,1,'w'],[2,1,4,1,'w'],[4,1,6,1,'?',0],[2,1,2,3,'M','Motor'],[2,3,2,5,'S',1],[4,1,4,3,'Z','Zil'],[4,3,4,5,'S',0],[6,1,6,3,'L','Lamba'],[6,3,6,5,'w'],[6,5,4,5,'w'],[4,5,2,5,'w'],[2,5,0,5,'w']],ok:s=>s.L.Zil==='full'&&s.L.Lamba==='full'&&s.L.Motor==='off',winT:'Zil hazır!',why:'Her yük kendi yolundan beslenir. Motorun yolu kesilirken diğer iki yol tamamlanabilir.'}
   ]},
  {id:'yogunluk',title:'Su tankı',short:'Yüzer mi, batar mı?',icon:'drop',col:'#5B9DB5',mk:mkSu,three:'Bütün tahminlerin doğru olursa üç yıldız alırsın.',
   levels:[
-   {title:'Yüzer mi, batar mı?',short:'Tatlı su',objs:['tahta','tas','elma','anahtar'],winT:'Hepsini denedin!',why:'Sudan hafif olanlar yüzer, sudan ağır olanlar batar. Bilim insanları buna yoğunluk der.'},
+   {title:'Yüzer mi, batar mı?',short:'Tatlı su',objs:['tahta','tas','elma','anahtar'],winT:'Hepsini denedin!',why:'Aynı büyüklükteki sudan daha hafif cisimler yüzer, daha ağır cisimler batar. Buna yoğunluk farkı denir.'},
    {title:'Yeni cisimler',short:'Sürprizler',objs:['mantar','para','buz','uzum'],winT:'Harika gözlem!',why:'Buz sudan biraz hafiftir, bu yüzden hep üstte yüzer. Küçük bir para bile batar.'},
    {title:'Tuzlu su',short:'Tuzlu su',salt:1,objs:['yumurta','uzum','patates','tas'],winT:'Tuz her şeyi değiştirdi!',why:'Tuz suyu daha yoğun yapar. Tatlı suda batan yumurta tuzlu suda yüzer.'},
-   {title:'Zeytinyağı',short:'Yağ',liq:'yag',intro:'Bu kez tankta su yok, zeytinyağı var!',objs:['buz','mantar','uzum','tahta'],winT:'Yağı da çözdün!',why:'Zeytinyağı sudan hafiftir. Suda yüzen buz yağda batar!'},
-   {title:'Gemiyi yükle',short:'Gemi',mode:'boat',steps:['Kasalara dokunup gemiye koy','Yeterince yükleyince yola çık'],base:180,cap:1000,crates:[60,120,200],need:600,good:700,best:760,winT:'Gemi yola çıktı!',why:'Gemi suyu iter. Gemi ve yükü birlikte ittiği sudan hafif kaldıkça gemi yüzer.',three:'Gemiyi batırmadan en çok yükü taşırsan üç yıldız alırsın.'}
+   {title:'Zeytinyağı',short:'Yağ',liq:'yag',intro:'Bu kez tankta su yok, zeytinyağı var!',objs:['buz','mantar','uzum','tahta'],winT:'Yağı da çözdün!',why:'Bu deneyde yağ buzdan daha az yoğun; suda yüzen buz yağda batıyor.'},
+   {title:'Gemiyi yükle',short:'Gemi',mode:'boat',steps:['Kasaya dokun: yükle. Gemiye dokun: çıkar.','Hedefe ulaşınca yola çık'],base:180,cap:1000,crates:[60,120,200],need:600,good:700,best:760,winT:'Gemi yola çıktı!',why:'Gemi suyu iter; su da gemiyi yukarı iter. Yük arttıkça gemi daha derine iner. Su gemiyi taşıyabildiği sürece gemi yüzer.',three:'Gemiyi batırmadan en çok yükü taşırsan üç yıldız alırsın.'}
   ]},
  {id:'atis',title:'Mancınık',short:'Kuleyi yık',icon:'catapult',col:'#A3461F',mk:mkAtis,three:'Kuleyi ilk taşla yıkarsan üç yıldız alırsın.',
   levels:[
@@ -614,10 +632,10 @@ const EXPS=[
  {id:'sarkac',title:'Salıncak',short:'Ritmi yakala',icon:'pendulum',col:'#4B5A3A',mk:mkSarkac,three:'Ritmi tam yakalarsan üç yıldız alırsın.',
   levels:[
    {title:'Davulla aynı ritim',short:'Dünya',pl:'dunya',T:2,L0:.5,hand:1,winT:'Ritmi yakaladın!',why:'Uzun ip yavaş, kısa ip hızlı sallanır.'},
-   {title:'Daha hızlı ritim',short:'Hızlı',pl:'dunya',T:1.5,L0:1.6,winT:'Süper!',why:'Salıncağın hızını ipin uzunluğu belirler. Ağırlık değiştirmez.'},
+   {title:'Daha hızlı ritim',short:'Hızlı',pl:'dunya',T:1.5,L0:1.6,winT:'Süper!',why:'Bu basit modelde ağırlık tur süresini değiştirmez. Kısa ip daha hızlı sallanır.'},
    {title:'Ay\'da salıncak',short:'Ay',pl:'ay',T:3,L0:1,intro:'Ay\'a geldik! Burada yer çekimi çok az.',winT:'Ay\'da da başardın!',why:'Ay\'da yer çekimi az. Salıncak yavaş sallanır, bu yüzden kısa ip yetti.'},
    {title:'Mars\'ta salıncak',short:'Mars',pl:'mars',T:2.5,L0:1.6,winT:'Mars ritmi tamam!',why:'Mars\'ın yer çekimi Dünya\'nınkinden az. Aynı ritim için daha kısa ip yeter.'},
-   {title:'Jüpiter\'de salıncak',short:'Jüpiter',pl:'jup',T:1,L0:.3,winT:'Jüpiter ustası!',why:'Jüpiter\'in yer çekimi çok güçlü. Salıncak hızlı sallanır, uzun ip bile hızlı gider.'}
+   {title:'Jüpiter\'in çekimi',short:'Jüpiter',pl:'jup',T:1,L0:.3,winT:'Jüpiter ustası!',why:'Jüpiter gibi daha güçlü çekim altında salıncak daha hızlı sallanır. Bu hayali bir simülasyondur, gezegenin katı bir yüzeyi yoktur.'}
   ]},
  {id:'kaldirac',title:'Tahterevalli',short:'Dengeyi kur',icon:'lever',col:'#D9822B',mk:mkKaldirac,three:'İlk denemede dengeyi kurarsan üç yıldız alırsın.',
   levels:[
@@ -633,7 +651,12 @@ const EXPS=[
    {title:'İki ayna',short:'İki ayna',opt:2,grid:['.....','.C.r.','.....','.....','.....','>..l.','.....'],winT:'Işık iki kez döndü!',why:'Işık aynaya hangi açıyla gelirse aynı açıyla yansır.'},
    {title:'Duvarlar arasında',short:'Üç ayna',opt:3,grid:['.v...','..#..','.....','.r.r.','....#','.....','C..l.'],winT:'Labirenti çözdün!',why:'Birkaç aynayla ışığı istediğin yere götürebilirsin. Denizaltı periskopları böyle çalışır.'},
    {title:'Aynaları sen koy',short:'Ayna koy',inv:2,opt:4,steps:['Boş kareye dokun: ayna koy','Tekrar dokun: ayna döner'],grid:['.....','>..#.','.....','.....','.....','....C','.....'],winT:'Duvarın etrafından dolaştın!',why:'Aynaları doğru yere ve doğru yöne koyarak ışığı yönlendirdin.'},
-   {title:'İki kristal',short:'İki kristal',inv:2,opt:4,steps:['Boş kareye dokun: ayna koy','İki kristali de yak'],grid:['v....','.....','.....','C....','....C','.....','.....'],winT:'Tek ışınla iki kristal!',why:'Işık kristalin içinden geçip yoluna devam etti.'}
+   {title:'İki kristal',short:'İki kristal',inv:2,opt:4,steps:['Boş kareye dokun: ayna koy','İki kristali de yak'],grid:['v....','.....','.....','C....','....C','.....','.....'],winT:'Tek ışınla iki kristal!',why:'Işık kristalin içinden geçip yoluna devam etti.'},
+   {title:'Sabit aynadan geç',short:'Sabit ayna',opt:2,grid:['.v...','..#..','.r..G','..#..','...#.','C...l','.....'],winT:'Aynalar birlikte çalıştı!',why:'Sabit ayna dönmez, ancak diğer aynaları ayarlayarak ışığı ona ulaştırabilirsin.'},
+   {title:'Üç kristal sırası',short:'Üç kristal',opt:3,grid:['.....','>.C.r','..#..','.l.Cl','..#..','.C...','.....'],winT:'Üçü de parladı!',why:'Işık yeniden yön değiştirse de bir kristalden geçtikten sonra yoluna devam eder.'},
+   {title:'Sabit aynaya yol aç',short:'İki ayna koy',inv:2,opt:4,steps:['Aynaları kristallerin yoluna koy','Sabit aynayı da kullan'],grid:['>....','.#.#.','..C.C','.#.#.','....F','.....','.....'],winT:'Işık köprüsü tamam!',why:'Yansımaları sırayla planlamak, ışığı engellerden geçirmeni sağlar.'},
+   {title:'Kıvrımlı kristal yolu',short:'Üç ayna koy',inv:3,opt:5,steps:['Boş karelere ayna koy','Üç kristali ışıkla yak'],grid:['.....','>.#..','....C','.C#..','..#..','...C.','.....'],winT:'Işık yolunu kurdun!',why:'Her ayna ışığı yeni bir yöne çevirir; doğru sıradaki dönüşler bütün yolu oluşturur.'},
+   {title:'Son ışık görevi',short:'Işık ustası',inv:1,opt:3,steps:['Döner aynayı çevir','Eksik aynayı ekle ve tüm kristalleri yak'],grid:['>.C..r','..#...','.....C','..##..','...C.F','..#...','.C....'],winT:'Işık ustası oldun!',why:'Sabit, döner ve eklediğin aynaları birlikte kullanarak ışığı istediğin noktalara götürdün.'}
   ]}
 ];
 
