@@ -10,12 +10,24 @@
 #   PLAY_KEY_PASS       anahtar şifresi
 #   PLAY_SERVICE_ACCOUNT_JSON  (isteğe bağlı) Play Console hizmet hesabının JSON anahtarı: otomatik yükleme
 # İsteğe bağlı repo değişkenleri (Settings > Secrets and variables > Actions > Variables):
-#   PLAY_TRACK   internal (varsayılan), alpha, beta ya da production
+#   Otomatik main push her zaman internal kanalına yükler.
+#   Manuel workflow_dispatch için track açıkça seçilir; varsayılan internal.
 #   PLAY_STATUS  completed (varsayılan) ya da draft (uygulama Play'de henüz yayınlanmadıysa draft olmalı)
 name: Google Play paketi
 
 on:
   workflow_dispatch:
+    inputs:
+      track:
+        description: 'Play kanalı (production seçimi herkese yayınlama talebidir)'
+        type: choice
+        required: true
+        default: internal
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
   push:
     branches: [main]
     paths-ignore: ['docs/**', 'tests/**', '**.md']
@@ -163,5 +175,6 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.antiochrising.bilimkivilcimi
           releaseFiles: BilimKivilcimi-play-*.aab
-          track: ${{ vars.PLAY_TRACK || 'internal' }}
+          # main push/merge asla production yayınlamaz. Üretim yalnız elle açıkça seçilebilir.
+          track: ${{ github.event_name == 'workflow_dispatch' && inputs.track || 'internal' }}
           status: ${{ vars.PLAY_STATUS || 'completed' }}
