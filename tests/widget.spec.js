@@ -4,6 +4,7 @@ const fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..','android');
 
 test('dört Android widget düzenindeki metin ve görsel kimlikleri RemoteViews ile uyumlu',()=>{
+ for(const scene of ['flight','dance','space','lab','treasure','scope','book','clock','moon','cozy','trophy']){expect(fs.statSync(path.join(root,'res','drawable-nodpi','anka_scene_'+scene+'.png')).size).toBeGreaterThan(1000);expect(fs.statSync(path.join(root,'..','img','widgets',scene+'.png')).size).toBeGreaterThan(1000);expect(fs.readFileSync(path.join(root,'..','img','widgets',scene+'.png')).equals(fs.readFileSync(path.join(root,'res','drawable-nodpi','anka_scene_'+scene+'.png')))).toBe(true);}
  const names=['anka_widget','anka_widget_small','anka_widget_wide','anka_widget_week'];
  for(const name of names){
   const xml=fs.readFileSync(path.join(root,'res','layout',name+'.xml'),'utf8');
@@ -29,6 +30,8 @@ test('widget önizlemeleri küçük telefonda sığar, günler ve renkler deği�
  await expect(page.locator('.wadd')).toHaveCount(4);
  await page.evaluate(()=>{S.streak=12;S.lastDay=dkey();renderProfile()});
  await expect(page.locator('.wm.st0')).toHaveCount(4);
+ await expect(page.locator('.wl .wak img')).toHaveAttribute('src',/img\/widgets\/(flight|dance|space|lab|treasure|scope)\.png/);
+ expect(await page.locator('.wl .wak img').evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
  await expect(page.locator('.wwk .wday')).toHaveCount(7);
  expect(await page.locator('.wwk .wday .on').count()).toBeGreaterThan(0);
  await expect(page.locator('.wl .wnum')).toHaveText('12');

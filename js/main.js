@@ -175,13 +175,16 @@ function ankaAfterLesson(){if(!ANKA_N)return;if(S.notifAsked){ankaWidgetAsk();re
 /* Widget önizlemesi (Ayarlar'da). Telefondaki widget'ın aynısı: durum, Anka ve seri. */
 function wState(){const t=dkey();const done=S.lastDay===t;return done?0:S.streak>0?1:2}
 /* Telefondaki widget gibi: seri günlerinde her gün başka bir Anka */
-function wLook(){const st=wState(),dn=dayNum(dkey());
-  if(st===0){if([3,7,14,30,50,75,100,150,200,365,500,1000].includes(S.streak|0))return{st,mood:'cheer',acc:['tac'],sub:(S.streak|0)+' gün! Efsane!',bg:'gold'};const i=dn%6;return{st,mood:['cheer','love','happy','wave','eat','happy'][i],acc:[[],[],['gunes'],['papyon'],[],['kep']][i],sub:['Bugün tamam!','Harikasın!','Çok havalısın!','Seri yanıyor!','Afiyet olsun!','Bugün tamam!'][i],bg:i}}
-  if(st===1){const i=dn%3;return{st,mood:['think','wave','wow'][i],acc:[],sub:new Date().getHours()>=20?'Seriyi koruyalım!':['Ders zamanı!','Anka bekliyor!','Hadi 5 dakika!'][i],late:new Date().getHours()>=20}}
-  return{st,mood:'wave',acc:[],sub:'Hadi başlayalım!'}}
+function wLook(){const st=wState(),dn=dayNum(dkey()),hour=new Date().getHours(),edition=dn+(hour>=17?2:hour>=12?1:0);
+  if(st===0){
+    if([3,7,14,30,50,75,100,150,200,365,500,1000].includes(S.streak|0))return{st,scene:'trophy',sub:(S.streak|0)+' gün! Efsane!',bg:'gold'};
+    const i=edition%6;return{st,scene:['flight','dance','space','lab','treasure','scope'][i],sub:['Göğe yükseldin!','Dans zamanı!','Yıldızlar senin!','Deney tamam!','Kıvılcım hazinen!','Yeni keşifler!'][i],bg:i}
+  }
+  if(st===1){const i=edition%3,late=hour>=20;return{st,scene:late?'moon':['book','clock','scope'][i],sub:late?'Seriyi koruyalım!':['Ders zamanı!','Anka bekliyor!','Hadi 5 dakika!'][i],late}}
+  return{st,scene:dn%2===0?'book':'flight',sub:'Hadi başlayalım!'}}
 function wMock(k){const L=wLook(),st=L.st,sub=L.sub;
   const fl=`<span class="wfl ${st===0?'on':''}">${fi('flame',k==='s'?12:20)}</span>`,num=`<b class="wnum">${k==='s'&&(S.streak|0)>99?'99+':S.streak|0}</b>`;
-  const ak=`<span class="wak">${anka(L.mood,k==='s'?56:k==='m'?62:k==='w'?84:92,L.acc)}</span>`,cl=`st${st}${st===0?' wb'+L.bg:''}${L.late?' wlate':''}`;
+  const ak=`<span class="wak"><img src="img/widgets/${L.scene}.png" alt="" draggable="false"></span>`,cl=`st${st}${st===0?' wb'+L.bg:''}${L.late?' wlate':''}`;
   if(k==='s')return `<span class="wm ws ${cl}">${ak}<span class="wbadge">${fl}${num}</span></span>`;
   if(k==='m')return `<span class="wm wmid ${cl}">${ak}<span class="wtx"><span class="wst">${fl}${num}</span><small>${sub}</small></span></span>`;
   if(k==='w'){const t=new Date(),mon=new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7)),last=S.lastDay?new Date(S.lastDay+'T00:00'):null,s=S.streak|0;

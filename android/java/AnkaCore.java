@@ -138,35 +138,36 @@ public final class AnkaCore {
     int s = streak(c);
     long away = away(c), day = todayNum();
     int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
+    long edition = day + (hour >= 17 ? 2 : hour >= 12 ? 1 : 0);
     L.num = dead(c) ? 0 : s;
     if (doneToday(c)) {
       L.flame = true;
       boolean ms = false;
       for (int m : MILESTONES) if (s == m) ms = true;
-      if (ms) { L.img = R.drawable.anka_w_d_crown; L.bg = R.drawable.w_bg_gold; L.sub = s + " gün! Efsane!"; L.ink = 0xFFFFFFFF; return L; }
-      int[] im = { R.drawable.anka_w_d_cheer, R.drawable.anka_w_d_love, R.drawable.anka_w_d_cool, R.drawable.anka_w_d_wave, R.drawable.anka_w_d_eat, R.drawable.anka_w_d_kep };
+      if (ms) { L.img = R.drawable.anka_scene_trophy; L.bg = R.drawable.w_bg_gold; L.sub = s + " gün! Efsane!"; L.ink = 0xFFFFFFFF; return L; }
+      int[] im = { R.drawable.anka_scene_flight, R.drawable.anka_scene_dance, R.drawable.anka_scene_space, R.drawable.anka_scene_lab, R.drawable.anka_scene_treasure, R.drawable.anka_scene_scope };
       int[] bg = { R.drawable.w_bg_done, R.drawable.w_bg_d2, R.drawable.w_bg_d3, R.drawable.w_bg_d1, R.drawable.w_bg_d4, R.drawable.w_bg_d5 };
-      String[] sb = { "Bugün tamam!", "Harikasın!", "Çok havalısın!", "Seri yanıyor!", "Afiyet olsun!", "Bugün tamam!" };
-      int i = (int) (day % im.length);
+      String[] sb = { "Göğe yükseldin!", "Dans zamanı!", "Yıldızlar senin!", "Deney tamam!", "Kıvılcım hazinen!", "Yeni keşifler!" };
+      int i = (int) (edition % im.length);
       L.img = im[i]; L.bg = bg[i]; L.sub = sb[i];
       return L;
     }
     if (dead(c) && away >= 0 && away <= 1) { L.img = R.drawable.anka_w_sad; L.bg = R.drawable.w_bg_wait; L.sub = "Yeni seri başlat!"; return L; }
     if (away < 0 || (s == 0 && away <= 1)) {
       boolean a = day % 2 == 0;
-      L.img = a ? R.drawable.anka_w_n_wave : R.drawable.anka_w_wave; L.bg = R.drawable.w_bg_new;
+      L.img = a ? R.drawable.anka_scene_book : R.drawable.anka_scene_flight; L.bg = R.drawable.w_bg_new;
       L.sub = a ? "Hadi başlayalım!" : "Merhaba!"; L.ink = 0xFFFFFFFF;
       return L;
     }
     if (away <= 1) {
-      if (hour >= 20) { L.img = R.drawable.anka_w_w_worry; L.bg = R.drawable.w_bg_worry; L.sub = "Seriyi koruyalım!"; return L; }
-      int[] im = { R.drawable.anka_w_w_think, R.drawable.anka_w_w_wave, R.drawable.anka_w_w_wow };
+      if (hour >= 20) { L.img = R.drawable.anka_scene_moon; L.bg = R.drawable.w_bg_a2; L.sub = "Seriyi koruyalım!"; return L; }
+      int[] im = { R.drawable.anka_scene_book, R.drawable.anka_scene_clock, R.drawable.anka_scene_scope };
       String[] sb = { "Ders zamanı!", "Anka bekliyor!", "Hadi 5 dakika!" };
-      int i = (int) (day % im.length);
+      int i = (int) (edition % im.length);
       L.img = im[i]; L.bg = R.drawable.w_bg_wait; L.sub = sb[i];
       return L;
     }
-    if (away == 2) { L.img = R.drawable.anka_w_a_sleep; L.bg = R.drawable.w_bg_a2; L.sub = "Anka uyuyakaldı"; }
+    if (away == 2) { L.img = R.drawable.anka_scene_cozy; L.bg = R.drawable.w_bg_a2; L.sub = "Anka uyuyakaldı"; }
     else if (away == 3) { L.img = R.drawable.anka_w_a_sad; L.bg = R.drawable.w_bg_a3; L.sub = "Yeniden başlayalım"; }
     else if (away == 4) { L.img = R.drawable.anka_w_a_cry; L.bg = R.drawable.w_bg_a4; L.sub = "Birlikte keşfedelim"; }
     else if (away == 5) { L.img = R.drawable.anka_w_a_weird; L.bg = R.drawable.w_bg_a5; L.sub = "Hazır olduğunda gel"; }
@@ -237,7 +238,7 @@ public final class AnkaCore {
   }
   static RemoteViews build(Context c, int k, Look L) {
     RemoteViews rv = new RemoteViews(c.getPackageName(), LAYOUTS[k]);
-    if (k == 0) rv.setImageViewBitmap(R.id.w_img, scene(c, L.img)); else rv.setImageViewResource(R.id.w_img, L.img);
+    if (k == 0 && !c.getResources().getResourceEntryName(L.img).startsWith("anka_scene_")) rv.setImageViewBitmap(R.id.w_img, scene(c, L.img)); else rv.setImageViewResource(R.id.w_img, L.img);
     rv.setImageViewResource(R.id.w_flame, L.flame ? R.drawable.w_flame_scene_on : R.drawable.w_flame_scene_off);
     rv.setInt(R.id.w_root, "setBackgroundResource", L.bg);
     txt(rv, c, R.id.w_num, k == 2 && L.num > 99 ? "99+" : String.valueOf(L.num), k == 2 ? 13 : k == 0 ? 26 : 22, 0xFFFFF1B3);
@@ -306,7 +307,17 @@ public final class AnkaCore {
     /* Gece yarısı: widget'ı tazele, seri bittiyse simgeyi değiştir */
     /* Akşam 20:00'de de: ders yapılmadıysa widget'taki Anka telaşlansın */
     long eve = at(0, 20, 0) + 5000;
-    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, eve > now ? eve : at(1, 0, 0) + 20000, alarmPi(c, A_TICK, 2));
+    long nextTick = eve > now ? eve : at(1, 0, 0) + 20000;
+    try {
+      AppWidgetManager wm = AppWidgetManager.getInstance(c);
+      boolean installed = false;
+      for (Class<?> kind : WIDGETS) if (wm.getAppWidgetIds(new ComponentName(c, kind)).length > 0) { installed = true; break; }
+      if (installed) for (int hour : new int[]{12, 17}) {
+        long t = at(0, hour, 0) + 5000;
+        if (t > now && t < nextTick) nextTick = t;
+      }
+    } catch (Exception ignored) {}
+    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTick, alarmPi(c, A_TICK, 2));
     PendingIntent rp = alarmPi(c, A_REMIND, 1);
     long next = nextReminder(c, now);
     if (next > 0) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, rp); else am.cancel(rp);
