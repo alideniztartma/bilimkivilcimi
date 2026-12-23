@@ -65,3 +65,28 @@ test('İlk Adım resimli seçimi ve sıralama sonucu hızlı görüntülenir',as
  await arm();await page.locator('.ia-kart[data-i="'+(n-1)+'"]').click();await page.waitForFunction(()=>L.state==='fb',null,{timeout:500});expect(await page.evaluate(()=>window.__feedbackAt===null?9999:window.__feedbackAt-window.__clickedAt)).toBeLessThan(180);
  hataYok(errs)
 });
+
+test('doğru ve yanlış sonucu ilk çizilen karede okunur, animasyon bekletmez', async({page})=>{
+ const errors=await hazirla(page,{sound:false,share:false,anlik:true});await page.emulateMedia({reducedMotion:'no-preference'});await ac(page);
+ for(const correct of [true,false]){
+  await page.evaluate(()=>{if(L)closeLesson();startMode('preview',{lesson:{title:'Hız',ex:[{t:'mc',q:'Hangisi doğru?',opts:['A','B','C'],a:0}]}})});
+  await page.evaluate(()=>{
+   window.__resultFrame=null;let started;
+   document.querySelector('#lbody').addEventListener('click',()=>{started=performance.now()},{capture:true,once:true});
+   const foot=document.querySelector('#lfoot'),obs=new MutationObserver(()=>{
+    if(started===undefined||!foot.matches('.ok,.bad'))return;
+    obs.disconnect();requestAnimationFrame(()=>{
+     const h=foot.querySelector('h3'),c=h.parentElement,r=h.getBoundingClientRect(),s=getComputedStyle(c),f=getComputedStyle(foot);
+     window.__resultFrame={elapsed:performance.now()-started,opacity:s.opacity,translate:f.translate,visible:r.top>=0&&r.bottom<=innerHeight+1,animation:f.animationName};
+    });
+   });obs.observe(foot,{attributes:true,attributeFilter:['class']});
+  });
+  await page.locator('.opt[data-i="'+(correct?0:1)+'"]').tap();
+  await expect(page.locator('#lfoot')).toHaveClass(correct?'lfoot ok':'lfoot bad');
+  await expect.poll(()=>page.evaluate(()=>window.__resultFrame)).not.toBeNull();
+  const result=await page.evaluate(()=>window.__resultFrame);
+  expect(result).toMatchObject({opacity:'1',translate:'none',visible:true,animation:'none'});
+  expect(result.elapsed).toBeLessThan(150);
+ }
+ hataYok(errors);
+});

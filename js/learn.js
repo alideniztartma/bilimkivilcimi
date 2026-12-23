@@ -288,7 +288,7 @@ function buildEx0(ex,ch){
       const s=b.dataset.s;$$(`.mb[data-s="${s}"]`,el).forEach(x=>x.setAttribute('aria-pressed','false'));
       if(s==='l')sl=b;else sr=b;b.setAttribute('aria-pressed','true');sfx.tap();
       if(sl&&sr){busy=true;const a=sl,c=sr;sl=sr=null;a.setAttribute('aria-pressed','false');c.setAttribute('aria-pressed','false');
-        if(a.dataset.i===c.dataset.i){a.classList.add('ok');c.classList.add('ok');a.disabled=true;c.disabled=true;sfx.ok();await sleep(320);a.classList.replace('ok','gone');c.classList.replace('ok','gone');busy=false;if(--left===0){o.done=true;ch(true)}}
+        if(a.dataset.i===c.dataset.i){a.classList.add('ok');c.classList.add('ok');a.disabled=true;c.disabled=true;sfx.ok();if(--left===0){o.done=true;busy=false;ch(true)}else{await sleep(320);a.classList.replace('ok','gone');c.classList.replace('ok','gone');busy=false}}
         else{o.miss++;a.classList.add('no');c.classList.add('no');sfx.bad();await sleep(400);a.classList.remove('no');c.classList.remove('no');busy=false}}});
     o.ready=()=>!!o.done;o.check=()=>({ok:true,match:true});return o}
   if(typeof PLAY_T==='object'&&PLAY_T[ex.t])return PLAY_T[ex.t](ex,o,el,top,ch);
@@ -389,7 +389,7 @@ function startMode(mode,o={}){
 function showGorev(){const g=L.lesson.gorev,say=(g.h||'')+'. '+(g.p||'');L.state='gorev';renderHead();$('#lfoot').className='lfoot';$('#fb').classList.remove('adapt-fb');$('#fb').innerHTML='';
   $('#lbody').innerHTML=`<div class="gorev"><div class="gv-ank">${anka('wave',150,undefined,'act-enter')}</div><div class="gv-card"><span class="lbl gv-tag">${ic('target',16)} GÖREV</span><h2>${icSafe(g.h||L.lesson.title)}</h2>${g.p?`<p>${icSafe(g.p)}</p>`:''}${spkBtn(say)}</div></div>`;
   const btn=$('#lbtn');btn.className='b3 ember';btn.textContent='Göreve başla';btn.disabled=false;sfx.chirp();
-  if(canSpeak)stopSpeak();if(S.tts)setTimeout(()=>{if(L&&L.state==='gorev')speak(say)},250)}
+  if(canSpeak)stopSpeak();if(S.tts){const lesson=L;setTimeout(()=>{if(S.tts&&L===lesson&&L.state==='gorev')speak(say)},250)}}
 /* Kalp yalnızca normal derslerde gider: İlk Adım'da çocuk korkmadan denesin */
 const kalpli=()=>!!(L&&MODES[L.mode].hearts&&!(L.lesson&&L.lesson.ilk));
 function renderHead(){
@@ -428,7 +428,7 @@ function showEx(){
   btn.textContent=L.cur.btnText?L.cur.btnText:ex.t==='story'?'Maceraya başla':ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':(typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].btn)||'Kontrol et';
   btn.disabled=!L.cur.ready();
   if(canSpeak)stopSpeak();
-  if((S.tts||iaSesli(ex))&&L.cur.speech)setTimeout(()=>{if(L&&L.cur&&L.queue[0]===ex)speak(L.cur.speech)},250);
+  if(S.tts&&L.cur.speech)setTimeout(()=>{if(S.tts&&L===lesson&&L.cur===cur&&L.state==='q'&&!L.checking)speak(cur.speech)},250);
   addHint(L.cur.ex,ex);
   if(typeof flowAssist==='function')flowAssist(L.cur,L);
 }
@@ -963,7 +963,7 @@ function renderProfile(){
   swH('#sMusic',()=>S.music!==false,v=>{S.music=v;if(!v&&typeof stopMusic==='function')stopMusic()});
   swH('#sAnlik',()=>S.anlik===true,v=>S.anlik=v);
   swH('#sVib',()=>S.vib!==false,v=>{S.vib=v;if(v)haptic('heavy')});
-  swH('#sTts',()=>!!S.tts,v=>{S.tts=v;S.ttsYok=!v;if(v)speak('Sesli okuma açık.')});
+  swH('#sTts',()=>!!S.tts,v=>{S.tts=v;S.ttsYok=!v;if(v)speak('Sesli okuma açık.');else if(canSpeak)stopSpeak()});
   if(typeof renderSpeechPrefs==='function')renderSpeechPrefs();
   swH('#sShare',()=>!!S.share,v=>S.share=v);
   {const st=$('#sTheme');if(st)st.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(S.theme===v)return;sfx.tap();S.theme=v;save();$$('button',st).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyTheme(b)}};
@@ -1004,7 +1004,7 @@ function renderStats(){
    Metinler her zaman tam görünür; sahte yükleme, harf bekleme ve zorunlu tercihler yok. */
 function onboard(){
   if($('#onb'))return;
-  const st={i:0,field:null,name:S.name||'',voice:S.tts||!S.ttsYok,voiceChanged:false,dir:1};
+  const st={i:0,field:null,name:S.name||'',voice:S.tts===true,voiceChanged:false,dir:1};
   const cards={
     yazilim:{line:'Robotlara komut ver, oyunlarla kodla.',color:'#526DB6',bg:'#E7EDFF',badge:'KOD'},
     mekanik:{line:'Dişlilerle ve makinelerle keşfet.',color:'#A35D23',bg:'#FFEDD7',badge:'HAREKET'},
@@ -1029,7 +1029,7 @@ function onboard(){
     }else if(st.i===1){
       body=hero('happy','act-enter','TANIŞALIM!','Sana ne diyeyim?','İstersen bir takma ad seç.')+
         `<div class="oq-profile"><label class="oname"><span>Takma ad <small>İsteğe bağlı</small></span><input id="oname" maxlength="24" placeholder="Örn. Bilim Kaşifi" value="${esc(st.name)}" autocomplete="off" autocapitalize="words"></label><p class="onote">Sertifikanda bu ad görünür. Boş bırakabilir ve Profil’den sonra değiştirebilirsin.</p></div>`+
-        (canSpeak?`<div class="oq-pref"><div class="oq-prefic">${ic('book',24)}</div><div><b>İlk derslerde sesli yardım</b><small>Anka soruları okusun.</small></div><button type="button" class="oq-switch" data-ot role="switch" aria-label="İlk derslerde sesli yardım" aria-checked="${!!st.voice}"><i></i></button></div>`:'');
+        (canSpeak?`<div class="oq-pref"><div class="oq-prefic">${ic('book',24)}</div><div><b>Soruları sesli oku</b><small>Anka soruları okusun.</small></div><button type="button" class="oq-switch" data-ot role="switch" aria-label="Soruları sesli oku" aria-checked="${!!st.voice}"><i></i></button></div>`:'');
       foot=`<button type="button" class="obtn" data-onext>DEVAM ET</button><small class="oq-footnote">İsim yazmak zorunda değilsin.</small>`;
     }else{
       const f=fieldOf(st.field||'yazilim'),greet=st.name?'Harika, '+esc(st.name)+'!':'Harika!';
@@ -1046,7 +1046,7 @@ function onboard(){
     if(finishing||!st.field)return;finishing=true;rememberName();
     S.field=st.field;S.name=st.name;
     // Günlük hedef mevcut değerini korur; varsayılan zaten 20 DP.
-    if(st.voiceChanged){S.ttsYok=!st.voice;if(!st.voice)S.tts=false}
+    if(st.voiceChanged){S.tts=st.voice;S.ttsYok=!st.voice}
     // Bildirim kararı ilk ders bitince mevcut izin akışına bırakılır.
     if(!S.notifAsked&&S.remH==null)S.remH=-1;
     S.onb=true;save();sfx.chirp();if(bg)bg.inert=wasInert;el.remove();renderAll();

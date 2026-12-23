@@ -60,3 +60,32 @@ test('tek Türkçe ses varsa iki ifade tonu ve aynı yerel ses korunur',async({p
  expect(c[0].voice).toBe(1);expect(c[1].voice).toBe(1);expect(c[0].pitch).toBeGreaterThan(c[1].pitch);expect(c[0].rate).toBeGreaterThan(c[1].rate);
  hataYok(errors);
 });
+
+for(const enabled of [false,true])test('İlk açılışta sesli okuma '+(enabled?'yalnız onayla açılır':'kapalı, elle dinlemek mümkün'),async({page})=>{
+ const errors=await hazirla(page,null);
+ await page.addInitScript(()=>{window.speechCalls=[];window.Capacitor={isNativePlatform:()=>false,Plugins:{TextToSpeech:{
+   stop:async()=>{},getSupportedVoices:async()=>({voices:[{name:'Türkçe',lang:'tr-TR',localService:true}]}),
+   speak:async o=>speechCalls.push(o.text)
+ }}}});
+ await ac(page);
+ await page.locator('#onb [data-of=yazilim]').tap();
+ await page.locator('#onb [data-onext]').tap();
+ const voice=page.locator('#onb [data-ot]');
+ await expect(voice).toHaveAttribute('aria-checked','false');
+ if(enabled)await voice.tap();
+ await page.waitForTimeout(200);await page.locator('#onb [data-onext]').tap();
+ await page.waitForTimeout(200);await page.locator('#onb [data-onext]').tap();
+ await expect(page.locator('#lesson')).toBeVisible();
+ expect(await page.evaluate(()=>({tts:S.tts,first:iaSesli({ilk:true}),saved:JSON.parse(localStorage.getItem('bk-duo-v1')).tts}))).toEqual({tts:enabled,first:enabled,saved:enabled});
+ await page.waitForTimeout(600);
+ if(!enabled)expect(await page.evaluate(()=>speechCalls)).toEqual([]);
+ await page.evaluate(()=>{closeLesson();const e=ALL_LESSONS.find(l=>l.id==='yi1').ex.find(e=>e.t==='sec');startMode('preview',{lesson:{title:'Ses',ilk:true,ex:[e]}})});
+ await page.waitForTimeout(450);
+ if(enabled)await expect.poll(()=>page.evaluate(()=>speechCalls.length)).toBeGreaterThan(0);
+ else{
+   expect(await page.evaluate(()=>speechCalls)).toEqual([]);
+   await page.locator('.ex .spk').tap();
+   await expect.poll(()=>page.evaluate(()=>speechCalls.length)).toBe(1);
+ }
+ hataYok(errors);
+});

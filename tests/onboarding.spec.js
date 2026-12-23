@@ -21,7 +21,7 @@ test('3 adım: küçük telefon, geri, takma ad ve ilk ders',async ({page})=>{
   await at(page,2);await expect(title(page)).toHaveText('Sana ne diyeyim?');
   expect(await page.evaluate(()=>document.activeElement.id)).not.toBe('oname');
   await page.locator('#oname').fill('Bilim Kaşifi');
-  const voice=page.locator('#onb [data-ot]');if(await voice.count()) { await voice.click();await expect(voice).toHaveAttribute('aria-checked','false'); }
+  const voice=page.locator('#onb [data-ot]');if(await voice.count()) { await expect(voice).toHaveAttribute('aria-checked','false'); }
   await page.locator('#onb [data-oback]').click();await at(page,1);await expect(page.locator('#onb [data-of=mekanik]')).toHaveAttribute('aria-pressed','true');
   await page.waitForTimeout(190);await next(page).click();await at(page,2);await expect(page.locator('#oname')).toHaveValue('Bilim Kaşifi');
   await page.waitForTimeout(190);await next(page).click();await at(page,3);await expect(title(page)).toHaveText('İlk görev hazır!');

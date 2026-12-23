@@ -21,13 +21,11 @@
 @keyframes optPick{0%{scale:1}35%{scale:1.035;translate:0 -3px}100%{scale:1;translate:0 0}}
 .opt.hinted,.chip.hinted{transition:opacity .3s}
 
-/* ---------- Ders: geri bildirim paneli (yaylanarak gelir) ---------- */
-.lfoot.ok,.lfoot.bad{animation:footIn .5s var(--spring2) both}
-@keyframes footIn{from{translate:0 100%}to{translate:0 0}}
-.lfoot.ok .fb>div:not(.fa),.lfoot.bad .fb>div:not(.fa){animation:fbText .4s .03s var(--out) both}
-@keyframes fbText{from{opacity:0;translate:0 10px}}
-.lfoot.ok #lbtn,.lfoot.bad #lbtn{animation:btnPop .4s .06s var(--spring) both}
-@keyframes btnPop{from{scale:.85;opacity:0}to{scale:1;opacity:1}}
+/* ---------- Ders: sonuç ilk karede görünür, Anka ve şık animasyonları sürer ---------- */
+.lfoot.ok,.lfoot.bad,.lfoot.warn{animation:none;transition:none}
+.lfoot.ok .fb>div:not(.fa),.lfoot.bad .fb>div:not(.fa),.lfoot.warn .fb>div:not(.fa){animation:none}
+.lfoot.ok #lbtn,.lfoot.bad #lbtn,.lfoot.warn #lbtn{animation:none}
+#lesson button{touch-action:manipulation}
 /* Yanlışta sorunun kendisi hafifçe sarsılır */
 .lesson:has(#lfoot.bad) .lbody .ex{animation:exShake .46s ease-out both}
 @keyframes exShake{0%,100%{translate:0 0}15%{translate:-9px 0}35%{translate:8px 0}55%{translate:-5px 0}75%{translate:3px 0}}
