@@ -68,6 +68,7 @@ for(const enabled of [false,true])test('İlk açılışta sesli okuma '+(enabled
    speak:async o=>speechCalls.push(o.text)
  }}}});
  await ac(page);
+ await expect(page.locator('#oqTitle')).toHaveText('Merhaba!');await page.locator('#onb [data-onext]').tap();
  await page.locator('#onb [data-of=yazilim]').tap();
  await page.locator('#onb [data-onext]').tap();
  const voice=page.locator('#onb [data-ot]');
