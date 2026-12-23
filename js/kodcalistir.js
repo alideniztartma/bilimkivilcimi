@@ -380,7 +380,13 @@ EXT.kod={btn:'Çalıştır',
   o.ready=()=>pick.every(v=>v>=0);
   draw();
   o.check=async()=>{o.busy=true;o.done=true;
-    const R=run(filled(),lang,{sensor:sens?sens.v:0,dongu:Math.max(1,Math.min(6,+ex.dongu||3))});const J=judge(R,ex.hedef);
+    const src=filled(),dongu=Math.max(1,Math.min(6,+ex.dongu||3)),R=run(src,lang,{sensor:sens?sens.v:0,dongu});
+    /* Sensörlü koşulun bir tek anlık ölçüme uyması yetmez; farklı ölçümlerde de sonucu doğrula.
+       Görsel oynatma hâlâ öğrencinin seçtiği sensör değerini kullanır. */
+    const senaryolar=Array.isArray(ex.hedef&&ex.hedef.senaryolar)?ex.hedef.senaryolar:[];
+    let J=senaryolar.length?(R.err?judge(R,{}):{ok:true}):judge(R,ex.hedef);
+    if(J.ok&&senaryolar.length){for(const h of senaryolar){const check=judge(run(src,lang,{sensor:+h.sensor,dongu}),h);if(!check.ok){J={ok:false,why:'Sensör '+h.sensor+' iken: '+check.why};break}}}
+
     /* izi oynat */
     const L=$$('.kd-l',el),lines=R.tr.filter(t=>t.ln!=null).length||1;
     const stepMs=RM()?40:Math.max(70,Math.min(360,5600/lines)),dScale=RM()?0:Math.max(.12,Math.min(.6,2600/Math.max(1,R.tr.reduce((s,t)=>s+(t.delay||0),0))));

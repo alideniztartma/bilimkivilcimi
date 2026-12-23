@@ -35,16 +35,53 @@ function pickify(ex){
   const ans=opts[0],order=pkShuffle(opts,pkHash(ex.q)+7);
   const q=String(ex.q||'').replace(/\s*\((?:[^()]*\byaz\b[^()]*|tek kelime|evet ya da hayır|artı ya da eksi|\.\.\. sinyali)\)\s*/gi,' ').replace(/\s+/g,' ').trim();
   return Object.assign({},ex,{t:'mc',q,opts:order.map(pkCap),a:order.indexOf(ans),fromType:true})}
-/* Akış yardımı: art arda 2 yanlıştan sonra sıradaki soruda Anka bir yanlış şıkkı kendiliğinden çıkarır.
-   İyi gidene zorluk aynı kalır, zorlanan çocuk pes etmeden devam eder. Sınavda ve hızlı turda yok. */
+/* Uyarlanabilir zorluk: son sekiz ilk deneme, alan ve İlk Adım ayrı.
+   Kimlik/telemetri yok; cihazdaki ilerlemeyle saklanır. Yardımla doğru bağımsız ustalık sayılmaz. */
+const ADAPT_MODES=new Set(['lesson','practice']);
+const ADAPT_NEUTRAL=new Set(['info','story','gor','oyna']);
+function adaptiveKey(lesson,ex){const u=ex&&U[ex.ui],f=lesson&&lesson.field||u&&u.field;return FIELDS.some(x=>x.id===f)?f+':'+((lesson&&lesson.ilk||ex&&ex.ilk||u&&u.ilk)?'ilk':'normal'):null}
+function adaptiveHistory(key){const a=key&&S.adaptive&&S.adaptive[key];return Array.isArray(a)?a.filter(v=>v===0||v===.5||v===1).slice(-8):[]}
+function adaptiveEligible(L,ex){return L&&ADAPT_MODES.has(L.mode)&&ex&&!ADAPT_NEUTRAL.has(ex.t)&&!ex.oyna&&!ex._adaptiveExtra&&!!adaptiveKey(L.lesson,ex)}
+function adaptiveRecord(L,ex,o,ok){
+  if(!adaptiveEligible(L,ex))return;
+  const key=adaptiveKey(L.lesson,ex),seen=L.adaptiveSeen||(L.adaptiveSeen=new Set());
+  if(seen.has(ex.id||ex))return;seen.add(ex.id||ex);
+  const history=adaptiveHistory(key),value=!ok||o.miss?0:o.assisted ? .5 : 1;
+  history.push(value);if(!S.adaptive||typeof S.adaptive!=='object'||Array.isArray(S.adaptive))S.adaptive={};
+  S.adaptive[key]=history.slice(-8);L.adaptiveAttempts=(L.adaptiveAttempts||0)+1;save()
+}
+function adaptiveChallenge(L){
+  if(!L||L.mode!=='lesson'||L.adaptiveOffered||!L.lesson||L.combo<3)return null;
+  const key=adaptiveKey(L.lesson,L.queue[0]),h=adaptiveHistory(key);
+  if(h.length<5||!h.slice(-5).every(v=>v===1))return null;
+  const queued=new Set(L.queue.map(e=>e.id)),answered=new Set([...(L.ans||[])].map(e=>e.id));
+  const pool=ALL_LESSONS.filter(l=>S.done[l.id]&&adaptiveKey(l)===key).flatMap(l=>l.ex).filter(e=>e.id&&!queued.has(e.id)&&!answered.has(e.id)&&!e.guvenlik&&!e.boss&&!ADAPT_NEUTRAL.has(e.t)&&['order','match','robot','tahmin','kaydir','line','fill','sira','evet','devre','kod'].includes(e.t));
+  if(!pool.length)return null;
+  /* Bildiği bir alandan tek, gönüllü bir uygulama; mevcut dersi/ödülü değiştirmez. */
+  const active=pool.filter(e=>['order','robot','kod','devre','sira','kaydir','line'].includes(e.t));const choices=active.length?active:pool;
+  return Object.assign({},choices[Math.random()*choices.length|0],{_adaptiveExtra:true,boss:false})
+}
 function flowAssist(o,L){try{
-  if(!o||!L||(L.wrongRun||0)<2||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;const ex=o.ex;if(!ex||!['mc','fill','line'].includes(ex.t))return;
-  const sel=ex.t==='mc'?'.opt':ex.t==='fill'?'.chip':'.lr';
-  const isRight=b=>ex.t==='line'?Array.isArray(ex.a)&&ex.a.includes(+b.dataset.i):+b.dataset.i===ex.a;
-  const opts=[...o.el.querySelectorAll(sel)].filter(b=>!b.disabled);if(opts.length<3)return;
-  const bad=opts.filter(b=>!isRight(b));const x=bad[Math.floor(Math.random()*bad.length)];if(!x)return;
-  x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');
-  const at=o.el.querySelector(ex.t==='mc'?'.opts':ex.t==='fill'?'.chips':'.lines-pick');if(at)at.insertAdjacentHTML('beforebegin','<p class="flowh" role="status">Anka yardım etti: bir yanlış seçeneği çıkardı.</p>')}catch(e){}}
+  if(!o||!L||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;const ex=o.ex,base=L.queue[0];if(!ex||ex._adaptiveExtra)return;
+  const adapt=adaptiveEligible(L,base)||!!(ADAPT_MODES.has(L.mode)&&base&&base.t==='oyna'&&adaptiveKey(L.lesson,base)),retry=adapt&&L.first&&L.first.has(base),h=adapt?adaptiveHistory(adaptiveKey(L.lesson,base)):[];
+  const struggle=h.slice(-4).filter(v=>v===0).length>=2;
+  const attempts=L.adaptiveAttempts||0,canAuto=L.adaptiveAutoAt==null||attempts-L.adaptiveAutoAt>=2;
+  if(!retry&&(!canAuto||(!(L.wrongRun>=2)&&!struggle)))return;
+  /* Önizleme/günün bulmacası vb. için eski iki yanlış kuralı değişmez. */
+  if(!adapt&&!['mc','fill','line'].includes(ex.t))return;
+  const sel={mc:'.opt',fill:'.chip',line:'.lr',sec:'.ia-kart'}[ex.t];
+  let msg='';
+  if(sel){const opts=[...o.el.querySelectorAll(sel)].filter(b=>!b.disabled);
+    const bad=opts.filter(b=>ex.t==='line'?!ex.a.includes(+b.dataset.i):+b.dataset.i!==ex.a);
+    if(opts.length>2&&bad.length){const x=bad[Math.random()*bad.length|0];x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');msg='Bir yanlış seçeneği çıkardım.'}}
+  if(!msg&&adapt){
+    const hint=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hint;
+    msg=hint?EXT[ex.t].hint(ex):ex.tip||({robot:'Robotun yönünü ve ilk adımı kontrol et.',match:'Önce bildiğin eşleri bul.',order:'Önce ilk adımı seç.'}[ex.t]||'Sorudaki bilgileri tek tek kontrol et.');
+  }
+  if(!msg)return;if(adapt){L.adaptiveAutoAt=attempts;o.assisted=true}
+  const at=o.el.querySelector('.opts,.chips,.lines-pick,.ia-kartlar,.ia-ev,.robo,.ans,.match'),p=document.createElement('p');p.className='flowh';p.setAttribute('role','status');p.textContent='Anka: '+msg;
+  if(at)at.before(p);else o.el.appendChild(p);
+}catch(e){}}
 /* Ders sonu ekranı: kartlar sırayla "tık" sesiyle gelir, sayılar yukarı sayar, şeritler tek tek çıkar */
 let dsxT=[];function dsxStop(){dsxT.forEach(clearTimeout);dsxT=[]}
 function dsxSounds(root){dsxStop();const later=(f,t)=>dsxT.push(setTimeout(f,t));try{

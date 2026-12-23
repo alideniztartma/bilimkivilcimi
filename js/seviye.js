@@ -14,6 +14,7 @@ function placeUnits(field){return fieldUnits(field||S.field||'yazilim').map(x=>x
 /* startMode('place') çağırır: ilk ünitenin 2 sorusunu verir, durumu L.pl'ye koyar */
 function placeStart(o){
   const units=placeUnits(o.field);if(!units.length)return null;
+  if(safetyPending(units[0])){o.safetyBlocked=true;return null}
   o.pl={units,k:0,asked:0,right:0,passed:[],pool:placePool(units[0])};
   if(o.pl.pool.length<2)return null;
   o.total=Math.min(24,units.length*2);
@@ -23,10 +24,10 @@ function placeNext(ok){
   const P=L.pl;P.asked++;if(ok)P.right++;
   let pass=null;
   if(P.asked===2&&P.right===2)pass=true;else if(P.asked===2&&P.right===0)pass=false;else if(P.asked>=3)pass=P.right>=2;
-  if(pass===null){const q=P.pool.shift();if(!q)return true;L.queue.push(q);return false}
+  if(pass===null){const q=P.pool.shift();if(!q)return true;L.total++;L.queue.push(q);return false}
   if(!pass)return true;
   P.passed.push(P.units[P.k]);P.k++;
-  if(P.k>=P.units.length)return true;
+  if(P.k>=P.units.length||safetyPending(P.units[P.k]))return true;
   P.asked=0;P.right=0;P.pool=placePool(P.units[P.k]);
   if(P.pool.length<2)return true;
   L.queue.push(...P.pool.splice(0,2));

@@ -17,7 +17,7 @@ const iaPic=(k,cls)=>`<svg class="${cls||'ia-pic'}" viewBox="-52 -52 104 104" ar
 /* Resmi sahnenin içine koy: (x,y) merkez, k ölçek */
 const iaAt=(k,x,y,s,r)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''} scale(${s||1})">${iaRes(k)}</g>`;
 /* Seslendirme: İlk Adım'da çocuk "Hayır, kendim okurum" demediyse yönerge kendiliğinden okunur */
-const iaSesli=ex=>!!(S.tts||(ex&&ex.ilk&&!S.ttsYok&&S.sound!==false));
+const iaSesli=ex=>!!(S.tts||(ex&&ex.ilk&&!S.ttsYok));
 const iaOku=(ex,t)=>{if(t&&canSpeak&&iaSesli(ex)){stopSpeak();speak(t)}};
 const IA_EL='<path d="M-5 6V-17a5.5 5.5 0 0 1 11 0V-3l13 3.4a7 7 0 0 1 5.2 7.4L23 20a13 13 0 0 1-13 12H4a13 13 0 0 1-9.6-4.2L-17 14.6a5.2 5.2 0 0 1 7.3-7.4z" fill="#FFF8EC" stroke="#2F2E24" stroke-width="3" stroke-linejoin="round"/>';
 const iaKaris=n=>{const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -29,7 +29,7 @@ EXT.sec={btn:'Kontrol et',hintFirst:true,
  hint(ex){return ex.tip||'Resimlere tek tek bak.'},
  build(ex,c){const {el,o}=c,K=ex.kart;let sel=-1;const ord=iaKaris(K.length);
   el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-kartlar" data-n="${K.length}">${ord.map(i=>`<button class="ia-kart opt-ia" type="button" data-i="${i}" aria-pressed="false">${iaPic(K[i][0])}<span>${esc(K[i][1])}</span></button>`).join('')}</div>`;
-  const pick=i=>{if(o.done||i==null)return;sel=i;$$('.ia-kart',el).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));iaSnd('pick');iaOku(ex,K[i][1]);c.ch();c.autoCheck()};
+  const pick=i=>{const b=$('.ia-kart[data-i="'+i+'"]',el);if(o.done||i==null||!b||b.disabled)return;sel=i;$$('.ia-kart',el).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));iaSnd('pick');iaOku(ex,K[i][1]);c.ch();c.autoCheck()};
   el.addEventListener('click',e=>{const b=e.target.closest('.ia-kart');if(b)pick(+b.dataset.i)});
   o.key=k=>pick(ord[+k-1]);
   o.ready=()=>sel>=0;
@@ -46,12 +46,13 @@ EXT.evet={btn:'Kontrol et',hintFirst:true,
   const show=()=>{const k=K[ord[n]];box.innerHTML=`<div class="ia-evc">${iaPic(k[0])}<b>${esc(k[1])}</b></div>`;dots.forEach((d,i)=>d.classList.toggle('now',i===n));if(n)iaOku(ex,k[1])};
   const ans=async v=>{if(busy||o.done)return;busy=true;const k=K[ord[n]],ok=!!v===!!k[2],cd=$('.ia-evc',box);
    if(!ok)miss++;dots[n].className=ok?'ok':'bad';cd.classList.add(ok?'ok':'bad');cd.insertAdjacentHTML('beforeend',`<span class="ia-dmg ${k[2]?'e':'h'}">${k[2]?IA_TIK:IA_CAR}</span>`);
-   iaSnd(ok?'pick':'thud');await sleep(iaRM()?450:ok?620:1150);if(!el.isConnected)return;n++;
+   iaSnd(ok?'pick':'thud');/* Son kartın geri bildirimi beklemeden görünür; yanlışta açıklamayı okumak için kısa süre bırak. */
+   await sleep(n===K.length-1?(ok?90:180):iaRM()?180:ok?280:650);if(!el.isConnected)return;n++;
    if(n<K.length){show();busy=false}else{o.done=true;o.miss=miss;$$('.ia-evb button',el).forEach(b=>b.disabled=true);c.ch(true)}};
   el.addEventListener('click',e=>{const b=e.target.closest('.ia-evb button');if(b)ans(+b.dataset.v)});
   o.key=k=>{if(k==='1')ans(0);if(k==='2')ans(1)};
   show();o.speech=qTxt(ex)+' '+K[ord[0]][1]+'?';
-  o.ready=()=>!!o.done;o.check=()=>({ok:miss<=1,ans:K.filter(k=>k[2]).map(k=>k[1]).join(', '),tip:ex.tip})}};
+  o.ready=()=>!!o.done;o.check=()=>({ok:ex.guvenlik?miss===0:miss<=1,ans:K.filter(k=>k[2]).map(k=>k[1]).join(', '),tip:ex.tip})}};
 
 /* ---------- SIRAYA KOY: resimlere sırayla dokun ---------- */
 EXT.sira={btn:'Kontrol et',hintFirst:true,
@@ -60,7 +61,7 @@ EXT.sira={btn:'Kontrol et',hintFirst:true,
   el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-kartlar ia-sira" data-n="${K.length}">${ord.map(i=>`<button class="ia-kart" type="button" data-i="${i}">${iaPic(K[i][0])}<span>${esc(K[i][1])}</span></button>`).join('')}</div>`;
   const pick=i=>{if(o.done||i==null)return;const b=$(`.ia-kart[data-i="${i}"]`,el);if(!b||b.classList.contains('ok'))return;
    if(i===n){n++;b.classList.add('ok');b.insertAdjacentHTML('beforeend',`<em>${n}</em>`);iaSnd('pick');iaOku(ex,K[i][1]);
-    if(n===K.length){o.done=true;o.miss=miss;setTimeout(()=>{if(el.isConnected)c.ch(true)},iaRM()?200:650)}}
+    if(n===K.length){o.done=true;o.miss=miss;setTimeout(()=>{if(el.isConnected)c.ch(true)},90)}}
    else{miss++;iaSnd('thud');b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};
   el.addEventListener('click',e=>{const b=e.target.closest('.ia-kart');if(b)pick(+b.dataset.i)});
   o.key=k=>pick(ord[+k-1]);
@@ -72,7 +73,7 @@ EXT.gor={btn:'Dokun',hintFirst:true,
  build(ex,c){const {el,o}=c,K=ex.kart,seen=new Set();
   el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-kartlar ia-gor" data-n="${K.length}">${K.map((k,i)=>`<button class="ia-kart" type="button" data-i="${i}">${iaPic(k[0])}<span>${esc(k[1])}</span></button>`).join('')}</div>`;
   el.addEventListener('click',e=>{const b=e.target.closest('.ia-kart');if(!b)return;const i=+b.dataset.i;seen.add(i);b.classList.remove('hop');void b.offsetWidth;b.classList.add('ok','hop');iaSnd('pick');
-   if(canSpeak&&S.sound!==false&&!S.ttsYok){stopSpeak();speak(K[i][2]||K[i][1])}if(seen.size===K.length&&!o.done){o.done=true;$('#lbtn').textContent='Devam'}c.ch()});
+   if(canSpeak&&iaSesli(ex)){stopSpeak();speak(K[i][2]||K[i][1])}if(seen.size===K.length&&!o.done){o.done=true;$('#lbtn').textContent='Devam'}c.ch()});
   o.key=k=>{const b=$$('.ia-kart',el)[+k-1];if(b)b.click()};
   o.ready=()=>seen.size===K.length;o.check=()=>({ok:true,silent:true})}};
 
@@ -136,7 +137,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
 .ia-kart[aria-pressed="true"]{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 16%,var(--raised))}
 .ia-kart.ok{border-color:#4F8A3A;background:color-mix(in srgb,#4F8A3A 16%,var(--raised))}
 .ia-kart.bad{border-color:var(--garnet)}
-.ia-kart.sol{opacity:.45}
+.ia-kart.sol{opacity:.45}.ia-kart.hinted{opacity:.35;filter:saturate(.45);pointer-events:none}
 .ia-kart.no{animation:iaNo .4s}
 .ia-kart.hop{animation:iaHop .45s cubic-bezier(.3,1.5,.5,1)}
 .ia-kart em{position:absolute;top:-8px;left:-6px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#4F8A3A;color:#fff;font-style:normal;font-size:1.25rem;border:3px solid var(--raised)}

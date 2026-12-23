@@ -100,12 +100,12 @@ test('kalpler bitince ders durur ve uyarı açılır', async ({ page }) => {
   hataYok(hatalar);
 });
 
-test('seviye sınavı: her alanda hep doğru bütün üniteleri geçer, hep yanlış baştan başlatır', async ({ page }) => {
+test('seviye sınavı: güvenlik dersini bitirmiş öğrenci hep doğruysa bütün üniteleri geçer, hep yanlışsa baştan başlar', async ({ page }) => {
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
   const sonuc = await page.evaluate(async () => {
     const bekle = ms => new Promise(r => setTimeout(r, ms)); const out = [];
     async function oyna(ok, field) {
-      S.done = {}; S.field = field; startMode('place', { field }); if (!L) return field + ': başlamadı';
+      const safety=ALL_LESSONS.filter(l=>l.field===field&&l.ex.some(e=>e.guvenlik));S.done=Object.fromEntries(safety.map(l=>[l.id,1])); S.field = field; startMode('place', { field }); if (!L) return field + ': başlamadı';
       let adim = 0, baslik = '';
       while (L && adim++ < 300) {
         if (L.state === 'q' && L.cur) { const c = L.cur.check; L.cur.ready = () => true; L.cur.check = async () => { try { await c(); } catch (e) {} return { ok }; }; }
@@ -115,7 +115,7 @@ test('seviye sınavı: her alanda hep doğru bütün üniteleri geçer, hep yanl
       if (L) { closeLesson(); return field + ': bitmedi'; }
       if (!$('#modal').hidden) closeModal();
       const tum = ALL_LESSONS.filter(l => l.field === field).every(l => S.done[l.id]);
-      return field + ' ' + ok + ': ' + baslik + ' ' + (ok ? tum : Object.keys(S.done).length);
+      return field + ' ' + ok + ': ' + baslik + ' ' + (ok ? tum : Object.keys(S.done).length-safety.length);
     }
     for (const f of FIELDS) { out.push(await oyna(true, f.id)); out.push(await oyna(false, f.id)); }
     return out;
