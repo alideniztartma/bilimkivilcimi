@@ -3,7 +3,7 @@
    sınıf dosyalarından toplanır. Her şey yalnızca bu cihazda saklanır. */
 'use strict';
 
-const ADMKEY='bk-yonetici-v1',ADM_DEFAULT_PIN='10947';
+const ADMKEY='bk-yonetici-v1';
 let ADM={pinH:null,users:{}};try{ADM=Object.assign(ADM,JSON.parse(localStorage.getItem(ADMKEY))||{})}catch(e){}
 const admSave=()=>{try{localStorage.setItem(ADMKEY,JSON.stringify(ADM))}catch(e){toast('Veriler kaydedilemedi. Tarayıcı depolaması dolu olabilir.')}};
 const pinHash=p=>{let h=2166136261;for(const ch of 'bk|'+p){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
@@ -146,7 +146,7 @@ function renderAdmin(){
       <button class="b3" type="button" id="admLogin">Giriş yap</button><p class="tres bad" id="admErr" role="alert">${esc(LIVE.err||'')}</p>
       <button type="button" class="linkbtn" id="admSuT">Ekibe eklendin mi? İlk kez giriyorsan hesap oluştur</button>
       <details class="more" style="width:100%"><summary>İnternet yok mu? Kodlarla çalış</summary><p class="muted" style="font-size:.9rem;margin:8px 0">Öğrenci kodları ve sınıf dosyalarıyla, internetsiz çalışır.</p>
-        <label for="admPin" style="font-weight:800">Panel şifresi</label><div style="display:flex;gap:8px;margin-top:6px"><input id="admPin" type="password" inputmode="numeric" autocomplete="off" maxlength="32"><button class="b3 ghost sm" type="button" id="admGo">Aç</button></div></details></div>`;
+        ${ADM.pinH?'':'<p class="muted" id="admPinNew" style="font-size:.9rem;margin:8px 0">Bu cihazda henüz panel şifresi yok. Kendine en az 4 karakterlik bir şifre belirle.</p>'}<label for="admPin" style="font-weight:800">${ADM.pinH?'Panel şifresi':'Yeni panel şifresi'}</label><div style="display:flex;gap:8px;margin-top:6px"><input id="admPin" type="password" inputmode="numeric" autocomplete="${ADM.pinH?'off':'new-password'}" maxlength="32">${ADM.pinH?'':'</div><label for="admPin2" style="font-weight:800;display:block;margin-top:8px">Şifre (tekrar)</label><div style="display:flex;gap:8px;margin-top:6px"><input id="admPin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="32">'}<button class="b3 ghost sm" type="button" id="admGo">${ADM.pinH?'Aç':'Belirle ve aç'}</button></div></details></div>`;
     let su=false;const lbl=()=>su?'Hesap oluştur':'Giriş yap';
     $('#admSuT').onclick=()=>{su=!su;$$('.admsu').forEach(x=>x.hidden=!su);$('#admLogin').textContent=lbl();$('#admSuT').textContent=su?'Zaten hesabın var mı? Giriş yap':'Ekibe eklendin mi? İlk kez giriyorsan hesap oluştur';$('#admPass').autocomplete=su?'new-password':'current-password';$('#admErr').className=su?'tres info':'tres bad';$('#admErr').textContent=su?'Ana yöneticinin seni eklediği e-postayı yaz ve kendine bir şifre belirle.':''};
     const login=async()=>{const e=$('#admMail').value.trim(),pw=$('#admPass').value;if(!e||!pw){$('#admErr').textContent='E-posta ve şifreyi yazın.';return}
@@ -157,9 +157,14 @@ function renderAdmin(){
         if(!su)await sbLogin(e,pw);LIVE.err='';admOpen=true;try{sessionStorage.setItem('bk-yon-acik','1')}catch(_){}renderAdmin();admLoadLive()}
       catch(err){$('#admErr').className='tres bad';$('#admErr').textContent=err.message||'Bağlantı kurulamadı. İnternetinizi kontrol edin.';b.disabled=false;b.textContent=lbl();sfx.bad()}};
     $('#admLogin').onclick=login;$('#admPass').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-    const go=()=>{const v=$('#admPin').value.trim();const ok=ADM.pinH?pinHash(v)===ADM.pinH:v===ADM_DEFAULT_PIN;
+    const go=()=>{const v=$('#admPin').value.trim();
+      if(!ADM.pinH){/* Varsayılan şifre yok: ilk açılışta cihazın sahibi kendi şifresini belirler */
+        if(v.length<4){$('#admErr').textContent='Panel şifresi en az 4 karakter olmalı.';sfx.bad();return}
+        if(v!==$('#admPin2').value.trim()){$('#admErr').textContent='İki şifre aynı değil.';sfx.bad();return}
+        ADM.pinH=pinHash(v);admSave()}
+      const ok=pinHash(v)===ADM.pinH;
       if(ok){admOpen=true;try{sessionStorage.setItem('bk-yon-acik','1')}catch(e){}renderAdmin()}else{$('#admErr').textContent='Panel şifresi yanlış.';sfx.bad()}};
-    $('#admGo').onclick=go;$('#admPin').addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>{const p=$(SBS?'#admPass':'#admMail');if(p)p.focus()},50);return;
+    $('#admGo').onclick=go;['#admPin','#admPin2'].forEach(q=>{const x=$(q);if(x)x.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});setTimeout(()=>{const p=$(SBS?'#admPass':'#admMail');if(p)p.focus()},50);return;
   }
   if(SBS&&!LIVE.rows&&!LIVE.loading&&!LIVE.err)admLoadLive();
   const st=admStats(),empty=!st.tot;
