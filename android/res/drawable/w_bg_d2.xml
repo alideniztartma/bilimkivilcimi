@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient android:angle="300" android:startColor="#FF9DB8" android:endColor="#D9577E" />
-    <corners android:radius="26dp" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#A43D67" android:centerColor="#A43D67" android:endColor="#FF9FBE" android:type="linear"/>
+    <corners android:radius="22dp"/>
+</shape></item>
+    <item android:drawable="@drawable/w_scene_mosaic" android:top="4dp" android:bottom="4dp" android:left="4dp" android:right="4dp"/>
+</layer-list>

@@ -1,0 +1,5 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="160dp" android:height="160dp" android:viewportWidth="160" android:viewportHeight="160">
+    <!-- Anka'nın göğsündeki Hatay mozaiğinin küçük, saydam uzantıları. -->
+    <path android:fillColor="#22FFFFFF" android:pathData="M5,101 h11 v11 h-11 Z M19,115 h9 v9 h-9 Z M6,130 h10 v10 h-10 Z M145,85 h10 v10 h-10 Z M130,101 h9 v9 h-9 Z M145,117 h10 v10 h-10 Z M126,136 h12 v12 h-12 Z"/>
+    <path android:fillColor="#15FFFFFF" android:pathData="M17,142 h9 v9 h-9 Z M30,147 h8 v8 h-8 Z M134,141 h10 v10 h-10 Z M134,119 h6 v6 h-6 Z M12,88 h6 v6 h-6 Z"/>
+</vector>

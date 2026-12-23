@@ -152,7 +152,7 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
     A.minimizeApp()})})();
 
 /* Anka'nın telefon tarafı (widget, hatırlatma bildirimleri, seri bitince bayılan simge). Yalnızca yeni APK'da vardır. */
-const remHour=()=>S.remH==null?(S.onb&&S.notifAsked?19:-1):S.remH;
+function remHour(){return S.remH==null?(S.onb&&S.notifAsked?19:-1):S.remH}
 function ankaSync(){if(!ANKA_N)return;try{const h=remHour();
   ANKA_N.sync({streak:S.streak|0,last:S.lastDay||'',freeze:S.freeze|0,name:S.name||'',on:h>=0,hour:h>=0?h:19,min:0}).catch(()=>{})}catch(e){}}
 var ankaT;function ankaSoon(){clearTimeout(ankaT);ankaT=setTimeout(ankaSync,800)}
@@ -175,17 +175,17 @@ function ankaAfterLesson(){if(!ANKA_N)return;if(S.notifAsked){ankaWidgetAsk();re
 /* Widget önizlemesi (Ayarlar'da). Telefondaki widget'ın aynısı: durum, Anka ve seri. */
 function wState(){const t=dkey();const done=S.lastDay===t;return done?0:S.streak>0?1:2}
 /* Telefondaki widget gibi: seri günlerinde her gün başka bir Anka */
-function wLook(){const st=wState(),dn=Math.floor(Date.now()/864e5);
-  if(st===0){const i=dn%6;return{st,mood:['cheer','love','happy','wave','eat','happy'][i],acc:[[],[],['gunes'],['papyon'],[],['kep']][i],sub:['Bugün tamam!','Harikasın!','Çok havalısın!','Seri yanıyor!','Afiyet olsun!','Bugün tamam!'][i],bg:i}}
-  if(st===1){const i=dn%3;return{st,mood:['think','wave','wow'][i],acc:[],sub:new Date().getHours()>=20?'Serin sönüyor!':['Ders zamanı!','Anka bekliyor!','Hadi 5 dakika!'][i]}}
+function wLook(){const st=wState(),dn=dayNum(dkey());
+  if(st===0){if([3,7,14,30,50,75,100,150,200,365,500,1000].includes(S.streak|0))return{st,mood:'cheer',acc:['tac'],sub:(S.streak|0)+' gün! Efsane!',bg:'gold'};const i=dn%6;return{st,mood:['cheer','love','happy','wave','eat','happy'][i],acc:[[],[],['gunes'],['papyon'],[],['kep']][i],sub:['Bugün tamam!','Harikasın!','Çok havalısın!','Seri yanıyor!','Afiyet olsun!','Bugün tamam!'][i],bg:i}}
+  if(st===1){const i=dn%3;return{st,mood:['think','wave','wow'][i],acc:[],sub:new Date().getHours()>=20?'Seriyi koruyalım!':['Ders zamanı!','Anka bekliyor!','Hadi 5 dakika!'][i],late:new Date().getHours()>=20}}
   return{st,mood:'wave',acc:[],sub:'Hadi başlayalım!'}}
 function wMock(k){const L=wLook(),st=L.st,sub=L.sub;
-  const fl=`<span class="wfl ${st===0?'on':''}">${fi('flame',k==='s'?12:20)}</span>`,num=`<b class="wnum">${S.streak|0}</b>`;
-  const ak=`<span class="wak">${anka(L.mood,k==='s'?56:k==='m'?62:k==='w'?84:92,L.acc)}</span>`,cl=`st${st}${st===0?' wb'+L.bg:''}`;
+  const fl=`<span class="wfl ${st===0?'on':''}">${fi('flame',k==='s'?12:20)}</span>`,num=`<b class="wnum">${k==='s'&&(S.streak|0)>99?'99+':S.streak|0}</b>`;
+  const ak=`<span class="wak">${anka(L.mood,k==='s'?56:k==='m'?62:k==='w'?84:92,L.acc)}</span>`,cl=`st${st}${st===0?' wb'+L.bg:''}${L.late?' wlate':''}`;
   if(k==='s')return `<span class="wm ws ${cl}">${ak}<span class="wbadge">${fl}${num}</span></span>`;
   if(k==='m')return `<span class="wm wmid ${cl}">${ak}<span class="wtx"><span class="wst">${fl}${num}</span><small>${sub}</small></span></span>`;
   if(k==='w'){const t=new Date(),mon=new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7)),last=S.lastDay?new Date(S.lastDay+'T00:00'):null,s=S.streak|0;
     const days=[...'PSÇPCCP'].map((l,i)=>{const d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i),dd=last?Math.round((last-d)/864e5):-1,on=s>0&&dd>=0&&dd<s,tod=d.toDateString()===t.toDateString();
-      return `<span class="wday"><i>${l}</i><b class="${on?'on':tod?'tod':d>t?'nx':''}">${on?fi('flame',11):''}</b></span>`}).join('');
+      return `<span class="wday"><i>${l}</i><b class="${on?'on':tod?'tod':d>t?'nx':''}">${on?ic('check',12):tod?'•':d>t?'':'−'}</b></span>`}).join('');
     return `<span class="wm wwk ${cl}">${ak}<span class="wtx"><span class="wst">${fl}${num}<em>günlük seri</em></span><small>${sub}</small><span class="wdays">${days}</span></span></span>`}
-  return `<span class="wm wl ${cl}"><span class="wst">${fl}${num}</span>${ak}<small class="wpill">${sub}</small></span>`}
+  return `<span class="wm wl ${cl}"><span class="wst">${fl}${num}</span><small class="wpill">${sub}</small>${ak}</span>`}

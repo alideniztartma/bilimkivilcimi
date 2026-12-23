@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 1x1: Anka ve köşede seri rozeti -->
+<!-- 1x1: Anka plus compact streak chip, no tiny unreadable slogan -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_bg_done">
-    <ImageView android:id="@+id/w_img" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="6dp" android:layout_marginBottom="8dp"
-        android:scaleType="fitCenter" android:src="@drawable/anka_w_happy" android:contentDescription="Anka" />
-    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="5dp"
-        android:background="@drawable/w_badge" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="6dp" android:paddingEnd="7dp" android:paddingTop="1dp" android:paddingBottom="1dp">
-        <ImageView android:id="@+id/w_flame" android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/w_flame_on" android:contentDescription="Seri" />
-        <ImageView android:id="@+id/w_num" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:scaleType="centerInside" android:adjustViewBounds="true" android:importantForAccessibility="no" />
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/w_bg_new">
+    <ImageView android:id="@+id/w_img" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:paddingTop="2dp" android:paddingStart="3dp" android:paddingEnd="3dp" android:paddingBottom="13dp"
+        android:scaleType="fitCenter" android:src="@drawable/anka_w_n_wave" android:contentDescription="Anka"/>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="5dp" android:background="@drawable/w_badge" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp" android:paddingEnd="5dp" android:paddingTop="1dp" android:paddingBottom="1dp">
+        <ImageView android:id="@+id/w_flame" android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/w_flame_scene_off" android:contentDescription="Seri"/>
+        <ImageView android:id="@+id/w_num" android:layout_width="wrap_content" android:layout_height="14dp" android:layout_marginStart="2dp" android:scaleType="centerInside" android:adjustViewBounds="true" android:contentDescription=""/>
     </LinearLayout>
 </FrameLayout>
