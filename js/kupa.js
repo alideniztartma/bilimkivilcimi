@@ -19,14 +19,14 @@ const KUPA={
  {t:'fill',q:'Robot bir kareyi çizmeli. Boşluğu doldur.',code:'___ kez tekrarla:\n    İleri git\n    Sağa dön',opts:['4','3','2'],a:0,tip:'Karenin 4 kenarı var.'},
  {t:'type',q:'Bu programın sonunda kaç elma toplanır?',code:'5 kez tekrarla:\n    2 elma topla',a:['10','on'],tip:'5 × 2 = 10.'},
  {t:'mc',q:'Döngü kullanmanın en büyük faydası nedir?',opts:['Programı uzatır','Aynı kodu tekrar tekrar yazmamızı önler','Robotu yavaşlatır','Hataları gizler'],a:1},
- {t:'mc',q:'Robota "Duvara gelene kadar ileri git" dedik. Robot ne zaman durur?',opts:['Hiç durmaz','Duvarın önüne gelince','10 adım sonra','Hemen'],a:1,tip:'"-e kadar" demek, belirtilen şey olunca durmak demektir. Burada o durum duvara gelmektir.'}],
+ {t:'mc',q:'Duvar sensörlü robota “Duvarın önüne gelene kadar ileri git” dedik. Ne zaman durur?',opts:['Hiç durmaz','Duvarın önüne gelince','10 adım sonra','Hemen'],a:1,tip:'"-e kadar" demek, belirtilen şey olunca durmak demektir. Burada o durum duvara gelmektir.'}],
 /* 2 · Koşullar */
 2:[
  {t:'mc',q:'"Eğer yağmur yağıyorsa şemsiye al." Güneşli bir günde ne olur?',opts:['Şemsiye alınır','Şemsiye alınmaz','Program hata verir','Yağmur başlar'],a:1,tip:'Koşul doğru değilse içindeki komut çalışmaz.'},
  {t:'fill',q:'Trafik ışığı programını tamamla.',code:'Eğer ışık kırmızıysa:\n    Dur\n___:\n    Yürü',opts:['Değilse','Tekrarla','Her zaman'],a:0},
  {t:'mc',q:'Hangisi DOĞRU bir karşılaştırmadır?',opts:['7 < 3','10 = 12','5 > 2','4 > 9'],a:2},
  {t:'type',q:'Sayı 8. Program ne yazar?',code:'Eğer sayı > 5 ise:\n    "Büyük" yaz\nDeğilse:\n    "Küçük" yaz',a:['büyük','Büyük'],tip:'8, 5\'ten büyük olduğu için "Büyük" yazar.'},
- {t:'mc',q:'Robotun önünde engel var. Hangi kod onu kurtarır?',opts:['İleri git','Eğer engel varsa sağa dön, değilse ileri git','5 kez ileri git','Dur ve bekle'],a:1},
+ {t:'mc',q:'Robotun önü engelli, sağı açık. Çarpmadan ilerlemek için ne yapar?',opts:['İleri git','Sağa dön, sonra ileri git','5 kez ileri git','Dur ve orada kal'],a:1},
  {t:'mc',q:'"Hem acıktıysam hem de yemek hazırsa yerim." Acıktım ama yemek hazır değil. Ne olur?',opts:['Yerim','Yemem','İki kez yerim','Uyurum'],a:1,tip:'"Ve" ile bağlanan iki koşulun ikisi de doğru olmalı.'}],
 /* 3 · Değişkenler */
 3:[
@@ -65,9 +65,9 @@ const KUPA={
  {t:'mc',q:'Küçük dişli büyük dişliyi döndürüyor. Büyük dişli nasıl döner?',opts:['Daha hızlı ama daha zayıf','Daha yavaş ama daha güçlü','Aynı hızda','Hiç dönmez'],a:1},
  {t:'type',q:'Küçük dişlide 12 diş, büyük dişlide 36 diş var. Oran kaçtır? (sadece sayıyı yaz)',a:['3','3:1','üç'],tip:'36 ÷ 12 = 3.'},
  {t:'mc',q:'İki dişli birbirine değerek dönerken yönleri nasıldır?',opts:['Aynı yöne','Ters yöne','Biri durur','Rastgele'],a:1},
- {t:'mc',q:'Zincir ya da kayışla bağlı iki dişli (kasnak) hangi yöne döner?',opts:['Aynı yöne','Ters yöne','Hiç dönmez','Sadece biri döner'],a:0},
+ {t:'mc',q:'Çapraz olmayan kayış ya da zincirle bağlı iki çark hangi yöne döner?',opts:['Aynı yöne','Ters yöne','Hiç dönmez','Sadece biri döner'],a:0},
  {t:'mc',q:'Her yöne kayabilen, dönerken de ilerleyebilen sürüş sistemi hangisidir?',opts:['Swerve sürüş','Tank sürüş','Tek tekerlek','Paletli'],a:0,tip:'Swerve\'de her teker ayrı ayrı döner.'},
- {t:'mc',q:'Tork nedir?',opts:['Döndürme gücü','Hız','Ağırlık','Elektrik'],a:0}],
+ {t:'mc',q:'Tork nedir?',opts:['Döndürme etkisi','Hız','Ağırlık','Elektrik'],a:0}],
 /* 8 · Mekanizmalar */
 8:[
  {t:'mc',q:'Yerden top toplayan mekanizmaya ne denir?',opts:['Toplayıcı (intake)','Fırlatıcı (shooter)','Şasi','Akü'],a:0},
@@ -103,10 +103,19 @@ const KUPA={
 };
 /* Soruları sistemdeki diğer sorular gibi kaydet (hata defteri de bu sorularla çalışır) */
 U.forEach((u,ui)=>{if(u.kupa)KUPA[ui]=u.kupa});
-Object.entries(KUPA).forEach(([ui,list])=>list.forEach((e,i)=>{e.id='kupa-'+ui+'-'+i;e.ui=+ui;e.kupa=1;EXBYID[e.id]=e}));
+Object.entries(KUPA).forEach(([ui,list])=>list.forEach((e,i)=>{e.id='kupa-'+ui+'-'+i;e.ui=+ui;e.kupa=1;if(U[+ui]&&U[+ui].ilk)e.ilk=true;EXBYID[e.id]=e}));
 /* 8 soruluk sınav: bu ünitenin yeni soruları + derslerden 2 soru */
 function kupaQuestions(ui){
-  const fresh=shuffle(KUPA[ui]||[]).slice(0,6);
-  const old=shuffle(gradables(U[ui].lessons.flatMap(l=>l.ex)).filter(e=>e.t!=='match'&&e.t!=='robot')).slice(0,8-fresh.length);
-  return shuffle(fresh.concat(old));
+  const bank=shuffle(KUPA[ui]||[]), pool=shuffle(gradables(U[ui].lessons.flatMap(l=>l.ex)).filter(e=>!['match','robot','oyna','gor'].includes(e.t)));
+  const fresh=bank.slice(0,6),old=pool.slice(0,8-fresh.length);
+  /* Güvenlik sorusu varsa kupa şans eseri onu atlamasın. */
+  if(!fresh.concat(old).some(e=>e.guvenlik)){
+    const f=bank.find(e=>e.guvenlik),o=pool.find(e=>e.guvenlik);
+    if(f){if(fresh.length<6)fresh.push(f);else fresh[fresh.length-1]=f}
+    else if(o){if(old.length<8-fresh.length)old.push(o);else if(old.length)old[old.length-1]=o}
+  }
+  const q=shuffle(fresh.concat(old));
+  /* Kupa 6 doğru ile erken bitebilir; işaretli güvenlik soruları bundan önce gelmeli. */
+  const k=q.findIndex(e=>e.guvenlik);if(k>=6){const j=Math.floor(Math.random()*6);[q[j],q[k]]=[q[k],q[j]]}
+  return q;
 }

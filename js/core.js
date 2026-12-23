@@ -92,17 +92,45 @@ function bkPrint(ad){
 /* Sesli okuma */
 const nativeTTS=()=>{try{return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.TextToSpeech||null}catch(e){return null}};
 const canSpeak=!!nativeTTS()||('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined');
-function stopSpeak(){try{const T=nativeTTS();if(T){const r=T.stop();if(r&&r.catch)r.catch(()=>{})}}catch(e){}try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
-/* Telefonda Türkçe ses paketi ya da metin okuma motoru yoksa eklenti reddeder: düğme sessiz kalmasın, bir kez söyle.
-   (Durdurma bu reddi tetiklemez; yalnızca dil desteklenmiyor / motor yok hatalarında uyarılır.) */
+/* Hızlı dokunuşta önceki asenkron Android isteği yeni sorunun üstüne konuşmasın. */
+let speechEpoch=0,nativeVoiceCache=null;
+function stopSpeak(){speechEpoch++;try{const T=nativeTTS();if(T){const r=T.stop();if(r&&r.catch)r.catch(()=>{})}}catch(e){}try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}}
+/* Yalnız Türkçe, cihazdaki (çevrimdışı) sesleri öner. Yeni bir çevrimiçi TTS servisi eklemiyoruz. */
+const voiceKey=v=>String(v.voiceURI||v.name||'');
+const trLocalVoices=vs=>(Array.isArray(vs)?vs:[]).map((v,i)=>({v,i})).filter(x=>x.v&&/^tr(?:[-_]|$)/i.test(x.v.lang||'')&&x.v.localService===true&&voiceKey(x.v));
+async function speechVoices(){
+  const T=nativeTTS();
+  if(T){if(nativeVoiceCache)return nativeVoiceCache;try{const r=await T.getSupportedVoices();const vs=trLocalVoices(r&&r.voices);if(vs.length)nativeVoiceCache=vs;return vs}catch(e){return []}}
+  try{return trLocalVoices(speechSynthesis.getVoices())}catch(e){return []}
+}
+const chooseSpeechVoice=vs=>vs.find(x=>voiceKey(x.v)===S.ttsVoice)||vs.find(x=>x.v.default)||vs[0];
+/* Telefonda Türkçe ses paketi ya da metin okuma motoru yoksa eklenti reddeder: düğme sessiz kalmasın, bir kez söyle. */
 let ttsWarned=false;
 function ttsFail(e){const m=String(e&&(e.message||e.errorMessage)||e||'');if(ttsWarned||!/not supported|not available|not yet initialized/i.test(m))return;ttsWarned=true;
   try{toast(/supported/i.test(m)?'Telefonunda Türkçe ses yok. Telefon ayarlarında "Metin okuma" bölümünden Türkçe sesi indirebilirsin.':'Telefonunda metin okuma özelliği bulunamadı.',4500)}catch(_){}}
-function speak(text){if(!canSpeak)return;const t=strip(text).replace(/_{3}/g,'boşluk');
-  const T=nativeTTS();
-  if(T){try{const r=T.stop();const go=()=>{const q=T.speak({text:t,lang:'tr-TR',rate:.95,pitch:1,volume:1});if(q&&q.catch)q.catch(ttsFail)};if(r&&r.then)r.then(go,go);else go()}catch(e){}return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.95;
-  const v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+async function speak(text){if(!canSpeak)return;const t=strip(text).replace(/_{3}/g,'boşluk').trim();if(!t)return;
+  const token=++speechEpoch,T=nativeTTS(),rate=.91,pitch=1.02,volume=.76;
+  if(T){try{try{await T.stop()}catch(_){}if(token!==speechEpoch)return;
+    const v=chooseSpeechVoice(await speechVoices());if(token!==speechEpoch)return;
+    const opts={text:t,lang:'tr-TR',rate,pitch,volume};if(v)opts.voice=v.i;
+    await T.speak(opts);
+  }catch(e){if(token===speechEpoch)ttsFail(e)}return}
+  try{speechSynthesis.cancel();const vs=trLocalVoices(speechSynthesis.getVoices()),v=chooseSpeechVoice(vs);
+    const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=rate;u.pitch=pitch;u.volume=volume;
+    if(v)u.voice=v.v;else{const fallback=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(fallback)u.voice=fallback}
+    speechSynthesis.speak(u)}catch(e){}}
+/* Profilde tek ses seçimi ve örnek çalma; eski kayıtlarda varsayılan ses. */
+async function renderSpeechPrefs(){
+  const box=document.getElementById('speechPrefs');if(!box)return;
+  const voices=await speechVoices();if(!box.isConnected)return;
+  const chosen=chooseSpeechVoice(voices);
+  box.innerHTML='<div class="srow col"><div class="shead"><span class="sico" style="--ic:#3E6E8E">'+ic('vol',18)+'</span><div><b>Anka’nın anlatım sesi</b><small>Türkçe sesi dinle; varsa diğer cihaz seslerini seç.</small></div></div><div class="speech-pref-controls"></div></div>';
+  const c=box.querySelector('.speech-pref-controls');
+  if(voices.length>1){const sel=document.createElement('select');sel.setAttribute('aria-label','Anka anlatım sesi');sel.className='speech-voice-select';
+    voices.forEach((x,i)=>{const option=document.createElement('option');option.value=voiceKey(x.v);option.textContent='Türkçe ses '+(i+1)+(x.v.default?' (varsayılan)':'');sel.appendChild(option)});
+    sel.value=chosen?voiceKey(chosen.v):'';sel.onchange=()=>{S.ttsVoice=sel.value;save();speak('Merhaba! Ben Anka. Haydi birlikte keşfedelim.')};c.appendChild(sel)}
+  const play=document.createElement('button');play.type='button';play.className='b3 sm ghost';play.textContent='Sesi dinle';play.onclick=()=>speak('Merhaba! Ben Anka. Haydi birlikte keşfedelim.');c.appendChild(play);
+}
 const spkBtn=t=>canSpeak?`<button class="spk" type="button" data-say="${esc(strip(t))}" aria-label="Sesli oku">${ic('vol',20)}</button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}});
 
@@ -113,7 +141,7 @@ function toast(h,ms){const t=$('#toast');t.innerHTML=h;t.classList.add('show');c
 document.addEventListener('click',e=>{if(e.target.closest('#toast')){clearTimeout(toastT);$('#toast').classList.remove('show')}});
 /* Klavye: pencere kapanınca odak, pencereyi açan öğeye döner; açıkken Tab pencerenin içinde döner */
 let modalRet=null;
-function modalRestore(){const r=modalRet;modalRet=null;const ls=$('#lesson');if(ls&&!ls.hidden&&!(r&&ls.contains(r))){/* ders açıksa arkadaki sayfaya dönme, dersin düğmesine dön */const l=$('#lbtn'),b=l&&!l.disabled?l:$('#lbody button:not([disabled])');if($('#modal').hidden&&b&&!ls.contains(document.activeElement))try{b.focus({preventScroll:true})}catch(e){}return}if(r&&r.isConnected&&$('#modal').hidden&&r.getClientRects().length&&!/^(INPUT|TEXTAREA|SELECT)$/.test(r.tagName))try{r.focus({preventScroll:true})}catch(e){}}
+function modalRestore(){let r=modalRet;modalRet=null;/* yapışkan ünite başlığı pencere açıkken yeniden çizildiyse aynı düğmenin yenisine dön */if(r&&!r.isConnected&&r.matches('[data-guide],[data-skip]'))r=$('#stickyUnit '+(r.matches('[data-guide]')?'[data-guide]':'[data-skip]'))||r;const ls=$('#lesson');if(ls&&!ls.hidden&&!(r&&ls.contains(r))){/* ders açıksa arkadaki sayfaya dönme, dersin düğmesine dön */const l=$('#lbtn'),b=l&&!l.disabled?l:$('#lbody button:not([disabled])');if($('#modal').hidden&&b&&!ls.contains(document.activeElement))try{b.focus({preventScroll:true})}catch(e){}return}if(r&&r.isConnected&&$('#modal').hidden&&r.getClientRects().length&&!/^(INPUT|TEXTAREA|SELECT)$/.test(r.tagName))try{r.focus({preventScroll:true})}catch(e){}}
 document.addEventListener('keydown',e=>{if(e.key!=='Tab'||$('#modal').hidden)return;
   const f=[...document.querySelectorAll('#mbox button,#mbox [href],#mbox input,#mbox select,#mbox textarea,#mbox [tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
   const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}});

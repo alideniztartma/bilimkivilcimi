@@ -30,6 +30,11 @@ u8l3:[
  {t:'kod',dil:'py',q:'Puanları topla: ekranda 10 çıksın. Kutuları izle!',kod:'puanlar = [3, 5, 2]\ntoplam = {0}\nfor p in puanlar:\n    toplam = toplam + p\nprint(toplam)',sec:[['0','1','3']],hedef:{cikti:['10']},tip:'Toplam kutusu 0\'dan başlamalı.'}],
 u8l4:[
  {t:'kod',dil:'py',q:'Bütün vidaları say: ekranda 40 çıksın.',kod:'vidalar = [12, 8, 20]\ntoplam = 0\nfor v in {0}:\n    toplam = toplam + v\nprint(toplam)',sec:[['vidalar','v','toplam']],hedef:{cikti:['40']},tip:'Döngü listenin kendisini dolaşır: for v in vidalar.'}],
+/* ===== Elektronik · Devre elemanları: yükler ve birimler (eskiden 2. dersteydi, başlangıç için zordu) ===== */
+ek07:[
+ {t:'info',fig:'ekYuk',h:'Minik yükler',p:'Her şey <b>atomlardan</b> oluşur. Atomun içinde minik yükler var.',adim:['Ortada artı (+) <b>protonlar</b>, çevrede eksi (−) <b>elektronlar</b> var.','<b>Zıt yükler çeker</b>, aynı yükler iter.','Elektronlar akınca <b>akım</b> olur. Birimi <b>amper (A)</b>.','Pilin itme gücü <b>gerilimdir</b>. Birimi <b>volt (V)</b>. Bir kalem pil 1,5 volttur.']},
+ {t:'match',q:'Eşleştir.',pairs:[['Elektron','Eksi yüklü'],['Proton','Artı yüklü'],['Volt','Pilin itme gücü'],['Amper','Akan elektrik']]},
+ {t:'type',q:'Kumandada 1,5 voltluk 2 pil art arda takılı. Toplam kaç volt?',a:['3','üç','uc'],tip:'1,5 + 1,5 = 3.'}],
 /* ===== Elektronik · Arduino ile Kodlama ===== */
 eka1:[
  {t:'kod',dil:'ino',q:'Kartı çalıştır: LED yanıp sönsün!',kod:'void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, {0});\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}',sec:[['HIGH','LOW','OUTPUT']],hedef:{yan:{13:3}},dongu:3,tip:'HIGH pini açar, LED yanar.'}],
@@ -37,16 +42,18 @@ eka2:[
  {t:'kod',dil:'ino',q:'LED 4 kez yanıp sönsün.',kod:'void setup() {\n  pinMode(8, OUTPUT);\n  for (int i = 0; i < {0}; i++) {\n    digitalWrite(8, HIGH);\n    delay(300);\n    digitalWrite(8, LOW);\n    delay(300);\n  }\n}\n\nvoid loop() {\n}',sec:[['4','3','5']],hedef:{yan:{8:4}},tip:'i 0, 1, 2, 3 olur: 4 tur.'},
  {t:'kod',dil:'ino',q:'Sarı LED hiç sönmüyor! Düzelt.',kod:'void setup() {\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(12, HIGH);\n  delay(300);\n  digitalWrite(12, {0});\n  delay(300);\n}',sec:[['LOW','HIGH','12']],hedef:{yan:{12:3}},renk:{12:'sari'},dongu:3,tip:'Söndürmek için LOW yazılır.'}],
 eka3:[
- {t:'kod',dil:'ino',q:'Hava kararınca LED yansın. Işığı kaydırıcıyla da dene.',kod:'void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int isik = analogRead(A0);\n  if (isik {0} 300) {\n    digitalWrite(9, HIGH);\n  } else {\n    digitalWrite(9, LOW);\n  }\n}',sec:[['<','>','==']],sensor:{ad:'Işık',bas:150,min:0,max:1023},hedef:{son:{9:1}},dongu:1,tip:'Karanlıkta sensör küçük sayı verir: isik < 300.'},
+ {t:'kod',dil:'ino',q:'Işık değeri 300’den küçükken LED yansın. Başlangıç 150. Kuralı seç.',kod:'void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int isik = analogRead(A0);\n  if (isik {0} 300) {\n    digitalWrite(9, HIGH);\n  } else {\n    digitalWrite(9, LOW);\n  }\n}',sec:[['<','>','==']],sensor:{ad:'Işık',bas:150,min:0,max:1023},hedef:{son:{9:1},senaryolar:[{sensor:150,son:{9:1}},{sensor:299,son:{9:1}},{sensor:300,son:{9:0}},{sensor:700,son:{9:0}}]},dongu:1,tip:'Karanlıkta sensör küçük sayı verir: isik < 300.'},
  
- {t:'kod',dil:'ino',q:'Sera çok ısınınca fan (8. pin) çalışsın.',kod:'void setup() {\n  pinMode(8, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int sicaklik = analogRead(A0) / 10;\n  Serial.println(sicaklik);\n  if (sicaklik > {0}) {\n    digitalWrite(8, HIGH);\n  }\n}',sec:[['28','40','90']],sensor:{ad:'Isı',bas:350,min:0,max:600},hedef:{son:{8:1}},dongu:1,tip:'Seri ekranda sıcaklığı gör. Eşik o sayıdan küçük olmalı.'}],
+ {t:'kod',dil:'ino',q:'Sıcaklık 28 °C’yi aşınca fan (8. pin) çalışsın. Eşiği seç.',kod:'void setup() {\n  pinMode(8, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int sicaklik = analogRead(A0) / 10;\n  Serial.println(sicaklik);\n  if (sicaklik > {0}) {\n    digitalWrite(8, HIGH);\n  } else {\n    digitalWrite(8, LOW);\n  }\n}',sec:[['28','40','90']],sensor:{ad:'Isı',bas:350,min:0,max:600},hedef:{son:{8:1},senaryolar:[{sensor:280,son:{8:0}},{sensor:290,son:{8:1}},{sensor:350,son:{8:1}}]},dongu:1,tip:'Hedef 28 °C’yi aşınca açılması. 28 eşiğini seç.'}],
 ekag:[
  {t:'kod',dil:'ino',q:'Yeşilden sonra sarı yansın. Sarı 12. pinde.',kod:'void loop() {\n  digitalWrite(13, HIGH);\n  delay(3000);\n  digitalWrite(13, LOW);\n  digitalWrite({0}, HIGH);\n  delay(1000);\n  digitalWrite(12, LOW);\n  digitalWrite(11, HIGH);\n  delay(3000);\n  digitalWrite(11, LOW);\n}',sec:[['12','11','13']],renk:{11:'kirmizi',12:'sari',13:'yesil'},hedef:{yan:{12:2}},dongu:2,tip:'Sarı LED 12. pinde.'},
  {t:'kod',dil:'ino',q:'Yayalar için zil 3 kez ötsün.',kod:'void setup() {\n  for (int i = 0; i < {0}; i++) {\n    tone(8, 880);\n    delay(200);\n    noTone(8);\n    delay(200);\n  }\n}\n\nvoid loop() {\n}',sec:[['3','2','8']],hedef:{ses:3},tip:'Döngü 3 tur dönmeli: i < 3.'}],
 /* ===== Mekanik · Robotun Mekanik Sistemleri ===== */
 mkr1:[
+ {t:'info',h:'Hızı hesapla',p:'<b>Hız = yol ÷ zaman</b>.',adim:['Robot 6 metreyi 2 saniyede gitti.','6 ÷ 2 = 3. Saniyede 3 metre gider.']},
+ {t:'type',q:'Robot 10 saniyede 50 metre gidiyor. Saniyede kaç metre gider? (sadece sayıyı yaz)',a:['5','beş'],tip:'50 ÷ 10 = 5.'},
  {t:'gear',q:'Motor dişlisi saat yönünde dönüyor. Tekerlek dişlisi hangi yöne döner?',teeth:[12,36],ask:'dir',target:1,first:1},
- {t:'kaydir',q:'Robot rampayı çıkamıyor. Gücü 3 katına çıkar!',sahne:'disli',bas:20,hedef:[60,60],tip:'Güç = diş ÷ 20. 60 dişte 3 kat güç olur.'}],
+ {t:'kaydir',q:'Robot rampayı çıkamıyor. İdeal durumda tork 3 kat olsun.',sahne:'disli',bas:20,hedef:[60,60],tip:'Tork oranı = çıkış dişi ÷ 20. 60 dişte ideal tork 3 kat olur.'}],
 mkr2:[
  {t:'gear',q:'Toplayıcının üst silindiri saat yönünde dönüyor. Alt silindir hangi yöne döner?',teeth:[20,20],ask:'dir',target:1,first:1,tip:'Birbirine geçen dişliler ters döner. Silindirler zıt yönde döner, top arada içeri çekilir.'},
  {t:'kod',dil:'ino',q:'Topu bırakmak için kapağı tam aç: 90 derece.',kod:'#include <Servo.h>\nServo kapak;\n\nvoid setup() {\n  kapak.attach(9);\n  kapak.write(0);\n  delay(500);\n  kapak.write({0});\n}\n\nvoid loop() {\n}',sec:[['90','0','180']],hedef:{servo:90},tip:'write(90) kolu 90 dereceye çevirir.'}],
@@ -63,15 +70,19 @@ mk10:[
 mk11:[
  {t:'gear',q:'Üç dişli zincir gibi bağlı. Turuncu dişli hangi yöne döner?',teeth:[18,12,24],ask:'dir',target:2,first:1}],
 mk12:[
+ {t:'info',h:'Denge kuralı',p:'Artık hesaplayabiliriz: <b>ağırlık × uzaklık</b> iki tarafta eşit olmalı.',adim:['40 kg, 3. delik: 40 × 3 = 120.','Öteki taraf da 120 olursa denge olur.']},
  {t:'lever',q:'Köprü dengede kalsın. 40 kg yük solda 3. delikte. 30 kg nereye?',left:[40,3],right:30}],
 mkg4:[
  {t:'lever',q:'Kamyon köprünün solunda, 2. delikte, 60 kg. 40 kg karşı ağırlık nereye?',left:[60,2],right:40}],
 /* ===== Mekanik · Tasarım ve Mühendislik ===== */
+mk15:[
+ {t:'info',h:'Kuvveti ölçelim',p:'Kuvvetin birimi <b>newton</b>, kısaca <b>N</b>.',adim:['Bir elmayı elinde tutmak yaklaşık 1 N ister.','10 kiloluk kutuyu kaldırmak yaklaşık 100 N ister.']},
+ {t:'mc',q:'Hangisini kaldırmak daha çok newton ister?',opts:['Dolu sırt çantası','Bir elma','Bir tüy'],a:0,tip:'Ağır olan daha çok kuvvet ister.'}],
 mk13:[
  {t:'gear',q:'Dört dişli yan yana. Turuncu dişli hangi yöne döner?',teeth:[16,24,16,24],ask:'dir',target:3,first:-1}],
 mkg5:[
  {t:'lever',q:'Mancınığın kolu: 10 kg taş solda 4. delikte. 20 kg karşı ağırlık nereye?',left:[10,4],right:20},
- {t:'kaydir',q:'Mancınığın kolunu güçlü yap: dişliyle gücü 2 katına çıkar.',sahne:'disli',bas:20,hedef:[40,40],tip:'Güç = diş ÷ 20. 40 dişte 2 kat.'}]
+ {t:'kaydir',q:'Dişli oranını ayarla: ideal durumda tork 2 kat olsun.',sahne:'disli',bas:20,hedef:[40,40],tip:'40 ÷ 20 = 2. İdeal durumda tork iki katına çıkar.'}]
 };
 U.forEach(u=>u.lessons.forEach(l=>{const add=ILERI_EK[l.id];if(!add)return;
   const bi=l.ex.findIndex(e=>e&&e.boss);l.ex.splice(bi<0?l.ex.length:bi,0,...add.map(e=>Object.assign({},e)))}));

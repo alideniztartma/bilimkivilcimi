@@ -17,7 +17,7 @@ Bir **Antioch Rising #10947** projesi.
 <p>
   <a href="#ekran-görüntüleri">Ekran Görüntüleri</a> ·
   <a href="#anka-ile-tanışın">Anka</a> ·
-  <a href="#3-alan--20-ünite--81-ders">Müfredat</a> ·
+  <a href="#3-alan--23-ünite--96-ders">Müfredat</a> ·
   <a href="#atölye-ve-laboratuvar">Laboratuvar</a> ·
   <a href="#indir-ve-kullan">İndir & Kullan</a> ·
   <a href="#öğretmenler-için">Öğretmenler</a> ·
@@ -113,15 +113,18 @@ Dersleri anlatır, doğru cevapta sevinir, üst üste doğrularda takla atar, ya
 
 ---
 
-## 3 Alan · 20 Ünite · 81 Ders
+## 3 Alan · 23 Ünite · 96 Ders
 
-Toplam **600 alıştırma** ve **120 kupa sorusu**. Öğrenci ilk açılışta alanını seçer; üst çubuktaki alan düğmesiyle istediği zaman geçiş yapabilir.
+Toplam **613 alıştırma** ve **138 kupa sorusu**. Öğrenci ilk açılışta alanını seçer; üst çubuktaki alan düğmesiyle istediği zaman geçiş yapabilir.
 
 | Alan | Üniteler |
 |---|---|
-| **Yazılım** | Algoritma · Döngüler · Koşullar · Değişkenler · İlk Python kodum · Robot yazılımı · Fonksiyonlar · Listeler |
-| **Mekanik** | Mekaniği Tanıyalım · Kuvvet ve Basit Makineler · Dişliler ve Hareket Aktarımı · Mekanik Parçalar ve Yapılar · Tasarım ve Mühendislik Uygulamaları · Robotun Mekanik Sistemleri |
-| **Elektronik** | Elektroniği Tanıyalım · Elektrik Devrelerinin Temelleri · Elektronik Devre Elemanları · Sensörler ve Elektronik Kontrol · Elektronik Tasarım ve Uygulamalar · Arduino ile Kodlama |
+| **Yazılım** | *İlk Adım: Robotu yürüt* · Algoritma · Döngüler · Koşullar · Değişkenler · İlk Python kodum · Robot yazılımı · Fonksiyonlar · Listeler |
+| **Mekanik** | *İlk Adım: Oyuncaklar* · Mekaniği Tanıyalım · Kuvvet ve Basit Makineler · Dişliler ve Hareket Aktarımı · Mekanik Parçalar ve Yapılar · Tasarım ve Mühendislik Uygulamaları · Robotun Mekanik Sistemleri |
+| **Elektronik** | *İlk Adım: Işık ve Pil* · Elektroniği Tanıyalım · Elektrik Devrelerinin Temelleri · Elektronik Devre Elemanları · Sensörler ve Elektronik Kontrol · Elektronik Tasarım ve Uygulamalar · Arduino ile Kodlama |
+
+### İlk Adım: Okuma bilmeden başla
+Her alan, hiçbir şey bilmeyen çocuk için resimli bir **İlk Adım** ünitesiyle başlar. Terim, formül ve hesap yoktur; çocuk topu iter, pili takar, teli bağlar, robotu yürütür ve ne olduğunu görür. Yönerge en çok 6 kelimedir, sesli okunur ve parmak animasyonuyla gösterilir. Bu ünitelerde kalp gitmez. Alanda ilerlemiş çocuklar geri çekilmez; isterlerse açıp oynarlar.
 
 ### Etkileşimli Alıştırmalar: Okuma Değil, Deneme
 Klasik soruların (seçmeli, boşluk doldurma, blok dizme, eşleştirme, hatalı satır, robot yönetme, resme dokunma, dişli, kaldıraç, parça yerleştirme) yanında **6 etkileşimli alıştırma türü** bulunur:
@@ -162,7 +165,7 @@ Klasik soruların (seçmeli, boşluk doldurma, blok dizme, eşleştirme, hatalı
 - **Hızlı tur** — 60 saniyede en yüksek skoru yakala
 - **Hata avı** — Yanlış yaptığın soruları temizle
 - **Karışık tekrar** — Öğrendiklerini pekiştir, +1 kalp kazan
-- **Sözlük** — Ünitelerle açılan **96** kodlama, mekanik ve elektronik terimi
+- **Sözlük** — Ünitelerle açılan **103** kodlama, mekanik ve elektronik terimi
 
 ---
 
@@ -229,6 +232,7 @@ js/
   anka.js, ankacanli.js Anka maskotu (SVG, ruh halleri, aksesuarlar, göz takibi)
   gorsel.js             Ortak SVG görsel yardımcıları
   etkilesim.js          devre, kaydir, ayir, tahmin, canli türleri
+  ilkadim*.js           İlk Adım üniteleri: motor (sec, evet, sira, gor, oyna), resimler, sahneler, dersler
   kodcalistir.js        Mini Python ve Arduino çalıştırıcısı (kod türü)
   yazilim.js            Yazılım dersleri (u1–u8)
   temel-mekanik.js      Temel mekanik dersleri

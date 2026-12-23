@@ -41,6 +41,7 @@ test('doğru cevap ekranda seçilince doğru sayılıyor', async ({ page }) => {
           else if (ex.t === 'fill') el.querySelector(`.chip[data-i="${ex.a}"]`).click();
           else if (ex.t === 'line') el.querySelector(`.lr[data-i="${ex.a[0]}"]`).click();
           else if (ex.t === 'spot') el.querySelector(`.spot[data-i="${ex.a}"]`).click();
+          else if (ex.t === 'sec') el.querySelector(`.ia-kart[data-i="${ex.a}"]`).click();
           else if (ex.t === 'type') { const inp = el.querySelector('input'); inp.value = ex.a[0]; inp.dispatchEvent(new Event('input')); }
           else if (ex.t === 'order') for (let i = 0; i < ex.items.length; i++) { const b = [...el.querySelectorAll('.bank [data-w="b"]')].find(b => +b.dataset.i === i && !b.classList.contains('gone')); if (!b) throw new Error((i + 1) + '. parça bulunamadı'); b.click(); }
           else continue;
@@ -60,6 +61,7 @@ test('doğru cevap ekranda seçilince doğru sayılıyor', async ({ page }) => {
 });
 
 test('bütün dersler, kupa sınavları ve tekrar modları baştan sona bitirilebiliyor', async ({ page }) => {
+  test.setTimeout(420000); /* 23 ünite, 96 ders: yavaş bilgisayarda birkaç dakika */
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
   const sonuc = await page.evaluate(async () => {
     const sorun = []; const bekle = ms => new Promise(r => setTimeout(r, ms));
@@ -87,7 +89,7 @@ test('bütün dersler, kupa sınavları ve tekrar modları baştan sona bitirile
 test('kalpler bitince ders durur ve uyarı açılır', async ({ page }) => {
   const hatalar = await hazirla(page); await ac(page);
   const acik = await page.evaluate(async () => {
-    S.hearts = 1; startMode('lesson', { lesson: ALL_LESSONS[3] });
+    S.hearts = 1; startMode('lesson', { lesson: ALL_LESSONS.filter(l => !l.ilk)[3] });
     for (let g = 0; L && g < 40 && $('#modal').hidden; g++) {
       if (L.state === 'q') { L.cur.ready = () => true; L.cur.check = async () => ({ ok: false, ans: 'x' }); }
       $('#lbtn').disabled = false; await mainBtn(); await new Promise(r => setTimeout(r, 2));
@@ -98,12 +100,12 @@ test('kalpler bitince ders durur ve uyarı açılır', async ({ page }) => {
   hataYok(hatalar);
 });
 
-test('seviye sınavı: her alanda hep doğru bütün üniteleri geçer, hep yanlış baştan başlatır', async ({ page }) => {
+test('seviye sınavı: güvenlik dersini bitirmiş öğrenci hep doğruysa bütün üniteleri geçer, hep yanlışsa baştan başlar', async ({ page }) => {
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
   const sonuc = await page.evaluate(async () => {
     const bekle = ms => new Promise(r => setTimeout(r, ms)); const out = [];
     async function oyna(ok, field) {
-      S.done = {}; S.field = field; startMode('place', { field }); if (!L) return field + ': başlamadı';
+      const safety=ALL_LESSONS.filter(l=>l.field===field&&l.ex.some(e=>e.guvenlik));S.done=Object.fromEntries(safety.map(l=>[l.id,1])); S.field = field; startMode('place', { field }); if (!L) return field + ': başlamadı';
       let adim = 0, baslik = '';
       while (L && adim++ < 300) {
         if (L.state === 'q' && L.cur) { const c = L.cur.check; L.cur.ready = () => true; L.cur.check = async () => { try { await c(); } catch (e) {} return { ok }; }; }
@@ -113,7 +115,7 @@ test('seviye sınavı: her alanda hep doğru bütün üniteleri geçer, hep yanl
       if (L) { closeLesson(); return field + ': bitmedi'; }
       if (!$('#modal').hidden) closeModal();
       const tum = ALL_LESSONS.filter(l => l.field === field).every(l => S.done[l.id]);
-      return field + ' ' + ok + ': ' + baslik + ' ' + (ok ? tum : Object.keys(S.done).length);
+      return field + ' ' + ok + ': ' + baslik + ' ' + (ok ? tum : Object.keys(S.done).length-safety.length);
     }
     for (const f of FIELDS) { out.push(await oyna(true, f.id)); out.push(await oyna(false, f.id)); }
     return out;

@@ -31,5 +31,7 @@ U.push(YAZ7);
 U.push(YAZ8,ELK6);
 /* Mekanik 6. ünite (Robotun mekanik sistemleri) */
 U.push(MEK6);
+/* İlk Adım üniteleri: her alanın en başında görünür (ord), ama kupa kayıtları bozulmasın diye listenin sonunda durur. */
+U.push(ILK_MEK,ILK_ELK,ILK_YAZ);
 
 /* Ders listeleri, sözlük ve kimlikler js/dersler.js içinde kurulur. */

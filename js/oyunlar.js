@@ -170,7 +170,7 @@ function sillyEx(ex){
   return Object.assign({},ex,{opts:ex.opts.concat(pool[Math.random()*pool.length|0])})}
 /* Torba: aynı alandaki bilgiler, hepsi bir kez gösterilmeden tekrar gelmez */
 const FUN_BAG={};
-function funLine(){if(!L||L.mode!=='lesson'||Math.random()>.18)return '';const f=fieldNow(),a=FUN[f]||FUN.yazilim;
+function funLine(){if(!L||L.mode!=='lesson'||(L.lesson&&L.lesson.ilk)||Math.random()>.18)return '';const f=fieldNow(),a=FUN[f]||FUN.yazilim;
   if(!FUN_BAG[f]||!FUN_BAG[f].length)FUN_BAG[f]=shuffle(a.slice());return `<p class="fun">${ic('bulb',16)} ${esc(FUN_BAG[f].pop())}</p>`}
 
 /* ===================== Robotunu kur =====================
