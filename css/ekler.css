@@ -559,3 +559,63 @@
 .fb.adapt-fb>div:nth-child(2){flex:1;min-width:0}
 #adaptTry{flex-basis:100%;min-height:42px;margin-top:0}
 .lr.hinted{opacity:.3;text-decoration:line-through;pointer-events:none}
+
+/* Daha yumuşak mozaik: ana kimliği koru, yalnız etkileşim yüzeylerinin köşelerini yuvarla. */
+.card,.amsg,.uhead-pin,.fmenu,.pop{border-radius:18px}
+.amsg .bub,.qbub{border-radius:18px}
+.b3,.guide,.fopt,.fbtn{border-radius:14px}
+.node{border-radius:19px}
+.node.cur{border-radius:23px}
+.node.k-chest,.node.k-trophy{border-radius:18px}
+.uhead-pin .uin{border-radius:12px}
+body{background-image:radial-gradient(ellipse at 0 0,rgba(217,130,43,.055),transparent 38%),radial-gradient(ellipse at 100% 65%,rgba(75,90,58,.04),transparent 40%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:radial-gradient(ellipse at 0 0,rgba(217,130,43,.065),transparent 38%),radial-gradient(ellipse at 100% 65%,rgba(75,90,58,.075),transparent 40%)}}
+:root[data-theme="dark"] body{background-image:radial-gradient(ellipse at 0 0,rgba(217,130,43,.065),transparent 38%),radial-gradient(ellipse at 100% 65%,rgba(75,90,58,.075),transparent 40%)}
+.draw-guide{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--raised);display:grid;gap:5px;line-height:1.4}
+.draw-guide p{font-size:.91rem;color:var(--muted)}
+.draw-guide strong{font-size:1.05rem;color:var(--ink)}
+.draw-scale{font-size:.8rem;font-weight:800;color:var(--olive)}
+.cv{border-radius:18px;overflow:hidden}
+
+/* Yuva tepsisi: açıldığında alt araç çubuğunun yerini alır; Anka üstte kalır. */
+.nest.pou .tray-open .ntray{bottom:8px;padding:7px 8px 9px}
+.nest.pou .tray-open .nbar{visibility:hidden;pointer-events:none}
+.nest.pou .tray-open .nbird{bottom:calc(var(--tray-height,160px) + 16px)}
+.nest.pou .tray-open .nbird .anka{max-height:max(82px,calc(100cqh - var(--tray-height,160px) - 158px));width:auto;max-width:58cqw}
+.nest.pou .tray-open .nnest{bottom:calc(var(--tray-height,160px) + 5px);width:min(54cqw,260px)}
+.nest.pou .tray-open .nsay.picsay{top:100px;max-width:90%;padding:5px 9px}
+.nest.pou .tray-open .nsay.picsay .nsayt{font-size:.82rem}
+.nest.pou .tray-open .nwin{opacity:.4;pointer-events:none}
+.nest.pou .ntray .nth{gap:5px;margin-bottom:2px}
+.nest.pou .ntray .nth b{font-size:1rem}
+.nest.pou .ntray .nx{width:36px;height:36px;flex:none}
+.nest.pou .ntray .nslots{min-width:0;flex-wrap:wrap}
+.nest.pou .ntray .nslots button{padding:6px 8px;min-height:32px}
+.nest.pou .ntray .nti{padding:5px 5px 6px;gap:3px}
+.nest.pou .ntray .nti>svg{max-height:44px;width:auto}
+.nest.pou .ntray .nti.empty svg{filter:none}
+.nconfirm{margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 0;border-top:1px solid #D8C7A4;font-size:.74rem;line-height:1.2}
+.nconfirm .b3{padding:6px 9px;min-height:38px;font-size:.79rem;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.nconfirm .b3:disabled{opacity:.6}
+.nghint:not(:empty){display:block!important;flex:none;background:#FBF6EA;color:#2F2E24;text-align:center;font-size:.83rem;line-height:1.3;font-weight:700;padding:8px 10px;margin:0;border-top:2px solid #2F2E24}
+.ngintro{position:absolute;inset:0;display:grid;place-items:center;padding:12px;overflow:auto}
+.ngintro .ngcard{box-sizing:border-box}
+.ngintro .b3{min-height:42px;min-width:130px;margin-top:8px}
+@media(max-height:620px){.ngcard{padding:10px;gap:4px}.ngcard>svg.anka{width:74px;height:auto}.ngcard h3{font-size:1.25rem}}
+@media(max-width:360px){.nest.pou .ntray .nslots button{font-size:.67rem;padding:5px 6px}.nest.pou .ntray .nth b{font-size:.9rem}.nghud{gap:4px;padding:6px}.nghud .nchip{padding:4px 6px}.nghud .nchip small{display:none}}
+.shop-preview{display:grid;place-items:center;padding:16px;margin:0 0 12px;border-radius:24px;background:radial-gradient(circle,var(--terra-soft),var(--tessera));overflow:hidden}
+.sc-body [data-pre]{font-size:.75rem;letter-spacing:.02em;gap:5px}
+.daily-fact{margin:10px 0 18px;padding:13px 15px;border:1px solid var(--line);border-radius:20px;background:var(--raised);box-shadow:var(--shadow);color:var(--ink)}
+.daily-fact-header,.daily-fact summary{display:flex;align-items:center;gap:10px;min-width:0}
+.daily-fact-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:15px;background:var(--terra-soft);color:var(--terra)}
+.daily-fact-title{display:grid;flex:1;gap:1px;min-width:0}
+.daily-fact-title small{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--terra)}
+.daily-fact-title b{font-family:var(--display);font-size:1.08rem;line-height:1.1}
+.daily-fact p{margin-top:10px;line-height:1.43;font-size:.95rem}
+.daily-fact summary{cursor:pointer;list-style:none}
+.daily-fact summary::-webkit-details-marker{display:none}
+.daily-fact-open{display:flex;align-items:center;gap:3px;color:var(--terra);font-size:.8rem;font-weight:800;white-space:nowrap}
+.mini-fact[open] .daily-fact-open svg{transform:rotate(90deg)}
+@media(max-width:360px){.daily-fact{padding:10px 12px}.daily-fact-title b{font-size:.98rem}.daily-fact-open{font-size:.74rem}}
+/* Telefonda komut paleti çok aşağılara itilmesin. Yatayda mevcut iki sütun korunur. */
+@media(max-width:640px) and (orientation:portrait){.draw .cv{width:min(100%,clamp(220px,38vh,300px));margin-inline:auto}.draw-guide{padding:10px 12px;margin-top:8px;gap:3px}.draw-guide p{font-size:.85rem}.draw-scale{line-height:1.25}}

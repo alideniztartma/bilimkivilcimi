@@ -55,7 +55,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.fmenu'))closeFm
 addEventListener('resize',closeFmenu);
 let PATH_ANIM=true;
 function renderPath(){if(typeof petTick==='function')petTick();
-  const ns=allNodes(),cf=curField(),F=fieldOf(cf);let h=ankaMsg()+mobileQuests(),gi=0;
+  const ns=allNodes(),cf=curField(),F=fieldOf(cf);let h=ankaMsg()+mobileQuests()+dailyFactCard(true),gi=0;
   fieldUnits(cf).forEach(({u,ui},fi_)=>{
     const un=ns.filter(n=>n.ui===ui),k=fi_+1;
     /* Duolingo gibi: tek yapışkan başlık kartı (#stickyUnit) en üstte; ünitelerin başında yalnızca ince ayırıcı */
@@ -669,6 +669,7 @@ function renderHub(){
   const drawn=Object.keys(S.draw).length,gl=GLOSS.filter(g=>glossOpen(g)).length;
   const gm=(id,href,col,icon,t,sub,dis)=>(href?'<a href="'+href+'"':'<button type="button" id="'+id+'"'+(dis?' disabled':''))+' class="gmc"><span class="gmc-i" style="background:'+col+'">'+ic(icon,26)+'</span><span><b>'+t+'</b><small>'+sub+'</small></span></'+(href?'a':'button')+'>';
   $('#pgHub').innerHTML='<div class="atl-head"><div><h1>Atölye ve Laboratuvar</h1><p class="sub">Bir deneye dokun, dene ve yıldız topla.</p></div><span class="atl-stars">'+STAR(20)+' '+labAllStars()+' yıldız</span></div>'
+  +dailyFactCard()
   +labStations()
   +'<div class="atl-anka">'+anka('happy',96,undefined,'act-jump')+'<p class="atl-bub">'+esc(labNextTip())+'</p></div>'
   +'<h2 class="atl-h2">Oyunlar ve tekrar</h2><p class="sub atl-sub">Kısa oyunlarla öğrendiklerini pekiştir.</p>'
@@ -704,14 +705,28 @@ function flatT(p,out=[]){for(const b of p){if(b.t==='rep'){for(let i=0;i<b.n;i++
 function simT(prog,sx,sy){let x=sx,y=sy,h=0,pen=true,c=0;const segs=[];for(const b of flatT(prog)){
   if(b.t==='f'){const nx=x+Math.sin(h*Math.PI/180)*b.n,ny=y-Math.cos(h*Math.PI/180)*b.n;if(pen)segs.push([x,y,nx,ny,c]);x=nx;y=ny}
   else if(b.t==='r')h+=b.n;else if(b.t==='l')h-=b.n;else if(b.t==='c')c=b.n;else if(b.t==='u')pen=false;else if(b.t==='d')pen=true}return segs}
-const segKey=s=>{const a=[Math.round(s[0]),Math.round(s[1])],b=[Math.round(s[2]),Math.round(s[3])];return (a[0]<b[0]||(a[0]===b[0]&&a[1]<=b[1])?[a,b]:[b,a]).join('|')};
-const segSet=segs=>new Set(segs.filter(s=>Math.hypot(s[2]-s[0],s[3]-s[1])>1).map(segKey));
+/* Bir kenarı 2 kısa komutla çizmek de tek uzun komutla aynı sonucu verir.
+   Çizgilerin geometrik kapsamını iki yönde karşılaştır; fazladan çizilmiş yanlış kenar geçmez. */
+function drawCovers(target,actual){
+  const T=target.filter(s=>Math.hypot(s[2]-s[0],s[3]-s[1])>1),A=actual.filter(s=>Math.hypot(s[2]-s[0],s[3]-s[1])>1),eps=.8;
+  if(!T.length||!A.length)return false;
+  return T.every(s=>{const dx=s[2]-s[0],dy=s[3]-s[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+    const parts=[];A.forEach(a=>{const x1=a[0]-s[0],y1=a[1]-s[1],x2=a[2]-s[0],y2=a[3]-s[1];
+      if(Math.abs(x1*uy-y1*ux)>eps||Math.abs(x2*uy-y2*ux)>eps)return;
+      const p=x1*ux+y1*uy,q=x2*ux+y2*uy,lo=Math.max(0,Math.min(p,q)),hi=Math.min(len,Math.max(p,q));
+      if(hi>lo)parts.push([lo,hi])});
+    parts.sort((a,b)=>a[0]-b[0]);let end=0;
+    for(const [lo,hi] of parts){if(lo>end+eps)return false;end=Math.max(end,hi);if(end>=len-eps)return true}return false});
+}
+const sameDrawing=(a,b)=>drawCovers(a,b)&&drawCovers(b,a);
 function renderDraw(){
   const c=CHAL[DR.ch];
-  $('#pgDraw').innerHTML=`<p><a href="#atolye" style="text-decoration:none;font-weight:800">← Atölye</a></p><h1 style="font-size:2.2rem;margin:8px 0 6px">Çizim atölyesi</h1><p class="sub">Kalemli robota komut ver. Soluk çizginin üstünden geçen programı yaz.</p>
+  DR.target=c.free?null:simT(c.prog,c.sx,c.sy);
+  const lengths=DR.target?[...new Set(DR.target.map(q=>Math.round(Math.hypot(q[2]-q[0],q[3]-q[1]))))]:[];
+  $('#pgDraw').innerHTML=`<p><a href="#atolye" style="text-decoration:none;font-weight:800">← Atölye</a></p><h1 style="font-size:2.2rem;margin:8px 0 6px">Çizim atölyesi</h1><p class="sub">Robot yukarı bakarak başlar. Komut ekle, + / − ile uzaklığı ayarla, sonra Çiz’e dokun.</p>
   <div class="chal" role="tablist">${CHAL.map((x,i)=>`<button type="button" role="tab" data-ch="${i}" aria-pressed="${i===DR.ch}">${S.draw[x.id]?`<span class="ok">${ic('check',16)}</span>`:''}${x.name}</button>`).join('')}</div>
   <div class="draw"><div><div class="cv"><canvas id="tcv" width="600" height="600" aria-label="Çizim alanı"></canvas></div>
-    <p class="cnt" style="margin-top:8px">${esc(c.hint)}</p></div>
+    <div class="draw-guide"><span class="draw-scale">▦ 1 küçük kare = 10 birim</span><strong>${c.free?'Serbest çizim':c.name+' hedefi'}</strong><p>${esc(c.hint)}</p>${lengths.length?'<p>Çizgi uzunluğu: <b>'+lengths.join(' / ')+' birim</b>. Soluk çizgileri robotla takip et.</p>':''}</div></div>
     <div style="display:grid;gap:12px">
       <div class="pal" id="tpal">
         <button class="pz f" type="button" data-tadd="f">${ic('arrowU',18)}İleri</button>
@@ -727,13 +742,12 @@ function renderDraw(){
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="b3" type="button" id="trun">${ic('play',18)}Çiz</button><button class="b3 ghost" type="button" id="tclear">${ic('trash',18)}Temizle</button></div>
       <p id="tres" role="status" style="font-weight:800;min-height:1.5em"></p>
     </div></div>`;
-  DR.target=c.free?null:simT(c.prog,c.sx,c.sy);
   drawTProg();resetCanvas();
 }
 function tTarget(){return DR.sel!=null&&DR.prog[DR.sel]&&DR.prog[DR.sel].t==='rep'?DR.prog[DR.sel].kids:DR.prog}
 function tbHTML(b,path){
   const label={f:'İleri',r:'Sağa dön',l:'Sola dön',c:'Renk',u:'Kalemi kaldır',d:'Kalemi indir',rep:'Tekrarla'}[b.t];
-  const val=b.t==='f'?b.n:b.t==='r'||b.t==='l'?b.n+'°':b.t==='rep'?b.n+' kez':b.t==='c'?`<span class="swatch" style="background:${PENC[b.n]}"></span>`:'';
+  const val=b.t==='f'?b.n+' birim':b.t==='r'||b.t==='l'?b.n+'°':b.t==='rep'?b.n+' kez':b.t==='c'?`<span class="swatch" style="background:${PENC[b.n]}"></span>`:'';
   const ctl=(b.t==='u'||b.t==='d')?'':`<button type="button" data-tv="-1" data-p="${path}" aria-label="Azalt">−</button><span class="v">${val}</span><button type="button" data-tv="1" data-p="${path}" aria-label="Artır">+</button>`;
   const row=b.t==='rep'?`<div class="tb">${ctl.replace(val,b.n)}<span>kez tekrarla</span><span class="sp"></span><button type="button" data-tdel="${path}" aria-label="Sil">${ic('x',14)}</button></div>`
     :`<div class="tb ${b.t}">${label}<span class="sp"></span>${ctl}<button type="button" data-tdel="${path}" aria-label="Sil">${ic('x',14)}</button></div>`;
@@ -749,8 +763,14 @@ function resetCanvas(){const c=CHAL[DR.ch];DR.segs=[];DR.tx=c.sx;DR.ty=c.sy;DR.t
 function paintT(partial){
   const cv=$('#tcv');if(!cv)return;const x=cv.getContext('2d'),k=2;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,600,600);x.setTransform(k,0,0,k,0,0);
   const cs=getComputedStyle(document.documentElement),line=cs.getPropertyValue('--line').trim(),mut=cs.getPropertyValue('--muted').trim();
-  x.strokeStyle=line;x.lineWidth=.5;for(let i=0;i<=300;i+=25){x.beginPath();x.moveTo(i,0);x.lineTo(i,300);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(300,i);x.stroke()}
-  if(DR.target){x.setLineDash([5,6]);x.strokeStyle=mut;x.globalAlpha=.55;x.lineWidth=4;x.lineCap='round';DR.target.forEach(s=>{x.beginPath();x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3]);x.stroke()});x.setLineDash([]);x.globalAlpha=1}
+  x.strokeStyle=line;
+  for(let i=0;i<=300;i+=10){x.globalAlpha=i%50===0?.9:.38;x.lineWidth=i%50===0?.8:.35;x.beginPath();x.moveTo(i,0);x.lineTo(i,300);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(300,i);x.stroke()}x.globalAlpha=1;
+  if(DR.target){x.setLineDash([5,6]);x.strokeStyle=mut;x.globalAlpha=.55;x.lineWidth=4;x.lineCap='round';DR.target.forEach(s=>{x.beginPath();x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3]);x.stroke()});x.setLineDash([]);x.globalAlpha=1;
+    /* Her farklı hedef uzunluğunu bir kez göster: yıldız gibi şekillerde etiketler üst üste binmez. */
+    const labeled=new Set();x.font='bold 10px Manrope, sans-serif';x.textAlign='center';x.textBaseline='middle';
+    DR.target.forEach(s=>{const dx=s[2]-s[0],dy=s[3]-s[1],len=Math.hypot(dx,dy),n=Math.round(len);if(n<1||labeled.has(n))return;labeled.add(n);
+      const px=Math.max(22,Math.min(278,(s[0]+s[2])/2+dy/len*12)),py=Math.max(12,Math.min(288,(s[1]+s[3])/2-dx/len*12)),label=n+' b';
+      const w=x.measureText(label).width+9;x.fillStyle=cs.getPropertyValue('--raised').trim();x.fillRect(px-w/2,py-8,w,16);x.fillStyle=cs.getPropertyValue('--ink').trim();x.fillText(label,px,py)})}
   x.lineWidth=4;x.lineCap='round';
   DR.segs.concat(partial?[partial]:[]).forEach(s=>{x.strokeStyle=PENC[s[4]];x.beginPath();x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3]);x.stroke()});
   x.save();x.translate(DR.tx,DR.ty);x.rotate(DR.th*Math.PI/180);
@@ -775,11 +795,10 @@ async function runT(){
     paintT()}
   DR.running=false;
   if(c.free){$('#tres').textContent='Güzel çizim!';$('#tres').style.color='var(--olive-ts)';if(!S.draw.serbest){S.draw.serbest=1;smallReward(5,0,'Serbest çizim')}return}
-  const A=segSet(DR.segs),T=segSet(DR.target),M=segSet(DR.target.map(s=>[2*c.sx-s[0],s[1],2*c.sx-s[2],s[3]]));
-  const eq=(a,b)=>a.size===b.size&&[...a].every(v=>b.has(v));
-  if(eq(A,T)||eq(A,M)){sfx.win();confetti();$('#tres').textContent=c.name+' tamam! Harika çizim.';$('#tres').style.color='var(--olive-ts)';
+  const T=DR.target,M=T.map(s=>[2*c.sx-s[0],s[1],2*c.sx-s[2],s[3]]);
+  if(sameDrawing(DR.segs,T)||sameDrawing(DR.segs,M)){sfx.win();confetti();$('#tres').textContent=c.name+' tamam! Harika çizim.';$('#tres').style.color='var(--olive-ts)';
     if(!S.draw[c.id]){S.draw[c.id]=1;smallReward(10,10,c.name+' çizimi');const tb=$(`[data-ch="${DR.ch}"]`);if(tb&&!$('.ok',tb))tb.insertAdjacentHTML('afterbegin',`<span class="ok">${ic('check',16)}</span>`)}}
-  else{sfx.bad();$('#tres').textContent='Şekil tutmadı. Kenar uzunluklarını ve dönüş açılarını kontrol et.';$('#tres').style.color='var(--garnet)'}
+  else{sfx.bad();$('#tres').textContent='Bir daha dene! Soluk çizgiyi nerede kaçırdığını kontrol et; her küçük kare 10 birim.';$('#tres').style.color='var(--garnet)'}
 }
 document.addEventListener('click',e=>{
   if(page!=='cizim')return;
@@ -823,6 +842,7 @@ function renderShop(){
     const full=(i.id==='kalp'&&S.hearts>=5)||(i.id==='koruyucu'&&S.freeze>=2);
     let btn;
     if(i.cos&&S.owned[i.id]){btn=`<button class="b3 sm wide ${on?'ghost':'olive'}" type="button" data-eq="${i.id}" aria-pressed="${on}">${on?'Çıkar':'Giydir'}</button>`}
+    else if(i.cos){btn=`<button class="b3 sm wide ghost" type="button" data-pre="${i.id}">Ön izleme <span class="price">${fi('gem',15)}${i.price}</span></button>`}
     else{const dis=S.gems<i.price||full;
       btn=`<button class="b3 sm wide ember" type="button" data-buy="${i.id}" ${dis?'disabled':''}>${full?'Dolu':`<span class="price">${fi('gem',15)}${i.price}</span>`}</button>`}
     const tag=i.id==='koruyucu'?`${S.freeze}/2`:i.id==='kalp'?`${S.hearts}/5`:i.food?`${S.pet.inv[i.id]||0} adet`:i.cos?(on?'Takılı':S.owned[i.id]?'Dolapta':SLOTS[i.slot]):'';
@@ -833,6 +853,11 @@ function renderShop(){
 $('#pgShop').addEventListener('click',e=>{
   const tb=e.target.closest('[data-stab]');
   if(tb){SHOP_TAB=tb.dataset.stab;sfx.tap();renderShop();return}
+  const pr=e.target.closest('[data-pre]');
+  if(pr){const i=SHOP.find(x=>x.id===pr.dataset.pre&&x.cos);if(!i)return;
+    const acc=['neck','face','head'].map(k=>k===i.slot?i.id:S.wear[k]).filter(Boolean);
+    openModal(`<div class="shop-preview">${anka('happy',150,acc)}</div><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><p>Ön izleme ücretsiz. Satın alırsan <b>${i.price} mozaik taşı</b> harcanır.</p><button class="b3 ember" type="button" id="shopConfirm" ${S.gems<i.price||S.owned[i.id]?'disabled':''}>Satın al · ${i.price} taş</button><button class="b3 ghost" type="button" id="shopCancel">Vazgeç</button>`);
+    $('#shopCancel').onclick=closeModal;$('#shopConfirm').onclick=()=>{const b=$('#shopConfirm');if(b.disabled||S.owned[i.id]||S.gems<i.price)return;b.disabled=true;if(buyItem(i.id)){closeModal();renderAll()}else b.disabled=false};return}
   const b=e.target.closest('[data-buy]'),q=e.target.closest('[data-eq]');
   if(b){const i=SHOP.find(x=>x.id===b.dataset.buy);if(S.gems<i.price)return;
     if(i.id==='kalp'||i.id==='koruyucu'){S.gems-=i.price;if(i.id==='kalp'){S.hearts=5;S.heartAt=null}else S.freeze++;save();sfx.coin();toast(fi('gem',20)+' '+i.name+' alındı!')}
@@ -911,6 +936,7 @@ function renderProfile(){
   <div class="card set set-ui">
     <div class="srow"><div class="shead"><span class="sico" style="--ic:#D9822B">${fi('bolt',18)}</span><div><b>Titreşim</b></div></div><button type="button" class="sw" id="sVib" role="switch" aria-checked="${S.vib!==false}" aria-label="Titreşim"><i></i></button></div>
     <div class="srow"><div class="shead"><span class="sico" style="--ic:#4B5A3A">${ic('vol',18)}</span><div><b>Ses efektleri</b></div></div><button type="button" class="sw" id="sSound" role="switch" aria-checked="${S.sound}" aria-label="Ses efektleri"><i></i></button></div>
+    <div class="srow"><div class="shead"><span class="sico" style="--ic:#4B5A3A">${ic('vol',18)}</span><div><b>Arka plan müziği</b><small>Anka’nın radyosu; efektlerden bağımsız.</small></div></div><button type="button" class="sw" id="sMusic" role="switch" aria-checked="${S.music!==false}" aria-label="Arka plan müziği"><i></i></button></div>
     ${canSpeak?`<div class="srow"><div class="shead"><span class="sico" style="--ic:#3E6E8E">${ic('book',18)}</span><div><b>Soruları sesli oku</b></div></div><button type="button" class="sw" id="sTts" role="switch" aria-checked="${S.tts}" aria-label="Soruları sesli oku"><i></i></button></div><div id="speechPrefs"></div>`:''}
     <div class="srow"><div class="shead"><span class="sico" style="--ic:#A3461F">${ic('check',18)}</span><div><b>Seçince hemen kontrol et</b></div></div><button type="button" class="sw" id="sAnlik" role="switch" aria-checked="${S.anlik===true}" aria-label="Seçince hemen kontrol et"><i></i></button></div>
     <div class="srow col"><div class="shead"><span class="sico" style="--ic:#6F4E8A">${ic('eye',18)}</span><div><b>Görünüm</b></div></div><div class="seg sseg" id="sTheme">${[['auto','Otomatik'],['light','Gündüz'],['dark','Gece']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${S.theme===v}">${t}</button>`).join('')}</div></div>
@@ -934,6 +960,7 @@ function renderProfile(){
   const segH=(id,fn)=>{const el=$(id);if(el)el.onclick=e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();fn(b.dataset.v);save();renderAll()}};
   const swH=(id,get,set)=>{const el=$(id);if(el)el.onclick=()=>{const nv=!get();set(nv);sfx.tap();save();renderAll()}};
   swH('#sSound',()=>!!S.sound,v=>S.sound=v);
+  swH('#sMusic',()=>S.music!==false,v=>{S.music=v;if(!v&&typeof stopMusic==='function')stopMusic()});
   swH('#sAnlik',()=>S.anlik===true,v=>S.anlik=v);
   swH('#sVib',()=>S.vib!==false,v=>{S.vib=v;if(v)haptic('heavy')});
   swH('#sTts',()=>!!S.tts,v=>{S.tts=v;S.ttsYok=!v;if(v)speak('Sesli okuma açık.')});

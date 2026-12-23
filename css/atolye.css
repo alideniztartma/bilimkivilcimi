@@ -181,3 +181,10 @@ body.xp-on .mtab{display:none!important}
   .xp-tray{grid-column:1;grid-row:3;width:auto;max-width:none;margin:0;padding:6px 8px 8px 14px;min-height:0}
   .xp-stage{grid-column:2;grid-row:1/4;margin:8px 10px 8px 0;max-width:none;width:auto}
 }
+
+/* Son denemeyi silmeden, kısa ve okunabilir bir yeniden deneme kartı. */
+.xp-retry{width:min(300px,calc(100% - 20px));box-sizing:border-box;padding:18px 14px;display:grid;gap:10px;justify-items:center;text-align:center;border:3px solid #2F2E24;border-radius:18px;color:#2F2E24;background:#FBF6EA;box-shadow:0 5px 0 rgba(47,46,36,.2)}
+.xp-retry h3,.xp-retry p{margin:0}.xp-retry h3{font-size:1.25rem}.xp-retry p{font-weight:700;font-size:.92rem;line-height:1.35}
+.xp-retry .xw-next{width:100%;justify-content:center}
+.xp-dots{gap:clamp(3px,1vw,6px);flex-wrap:wrap;justify-content:center}
+@media(max-width:400px){.xp-dots .xd{width:12px;height:12px}.xp-dots .xd.on{width:23px}}
