@@ -152,7 +152,7 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
     A.minimizeApp()})})();
 
 /* Anka'nın telefon tarafı (widget, hatırlatma bildirimleri, seri bitince bayılan simge). Yalnızca yeni APK'da vardır. */
-const remHour=()=>S.remH==null?19:S.remH;
+const remHour=()=>S.remH==null?(S.onb&&S.notifAsked?19:-1):S.remH;
 function ankaSync(){if(!ANKA_N)return;try{const h=remHour();
   ANKA_N.sync({streak:S.streak|0,last:S.lastDay||'',freeze:S.freeze|0,name:S.name||'',on:h>=0,hour:h>=0?h:19,min:0}).catch(()=>{})}catch(e){}}
 var ankaT;function ankaSoon(){clearTimeout(ankaT);ankaT=setTimeout(ankaSync,800)}
@@ -168,7 +168,7 @@ function ankaWidgetAsk(){if(!ANKA_N||S.widgetAsked||!S.notifAsked||(S.lessons|0)
 /* İlk ders bitince bir kez sor: Anka hatırlatsın mı? */
 function ankaAfterLesson(){if(!ANKA_N)return;if(S.notifAsked){ankaWidgetAsk();return}if(!S.lastDay)return;
   {setTimeout(()=>{if(!$('#modal').hidden||$('#lesson').hidden===false)return;S.notifAsked=true;S.notifDay=dkey();save();
-      openModal(`${anka('happy',110,undefined,'act-jump')}<h2>Seni her gün hatırlatayım mı?</h2><p>Serin bozulmasın diye her akşam ${remHour()}:00'da kısa bir hatırlatma gönderirim. Saatini Profil'den değiştirebilirsin.</p><button class="b3" type="button" id="nYes">Evet, hatırlat</button><button class="b3 ghost" type="button" id="nNo">Şimdi değil</button>`);
+      openModal(`${anka('happy',110,undefined,'act-jump')}<h2>Seni her gün hatırlatayım mı?</h2><p>Serin bozulmasın diye her akşam ${remHour()<0?19:remHour()}:00'da kısa bir hatırlatma gönderirim. Saatini Profil'den değiştirebilirsin.</p><button class="b3" type="button" id="nYes">Evet, hatırlat</button><button class="b3 ghost" type="button" id="nNo">Şimdi değil</button>`);
       $('#nYes').onclick=()=>{closeModal();ANKA_N.askNotif().then(r=>{if(r&&r.granted){if(S.remH==null||S.remH<0)S.remH=19;save();ankaSync();toast('Tamam! Her gün hatırlatacağım.')}else toast('Bildirim izni verilmedi. İstersen telefon ayarlarından açabilirsin.')}).catch(()=>{})};
       $('#nNo').onclick=()=>{closeModal();S.remH=-1;save();toast('Tamam. İstersen Profil > Ayarlar\'dan açabilirsin.')}},700)}}
 

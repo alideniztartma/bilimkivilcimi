@@ -103,32 +103,50 @@ async function speechVoices(){
   if(T){if(nativeVoiceCache)return nativeVoiceCache;try{const r=await T.getSupportedVoices();const vs=trLocalVoices(r&&r.voices);if(vs.length)nativeVoiceCache=vs;return vs}catch(e){return []}}
   try{return trLocalVoices(speechSynthesis.getVoices())}catch(e){return []}
 }
-const chooseSpeechVoice=vs=>vs.find(x=>voiceKey(x.v)===S.ttsVoice)||vs.find(x=>x.v.default)||vs[0];
+/* Cihazın sunduğu onlarca varyantı çocuklara listelemiyoruz.
+   Kalite etiketi varsa daha doğal sesleri, yoksa cihazın varsayılan Türkçe sesini tercih et.
+   Bir cihazda yalnızca tek Türkçe ses varsa iki yumuşak anlatım tonu aynı sesi kullanır. */
+const ANKA_TTS=[{id:'warm',label:'Anka · Neşeli',rate:.98,pitch:1.06},{id:'calm',label:'Anka · Sakin',rate:.93,pitch:1.00}];
+function speechRank(x){
+  const v=x.v,n=voiceKey(v)+' '+String(v.name||'');
+  return (Number.isFinite(v.quality)?Math.max(0,Math.min(v.quality,500))/10:0)
+    +(v.default?12:0)+(/natural|neural|premium|enhanced|high.quality/i.test(n)?30:0)
+    -(/espeak|robot|compact|basic/i.test(n)?30:0);
+}
+function ankaSpeechChoices(vs){
+  const seen=new Set(),ranked=(vs||[]).slice().sort((a,b)=>speechRank(b)-speechRank(a)||a.i-b.i).filter(x=>{const k=voiceKey(x.v);if(seen.has(k))return false;seen.add(k);return true}).slice(0,2);
+  return ANKA_TTS.map((p,i)=>Object.assign({},p,{voice:ranked[i]||ranked[0]}));
+}
+function chooseSpeechProfile(vs){
+  const choices=ankaSpeechChoices(vs);
+  return choices.find(p=>p.id===S.ttsProfile)||choices.find(p=>p.voice&&voiceKey(p.voice.v)===S.ttsVoice)||choices[0];
+}
 /* Telefonda Türkçe ses paketi ya da metin okuma motoru yoksa eklenti reddeder: düğme sessiz kalmasın, bir kez söyle. */
 let ttsWarned=false;
 function ttsFail(e){const m=String(e&&(e.message||e.errorMessage)||e||'');if(ttsWarned||!/not supported|not available|not yet initialized/i.test(m))return;ttsWarned=true;
   try{toast(/supported/i.test(m)?'Telefonunda Türkçe ses yok. Telefon ayarlarında "Metin okuma" bölümünden Türkçe sesi indirebilirsin.':'Telefonunda metin okuma özelliği bulunamadı.',4500)}catch(_){}}
 async function speak(text){if(!canSpeak)return;const t=strip(text).replace(/_{3}/g,'boşluk').trim();if(!t)return;
-  const token=++speechEpoch,T=nativeTTS(),rate=.91,pitch=1.02,volume=.76;
+  const token=++speechEpoch,T=nativeTTS(),volume=.76;
   if(T){try{try{await T.stop()}catch(_){}if(token!==speechEpoch)return;
-    const v=chooseSpeechVoice(await speechVoices());if(token!==speechEpoch)return;
-    const opts={text:t,lang:'tr-TR',rate,pitch,volume};if(v)opts.voice=v.i;
+    const p=chooseSpeechProfile(await speechVoices());if(token!==speechEpoch)return;
+    const opts={text:t,lang:'tr-TR',rate:p.rate,pitch:p.pitch,volume};if(p.voice)opts.voice=p.voice.i;
     await T.speak(opts);
   }catch(e){if(token===speechEpoch)ttsFail(e)}return}
-  try{speechSynthesis.cancel();const vs=trLocalVoices(speechSynthesis.getVoices()),v=chooseSpeechVoice(vs);
-    const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=rate;u.pitch=pitch;u.volume=volume;
-    if(v)u.voice=v.v;else{const fallback=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(fallback)u.voice=fallback}
+  try{speechSynthesis.cancel();const p=chooseSpeechProfile(trLocalVoices(speechSynthesis.getVoices()));
+    const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=p.rate;u.pitch=p.pitch;u.volume=volume;
+    if(p.voice)u.voice=p.voice.v;else{const fallback=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(fallback)u.voice=fallback}
     speechSynthesis.speak(u)}catch(e){}}
-/* Profilde tek ses seçimi ve örnek çalma; eski kayıtlarda varsayılan ses. */
+/* Profilde yalnız iki anlaşılır Anka anlatım tonu ve tek bir örnek. */
 async function renderSpeechPrefs(){
   const box=document.getElementById('speechPrefs');if(!box)return;
   const voices=await speechVoices();if(!box.isConnected)return;
-  const chosen=chooseSpeechVoice(voices);
-  box.innerHTML='<div class="srow col"><div class="shead"><span class="sico" style="--ic:#3E6E8E">'+ic('vol',18)+'</span><div><b>Anka’nın anlatım sesi</b><small>Türkçe sesi dinle; varsa diğer cihaz seslerini seç.</small></div></div><div class="speech-pref-controls"></div></div>';
-  const c=box.querySelector('.speech-pref-controls');
-  if(voices.length>1){const sel=document.createElement('select');sel.setAttribute('aria-label','Anka anlatım sesi');sel.className='speech-voice-select';
-    voices.forEach((x,i)=>{const option=document.createElement('option');option.value=voiceKey(x.v);option.textContent='Türkçe ses '+(i+1)+(x.v.default?' (varsayılan)':'');sel.appendChild(option)});
-    sel.value=chosen?voiceKey(chosen.v):'';sel.onchange=()=>{S.ttsVoice=sel.value;save();speak('Merhaba! Ben Anka. Haydi birlikte keşfedelim.')};c.appendChild(sel)}
+  const choices=ankaSpeechChoices(voices),chosen=chooseSpeechProfile(voices);
+  const unique=new Set(choices.filter(p=>p.voice).map(p=>voiceKey(p.voice.v))).size;
+  const hint=unique>1?'İki Türkçe anlatım sesi. Hangisini daha çok seviyorsun?':unique===1?'Telefonunda tek Türkçe ses var; iki farklı anlatım tonu.':'Türkçe ses paketi telefonunda varsa Anka kullanabilir.';
+  box.innerHTML='<div class="srow col"><div class="shead"><span class="sico" style="--ic:#3E6E8E">'+ic('vol',18)+'</span><div><b>Anka’nın anlatım sesi</b><small>'+hint+'</small></div></div><div class="speech-pref-controls"></div></div>';
+  const c=box.querySelector('.speech-pref-controls'),sel=document.createElement('select');sel.setAttribute('aria-label','Anka anlatım sesi');sel.className='speech-voice-select';
+  choices.forEach(p=>{const option=document.createElement('option');option.value=p.id;option.textContent=p.label;sel.appendChild(option)});
+  sel.value=chosen.id;sel.onchange=()=>{const p=choices.find(x=>x.id===sel.value)||choices[0];S.ttsProfile=p.id;if(p.voice)S.ttsVoice=voiceKey(p.voice.v);save();speak('Merhaba! Ben Anka. Haydi birlikte keşfedelim.')};c.appendChild(sel);
   const play=document.createElement('button');play.type='button';play.className='b3 sm ghost';play.textContent='Sesi dinle';play.onclick=()=>speak('Merhaba! Ben Anka. Haydi birlikte keşfedelim.');c.appendChild(play);
 }
 const spkBtn=t=>canSpeak?`<button class="spk" type="button" data-say="${esc(strip(t))}" aria-label="Sesli oku">${ic('vol',20)}</button>`:'';
