@@ -1000,80 +1000,85 @@ function renderStats(){
 }
 
 /* ================= TANIŞMA ================= */
-/* Anka'nın konuşma balonu harf harf yazılır; her harfte telefon çok hafif titrer.
-   Harfler baştan yerini alır (görünmez), böylece balonun boyu yazarken değişmez. */
-let typeTok=0;
-const bootOn=()=>{const b=document.getElementById('boot');return !!b&&!b.classList.contains('out')};
-function typeBubbles(root){const tok=++typeTok;
-  if(bootOn())return;
-  $$('.obub',root).forEach((b,bi)=>{const txt=b.textContent;b.setAttribute('aria-label',txt);
-    if(reduce)return;
-    b.innerHTML=[...txt].map(ch=>`<span class="tch" aria-hidden="true">${esc(ch)}</span>`).join('');
-    const sp=$$('.tch',b);let i=0;const fx=b.classList.contains('fast')?.68:1;
-    const step=()=>{if(tok!==typeTok||!b.isConnected)return;if(i>=sp.length)return;const ch=sp[i].textContent;sp[i].classList.add('on');i++;
-      if(/[^\s.,!?'"…:;-]/.test(ch))haptic('type');setTimeout(step,(/[.!?]/.test(ch)?130:/[,:]/.test(ch)?70:24)*fx)};
-    setTimeout(step,bi===0?160:300)})}
+/* Üç küçük durak: alan seç, istersen kişiselleştir, doğrudan ilk derse gir.
+   Metinler her zaman tam görünür; sahte yükleme, harf bekleme ve zorunlu tercihler yok. */
 function onboard(){
   if($('#onb'))return;
-  const st={i:0,goal:0,field:null,dir:1};
-  const qs=['field','name','goal'].concat(canSpeak?['tts']:[]).concat(typeof ANKA_N!=='undefined'&&ANKA_N?['notif']:[]).concat(['gains','start']);
-  const steps=['hi','intro',...qs.flatMap(q=>q==='field'?['field','load']:q==='name'?['name','hello']:[q]),'end'];
-  const PASS=new Set(['load','hello']);
-  const FIELD_LINE={yazilim:'Harika seçim! Algoritmaları, kod yazmayı ve robot yazılımını öğreneceğiz.',mekanik:'Süper seçim! Dişlileri, kaldıraçları ve robotun iskeletini keşfedeceğiz.',elektronik:'Muhteşem seçim! Devreleri, motorları ve sensörleri birlikte tanıyacağız.'};
-  let passT=null;
-  const el=document.createElement('div');el.id='onb';el.className='onb';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Tanışma');document.body.appendChild(el);
-  const bubble=(t,cls)=>`<div class="obub ${cls||''}">${t}</div>`;
-  const opt=(k,v,on,a,b,icon)=>`<button type="button" class="oopt ${icon?'wide':''}" data-${k}="${v}" aria-pressed="${on}">${icon?`<span class="oic">${icon}</span><span class="otx"><b>${a}</b><small>${b}</small></span>`:`<b>${a}</b><span>${b}</span>`}</button>`;
-  function view(){clearTimeout(passT);const k=steps[st.i],qi=qs.indexOf(PASS.has(k)?steps[st.i-1]:k);
-    const top=`<div class="otop"><button type="button" class="oback" data-oback aria-label="Geri" ${st.i===0?'hidden':''}><span style="display:inline-flex;transform:rotate(-90deg)">${ic('arrowU',28)}</span></button>${qi>=0?`<div class="obar" role="progressbar" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${qi+1}"><i style="width:${(qi+1)/qs.length*100}%"></i></div>`:''}</div>`;
-    let body='',btn='DEVAM ET',ok=true;
-    if(k==='hi')body=`<div class="ocenter">${bubble('Selam! Benim adım Anka!')}<div class="oank">${anka('wave',190,undefined,'act-enter')}</div></div>`;
-    else if(k==='intro')body=`<div class="ocenter">${bubble(`İlk dersinden önce seni biraz tanıyalım. Sadece bir dakika sürer!`,'fast')}<div class="oank">${anka('cheer',190,undefined,'act-jump')}</div></div>`;
-    else if(k==='load'){const f=fieldOf(st.field||S.field||'yazilim');body=`<div class="ocenter oload"><span class="oldic">${ic(f.icon,44)}</span><b>${esc(f.title)} yolun hazırlanıyor…</b><div class="oldbar"><i></i></div></div>`;btn='';ok=false;
-      passT=setTimeout(()=>{if(steps[st.i]==='load'){st.i++;st.dir=1;view()}},reduce?300:1050)}
-    else if(k==='hello'){body=`<div class="ocenter">${bubble(`Merhaba, ${esc(S.name)}!`)}<div class="oank">${anka('wave',190,undefined,'act-jump')}</div></div>`;sfx.chirp();
-      passT=setTimeout(()=>{if(steps[st.i]==='hello'){st.i++;st.dir=1;view()}},reduce?900:1900)}
-    else{const head=(t,m)=>`<div class="ohead"><div class="oank sm">${anka(m||'think',110,undefined,'act-enter')}</div>${bubble(t,'oside')}</div>`;
-      if(k==='field'){ok=!!st.field;body=head(st.field&&FIELD_LINE[st.field]||'Ne öğrenmek istersin?')+`<div class="oopts">${FIELDS.map(f=>opt('of',f.id,st.field===f.id,f.title,esc(f.desc),ic(f.icon,26))).join('')}</div>`}
-      if(k==='name'){body=head('Adın nedir?','happy')+`<label class="oname"><span class="sr">Adın</span><input id="oname" maxlength="24" placeholder="Adın" value="${esc(S.name)}" autocomplete="given-name"></label><p class="onote">Sertifikalarında bu ad yazacak. İstersen boş bırakabilirsin.</p>`}
-      if(k==='goal'){ok=!!st.goal;btn='KARARLIYIM';body=head('Günlük öğrenim hedefin ne?','wow')+`<div class="oopts">${[[10,5,'Rahat'],[20,10,'Orta'],[30,15,'Ciddi'],[50,20,'Yoğun']].map(([g,m,t])=>opt('og',g,st.goal===g,`Günde ${m} dakika`,t)).join('')}</div>`}
-      if(k==='tts'){ok=S.tts!=null&&st.ttsSet;body=head('Soruları sana sesli okuyayım mı?','happy')+`<div class="oopts">${opt('ot',1,st.ttsSet&&S.tts,'Evet, sesli oku','Okumayı yeni öğrenenler için')}${opt('ot',0,st.ttsSet&&!S.tts,'Hayır, gerek yok','Kendim okurum')}</div>`}
-      if(k==='notif'){btn='DERS YAPMAMI HATIRLAT';body=head('Ders yapmanı hatırlatayım ki bir alışkanlık hâline gelsin!','happy')+`<div class="onotif" aria-hidden="true"><svg class="obell" viewBox="0 0 48 48" width="52" height="52"><path d="M24 6c-7 0-12 5.4-12 12.5v8.2L8 33h32l-4-6.3v-8.2C36 11.4 31 6 24 6z" fill="#F2B451"/><path d="M24 6c-3 0-5.6 1-7.6 2.8C21 8 30 10 31 20v13h9l-4-6.3v-8.2C36 11.4 31 6 24 6z" fill="#D9822B" opacity=".55"/><circle cx="24" cy="38" r="5" fill="#A3461F"/><path d="M8 12c1-3 3-5.5 5-7M40 12c-1-3-3-5.5-5-7" stroke="#F2B451" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
-        <p><b>Anka #BilimKıvılcımı</b> uygulamasının sana bildirim göndermesine izin verilsin mi?</p><div class="onbtns"><span class="onyes">İzin ver</span><span class="onno">İzin verme</span><span class="onarrow">←</span></div></div>`}
-      if(k==='gains'){const f=fieldOf(st.field||S.field||'yazilim');const first={yazilim:['Kod yazmayı öğrenirsin','Algoritmalar, döngüler, Python, fonksiyonlar ve listeler'],mekanik:['Makineleri anlarsın','Dişliler, kaldıraçlar ve robotun mekanik sistemleri'],elektronik:['Devreleri tanırsın','Akım, LED, sensörler ve Arduino ile kodlama']}[f.id]||['Yeni şeyler öğren','Adım adım, eğlenerek'];
-        body=head('İşte 1 ayda kazanacakların!','wow')+`<div class="ogains">${[[f.icon,'#E58A2C',first[0],first[1]],['target','#5B8DEF','Bilim insanı gibi düşünürsün','Tahmin et, dene, ölç ve sonucu yorumla'],['clock','#E0A526','Öğrenme alışkanlığı edinirsin','Günlük seri, hatırlatmalar, kupalar ve ödüller']].map(([i,c,t,d],n)=>`<div class="ogain" style="--d:${.15+n*.18}s"><span class="ogic" style="--c:${c}">${ic(i,28)}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>`}
-      if(k==='start'){ok=!!st.start;const f=fieldOf(st.field||S.field||'yazilim');
-        body=head('Şimdi, başlaman gereken yeri bulalım!','think')+`<div class="oopts ostart">
-        <button type="button" class="oopt wide" data-os="zero" aria-pressed="${st.start==='zero'}"><span class="otag">Tavsiyemiz</span><span class="oill"><svg viewBox="0 0 48 48" width="54" height="54"><rect x="9" y="5" width="30" height="38" rx="3" fill="#F2B451"/><rect x="33" y="7" width="4" height="34" rx="1" fill="#fff" opacity=".85"/><path d="M14 5h7v10l-3.5-2.5L14 15z" fill="#C2412D"/><text x="22" y="34" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="17" fill="#A3461F">1</text></svg></span><span class="otx"><b>${esc(f.title)} öğrenmeye yeni mi başlıyorsun?</b><small>Sıfırdan başla!</small></span></button>
-        <button type="button" class="oopt wide" data-os="place" aria-pressed="${st.start==='place'}"><span class="oill"><svg viewBox="0 0 48 48" width="54" height="54"><circle cx="24" cy="24" r="20" fill="#2F7DB8"/><circle cx="24" cy="24" r="15" fill="#fff"/><path d="M31 15l-4.5 11.5L17 33l4.5-11.5z" fill="#C2412D"/><path d="M17 33l4.5-11.5 5 5z" fill="#B9B0A8"/></svg></span><span class="otx"><b>Zaten biraz biliyor musun?</b><small>Kısa bir sınavla başlayacağın yeri bulalım!</small></span></button></div>`}
-      if(k==='end'){btn=st.start==='place'?'SINAVA BAŞLA':'İLK DERSİME BAŞLA';body=`<div class="ocenter">${bubble(st.start==='place'?`Harika${S.name?', '+esc(S.name):''}! Kısa bir seviye sınavı yapalım. Bildiğin üniteleri atlarsın, kalp de gitmez.`:`Harika${S.name?', '+esc(S.name):''}! Hadi ilk dersine başlayalım.`)}<div class="oank">${anka('cheer',190,undefined,'act-dance')}</div></div>`}}
-    el.innerHTML=`${top}<div class="obody ${st.dir<0?'back':''}">${body}</div><div class="ofoot">${btn?`<button type="button" class="obtn" data-onext ${ok?'':'disabled'}>${btn}</button>`:''}${k==='notif'?'<button type="button" class="oskip" data-onskip>Şimdi değil</button>':''}</div>`;
-    if(k==='field'){const hb=el.querySelector('.ohead .obub');if(hb){const m=document.createElement('div');m.className=hb.className;m.style.cssText=`position:absolute;visibility:hidden;left:-9999px;width:${hb.getBoundingClientRect().width}px`;el.appendChild(m);
-      let h=0;['Ne öğrenmek istersin?',...Object.values(FIELD_LINE)].forEach(t=>{m.textContent=t;h=Math.max(h,m.offsetHeight)});m.remove();hb.style.minHeight=h+'px';hb.classList.add('ofix')}}
-    typeBubbles(el);
-    const n=$('#oname');if(n){n.addEventListener('keydown',e=>{if(e.key==='Enter')next()});setTimeout(()=>n.focus(),300)}
-    else setTimeout(()=>{const b=el.querySelector('.obtn:not([disabled])');if(b)b.focus({preventScroll:true})},60)}
-  function next(){const k=steps[st.i];if(k==='name')S.name=($('#oname').value||'').trim();
-    if(k==='notif'&&!st.asking){st.asking=true;S.notifAsked=true;const go=()=>{st.asking=false;st.i++;st.dir=1;sfx.tap();view()};
-      ANKA_N.askNotif().then(r=>{if(r&&r.granted){if(S.remH==null||S.remH<0)S.remH=19}else S.remH=-1;save();go()}).catch(go);return}
-    if(k==='notif')return;
-    if(k==='end'){S.field=st.field||S.field;S.goal=st.goal||20;S.onb=true;save();el.classList.add('out');setTimeout(()=>el.remove(),300);renderAll();
-      if(st.start==='place'){startMode('place',{field:S.field});if(L&&L.mode==='place')return}
-      const l=curLesson();if(l)startMode('lesson',{lesson:l});return}
-    st.i++;if(steps[st.i]==='hello'&&!S.name)st.i++;st.dir=1;sfx.tap();view()}
+  const st={i:0,field:null,name:S.name||'',voice:S.tts||!S.ttsYok,voiceChanged:false,dir:1};
+  const cards={
+    yazilim:{line:'Robotlara komut ver, oyunlarla kodla.',color:'#526DB6',bg:'#E7EDFF',badge:'KOD'},
+    mekanik:{line:'Dişlilerle ve makinelerle keşfet.',color:'#A35D23',bg:'#FFEDD7',badge:'HAREKET'},
+    elektronik:{line:'Işıkları yak, kendi devreni kur.',color:'#287D6D',bg:'#DCF3E9',badge:'DEVRE'}
+  };
+  let finishing=false,lastAdvance=0;
+  const bg=$('.app'),wasInert=!!(bg&&bg.inert);
+  if(bg)bg.inert=true;
+  const el=document.createElement('div');el.id='onb';el.className='onb onb-quick';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','oqTitle');document.body.appendChild(el);
+  const art=(f,sz=40)=>{const c=cards[f.id];return `<span class="oq-art" style="--oq-accent:${c.color};--oq-soft:${c.bg}">${ic(f.icon,sz)}<span class="oq-spark" aria-hidden="true">✦</span></span>`};
+  const hero=(mood,act,eyebrow,title,detail)=>`<div class="oq-hero"><div class="oq-face" aria-hidden="true"><i class="oq-orbit"></i>${anka(mood,116,undefined,act)}</div><div class="oq-intro"><span class="oq-kicker">${eyebrow}</span><h1 id="oqTitle" tabindex="-1">${title}</h1><p>${detail}</p></div></div>`;
+  function rememberName(){const n=el.querySelector('#oname');if(n)st.name=n.value.trim().slice(0,24)}
+  function view(){
+    const n=st.i+1;
+    const top=`<div class="otop oq-top"><button type="button" class="oback" data-oback aria-label="Geri" ${n===1?'hidden':''}><span style="display:inline-flex;transform:rotate(-90deg)">${ic('arrowU',26)}</span></button><div class="oq-progress" role="progressbar" aria-label="Tanışma ilerlemesi" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${n}">${[1,2,3].map(k=>`<i class="${k<n?'done':k===n?'now':''}"></i>`).join('')}</div><span class="oq-count">${n}/3</span></div>`;
+    let body='',foot='';
+    if(st.i===0){
+      body=hero('wave','act-enter','SELAM! BEN ANKA.','Neyi keşfedelim?','Birini seç, maceramız başlasın!')+
+        `<div class="oopts oq-fields" aria-label="Öğrenmek istediğin alan">${FIELDS.map(f=>`<button type="button" class="oopt oq-field" data-of="${f.id}" aria-pressed="${st.field===f.id}">${art(f,34)}<span class="otx"><b>${esc(f.title)}</b><small>${cards[f.id].line}</small></span><span class="oq-pick" aria-hidden="true">${ic('check',18)}</span></button>`).join('')}</div>`+
+        `<p class="oq-note">Fikrini değiştirirsen daha sonra başka alana geçebilirsin.</p>`;
+      foot=`<button type="button" class="obtn" data-onext ${st.field?'':'disabled'}>DEVAM ET</button>`;
+    }else if(st.i===1){
+      body=hero('happy','act-enter','TANIŞALIM!','Sana ne diyeyim?','İstersen bir takma ad seç.')+
+        `<div class="oq-profile"><label class="oname"><span>Takma ad <small>İsteğe bağlı</small></span><input id="oname" maxlength="24" placeholder="Örn. Bilim Kaşifi" value="${esc(st.name)}" autocomplete="off" autocapitalize="words"></label><p class="onote">Sertifikanda bu ad görünür. Boş bırakabilir ve Profil’den sonra değiştirebilirsin.</p></div>`+
+        (canSpeak?`<div class="oq-pref"><div class="oq-prefic">${ic('book',24)}</div><div><b>İlk derslerde sesli yardım</b><small>Anka soruları okusun.</small></div><button type="button" class="oq-switch" data-ot role="switch" aria-label="İlk derslerde sesli yardım" aria-checked="${!!st.voice}"><i></i></button></div>`:'');
+      foot=`<button type="button" class="obtn" data-onext>DEVAM ET</button><small class="oq-footnote">İsim yazmak zorunda değilsin.</small>`;
+    }else{
+      const f=fieldOf(st.field||'yazilim'),greet=st.name?'Harika, '+esc(st.name)+'!':'Harika!';
+      const firstUnit=fieldUnits(f.id)[0],needsSafety=firstUnit&&safetyPending(firstUnit.ui);
+      body=hero('cheer','act-dance',greet,'İlk görev hazır!','İlk dersi tamamla, Anka’yı keşfet.')+
+        `<div class="oq-ready">${art(f,42)}<div><span class="oq-kicker">SEÇTİĞİN MACERA</span><b>${esc(f.title)}</b><small>Adım adım öğren ve mozaik taşları kazan.</small></div></div><div class="oq-rewards"><span>${fi('bolt',22)} <b>Deneyerek öğren</b></span><span>${fi('heart',22)} <b>Kendi hızında ilerle</b></span></div>`;
+      foot=`<button type="button" class="obtn" data-onext>İLK DERSİME BAŞLA</button>${needsSafety?'<small class="oq-footnote">Önce güvenlik dersini tamamla; sonra seviyeni bulabilirsin.</small>':`<button type="button" class="oq-alt" data-os="place">Biraz biliyorum · Seviyemi bul ${ic('arrowU',16)}</button>`}`;
+    }
+    el.innerHTML=top+`<div class="obody oq-body ${st.dir<0?'back':''}">${body}</div><div class="ofoot oq-foot">${foot}</div>`;
+    // Dokunmadan klavye açılmaz; yeni ekran başlığına erişilebilir odak.
+    const h=el.querySelector('#oqTitle');if(h)h.focus({preventScroll:true});
+  }
+  function finish(mode){
+    if(finishing||!st.field)return;finishing=true;rememberName();
+    S.field=st.field;S.name=st.name;
+    // Günlük hedef mevcut değerini korur; varsayılan zaten 20 DP.
+    if(st.voiceChanged){S.ttsYok=!st.voice;if(!st.voice)S.tts=false}
+    // Bildirim kararı ilk ders bitince mevcut izin akışına bırakılır.
+    if(!S.notifAsked&&S.remH==null)S.remH=-1;
+    S.onb=true;save();sfx.chirp();if(bg)bg.inert=wasInert;el.remove();renderAll();
+    if(mode==='place'){startMode('place',{field:S.field});if(L&&L.mode==='place')return}
+    const l=curLesson();if(l)startMode('lesson',{lesson:l});
+  }
+  function next(){
+    if(finishing||Date.now()-lastAdvance<170)return;
+    if(st.i===0&&!st.field)return;
+    lastAdvance=Date.now();if(st.i===2){finish('zero');return}rememberName();st.i++;st.dir=1;sfx.tap();view();
+  }
+  function back(){if(finishing||st.i===0)return;rememberName();st.i--;st.dir=-1;sfx.tap();view()}
   el.addEventListener('click',e=>{
-    if(e.target.closest('[data-oback]')){if(steps[st.i]==='name')S.name=($('#oname').value||'').trim();st.i=Math.max(0,st.i-1);while(st.i>0&&PASS.has(steps[st.i]))st.i--;st.dir=-1;view();return}
+    if(e.target.closest('[data-oback]')){back();return}
     if(e.target.closest('[data-onext]')){next();return}
-    if(e.target.closest('[data-onskip]')){S.notifAsked=true;S.remH=-1;save();st.i++;st.dir=1;view();return}
-    const pickOpt=b=>{el.querySelectorAll('.oopt').forEach(x=>x.setAttribute('aria-pressed',x===b));const n=el.querySelector('[data-onext]');if(n)n.disabled=false;sfx.pick();
-      const a=el.querySelector('.ohead .anka');if(a&&typeof ankaAct==='function')ankaAct(a,'jump')};
-    const f=e.target.closest('[data-of]');if(f){const ch=st.field!==f.dataset.of;st.field=f.dataset.of;S.field=st.field;pickOpt(f);
-      const hb=el.querySelector('.ohead .obub');if(hb&&ch&&FIELD_LINE[st.field]){hb.textContent=FIELD_LINE[st.field];typeBubbles(el.querySelector('.ohead'))}return}
-    const g=e.target.closest('[data-og]');if(g){st.goal=+g.dataset.og;pickOpt(g);return}
-    const os=e.target.closest('[data-os]');if(os){st.start=os.dataset.os;pickOpt(os);return}
-    const t=e.target.closest('[data-ot]');if(t){S.tts=t.dataset.ot==='1';S.ttsYok=!S.tts;st.ttsSet=true;pickOpt(t);if(S.tts)speak('Tamam, soruları sesli okuyacağım.')}});
+    if(e.target.closest('[data-os="place"]')){finish('place');return}
+    const f=e.target.closest('[data-of]');
+    if(f&&FIELDS.some(x=>x.id===f.dataset.of)){
+      st.field=f.dataset.of;el.querySelectorAll('[data-of]').forEach(x=>x.setAttribute('aria-pressed',String(x===f)));
+      const b=el.querySelector('[data-onext]');if(b)b.disabled=false;sfx.pick();
+      const a=el.querySelector('.oq-face .anka');if(a&&typeof ankaAct==='function')ankaAct(a,'jump');return;
+    }
+    const t=e.target.closest('[data-ot]');if(t){st.voice=!st.voice;st.voiceChanged=true;t.setAttribute('aria-checked',String(!!st.voice));sfx.pick()}
+  });
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&e.target.id==='oname'){e.preventDefault();next();return}
+    if(e.key==='Tab'){
+      const controls=[...el.querySelectorAll('button:not([disabled]):not([hidden]),input')].filter(x=>x.getClientRects().length);
+      if(!controls.length)return;const first=controls[0],last=controls[controls.length-1],active=document.activeElement;
+      if(e.shiftKey&&(!controls.includes(active)||active===first)){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&active===last){e.preventDefault();first.focus()}
+    }
+  });
   view();
-  /* Uygulamada açılış ekranı varken Anka konuşmaya başlamasın: ekran kalkınca baştan çiz */
-  if(bootOn()){const w=setInterval(()=>{if(bootOn())return;clearInterval(w);if(el.isConnected&&st.i===0)view()},60)}
 }
-
