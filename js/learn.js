@@ -930,7 +930,7 @@ function renderProfile(){
     if(!list.length)return `<div class="card bdg-empty"><p>Henüz rozet kazanmadın. İlk dersini bitirdiğinde rozetlerin burada görünecek!</p></div>`;
     return `<div class="badges">${list.map(b=>{const ok=!!S.badges[b.id];return `<div class="card bdg ${ok?'':'locked'}"><div class="medal">${ok?ic(b.icon,34):`<span class="back">${ic(b.icon,46)}</span><span class="lk">${ic('lock',15)}</span>`}</div><b>${b.name}</b><span>${b.desc}</span></div>`}).join('')}</div>`})()}
   ${typeof ANKA_N!=='undefined'&&ANKA_N?`<div class="sec-h">Ana ekran widget'ı</div>
-  <div class="card wpick"><p class="muted" style="margin:0 0 12px;font-size:.92rem">Anka ve serin ana ekranında dursun. Her gün başka bir Anka çıkar; girmezsen Anka üzülür. Birine dokun, telefon nereye koyacağını sorar.</p>
+  <div class="card wpick"><p class="muted" style="margin:0 0 12px;font-size:.92rem">Anka ve serin ana ekranında dursun. Anka’nın hali ve renkleri gününe göre değişir. Birine dokun, telefon nereye koyacağını sorar.</p>
   <div class="wrow">${['w','l','m','s'].map((k,j)=>{const i=[3,0,1,2][j];return `<button type="button" class="wadd" data-w="${i}" aria-label="${['Büyük','Yatay','Küçük','Seri haftası'][i]} widget ekle">${wMock(k)}<span>${['Büyük · 2×2','Yatay · 2×1','Küçük · 1×1','Seri haftası · 4×2'][i]}</span></button>`}).join('')}</div></div>`:''}
   <div class="sec-h">Ayarlar</div>
   <div class="card set set-ui">
