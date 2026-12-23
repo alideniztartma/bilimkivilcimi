@@ -16,8 +16,8 @@ const iaRes=k=>{const [n,v]=String(k).split(':');return RES[n]?RES[n](v):''};
 const iaPic=(k,cls)=>`<svg class="${cls||'ia-pic'}" viewBox="-52 -52 104 104" aria-hidden="true">${iaRes(k)}</svg>`;
 /* Resmi sahnenin içine koy: (x,y) merkez, k ölçek */
 const iaAt=(k,x,y,s,r)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''} scale(${s||1})">${iaRes(k)}</g>`;
-/* Seslendirme: İlk Adım'da çocuk "Hayır, kendim okurum" demediyse yönerge kendiliğinden okunur */
-const iaSesli=ex=>!!(S.tts||(ex&&ex.ilk&&!S.ttsYok));
+/* İlk Adım dahil otomatik okuma yalnızca açıkça etkinleştirildiğinde. */
+const iaSesli=()=>S.tts===true;
 const iaOku=(ex,t)=>{if(t&&canSpeak&&iaSesli(ex)){stopSpeak();speak(t)}};
 const IA_EL='<path d="M-5 6V-17a5.5 5.5 0 0 1 11 0V-3l13 3.4a7 7 0 0 1 5.2 7.4L23 20a13 13 0 0 1-13 12H4a13 13 0 0 1-9.6-4.2L-17 14.6a5.2 5.2 0 0 1 7.3-7.4z" fill="#FFF8EC" stroke="#2F2E24" stroke-width="3" stroke-linejoin="round"/>';
 const iaKaris=n=>{const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -47,7 +47,7 @@ EXT.evet={btn:'Kontrol et',hintFirst:true,
   const ans=async v=>{if(busy||o.done)return;busy=true;const k=K[ord[n]],ok=!!v===!!k[2],cd=$('.ia-evc',box);
    if(!ok)miss++;dots[n].className=ok?'ok':'bad';cd.classList.add(ok?'ok':'bad');cd.insertAdjacentHTML('beforeend',`<span class="ia-dmg ${k[2]?'e':'h'}">${k[2]?IA_TIK:IA_CAR}</span>`);
    iaSnd(ok?'pick':'thud');/* Son kartın geri bildirimi beklemeden görünür; yanlışta açıklamayı okumak için kısa süre bırak. */
-   await sleep(n===K.length-1?(ok?90:180):iaRM()?180:ok?280:650);if(!el.isConnected)return;n++;
+   if(n<K.length-1)await sleep(iaRM()?180:ok?280:650);if(!el.isConnected)return;n++;
    if(n<K.length){show();busy=false}else{o.done=true;o.miss=miss;$$('.ia-evb button',el).forEach(b=>b.disabled=true);c.ch(true)}};
   el.addEventListener('click',e=>{const b=e.target.closest('.ia-evb button');if(b)ans(+b.dataset.v)});
   o.key=k=>{if(k==='1')ans(0);if(k==='2')ans(1)};
@@ -61,7 +61,7 @@ EXT.sira={btn:'Kontrol et',hintFirst:true,
   el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-kartlar ia-sira" data-n="${K.length}">${ord.map(i=>`<button class="ia-kart" type="button" data-i="${i}">${iaPic(K[i][0])}<span>${esc(K[i][1])}</span></button>`).join('')}</div>`;
   const pick=i=>{if(o.done||i==null)return;const b=$(`.ia-kart[data-i="${i}"]`,el);if(!b||b.classList.contains('ok'))return;
    if(i===n){n++;b.classList.add('ok');b.insertAdjacentHTML('beforeend',`<em>${n}</em>`);iaSnd('pick');iaOku(ex,K[i][1]);
-    if(n===K.length){o.done=true;o.miss=miss;setTimeout(()=>{if(el.isConnected)c.ch(true)},90)}}
+    if(n===K.length){o.done=true;o.miss=miss;c.ch(true)}}
    else{miss++;iaSnd('thud');b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};
   el.addEventListener('click',e=>{const b=e.target.closest('.ia-kart');if(b)pick(+b.dataset.i)});
   o.key=k=>pick(ord[+k-1]);
@@ -100,7 +100,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   IA_ST.set(ex,{st,goster:elGoster});
   const son=()=>{if(fin)return;fin=true;F.innerHTML='';iaSnd('yay');
    $('.ia-yld',svg).innerHTML=Array.from({length:9},(_,i)=>{const a=i*40*Math.PI/180,r=70+(i%3)*26;return `<path class="ia-y" style="--dx:${(Math.cos(a)*r*1.5).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--d:${(i%3)*.05}s" transform="translate(180 ${H/2-20})" d="M0 -11L3.3 -3.3L11 0L3.3 3.3L0 11L-3.3 3.3L-11 0L-3.3 -3.3Z" fill="${['#EBC27A','#D9822B','#FFF3C4'][i%3]}" stroke="#2F2E24" stroke-width="1.5"/>`}).join('');
-   setTimeout(()=>{if(!el.isConnected)return;o.done=true;c.ch(true)},iaRM()?350:1150)};
+   o.done=true;c.ch(true)};
   const bak=()=>{if(!fin&&D.bitti(st,ex))son()};
   const dokun=k=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex);draw();bak()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};
