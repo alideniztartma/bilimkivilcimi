@@ -1000,11 +1000,11 @@ function renderStats(){
 }
 
 /* ================= TANIŞMA ================= */
-/* Üç küçük durak: alan seç, istersen kişiselleştir, doğrudan ilk derse gir.
+/* Merhaba ekranından sonra üç küçük durak: alan seç, istersen kişiselleştir, ilk derse gir.
    Metinler her zaman tam görünür; sahte yükleme, harf bekleme ve zorunlu tercihler yok. */
 function onboard(){
   if($('#onb'))return;
-  const st={i:0,field:null,name:S.name||'',voice:S.tts===true,voiceChanged:false,dir:1};
+  const st={i:-1,field:null,name:S.name||'',voice:S.tts===true,voiceChanged:false,dir:1};
   const cards={
     yazilim:{line:'Robotlara komut ver, oyunlarla kodla.',color:'#526DB6',bg:'#E7EDFF',badge:'KOD'},
     mekanik:{line:'Dişlilerle ve makinelerle keşfet.',color:'#A35D23',bg:'#FFEDD7',badge:'HAREKET'},
@@ -1019,10 +1019,13 @@ function onboard(){
   function rememberName(){const n=el.querySelector('#oname');if(n)st.name=n.value.trim().slice(0,24)}
   function view(){
     const n=st.i+1;
-    const top=`<div class="otop oq-top"><button type="button" class="oback" data-oback aria-label="Geri" ${n===1?'hidden':''}><span style="display:inline-flex;transform:rotate(-90deg)">${ic('arrowU',26)}</span></button><div class="oq-progress" role="progressbar" aria-label="Tanışma ilerlemesi" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${n}">${[1,2,3].map(k=>`<i class="${k<n?'done':k===n?'now':''}"></i>`).join('')}</div><span class="oq-count">${n}/3</span></div>`;
+    const top=st.i<0?'<div class="otop oq-welcome-brand">#BilimKıvılcımı</div>':`<div class="otop oq-top"><button type="button" class="oback" data-oback aria-label="Geri"><span style="display:inline-flex;transform:rotate(-90deg)">${ic('arrowU',26)}</span></button><div class="oq-progress" role="progressbar" aria-label="Tanışma ilerlemesi" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${n}">${[1,2,3].map(k=>`<i class="${k<n?'done':k===n?'now':''}"></i>`).join('')}</div><span class="oq-count">${n}/3</span></div>`;
     let body='',foot='';
-    if(st.i===0){
-      body=hero('wave','act-enter','SELAM! BEN ANKA.','Neyi keşfedelim?','Birini seç, maceramız başlasın!')+
+    if(st.i<0){
+      body=`<div class="oq-welcome"><div class="oq-welcome-art" aria-hidden="true"><i class="oq-orbit"></i><span class="oq-star oq-star-a">✦</span><span class="oq-star oq-star-b">✧</span>${anka('wave',208,undefined,'act-enter')}</div><div class="oq-welcome-copy"><span class="oq-kicker">BEN ANKA!</span><h1 id="oqTitle" tabindex="-1">Merhaba!</h1><p>Bilim sandığından daha eğlenceli.<br>Gel, birlikte keşfedelim!</p></div></div>`;
+      foot='<button type="button" class="obtn" data-onext>HADİ BAŞLAYALIM!</button>';
+    }else if(st.i===0){
+      body=hero('happy','act-enter','İLK MACERAN','Neyi keşfedelim?','Birini seç, maceramız başlasın!')+
         `<div class="oopts oq-fields" aria-label="Öğrenmek istediğin alan">${FIELDS.map(f=>`<button type="button" class="oopt oq-field" data-of="${f.id}" aria-pressed="${st.field===f.id}">${art(f,34)}<span class="otx"><b>${esc(f.title)}</b><small>${cards[f.id].line}</small></span><span class="oq-pick" aria-hidden="true">${ic('check',18)}</span></button>`).join('')}</div>`+
         `<p class="oq-note">Fikrini değiştirirsen daha sonra başka alana geçebilirsin.</p>`;
       foot=`<button type="button" class="obtn" data-onext ${st.field?'':'disabled'}>DEVAM ET</button>`;
@@ -1056,9 +1059,9 @@ function onboard(){
   function next(){
     if(finishing||Date.now()-lastAdvance<170)return;
     if(st.i===0&&!st.field)return;
-    lastAdvance=Date.now();if(st.i===2){finish('zero');return}rememberName();st.i++;st.dir=1;sfx.tap();view();
+    lastAdvance=st.i<0?0:Date.now();if(st.i===2){finish('zero');return}rememberName();st.i++;st.dir=1;sfx.tap();view();
   }
-  function back(){if(finishing||st.i===0)return;rememberName();st.i--;st.dir=-1;sfx.tap();view()}
+  function back(){if(finishing||st.i<0)return;rememberName();st.i--;st.dir=-1;sfx.tap();view()}
   el.addEventListener('click',e=>{
     if(e.target.closest('[data-oback]')){back();return}
     if(e.target.closest('[data-onext]')){next();return}
