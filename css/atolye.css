@@ -13,7 +13,7 @@
 @media (min-width:720px){.stg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .stn{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px 12px;border-radius:26px;background:var(--sb);color:var(--sf);box-shadow:0 6px 0 var(--ss);text-decoration:none;text-align:center;transition:transform .12s;-webkit-tap-highlight-color:transparent}
 .stn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ss)}
-.stn.next{animation:stnPulse 2s ease-in-out infinite}
+.stn.next{animation:stnPulse 2s ease-in-out 3}
 @keyframes stnPulse{0%,100%{box-shadow:0 6px 0 var(--ss),0 0 0 0 rgba(217,130,43,.55)}50%{box-shadow:0 6px 0 var(--ss),0 0 0 10px rgba(217,130,43,0)}}
 .stn.locked{background:#D8C7A4;--ss:#B9A783;color:#574D3A}
 .stn-art{width:min(120px,100%);aspect-ratio:120/100}
@@ -26,12 +26,13 @@
 .stn-p i.on{background:#EBC27A}
 .stn-st{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:800}
 .stn-new{position:absolute;top:10px;right:10px;background:#EBC27A;color:#2F2E24;border-radius:8px;padding:2px 7px;font-size:.7rem;font-weight:800;letter-spacing:.06em}
-.st-glow{animation:stGlow 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.st-bob{animation:stBob 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+/* Resimler sayfa açılınca birkaç kez kıpırdar ve durur: sürekli dönen SVG'ler telefonu boşuna yoruyordu */
+.st-glow{animation:stGlow 1.6s ease-in-out 3;transform-box:fill-box;transform-origin:center}
+.st-bob{animation:stBob 2.2s ease-in-out 2;transform-box:fill-box;transform-origin:center}
 .st-swing{animation:stSwing 1.8s ease-in-out infinite;transform-origin:60px 8px}
 .st-tilt{animation:stTilt 2.6s ease-in-out infinite;transform-origin:60px 66px}
-.st-arm{animation:stArm 2.4s ease-in-out infinite;transform-origin:44px 62px}
-.st-dash{animation:stDash .6s linear infinite}
+.st-arm{animation:stArm 2.4s ease-in-out 2;transform-origin:44px 62px}
+.st-dash{animation:stDash .6s linear 8}
 @keyframes stGlow{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
 @keyframes stBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
 @keyframes stSwing{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}

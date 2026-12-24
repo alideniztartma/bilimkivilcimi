@@ -8,7 +8,12 @@
 @property --tl{syntax:'<number>';inherits:true;initial-value:0}
 
 /* ---------- katmanlar ve paralaks ---------- */
-.anka,.anka.cheer,.anka.love{animation:none}
+/* Boşta nefes: yalnızca kökteki transform (tek başına "scale" özelliği SVG kökünde ekran kartına geçmiyor, ölçüldü). Ekran kartında çalışır, ana iş parçacığını hiç yormaz.
+   SVG'nin İÇİNDEKİ sonsuz animasyonlar her karede yeniden yerleşim yaptırıyordu: ucuz telefonda tek bir Anka
+   işlemcinin neredeyse tamamını harcıyordu. Boşta içeriye sonsuz animasyon ekleme; canlılık mi-* anlarından gelir. */
+.anka{animation:akNefes 3.4s ease-in-out var(--ad,0s) infinite;transform-origin:50% 93%}
+@keyframes akNefes{0%,100%{transform:none}50%{transform:scale(1.014,.974)}}
+.anka.cheer,.anka.love{animation:none}
 .anka .ak-face,.anka .ak-chk,.anka .ak-bly,.anka .ak-acf,.anka .ak-acn,.anka .ak-ach,.anka .ak-bk,.anka .ak-shd{transform-box:fill-box;transform-origin:50% 50%}
 .anka .ak-face,.anka .ak-acf{translate:calc((var(--lx) + var(--bx,0))*4px) calc((var(--ly) + var(--by,0))*3px)}
 .anka .ak-chk,.anka .tear{translate:calc((var(--lx) + var(--bx,0))*3.2px) calc((var(--ly) + var(--by,0))*2.2px)}
@@ -31,17 +36,16 @@
 .anka:is([class*="act-"],[class*="mi-"]) :is(.pup,.ak-face,.ak-acf,.ak-chk,.tear,.ak-bly,.ak-acn,.ak-ach,.wg,.crest,.ak-tail,.ak-all){transition:none}
 
 /* ---------- boşta: ruh hâline göre ---------- */
-.anka{--idle:akFloat 2.8s ease-in-out var(--ad,0s) infinite;--idleA:var(--idle)}
+.anka{--idle:none;--idleA:none}
 /* --idle: ruh hâlinin boşta zıplaması (translate/scale). --idleA: hareket sırasında altta süren kısmı (yalnızca yavaş süzülme);
    hareketler (transform) bunun üstüne eklenir, böylece hareket bitince sıçrama olmaz. Coşkulu zıplamalar hareket sırasında durur. */
 .anka .ak-all{animation:var(--idle)}
-.anka .ak-shd{animation:akShFloat 2.8s ease-in-out var(--ad,0s) infinite}
-@keyframes akFloat{0%,100%{translate:0 0}50%{translate:0 -3.5px}}
-@keyframes akShFloat{0%,100%{transform:none;opacity:1}50%{transform:scale(.94);opacity:.86}}
-.anka .ak-bd{animation:akBreath3 3.4s ease-in-out var(--ad,0s) infinite}
-@keyframes akBreath3{0%,100%{transform:scale(1,1)}45%{transform:scale(1.022,.978)}}
-.anka .lid{animation:akBlink3 5.5s var(--ad,0s) infinite}
-@keyframes akBlink3{0%,92.5%,100%{transform:scaleY(0)}94.5%,95.2%{transform:scaleY(1)}}
+.anka :is(.ak-shd,.ak-bd,.ak-tail,.crest,.pup,.lid){animation:none}
+/* selam: kanat birkaç kez sallanır ve durur; ara sıra yeniden sallar (mi-salla) */
+.anka.wave .wgr{animation:flapR .34s ease-in-out 6 alternate}
+.anka.wave .ak-bd{animation:akLean 1.5s ease-in-out 2}
+.anka.wave.mi-salla .wgr{animation:akSalla .34s ease-in-out 6 alternate}
+@keyframes akSalla{from{transform:rotate(-6deg)}to{transform:rotate(18deg)}}
 /* coşkulu: yaylanarak zıplar, yere değince basılır */
 .anka.cheer{--idle:akBounceC .72s linear infinite;--idleA:none}
 .anka.cheer .ak-shd{animation:akShBounce .72s linear infinite}
@@ -56,25 +60,21 @@
 .anka.sad{--by:.75}
 .anka.sad,.anka.think,.anka.sleep{--idle:none;--idleA:none}
 .anka.sad .ak-shd,.anka.think .ak-shd{animation:none}
-.anka.sad .crest{animation:akCrestSad 3.6s ease-in-out var(--ad,0s) infinite}
-@keyframes akCrestSad{0%,100%{transform:rotate(-4deg) scaleY(.86)}50%{transform:rotate(-7deg) scaleY(.8)}}
+.anka.sad,.anka.think{animation:akNefes 4.2s ease-in-out var(--ad,0s) infinite}
+.anka.sad .crest{animation:none;transform:rotate(-5deg) scaleY(.84)}
 .anka.sad .wgl{transform:rotate(-6deg)}.anka.sad .wgr{transform:rotate(6deg)}
 /* uyku: yavaş, derin nefes; kafa öne düşer, tepe salınır */
 .anka.sleep{--by:.6}
-.anka.sleep .ak-bd{animation:akSleepB 4.6s ease-in-out infinite}
-.anka.sleep .ak-face{animation:akSleepH 4.6s ease-in-out infinite}
-.anka.sleep .crest{animation:akSleepC 4.6s ease-in-out infinite}
-.anka.sleep .ak-shd{animation:akShSleep 4.6s ease-in-out infinite}
-@keyframes akSleepB{0%,100%{transform:scale(1.035,.955)}45%{transform:scale(.985,1.03)}}
-@keyframes akSleepH{0%,100%{transform:translateY(2.5px)}45%{transform:translateY(-1px)}}
-@keyframes akSleepC{0%,100%{transform:rotate(-5deg) scaleY(.92)}45%{transform:rotate(3deg) scaleY(1.04)}}
-@keyframes akShSleep{0%,100%{transform:scale(1.03,1)}45%{transform:scale(.98,1)}}
+.anka.sleep{animation:akUykuNefes 4.6s ease-in-out infinite}
+.anka.sleep :is(.ak-bd,.ak-face,.crest,.ak-shd){animation:none}
+.anka.sleep .crest{transform:rotate(-3deg) scaleY(.95)}
+@keyframes akUykuNefes{0%,100%{transform:scale(1.03,.955)}45%{transform:scale(.988,1.025)}}
 /* düşünce: yukarı-yana bakar */
 .anka.think{--bx:.45;--by:-.55}
 /* şaşkın: tepe kabarık */
 .anka.wow{--by:-.2}
-.anka.wow .crest{animation:akCrestWow 1.4s ease-in-out infinite}
-@keyframes akCrestWow{0%,100%{transform:scaleY(1.12)}50%{transform:scaleY(1.22) rotate(2deg)}}
+.anka.wow .crest{animation:akCrestWow 1.4s ease-in-out 2;transform:scaleY(1.14)}
+@keyframes akCrestWow{0%,100%{transform:scaleY(1.14)}50%{transform:scaleY(1.22) rotate(2deg)}}
 /* widget önizlemesi telefondaki gibi durgun */
 .wm .anka{--idle:none;--idleA:none}.wm .anka .ak-shd{animation:none}
 

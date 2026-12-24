@@ -858,7 +858,7 @@ section.pg-in>*{animation:pgIn .32s cubic-bezier(.22,.8,.3,1) both}
 section.pg-in>*:nth-child(2){animation-delay:.03s}section.pg-in>*:nth-child(3){animation-delay:.06s}section.pg-in>*:nth-child(n+4){animation-delay:.09s}
 @keyframes pgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes vtFadeIn{from{opacity:0;transform:translateY(14px)}}
-.path-in .nw{animation:nwIn .55s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(min(var(--i),26) * 32ms)}
+.path-in .nw.gir{animation:nwIn .55s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--g,0) * 32ms)}
 .path-in .uhead{animation:vtFadeIn .4s ease-out both}
 @keyframes nwIn{from{opacity:0;scale:.4;translate:0 22px}}
 .stat.up{animation:statUp .7s cubic-bezier(.2,1.6,.4,1)}
@@ -877,7 +877,7 @@ section.pg-in>*:nth-child(2){animation-delay:.03s}section.pg-in>*:nth-child(3){a
 #toast{transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s,visibility 0s .45s}
 #toast.show{transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .2s,visibility 0s}
 @media (prefers-reduced-motion:reduce){
-  section.pg-in>*,.path-in .nw,.path-in .uhead,.stat.up,.stat.down,.modal:not([hidden]),.modal:not([hidden]) .mbox,.lesson:not([hidden]),.lbody .ex,.card.xcard,.card.hubc,.card.item,.nfc{animation:none}
+  section.pg-in>*,.path-in .nw.gir,.path-in .uhead,.stat.up,.stat.down,.modal:not([hidden]),.modal:not([hidden]) .mbox,.lesson:not([hidden]),.lbody .ex,.card.xcard,.card.hubc,.card.item,.nfc{animation:none}
 }
 
 /* ===== Ders görselleri ===== */

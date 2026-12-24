@@ -80,7 +80,11 @@ function renderPath(){if(typeof petTick==='function')petTick();
   const nU=fieldUnits(cf).length;
   h+=F.soon.map((t,i)=>`<section class="unit soonunit" data-u-idx="s${i}" data-u-no="${nU+i+1}" data-u-soon="${esc(t)}"><div class="udiv"><span>${nU+i+1}. ÜNİTE · YAKINDA · ${esc(t)}</span></div></section>`).join('');
   h+=`<div class="pathend">${anka('wow',90)}<h3>Yeni üniteler yolda!</h3><p>Diğer alanlara da göz at, atölyede çizim yap, laboratuvarda deney dene.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">${FIELDS.filter(f=>f.id!==cf).map(f=>`<button class="b3 ghost" type="button" data-field="${f.id}">${ic(f.icon,18)} ${f.title}</button>`).join('')}<a class="b3 ghost" href="#lab">Laboratuvar</a></div></div>`;
-  $('#path').innerHTML=h;if(PATH_ANIM&&!reduce){const P=$('#path');P.classList.remove('path-in');void P.offsetWidth;P.classList.add('path-in');clearTimeout(P._pa);P._pa=setTimeout(()=>P.classList.remove('path-in'),1800)}PATH_ANIM=false;
+  $('#path').innerHTML=h;if(PATH_ANIM&&!reduce){const P=$('#path');P.classList.add('path-in');
+    /* Giriş animasyonu yalnız görünecek düğümlerde (sıradaki dersin çevresi). Bütün düğümler birden canlanınca
+       ucuz telefonda açılış takılıyor, ilerlemiş çocukta görünen düğümler 1 saniye geç beliriyordu. */
+    const N=$$('.nw',P),c=Math.max(0,N.findIndex(w=>$('.node.cur',w)));N.slice(Math.max(0,c-6),c+9).forEach((w,i)=>{w.classList.add('gir');w.style.setProperty('--g',i)});
+clearTimeout(P._pa);P._pa=setTimeout(()=>P.classList.remove('path-in'),1800)}PATH_ANIM=false;
   requestAnimationFrame(drawTrail);unitSpy(true);
 }
 /* Yapışkan ünite başlığının içi: etiket, başlık, açıklama, Atla ve Rehber düğmeleri (olaylar data-skip / data-guide ile belgede yakalanır) */

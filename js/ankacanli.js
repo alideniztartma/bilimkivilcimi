@@ -8,17 +8,18 @@
 (function(){
   if(typeof reduce!=='undefined'&&reduce)return;
   /* süreler (ms) anka3d.css'teki animasyonlarla aynı */
-  const DUR={'mi-blink':750,'mi-look':1850,'mi-peek':1650,'mi-stretch':1550,'mi-preen':1450,'mi-hop':950,'mi-fluff':1150,'mi-sigh':2050,'mi-snore':2450,'mi-ponder':1850};
+  const DUR={'mi-blink':750,'mi-look':1850,'mi-peek':1650,'mi-stretch':1550,'mi-preen':1450,'mi-hop':950,'mi-fluff':1150,'mi-sigh':2050,'mi-snore':2450,'mi-ponder':1850,'mi-salla':2100};
   const POOL={
     def:['mi-blink','mi-look','mi-peek','mi-stretch','mi-preen','mi-hop','mi-fluff','mi-blink','mi-look'],
     nolid:['mi-look','mi-peek','mi-stretch','mi-preen','mi-hop','mi-fluff','mi-look'],
     cheer:['mi-hop','mi-look','mi-fluff','mi-peek'],
     sad:['mi-blink','mi-sigh','mi-look','mi-sigh'],
+    wave:['mi-salla','mi-blink','mi-look','mi-hop','mi-blink','mi-peek'],
     sleep:['mi-snore'],
     think:['mi-blink','mi-ponder','mi-peek','mi-look','mi-ponder']};
   const poolOf=a=>{const c=a.classList;
     if(c.contains('sleep'))return POOL.sleep;if(c.contains('sad'))return POOL.sad;if(c.contains('think'))return POOL.think;
-    if(c.contains('cheer'))return POOL.cheer;return a.querySelector('.lid')?POOL.def:POOL.nolid};
+    if(c.contains('cheer'))return POOL.cheer;if(c.contains('wave')&&a.querySelector('.lid'))return POOL.wave;return a.querySelector('.lid')?POOL.def:POOL.nolid};
   const vis=a=>{const r=a.getBoundingClientRect();return r.width>30&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&!a.closest('[hidden]')};
   const busy=a=>[...a.classList].some(c=>c.startsWith('act-')||c.startsWith('mi-'));
   /* Az önce parmakla dokunulan (sevilen) Anka kendi kendine kıpırdamasın */

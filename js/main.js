@@ -70,7 +70,9 @@ function openNestFast(){
 }
 renderStats();renderPath();route();
 /* Yuvayı uygulama açılırken arka planda hazırla: ilk giriş anında açılsın */
-setTimeout(()=>{if(page!=='yuva'&&!$('#pgNest .nest')&&typeof renderNest==='function'){try{renderNest();window.__nestSig=nestSig()}catch(_){}}},40);
+{const hazirla=()=>{if(page!=='yuva'&&!$('#pgNest .nest')&&typeof renderNest==='function'){try{renderNest();window.__nestSig=nestSig()}catch(_){}}};
+ /* Açılış animasyonunun ortasına denk gelmesin: tarayıcı boşalınca, en geç 2,5 saniyede */
+ setTimeout(()=>typeof requestIdleCallback==='function'?requestIdleCallback(hazirla,{timeout:1300}):hazirla(),1200)}
 setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},30000);
 
 /* Uygulamada açılış ekranı: yerel açılış ekranı sayfa çizilince kapanır,

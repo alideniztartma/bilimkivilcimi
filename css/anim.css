@@ -52,7 +52,7 @@
 .lhearts{transform-origin:50% 50%}
 
 /* ---------- Yol sayfası ---------- */
-.path-in .nw{animation:nwIn2 .6s var(--spring2) both;animation-delay:calc(min(var(--i),26) * 38ms)}
+.path-in .nw.gir{animation:nwIn2 .6s var(--spring2) both;animation-delay:calc(var(--g,0) * 34ms)}
 @keyframes nwIn2{from{opacity:0;scale:.35;translate:0 26px}}
 .path-in .uhead{animation:uhIn .45s var(--out) both}
 @keyframes uhIn{from{opacity:0;translate:0 10px}}
@@ -109,7 +109,7 @@
 @media (prefers-reduced-motion:reduce){
   .lbody .ex,.ex .opts>.opt,.ex .chips>.chip,.opt[aria-pressed="true"],.chip[aria-pressed="true"],.lfoot.ok,.lfoot.bad,.lfoot .fb>div,.lfoot #lbtn,
   .lesson:has(#lfoot.bad) .lbody .ex,.lesson:has(#lfoot.ok) .lbody .opt,.lbar i.fresh,.lbar i.fresh::after,.combo,.combo svg,
-  .path-in .nw,.path-in .uhead,.node.cur,.node.cur::after,.node.k-trophy.ready,.pop,.pop .b3,.modal:not([hidden]),.modal:not([hidden]) .mbox,
+  .path-in .nw.gir,.path-in .uhead,.node.cur,.node.cur::after,.node.k-trophy.ready,.pop,.pop .b3,.modal:not([hidden]),.modal:not([hidden]) .mbox,
   .modal.closing,.modal.closing .mbox,.nav[aria-current="page"] .ni,.stat.up,.stat.down,.card.xcard,.card.hubc,.card.item,.nfc{animation:none!important}
   #toast,#toast.show{transition:opacity .2s,visibility 0s}
   .b3,.obtn,.opt,.chip,.node{transition:none}
