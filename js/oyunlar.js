@@ -213,18 +213,21 @@ const STORY={
  u6:['Maç Günü','Robot maça çıkacak ama yazılımı bozuk. Robotun görmesini, karar vermesini ve kendi başına sürmesini sağlayalım.'],
  u7:['Komut Paketleri','Kumandada çok tuş var, her biri uzun kod. Komutları paketleyip kendi fonksiyonlarımızı yazalım.'],
  u8:['Atölye Karmaşası','Atölyedeki parçalar dağıldı. Listelerle hepsini toplayalım.'],
+ u9:['Öğrenen Makine','Çark atıkları ayırmak istiyor ama hiçbirini tanımıyor. Ona örneklerle öğretelim.'],
  mk1:['Paslı Park','Paslı Pala parktaki salıncakları kilitledi. Kuvveti ve hareketi öğrenip parkı kurtaralım.'],
  mk2:['Ağır Yükler','Ağır eşyaları kaldırmamız lazım. Basit makinelerle işi kolaylaştıralım.'],
  mk3:['Duran Saat','Saat kulesinin dişlileri paslandı, saat durdu. Dişlileri öğrenip saati çalıştıralım.'],
  mk4:['Sallanan Köprü','Köprünün cıvataları gevşedi. Sağlam yapıları ve bağlantı parçalarını öğrenelim.'],
  mk5:['Mucitler Atölyesi','Kendi makineni tasarlama zamanı. Çiz, dene, geliştir.'],
  mk6:['Robot Fabrikası','Takımın yarış robotunu kuruyoruz: tekerlekler, kol ve asansör.'],
+ mk7:['Yeni İskelet','Çark büyüdü, eski şasisi dar geliyor. Ölçüp kesip ona yeni bir iskelet kuralım.'],
  ek1:['Karanlık Ev','Evin ışıkları söndü. Önce elektriğin ne olduğunu öğrenelim.'],
  ek2:['Ağaç Ev','Ağaç evin ışıkları yanmıyor. Devre kurmayı öğrenip ışıkları yakalım.'],
  ek3:['Bozuk Oyuncaklar','Oyuncaklar bozuldu. Direnç ve LED ile hepsini tamir edelim.'],
  ek4:['Kör Sera','Sera ne zaman sulanacağını bilmiyor. Sensörlerle ona göz ve kulak verelim.'],
  ek5:['Bilim Şenliği','Şenlik için bir proje yapacağız. Tasarla, kur, dene.'],
- ek6:['Çark\'ın Beyni','Çark\'ın beyni bir Arduino. Onu kodlamayı öğrenelim.']
+ ek6:['Çark\'ın Beyni','Çark\'ın beyni bir Arduino. Onu kodlamayı öğrenelim.'],
+ ek7:['Dönmeyen Tekerler','Çark\'ın tekerlekleri kıpırdamıyor. Motor sürücüyü öğrenip onu yola çıkaralım.']
 };
 function storyEx(ui){const u=U[ui];const s=u&&STORY[u.id];if(!s)return null;
   return {t:'story',ui,no:unitNo(ui),h:s[0],p:s[1]}}

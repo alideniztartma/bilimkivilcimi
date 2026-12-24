@@ -17,7 +17,7 @@ Bir **Antioch Rising #10947** projesi.
 <p>
   <a href="#ekran-görüntüleri">Ekran Görüntüleri</a> ·
   <a href="#anka-ile-tanışın">Anka</a> ·
-  <a href="#3-alan--23-ünite--96-ders">Müfredat</a> ·
+  <a href="#3-alan--26-ünite--110-ders">Müfredat</a> ·
   <a href="#atölye-ve-laboratuvar">Laboratuvar</a> ·
   <a href="#indir-ve-kullan">İndir & Kullan</a> ·
   <a href="#öğretmenler-için">Öğretmenler</a> ·
@@ -113,21 +113,21 @@ Dersleri anlatır, doğru cevapta sevinir, üst üste doğrularda takla atar, ya
 
 ---
 
-## 3 Alan · 23 Ünite · 96 Ders
+## 3 Alan · 26 Ünite · 110 Ders
 
-Toplam **613 alıştırma** ve **138 kupa sorusu**. Öğrenci ilk açılışta alanını seçer; üst çubuktaki alan düğmesiyle istediği zaman geçiş yapabilir.
+Toplam **698 alıştırma** ve **156 kupa sorusu**. Öğrenci ilk açılışta alanını seçer; üst çubuktaki alan düğmesiyle istediği zaman geçiş yapabilir.
 
 | Alan | Üniteler |
 |---|---|
-| **Yazılım** | *İlk Adım: Robotu yürüt* · Algoritma · Döngüler · Koşullar · Değişkenler · İlk Python kodum · Robot yazılımı · Fonksiyonlar · Listeler |
-| **Mekanik** | *İlk Adım: Oyuncaklar* · Mekaniği Tanıyalım · Kuvvet ve Basit Makineler · Dişliler ve Hareket Aktarımı · Mekanik Parçalar ve Yapılar · Tasarım ve Mühendislik Uygulamaları · Robotun Mekanik Sistemleri |
-| **Elektronik** | *İlk Adım: Işık ve Pil* · Elektroniği Tanıyalım · Elektrik Devrelerinin Temelleri · Elektronik Devre Elemanları · Sensörler ve Elektronik Kontrol · Elektronik Tasarım ve Uygulamalar · Arduino ile Kodlama |
+| **Yazılım** | *İlk Adım: Robotu yürüt* · Algoritma · Döngüler · Koşullar · Değişkenler · İlk Python kodum · Robot yazılımı · Fonksiyonlar · Listeler · Yapay Zekâya Giriş |
+| **Mekanik** | *İlk Adım: Oyuncaklar* · Mekaniği Tanıyalım · Kuvvet ve Basit Makineler · Dişliler ve Hareket Aktarımı · Mekanik Parçalar ve Yapılar · Tasarım ve Mühendislik Uygulamaları · Robotun Mekanik Sistemleri · Atölyede Şasi Yapımı |
+| **Elektronik** | *İlk Adım: Işık ve Pil* · Elektroniği Tanıyalım · Elektrik Devrelerinin Temelleri · Elektronik Devre Elemanları · Sensörler ve Elektronik Kontrol · Elektronik Tasarım ve Uygulamalar · Arduino ile Kodlama · Motor Sürücüler |
 
 ### İlk Adım: Okuma bilmeden başla
 Her alan, hiçbir şey bilmeyen çocuk için resimli bir **İlk Adım** ünitesiyle başlar. Terim, formül ve hesap yoktur; çocuk topu iter, pili takar, teli bağlar, robotu yürütür ve ne olduğunu görür. Yönerge en çok 6 kelimedir, sesli okunur ve parmak animasyonuyla gösterilir. Bu ünitelerde kalp gitmez. Alanda ilerlemiş çocuklar geri çekilmez; isterlerse açıp oynarlar.
 
 ### Etkileşimli Alıştırmalar: Okuma Değil, Deneme
-Klasik soruların (seçmeli, boşluk doldurma, blok dizme, eşleştirme, hatalı satır, robot yönetme, resme dokunma, dişli, kaldıraç, parça yerleştirme) yanında **6 etkileşimli alıştırma türü** bulunur:
+Klasik soruların (seçmeli, boşluk doldurma, blok dizme, eşleştirme, hatalı satır, robot yönetme, resme dokunma, dişli, kaldıraç, parça yerleştirme) yanında **10 etkileşimli alıştırma türü** bulunur:
 
 | Tür | Ne yapar? | Örnek |
 |---|---|---|
@@ -135,6 +135,10 @@ Klasik soruların (seçmeli, boşluk doldurma, blok dizme, eşleştirme, hatalı
 | **Kaydırıcıyla deney** (`kaydir`) | Hazır deney sahneleri: LED/direnç, pil, dişli, kaldıraç, termostat, mesafe, rampa, ışık sensörü. | "LED parlak yansın ama ısınmasın!" |
 | **Kutulara ayır** (`ayir`) | Dokun-bırak ya da sürükle-bırak sınıflandırma. | İletken mi, yalıtkan mı? |
 | **Önce tahmin et** (`tahmin`) | Tahminini seç, "Görelim!" de, 3-2-1 sonra sonucu izle. | "Bir lamba bozulursa diğeri yanar mı?" |
+| **Makineye öğret** (`ogret`) | Çocuk örnek seçer, küçük bir makine gerçekten onlardan öğrenip sınava girer. Kötü örnek seçilirse kendiliğinden yanılır. | Elma ile limonu öğret |
+| **H köprüsü** (`kopru`) | Dört anahtarla motoru ileri, geri döndür ya da frenle. Yanlış ikili kısa devre yapar. | "Motoru geri döndür!" |
+| **Hız ayarı** (`pwm`) | Kaydırıcıyla PWM oranını seç; dalga ve motor canlı değişir. | "Motor yarım güçle dönsün" |
+| **Ağırlık merkezi** (`agirlik`) | Parçaları şaside kaydır, robot devrilmesin. | Bataryayı yerleştir |
 | **Canlı algoritma** (`canli`) | Komutları sıraya diz; program sahnede adım adım ve harfiyen çalışsın. | Günlük hayattan algoritma adımları |
 | **Mini canlı kod** (`kod`) | Python ya da Arduino kodundaki boşluğu seç ve çalıştır; konsol, değişkenler, LED, zil ve servo canlı tepki verir. | "LED yanıp sönsün!", "Toplamı yazdır!" |
 

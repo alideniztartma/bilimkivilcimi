@@ -5,9 +5,9 @@
 'use strict';
 
 const FIELDS=[
- {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, fonksiyonlardan listelere kadar.',soon:['Oyun programlama','Yapay zekâya giriş']},
- {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden robotun mekanik sistemlerine.',soon:['CAD ile robot tasarımı','Atölyede şasi yapımı']},
- {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, sensörlerden Arduino ile kodlamaya.',soon:['Lehim ve konnektörler','Motor sürücüler']}
+ {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, listelerden yapay zekâya kadar.',soon:['Oyun programlama']},
+ {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden robotun mekanik sistemlerine.',soon:['CAD ile robot tasarımı']},
+ {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, sensörlerden Arduino ile kodlamaya.',soon:['Lehim ve konnektörler']}
 ];
 U.forEach(u=>{if(!u.field)u.field='yazilim'});
 U.forEach((u,i)=>{if(!u.badge)u.badge=['Algoritmacı','Döngü Ustası','Karar Verici','Kutu Bekçisi','Pythoncu'][i]});
@@ -33,5 +33,9 @@ U.push(YAZ8,ELK6);
 U.push(MEK6);
 /* İlk Adım üniteleri: her alanın en başında görünür (ord), ama kupa kayıtları bozulmasın diye listenin sonunda durur. */
 U.push(ILK_MEK,ILK_ELK,ILK_YAZ);
+/* Yazılım 9. ünite (Yapay zekâya giriş): js/yapayzeka.js */
+U.push(YAZ9);
+/* Elektronik 7. ünite (Motor Sürücüler) ve Mekanik 7. ünite (Atölyede Şasi Yapımı): js/robotatolye.js */
+U.push(ELK7,MEK7);
 
 /* Ders listeleri, sözlük ve kimlikler js/dersler.js içinde kurulur. */

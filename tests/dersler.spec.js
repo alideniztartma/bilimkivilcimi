@@ -61,7 +61,7 @@ test('doğru cevap ekranda seçilince doğru sayılıyor', async ({ page }) => {
 });
 
 test('bütün dersler, kupa sınavları ve tekrar modları baştan sona bitirilebiliyor', async ({ page }) => {
-  test.setTimeout(420000); /* 23 ünite, 96 ders: yavaş bilgisayarda birkaç dakika */
+  test.setTimeout(420000); /* 26 ünite, 110 ders: yavaş bilgisayarda birkaç dakika */
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
   const sonuc = await page.evaluate(async () => {
     const sorun = []; const bekle = ms => new Promise(r => setTimeout(r, ms));
