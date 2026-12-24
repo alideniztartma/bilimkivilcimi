@@ -5,7 +5,7 @@
 'use strict';
 
 const FIELDS=[
- {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, listelerden yapay zekâya kadar.',soon:['Oyun programlama']},
+ {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, yapay zekâdan kendi oyununa kadar.',soon:[]},
  {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden robotun mekanik sistemlerine.',soon:['CAD ile robot tasarımı']},
  {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, sensörlerden Arduino ile kodlamaya.',soon:['Lehim ve konnektörler']}
 ];
@@ -37,5 +37,7 @@ U.push(ILK_MEK,ILK_ELK,ILK_YAZ);
 U.push(YAZ9);
 /* Elektronik 7. ünite (Motor Sürücüler) ve Mekanik 7. ünite (Atölyede Şasi Yapımı): js/robotatolye.js */
 U.push(ELK7,MEK7);
+/* Yazılım 10. ünite (Oyun Programlama): js/oyunkod.js */
+U.push(YAZ10);
 
 /* Ders listeleri, sözlük ve kimlikler js/dersler.js içinde kurulur. */

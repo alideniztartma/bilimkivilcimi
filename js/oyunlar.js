@@ -214,6 +214,7 @@ const STORY={
  u7:['Komut Paketleri','Kumandada çok tuş var, her biri uzun kod. Komutları paketleyip kendi fonksiyonlarımızı yazalım.'],
  u8:['Atölye Karmaşası','Atölyedeki parçalar dağıldı. Listelerle hepsini toplayalım.'],
  u9:['Öğrenen Makine','Çark atıkları ayırmak istiyor ama hiçbirini tanımıyor. Ona örneklerle öğretelim.'],
+ u10:['Şenlik Oyunu','Okul şenliğinde herkes bir oyun oynamak istiyor. Çark başrolde, kuralları sen yazacaksın.'],
  mk1:['Paslı Park','Paslı Pala parktaki salıncakları kilitledi. Kuvveti ve hareketi öğrenip parkı kurtaralım.'],
  mk2:['Ağır Yükler','Ağır eşyaları kaldırmamız lazım. Basit makinelerle işi kolaylaştıralım.'],
  mk3:['Duran Saat','Saat kulesinin dişlileri paslandı, saat durdu. Dişlileri öğrenip saati çalıştıralım.'],
