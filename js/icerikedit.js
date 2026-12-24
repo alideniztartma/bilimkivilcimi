@@ -4,7 +4,7 @@
    bütün uygulamalar bir sonraki açılışta onu kullanır (js/icerik.js). admin.js'ten SONRA yüklenir. */
 'use strict';
 const ICDKEY='bk-icerik-taslak';
-const IC_TYPES={info:'Bilgi kartı',mc:'Çoktan seçmeli',fill:'Boşluk doldurma',type:'Yazarak cevap',order:'Sıralama',line:'Hatalı satırı bul',match:'Eşleştirme',robot:'Robot bulmacası',devre:'Devre kur',kaydir:'Kaydırıcıyla deney',ayir:'Kutulara ayır',tahmin:'Tahmin et, gör',canli:'Canlı algoritma',hizli:'Hızlı kaydır',sec:'Resim seç',evet:'Doğru mu? (resimli)',sira:'Resimleri sırala',gor:'Dokun ve dinle',oyna:'Sahnede oyna'};
+const IC_TYPES={info:'Bilgi kartı',mc:'Çoktan seçmeli',fill:'Boşluk doldurma',type:'Yazarak cevap',order:'Sıralama',line:'Hatalı satırı bul',match:'Eşleştirme',robot:'Robot bulmacası',devre:'Devre kur',kaydir:'Kaydırıcıyla deney',ayir:'Kutulara ayır',tahmin:'Tahmin et, gör',canli:'Canlı algoritma',hizli:'Hızlı kaydır',sec:'Resim seç',evet:'Doğru mu? (resimli)',sira:'Resimleri sırala',gor:'Dokun ve dinle',oyna:'Sahnede oyna',iz:'Kodu adım adım çalıştır',tamir:'Hatalı satırı onar',yerlestir:'Parçayı yerine sürükle',bagla:'Kablolarla bağla',kod:'Koddaki boşluğu doldur'};
 const IC_NEW={
   info:()=>({t:'info',h:'Yeni bilgi',p:'Buraya anlatacağın şeyi yaz.'}),
   mc:()=>({t:'mc',q:'Sorunu yaz',opts:['Doğru cevap','Yanlış cevap','Başka yanlış cevap'],a:0,tip:''}),

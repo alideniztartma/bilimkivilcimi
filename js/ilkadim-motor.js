@@ -79,39 +79,44 @@ EXT.gor={btn:'Dokun',hintFirst:true,
 
 /* ---------- SAHNEDE OYNA ----------
    Sahne: {H, bas(ex)→st, ciz(st,ex)→svg, dokun(st,k,A,ex), bitti(st,ex)→bool,
-           hareket(svg,st,dt,A,ex)?, cevir(st,k,açı,A)?, parmak(st,ex)→{x,y,x2,y2}|null, ip:'...', coz(ex)→[k,...] (testler için çözüm)}
-   Çizimde: data-k="ad" dokunulabilir · data-d sürüklenebilir (bırakınca dokunuş sayılır) · data-r döndürülebilir (merkez data-cx,data-cy) */
+           hareket(svg,st,dt,A,ex)?, cevir(st,k,açı,A)?, cek(st,k,dx,dy,A,ex)?, birak(st,k,A,ex)?, parmak(st,ex)→{x,y,x2,y2}|null, ip:'...', coz(ex)→[k,...] (testler için çözüm)}
+   Çizimde: data-k="ad" dokunulabilir · data-d sürüklenebilir (bırakınca dokunuş sayılır) · data-r döndürülebilir (merkez data-cx,data-cy)
+           data-c yay gibi çekilir (cek/birak). Sürükleyip bırakınca dokun'un son parametresi bırakılan yerdir ({x,y}).
+   İleri ünitelerde: A.yanlis(söz) denemeyi sayar ve nedenini söyler, A.de(söz) bilgi verir. Kalp gitmez. */
 const IA_ST=new WeakMap();
 EXT.oyna={btn:'Oyna',hintFirst:true,
- hint(ex){const s=IA_ST.get(ex);if(s)s.goster();const D=OYN[ex.sahne];return D&&D.ip||'Parmağı izle, sen de yap.'},
- build(ex,c){const {el,o}=c,D=OYN[ex.sahne],H=D.H||270,st=D.bas(ex);
-  el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-w"><div class="ia-stage" style="--o:${(360/H).toFixed(4)}"><svg viewBox="0 0 360 ${H}" role="group" aria-label="${esc(qTxt(ex))}"><g class="ia-c"></g><g class="ia-yld"></g><g class="ia-f" aria-hidden="true"></g></svg></div></div>`;
+ hint(ex){const s=IA_ST.get(ex._k||ex),D=OYN[ex.sahne];if(s)s.goster(true);if(!ex.ilk&&ex.tip)return ex.tip;return D&&D.ip||'Parmağı izle, sen de yap.'},
+ build(ex,c){const {el,o}=c,D=OYN[ex.sahne],H=(typeof D.yuk==='function'?D.yuk(ex):D.H)||270,st=D.bas(ex);
+  el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-w"><div class="ia-stage" style="--o:${(360/H).toFixed(4)}"><svg viewBox="0 0 360 ${H}" role="group" aria-label="${esc(qTxt(ex))}"><g class="ia-c"></g><g class="ia-yld"></g><g class="ia-f" aria-hidden="true"></g></svg></div>${ex.ilk?'':`<p class="ia-not" role="status" aria-live="polite">${esc(D.ip||'')}</p>`}</div>`;
   const svg=$('.ia-stage>svg',el),G=$('.ia-c',svg),F=$('.ia-f',svg);let last=performance.now(),dg=null,quiet=false,fin=false;
-  const A={ses:iaSnd,yenile:()=>draw(),cocuk:el};
+  const not=$('.ia-not',el),A={ses:iaSnd,yenile:()=>draw(),cocuk:el,miss:0,
+   de(t,cls){if(!not||!t)return;not.textContent=t;not.className='ia-not'+(cls?' '+cls:'');void not.offsetWidth;not.classList.add('yeni')},
+   yanlis(t){A.miss++;o.miss=A.miss;iaSnd('thud');A.de(t,'bad');last=performance.now()}};o.deney=true;
   const draw=()=>{const ae=document.activeElement,fk=ae&&svg.contains(ae)?ae.getAttribute('data-k'):null;
    G.innerHTML=D.ciz(st,ex);
    $$('[data-k]',G).forEach(n=>{n.setAttribute('role','button');n.setAttribute('tabindex','0');n.classList.add('ia-t')});
    if(D.hareket)D.hareket(svg,st,0,A,ex);
    if(fk){const n=$(`[data-k="${fk}"]`,G);if(n)try{n.focus({preventScroll:true})}catch(e){}}};
   /* Parmak: ne yapılacağını yazısız gösterir. Başta ve 5 sn hareketsizlikte görünür. */
-  const elGoster=()=>{const p=!o.done&&!fin&&D.parmak&&D.parmak(st,ex);if(!p){F.innerHTML='';return}
+  let yardim=0;/* ipucu istenince parmak çözümü gösterir */
+  const elGoster=()=>{const p=!o.done&&!fin&&D.parmak&&D.parmak(st,ex,Math.max(A.miss,yardim));if(!p){F.innerHTML='';return}
    const sur=p.x2!=null;F.innerHTML=`<g class="ia-el ${sur?'sur':'tik'}" style="--x:${p.x}px;--y:${p.y}px;--x2:${sur?p.x2:p.x}px;--y2:${sur?p.y2:p.y}px"><circle r="15" class="ia-dal"/><g transform="translate(3 20) scale(1.05)">${IA_EL}</g></g>`};
   const elGizle=()=>{F.innerHTML='';last=performance.now()};
-  IA_ST.set(ex,{st,goster:elGoster});
+  IA_ST.set(ex._k||ex,{st,goster:acik=>{if(acik)yardim=3;elGoster()}});
   const son=()=>{if(fin)return;fin=true;F.innerHTML='';iaSnd('yay');
    $('.ia-yld',svg).innerHTML=Array.from({length:9},(_,i)=>{const a=i*40*Math.PI/180,r=70+(i%3)*26;return `<path class="ia-y" style="--dx:${(Math.cos(a)*r*1.5).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--d:${(i%3)*.05}s" transform="translate(180 ${H/2-20})" d="M0 -11L3.3 -3.3L11 0L3.3 3.3L0 11L-3.3 3.3L-11 0L-3.3 -3.3Z" fill="${['#EBC27A','#D9822B','#FFF3C4'][i%3]}" stroke="#2F2E24" stroke-width="1.5"/>`}).join('');
-   o.done=true;c.ch(true)};
+   if(!ex.ilk)A.de(ex.neden||'Oldu!','ok');o.done=true;c.ch(true)};
   const bak=()=>{if(!fin&&D.bitti(st,ex))son()};
-  const dokun=k=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex);draw();bak()};
+  const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};
-  svg.addEventListener('pointerdown',e=>{quiet=false;if(fin||e.button>0)return;const t=e.target.closest('[data-d],[data-r]');if(!t||!G.contains(t))return;const p=pt(e);
-   dg={t,k:t.getAttribute('data-k'),x:p.x,y:p.y,m:0,r:t.hasAttribute('data-r'),id:e.pointerId};if(dg.r){dg.cx=+t.getAttribute('data-cx');dg.cy=+t.getAttribute('data-cy');dg.a=Math.atan2(p.y-dg.cy,p.x-dg.cx)}
+  svg.addEventListener('pointerdown',e=>{quiet=false;if(fin||e.button>0)return;const t=e.target.closest('[data-d],[data-r],[data-c]');if(!t||!G.contains(t))return;const p=pt(e);
+   dg={t,k:t.getAttribute('data-k'),x:p.x,y:p.y,m:0,r:t.hasAttribute('data-r'),c:t.hasAttribute('data-c'),id:e.pointerId};if(dg.r){dg.cx=+t.getAttribute('data-cx');dg.cy=+t.getAttribute('data-cy');dg.a=Math.atan2(p.y-dg.cy,p.x-dg.cx)}
    try{svg.setPointerCapture(e.pointerId)}catch(_){}elGizle()});
   svg.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const p=pt(e);
    if(dg.r){const a=Math.atan2(p.y-dg.cy,p.x-dg.cx);let d=a-dg.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;dg.a=a;dg.m+=Math.abs(d)*20;D.cevir(st,dg.k,d,A,ex);last=performance.now();bak();return}
-   const dx=p.x-dg.x,dy=p.y-dg.y;dg.m=Math.max(dg.m,Math.hypot(dx,dy));if(dg.m>6)dg.t.setAttribute('transform',`translate(${dx.toFixed(1)} ${dy.toFixed(1)})`)});
+   const dx=p.x-dg.x,dy=p.y-dg.y;dg.m=Math.max(dg.m,Math.hypot(dx,dy));dg.px=p.x;dg.py=p.y;if(dg.c){if(dg.m>6){D.cek(st,dg.k,dx,dy,A,ex);last=performance.now()}return}if(dg.m>6)dg.t.setAttribute('transform',`translate(${dx.toFixed(1)} ${dy.toFixed(1)})`)});
   const birak=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;if(d.m<=8){/* yakalama yüzünden click svg'ye gider: dokunuşu burada yap, ardından gelen click'i yut */quiet=true;dokun(d.k);return}
-   quiet=true;if(d.r)return;d.t.removeAttribute('transform');if(e.type!=='pointercancel'&&d.m>34)dokun(d.k);else draw()};
+   quiet=true;if(d.r)return;if(d.c){if(D.birak){D.birak(st,d.k,A,ex);draw();bak()}return}d.t.removeAttribute('transform');if(e.type!=='pointercancel'&&d.m>(ex.ilk?34:20))dokun(d.k,{x:d.px,y:d.py});else draw()};
   svg.addEventListener('pointerup',birak);svg.addEventListener('pointercancel',birak);
   svg.addEventListener('click',e=>{if(quiet){quiet=false;return}const t=e.target.closest('[data-k]');if(t)dokun(t.getAttribute('data-k'))});
   svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('[data-k]');if(!t)return;e.preventDefault();e.stopPropagation();dokun(t.getAttribute('data-k'))});
@@ -119,10 +124,10 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   /* Çizim döngüsü: sahne ekrandan kalkınca kendiliğinden durur */
   {let t1=performance.now(),seen=false;const t0=t1;let ilkEl=false;const loop=now=>{if(!el.isConnected){if(seen||now-t0>8000)return}else seen=true;
     const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;
-    if(el.isConnected&&!document.hidden){if(D.hareket&&!(dg&&!dg.r))D.hareket(svg,st,iaRM()?dt*5:dt,A,ex);bak();
+    if(el.isConnected&&!document.hidden){if(D.hareket&&!(dg&&!dg.r&&!dg.c))D.hareket(svg,st,iaRM()?dt*5:dt,A,ex);bak();
      const bos=now-last;if(!F.firstChild&&!dg&&!fin&&(ilkEl?bos>5000:bos>900)){ilkEl=true;elGoster()}}
     requestAnimationFrame(loop)};requestAnimationFrame(loop)}
-  o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.tip})}};
+  o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.neden||ex.tip,goster:!ex.ilk})}};
 
 /* ---------- Stil ---------- */
 (function(){const st=document.createElement('style');st.id='ia-css';st.textContent=`
@@ -158,7 +163,10 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
 .ia-stage>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
 .ia-t{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 .ia-t:focus-visible{filter:drop-shadow(0 0 3px #D9822B) drop-shadow(0 0 3px #D9822B)}
-.ia-t[data-d],.ia-t[data-r]{touch-action:none}
+.ia-t[data-d],.ia-t[data-r],.ia-t[data-c]{touch-action:none}
+.ia-not{margin:10px auto 0;max-width:46ch;min-height:2.7em;display:grid;place-items:center;text-align:center;font:700 .98rem/1.35 Manrope,system-ui,sans-serif;color:var(--muted);text-wrap:balance}
+.ia-not.bad{color:var(--garnet)}.ia-not.ok{color:var(--olive)}.ia-not.yeni{animation:iaHop .3s ease-out}
+.svr{display:flex;gap:3px;align-items:flex-end;position:absolute;right:12px;top:-7px;background:var(--raised);padding:0 5px}.svr i{width:6px;height:8px;border-radius:2px;background:var(--line)}.svr i:nth-child(2){height:11px}.svr i:nth-child(3){height:14px}.svr i.on{background:var(--ember)}
 .ia-nab{animation:iaNab 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .ia-f{pointer-events:none}
 .ia-el{transform:translate(var(--x),var(--y))}
@@ -177,5 +185,5 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
 @keyframes iaGel{0%{transform:translateX(40px) scale(.9);opacity:0}100%{transform:none;opacity:1}}
 @media (orientation:portrait) and (max-height:640px){.ia-kartlar[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ia-kartlar[data-n="3"]>:last-child{grid-column:auto;width:auto;justify-self:stretch}.ia-kartlar[data-n="3"] .ia-kart{font-size:.85rem;padding:8px 5px 10px}.ia-evc{width:28vh}.ia-ev{gap:8px}}
 @media (orientation:landscape) and (max-height:620px){.ia-stage{--mh:calc(100vh - 196px)}.ia-kartlar,.ia-w{margin-top:0}.ia-kartlar{grid-template-columns:repeat(4,minmax(0,1fr))}.ia-kartlar[data-n="3"]>:last-child{grid-column:auto;width:auto;justify-self:stretch}.ia-ev{grid-template-columns:auto 1fr;align-items:center}.ia-nokta{grid-column:1/-1}.ia-evc{width:31vh}}
-@media (prefers-reduced-motion:reduce){.ia-nab,.ia-el,.ia-el *,.ia-kart,.ia-evc,.ia-dmg,.ia-y{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ia-nab,.ia-el,.ia-el *,.ia-kart,.ia-evc,.ia-dmg,.ia-y,.ia-not{animation:none!important}}
 `;document.head.appendChild(st)})();

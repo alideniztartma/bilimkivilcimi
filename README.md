@@ -234,13 +234,17 @@ js/
   etkilesim.js          devre, kaydir, ayir, tahmin, canli türleri
   ilkadim*.js           İlk Adım üniteleri: motor (sec, evet, sira, gor, oyna), resimler, sahneler, dersler
   kodcalistir.js        Mini Python ve Arduino çalıştırıcısı (kod türü)
-  yazilim.js            Yazılım dersleri (u1–u8)
+  yazilim.js            Yazılım üniteleri (u1–u8): adlar ve kısa notlar
   temel-mekanik.js      Temel mekanik dersleri
-  mekanik.js            Mekanik dersleri (mk1–mk6) ve görselleri
+  mekanik.js            Mekanik üniteleri (mk1–mk6): adlar ve görseller
   temel-elektronik.js   Temel elektronik dersleri
-  elektronik.js         Elektronik dersleri (ek1–ek6) ve görselleri
+  elektronik.js         Elektronik üniteleri (ek1–ek6): adlar ve görseller
   egitim.js             Alanlar (Yazılım, Mekanik, Elektronik) ve birleştirme
-  ileri-oyun.js         İleri ünite etkileşimli oyun verileri
+  oyun-cizim.js         İleri derslerin ortak 2.5D çizim parçaları
+  oyun-turler.js        iz, tamir, yerlestir, bagla türleri
+  oyun-mekanik.js, oyun-elektronik.js, oyun-yazilim.js  Oynanan ders sahneleri
+  oyun-resim.js         Kartlarda kullanılan küçük resimler
+  ders-mekanik.js, ders-elektronik.js, ders-yazilim.js  İleri ünitelerin alıştırmaları ve kupa soruları
   icerik.js             Yayındaki ders içeriği doğrulama ve uygulama
   icerikedit.js         Uygulama içi ders düzenleyici
   dersler.js, kupa.js   Ders listeleri ve kupa sınavı soruları
