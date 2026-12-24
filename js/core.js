@@ -31,6 +31,8 @@ S.wear=Object.assign({head:null,face:null,neck:null},S.wear);S.pet=Object.assign
 if(!S.frc){if(S.trophies&&S.trophies[7]&&!S.trophies[9]){S.trophies[9]=S.trophies[7];delete S.trophies[7]}S.frc=1}
 if(!S.mek15){U.forEach((u,ui)=>{if(u.field==='mekanik'&&S.trophies)delete S.trophies[ui]});S.mek15=1;save()}
 if(!S.elk15){U.forEach((u,ui)=>{if(u.field==='elektronik'&&S.trophies)delete S.trophies[ui]});S.elk15=1;save()}
+/* Dersler oyunlu dile geçti, soruların sırası değişti: eski yanlış kayıtları artık başka soruları gösterirdi. İlk Adım kayıtları kalır. */
+if(!S.oyunlu1){const ilk=new Set(ALL_LESSONS.filter(l=>l.ilk).map(l=>l.id));S.wrong=Object.fromEntries(Object.entries(S.wrong||{}).filter(([id])=>ilk.has(id.replace(/-\d+$/,''))));S.oyunlu1=1;save()}
 (function migrate(){if(S.lab.migrated)return;try{const o=JSON.parse(localStorage.getItem(OLDLAB));if(o&&o.done){
   const map={sarkac:'sarkac-1',kaldirac:'kaldirac-0',devre:'devre-0',kesir:'kesir-0'};Object.keys(map).forEach(k=>{if(o.done[k])S.lab.tasks[map[k]]=dkey()})}}catch(e){}
   S.lab.migrated=1;save()})();
