@@ -17,7 +17,7 @@ Bir **Antioch Rising #10947** projesi.
 <p>
   <a href="#ekran-görüntüleri">Ekran Görüntüleri</a> ·
   <a href="#anka-ile-tanışın">Anka</a> ·
-  <a href="#3-alan--27-ünite--114-ders">Müfredat</a> ·
+  <a href="#3-alan--29-ünite--122-ders">Müfredat</a> ·
   <a href="#atölye-ve-laboratuvar">Laboratuvar</a> ·
   <a href="#indir-ve-kullan">İndir & Kullan</a> ·
   <a href="#öğretmenler-için">Öğretmenler</a> ·
@@ -113,21 +113,21 @@ Dersleri anlatır, doğru cevapta sevinir, üst üste doğrularda takla atar, ya
 
 ---
 
-## 3 Alan · 27 Ünite · 114 Ders
+## 3 Alan · 29 Ünite · 122 Ders
 
-Toplam **722 alıştırma** ve **162 kupa sorusu**. Öğrenci ilk açılışta alanını seçer; üst çubuktaki alan düğmesiyle istediği zaman geçiş yapabilir.
+Toplam **768 alıştırma** ve **174 kupa sorusu**. Öğrenci ilk açılışta alanını seçer; üst çubuktaki alan düğmesiyle istediği zaman geçiş yapabilir.
 
 | Alan | Üniteler |
 |---|---|
 | **Yazılım** | *İlk Adım: Robotu yürüt* · Algoritma · Döngüler · Koşullar · Değişkenler · İlk Python kodum · Robot yazılımı · Fonksiyonlar · Listeler · Yapay Zekâya Giriş · Oyun Programlama |
-| **Mekanik** | *İlk Adım: Oyuncaklar* · Mekaniği Tanıyalım · Kuvvet ve Basit Makineler · Dişliler ve Hareket Aktarımı · Mekanik Parçalar ve Yapılar · Tasarım ve Mühendislik Uygulamaları · Robotun Mekanik Sistemleri · Atölyede Şasi Yapımı |
-| **Elektronik** | *İlk Adım: Işık ve Pil* · Elektroniği Tanıyalım · Elektrik Devrelerinin Temelleri · Elektronik Devre Elemanları · Sensörler ve Elektronik Kontrol · Elektronik Tasarım ve Uygulamalar · Arduino ile Kodlama · Motor Sürücüler |
+| **Mekanik** | *İlk Adım: Oyuncaklar* · Mekaniği Tanıyalım · Kuvvet ve Basit Makineler · Dişliler ve Hareket Aktarımı · Mekanik Parçalar ve Yapılar · Tasarım ve Mühendislik Uygulamaları · Robotun Mekanik Sistemleri · Atölyede Şasi Yapımı · CAD ile Robot Tasarımı |
+| **Elektronik** | *İlk Adım: Işık ve Pil* · Elektroniği Tanıyalım · Elektrik Devrelerinin Temelleri · Elektronik Devre Elemanları · Sensörler ve Elektronik Kontrol · Elektronik Tasarım ve Uygulamalar · Arduino ile Kodlama · Motor Sürücüler · Lehim ve Konnektörler |
 
 ### İlk Adım: Okuma bilmeden başla
 Her alan, hiçbir şey bilmeyen çocuk için resimli bir **İlk Adım** ünitesiyle başlar. Terim, formül ve hesap yoktur; çocuk topu iter, pili takar, teli bağlar, robotu yürütür ve ne olduğunu görür. Yönerge en çok 6 kelimedir, sesli okunur ve parmak animasyonuyla gösterilir. Bu ünitelerde kalp gitmez. Alanda ilerlemiş çocuklar geri çekilmez; isterlerse açıp oynarlar.
 
 ### Etkileşimli Alıştırmalar: Okuma Değil, Deneme
-Klasik soruların (seçmeli, boşluk doldurma, blok dizme, eşleştirme, hatalı satır, robot yönetme, resme dokunma, dişli, kaldıraç, parça yerleştirme) yanında **11 etkileşimli alıştırma türü** bulunur:
+Klasik soruların (seçmeli, boşluk doldurma, blok dizme, eşleştirme, hatalı satır, robot yönetme, resme dokunma, dişli, kaldıraç, parça yerleştirme) yanında **13 etkileşimli alıştırma türü** bulunur:
 
 | Tür | Ne yapar? | Örnek |
 |---|---|---|
@@ -137,6 +137,8 @@ Klasik soruların (seçmeli, boşluk doldurma, blok dizme, eşleştirme, hatalı
 | **Önce tahmin et** (`tahmin`) | Tahminini seç, "Görelim!" de, 3-2-1 sonra sonucu izle. | "Bir lamba bozulursa diğeri yanar mı?" |
 | **Makineye öğret** (`ogret`) | Çocuk örnek seçer, küçük bir makine gerçekten onlardan öğrenip sınava girer. Kötü örnek seçilirse kendiliğinden yanılır. | Elma ile limonu öğret |
 | **Oyununu ayarla** (`oyun`) | Koddaki hız, yer çekimi ve zıplama sayılarını seç, sonra o kurallarla gerçekten oyna. | "3 engeli atla" |
+| **CAD** (`cad`) | Parçanın enini, boyunu, kalınlığını ve deliğini ayarla, üç boyutlu gör. | "Her yandan 10 mm pay bırak" |
+| **Lehim** (`lehim`) | Basılı tut, ısıt, doğru anda bırak: az ısı soğuk lehim, çok ısı yanık. | "Üç bacağı da parlak lehimle" |
 | **H köprüsü** (`kopru`) | Dört anahtarla motoru ileri, geri döndür ya da frenle. Yanlış ikili kısa devre yapar. | "Motoru geri döndür!" |
 | **Hız ayarı** (`pwm`) | Kaydırıcıyla PWM oranını seç; dalga ve motor canlı değişir. | "Motor yarım güçle dönsün" |
 | **Ağırlık merkezi** (`agirlik`) | Parçaları şaside kaydır, robot devrilmesin. | Bataryayı yerleştir |

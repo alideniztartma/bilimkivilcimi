@@ -6,8 +6,8 @@
 
 const FIELDS=[
  {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, yapay zekâdan kendi oyununa kadar.',soon:[]},
- {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden robotun mekanik sistemlerine.',soon:['CAD ile robot tasarımı']},
- {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, sensörlerden Arduino ile kodlamaya.',soon:['Lehim ve konnektörler']}
+ {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden robotun mekanik sistemlerine.',soon:[]},
+ {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, sensörlerden Arduino ile kodlamaya.',soon:[]}
 ];
 U.forEach(u=>{if(!u.field)u.field='yazilim'});
 U.forEach((u,i)=>{if(!u.badge)u.badge=['Algoritmacı','Döngü Ustası','Karar Verici','Kutu Bekçisi','Pythoncu'][i]});
@@ -39,5 +39,7 @@ U.push(YAZ9);
 U.push(ELK7,MEK7);
 /* Yazılım 10. ünite (Oyun Programlama): js/oyunkod.js */
 U.push(YAZ10);
+/* Mekanik 8. ünite (CAD ile Robot Tasarımı) ve Elektronik 8. ünite (Lehim ve Konnektörler): js/cadlehim.js */
+U.push(MEK8,ELK8);
 
 /* Ders listeleri, sözlük ve kimlikler js/dersler.js içinde kurulur. */

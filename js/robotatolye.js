@@ -177,7 +177,7 @@ const ELK7={id:'ek7',field:'elektronik',ord:11.6,icon:'bolt',title:'Motor Sürü
  ]};
 
 /* ===================== MEKANİK 7. ÜNİTE: ATÖLYEDE ŞASİ YAPIMI ===================== */
-const MEK7={id:'mk7',field:'mekanik',ord:8.6,icon:'wrench',title:'Atölyede Şasi Yapımı',desc:'Ölç, kes, bağla, dengele.',badge:'Atölye Ustası',
+const MEK7={id:'mk7',field:'mekanik',ord:8.6,icon:'tools',title:'Atölyede Şasi Yapımı',desc:'Ölç, kes, bağla, dengele.',badge:'Atölye Ustası',
  guide:[{h:'Önce güvenlik',p:'Atölyede gözlük takılır, saç toplanır ve bir büyükle çalışılır. Kesici aletleri yalnız eğitimli kişiler kullanır.'},
         {h:'İki kez ölç, bir kez kes',p:'Kesilen parça geri uzamaz. Kesmeden önce bir daha ölçeriz.'},
         {h:'Ağırlık merkezi',p:'Robotun ağırlığı tekerleklerin arasında ve altta toplanırsa kolay devrilmez.'}],

@@ -29,6 +29,10 @@ Laboratuvar oyunları
 Sarkaç saati, denge ustası, ışıkları yak, pizza dükkanı, kale kuşatması, yüzer mi batar mı, Ay fotoğrafçısı ve lazer labirenti. Her oyunda 5 bölüm ve yıldızlar var. Önce tahmin et, sonra dene, sonucu gör. Denemelerin deney defterine tablo ve grafik olarak kendiliğinden yazılır.
 
 Yeni: Eğlenceli, etkileşimli dersler
+- Yapay zekâya öğret: Örnekleri sen seç, makine elma ile limonu ayırmayı öğrensin.
+- Oyununu yap: Hız, yer çekimi ve zıplama sayılarını değiştir, sonra kendi oyununu oyna.
+- Parça tasarla: Ölçüleri ayarla, robot parçanı üç boyutlu gör.
+- Lehim dene: Ekranda güvenle ısıt, doğru anda bırak.
 - Devre kur: Pil, lamba ve anahtarı kendi elinle bağla, devrenin yandığını gör.
 - Kaydırıcılı deneyler: Değerleri kaydırıcıyla değiştir, sonucun anında nasıl değiştiğini izle.
 - Kutulara ayır: Kavramları doğru kutulara sürükleyerek sınıflandır.
@@ -36,7 +40,7 @@ Yeni: Eğlenceli, etkileşimli dersler
 - Günlük görevler: Her gün yenilenen küçük hedeflerle öğrenme alışkanlığı kazan.
 
 Üç alan, bir macera
-Yazılım, Mekanik ve Elektronik. Robot yarışmalarından (FRC) ilham alan dişliler, kaldıraçlar, motorlar, sensörler ve güvenli kablolama dersleri.
+Yazılım, Mekanik ve Elektronik. Robot yarışmalarından (FRC) ilham alan dişliler, kaldıraçlar, motorlar, sensörler, bilgisayarda tasarım ve güvenli kablolama dersleri. Toplam 29 ünite, 122 ders.
 
 Anka'nın yuvası
 Anka'yı besle, giydir, sev. Ders bitirdikçe mozaik taşları kazan, mağazadan yiyecek ve aksesuar al. Anka nefes alır, göz kırpar, doğru cevapta zıplar, ders bitince dans eder.
@@ -57,7 +61,7 @@ Anka #BilimKıvılcımı, Hatay'dan FIRST Robotics Competition'a katılan Antioc
 
 Anka'yla birlikte her hatadan sonra yeniden dene. Hadi kıvılcımı yak!
 ```
-(2681 karakter)
+(3003 karakter)
 
 ## Diğer alanlar
 - Kategori: Eğitim

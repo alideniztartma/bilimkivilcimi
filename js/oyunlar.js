@@ -222,13 +222,15 @@ const STORY={
  mk5:['Mucitler Atölyesi','Kendi makineni tasarlama zamanı. Çiz, dene, geliştir.'],
  mk6:['Robot Fabrikası','Takımın yarış robotunu kuruyoruz: tekerlekler, kol ve asansör.'],
  mk7:['Yeni İskelet','Çark büyüdü, eski şasisi dar geliyor. Ölçüp kesip ona yeni bir iskelet kuralım.'],
+ mk8:['Düşen Göz','Çark\'ın sensörü sallanıyor. Bilgisayarda bir tutucu tasarlayıp basalım.'],
  ek1:['Karanlık Ev','Evin ışıkları söndü. Önce elektriğin ne olduğunu öğrenelim.'],
  ek2:['Ağaç Ev','Ağaç evin ışıkları yanmıyor. Devre kurmayı öğrenip ışıkları yakalım.'],
  ek3:['Bozuk Oyuncaklar','Oyuncaklar bozuldu. Direnç ve LED ile hepsini tamir edelim.'],
  ek4:['Kör Sera','Sera ne zaman sulanacağını bilmiyor. Sensörlerle ona göz ve kulak verelim.'],
  ek5:['Bilim Şenliği','Şenlik için bir proje yapacağız. Tasarla, kur, dene.'],
  ek6:['Çark\'ın Beyni','Çark\'ın beyni bir Arduino. Onu kodlamayı öğrenelim.'],
- ek7:['Dönmeyen Tekerler','Çark\'ın tekerlekleri kıpırdamıyor. Motor sürücüyü öğrenip onu yola çıkaralım.']
+ ek7:['Dönmeyen Tekerler','Çark\'ın tekerlekleri kıpırdamıyor. Motor sürücüyü öğrenip onu yola çıkaralım.'],
+ ek8:['Kopan Kablo','Yarışta Çark\'ın kablosu koptu. Lehim yapmayı ve sağlam bağlamayı öğrenelim.']
 };
 function storyEx(ui){const u=U[ui];const s=u&&STORY[u.id];if(!s)return null;
   return {t:'story',ui,no:unitNo(ui),h:s[0],p:s[1]}}

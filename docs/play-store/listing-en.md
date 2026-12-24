@@ -26,6 +26,10 @@ Lab games
 Pendulum clock, balance master, light up the bulbs, pizza shop, castle siege, sink or float, Moon photographer and laser maze. Five levels and stars in every game. Predict first, then try it and see. Every attempt is written to your lab notebook as a table and a graph.
 
 New: interactive lessons
+- Teach an AI: pick the examples and watch the machine learn to tell apples from lemons.
+- Make your game: change speed, gravity and jump values, then play it.
+- Design a part: set the sizes and see your robot part in 3D.
+- Try soldering: heat safely on screen and let go at the right moment.
 - Build circuits: connect the battery, lamp and switch yourself and watch the circuit light up.
 - Slider experiments: change values with a slider and see the result instantly.
 - Sort into boxes: drag ideas into the right boxes.
@@ -33,7 +37,7 @@ New: interactive lessons
 - Daily quests: small goals that renew every day.
 
 Three fields, one adventure
-Software, Mechanics and Electronics. Lessons on gears, levers, motors, sensors and safe wiring, inspired by FIRST Robotics Competition robots.
+Software, Mechanics and Electronics. Lessons on gears, levers, motors, sensors, computer-aided design and safe wiring, inspired by FIRST Robotics Competition robots. 29 units and 122 lessons in total.
 
 Anka's nest
 Feed, dress and pet Anka. Earn mosaic tiles as you finish lessons and spend them in the shop. Anka breathes, blinks, jumps for joy and dances when you finish a lesson.
