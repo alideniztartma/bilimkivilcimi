@@ -23,13 +23,14 @@ Anka #BilimKıvılcımı, 8-14 yaş arasındaki çocuklar için ücretsiz, Türk
 NELER VAR?
 
 Kodlama yolu
-Algoritma, döngüler, koşullar, değişkenler ve fonksiyonlar. Kısa dersler, her adımda alıştırma: seçmeli sorular, boşluk doldurma, blok dizme, eşleştirme, hatalı satırı bulma ve robot yönetme. Anka her doğru cevapta sevinir, yanlışta "tekrar dene" der.
+Algoritma, döngüler, koşullar, değişkenler ve fonksiyonlar. Kısa dersler, her adımda alıştırma: kodu adım adım çalıştırma, hatalı satırı onarma, blok dizme, kabloyla bağlama ve robot yönetme. Anka her doğru cevapta sevinir, yanlışta "tekrar dene" der.
 
 Laboratuvar oyunları
 Sarkaç saati, denge ustası, ışıkları yak, pizza dükkanı, kale kuşatması, yüzer mi batar mı, Ay fotoğrafçısı ve lazer labirenti. Her oyunda 5 bölüm ve yıldızlar var. Önce tahmin et, sonra dene, sonucu gör. Denemelerin deney defterine tablo ve grafik olarak kendiliğinden yazılır.
 
 Yeni: Eğlenceli, etkileşimli dersler
 - Yapay zekâya öğret: Örnekleri sen seç, makine elma ile limonu ayırmayı öğrensin.
+- Bilge'ye iste: Yapay zekâya açık soru sormayı, cevabı kontrol etmeyi ve kişisel bilgini korumayı oyunla öğren. Hazır cevaplı bir oyundur, internete bağlanmaz.
 - Oyununu yap: Hız, yer çekimi ve zıplama sayılarını değiştir, sonra kendi oyununu oyna.
 - Parça tasarla: Ölçüleri ayarla, robot parçanı üç boyutlu gör.
 - Lehim dene: Ekranda güvenle ısıt, doğru anda bırak.
@@ -39,8 +40,8 @@ Yeni: Eğlenceli, etkileşimli dersler
 - Tahmin et, gör: Önce ne olacağını tahmin et, sonra deneyi izleyip kendini sına.
 - Günlük görevler: Her gün yenilenen küçük hedeflerle öğrenme alışkanlığı kazan.
 
-Üç alan, bir macera
-Yazılım, Mekanik ve Elektronik. Robot yarışmalarından (FRC) ilham alan dişliler, kaldıraçlar, motorlar, sensörler, bilgisayarda tasarım ve güvenli kablolama dersleri. Toplam 29 ünite, 122 ders.
+Dört alan, bir macera
+Yazılım, Mekanik, Elektronik ve Yapay Zeka. Robot yarışmalarından (FRC) ilham alan dişliler, kaldıraçlar, motorlar, sensörler, bilgisayarda tasarım ve güvenli kablolama dersleri; yapay zekânın nasıl öğrendiğini ve nasıl akıllıca kullanılacağını anlatan dersler. Toplam 31 ünite, 132 ders.
 
 Anka'nın yuvası
 Anka'yı besle, giydir, sev. Ders bitirdikçe mozaik taşları kazan, mağazadan yiyecek ve aksesuar al. Anka nefes alır, göz kırpar, doğru cevapta zıplar, ders bitince dans eder.

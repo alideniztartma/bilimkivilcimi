@@ -28,7 +28,7 @@ Bir **Antioch Rising #10947** projesi.
 
 ---
 
-Öğrenciler maskotumuz **Anka** ile oyun oynar gibi kodlama, mekanik ve elektronik öğrenir; etkileşimli laboratuvar oyunlarında deney yapar. Öğretmenler hazır ders planlarını ve siyah beyaz basılabilen A4 etkinlik kâğıtlarını kullanır.
+Öğrenciler maskotumuz **Anka** ile oyun oynar gibi kodlama, mekanik, elektronik ve yapay zekâ öğrenir; etkileşimli laboratuvar oyunlarında deney yapar. Öğretmenler hazır ders planlarını ve siyah beyaz basılabilen A4 etkinlik kâğıtlarını kullanır.
 
 ---
 
@@ -119,9 +119,10 @@ Toplam **768 alıştırma** ve **174 kupa sorusu**. Öğrenci ilk açılışta a
 
 | Alan | Üniteler |
 |---|---|
-| **Yazılım** | *İlk Adım: Robotu yürüt* · Algoritma · Döngüler · Koşullar · Değişkenler · İlk Python kodum · Robot yazılımı · Fonksiyonlar · Listeler · Yapay Zekâya Giriş · Oyun Programlama |
+| **Yazılım** | *İlk Adım: Robotu yürüt* · Algoritma · Döngüler · Koşullar · Değişkenler · İlk Python kodum · Robot yazılımı · Fonksiyonlar · Listeler · Oyun Programlama |
 | **Mekanik** | *İlk Adım: Oyuncaklar* · Mekaniği Tanıyalım · Kuvvet ve Basit Makineler · Dişliler ve Hareket Aktarımı · Mekanik Parçalar ve Yapılar · Tasarım ve Mühendislik Uygulamaları · Robotun Mekanik Sistemleri · Atölyede Şasi Yapımı · CAD ile Robot Tasarımı |
 | **Elektronik** | *İlk Adım: Işık ve Pil* · Elektroniği Tanıyalım · Elektrik Devrelerinin Temelleri · Elektronik Devre Elemanları · Sensörler ve Elektronik Kontrol · Elektronik Tasarım ve Uygulamalar · Arduino ile Kodlama · Motor Sürücüler · Lehim ve Konnektörler |
+| **Yapay Zeka** | Yapay Zekâ Nasıl Öğrenir? · Yapay Zekâyı Kullan · Yapay Zekâ ve Biz |
 
 ### İlk Adım: Okuma bilmeden başla
 Her alan, hiçbir şey bilmeyen çocuk için resimli bir **İlk Adım** ünitesiyle başlar. Terim, formül ve hesap yoktur; çocuk topu iter, pili takar, teli bağlar, robotu yürütür ve ne olduğunu görür. Yönerge en çok 6 kelimedir, sesli okunur ve parmak animasyonuyla gösterilir. Bu ünitelerde kalp gitmez. Alanda ilerlemiş çocuklar geri çekilmez; isterlerse açıp oynarlar.
@@ -172,7 +173,7 @@ Klasik soruların (seçmeli, boşluk doldurma, blok dizme, eşleştirme, hatalı
 - **Hızlı tur** — 60 saniyede en yüksek skoru yakala
 - **Hata avı** — Yanlış yaptığın soruları temizle
 - **Karışık tekrar** — Öğrendiklerini pekiştir, +1 kalp kazan
-- **Sözlük** — Ünitelerle açılan **103** kodlama, mekanik ve elektronik terimi
+- **Sözlük** — Ünitelerle açılan **139** kodlama, mekanik, elektronik ve yapay zekâ terimi
 
 ---
 
@@ -246,7 +247,7 @@ js/
   mekanik.js            Mekanik üniteleri (mk1–mk6): adlar ve görseller
   temel-elektronik.js   Temel elektronik dersleri
   elektronik.js         Elektronik üniteleri (ek1–ek6): adlar ve görseller
-  egitim.js             Alanlar (Yazılım, Mekanik, Elektronik) ve birleştirme
+  egitim.js             Alanlar (Yazılım, Mekanik, Elektronik, Yapay Zeka) ve birleştirme
   oyun-cizim.js         İleri derslerin ortak 2.5D çizim parçaları
   oyun-turler.js        iz, tamir, yerlestir, bagla türleri
   oyun-mekanik.js, oyun-elektronik.js, oyun-yazilim.js  Oynanan ders sahneleri

@@ -20,13 +20,14 @@ Anka #BilimKıvılcımı ("Science Spark") is a free, ad-free learning app in Tu
 WHAT'S INSIDE
 
 Coding path
-Algorithms, loops, conditions, variables and functions. Short lessons with an exercise at every step: multiple choice, fill in the blank, block ordering, matching, bug hunting and steering a robot. Anka cheers every right answer and says "try again" after a mistake.
+Algorithms, loops, conditions, variables and functions. Short lessons with an exercise at every step: running code step by step, fixing the broken line, block ordering, wiring pairs and steering a robot. Anka cheers every right answer and says "try again" after a mistake.
 
 Lab games
 Pendulum clock, balance master, light up the bulbs, pizza shop, castle siege, sink or float, Moon photographer and laser maze. Five levels and stars in every game. Predict first, then try it and see. Every attempt is written to your lab notebook as a table and a graph.
 
 New: interactive lessons
 - Teach an AI: pick the examples and watch the machine learn to tell apples from lemons.
+- Ask Bilge: learn to ask an AI clearly, check its answers and keep personal information safe. The answers are pre-written; nothing goes online.
 - Make your game: change speed, gravity and jump values, then play it.
 - Design a part: set the sizes and see your robot part in 3D.
 - Try soldering: heat safely on screen and let go at the right moment.
@@ -36,8 +37,8 @@ New: interactive lessons
 - Predict, then see: guess what will happen, then watch the experiment and test yourself.
 - Daily quests: small goals that renew every day.
 
-Three fields, one adventure
-Software, Mechanics and Electronics. Lessons on gears, levers, motors, sensors, computer-aided design and safe wiring, inspired by FIRST Robotics Competition robots. 29 units and 122 lessons in total.
+Four fields, one adventure
+Software, Mechanics, Electronics and Artificial Intelligence. Lessons on gears, levers, motors, sensors, computer-aided design and safe wiring, inspired by FIRST Robotics Competition robots, plus lessons on how AI learns and how to use it wisely. 31 units and 132 lessons in total.
 
 Anka's nest
 Feed, dress and pet Anka. Earn mosaic tiles as you finish lessons and spend them in the shop. Anka breathes, blinks, jumps for joy and dances when you finish a lesson.

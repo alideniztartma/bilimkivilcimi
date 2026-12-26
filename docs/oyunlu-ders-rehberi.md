@@ -1,7 +1,7 @@
 # Oyunlu ders rehberi
 
-Yazılım, Mekanik ve Elektronik derslerinin (İlk Adım hariç) nasıl yazıldığını anlatır.
-Dersler `js/ders-yazilim.js`, `js/ders-mekanik.js`, `js/ders-elektronik.js` içindedir.
+Yazılım, Mekanik, Elektronik ve Yapay Zeka derslerinin (İlk Adım hariç) nasıl yazıldığını anlatır.
+Dersler `js/ders-yazilim.js`, `js/ders-mekanik.js`, `js/ders-elektronik.js` içindedir. Yapay Zeka bölümü ve gece eklenen üniteler kendi dosyalarındadır (`js/yapayzeka.js`, `js/robotatolye.js`, `js/oyunkod.js`, `js/cadlehim.js`).
 
 ## İlkeler
 
@@ -51,6 +51,8 @@ Yeni:
   Yuvada görev yazar, parça üstüne sürüklenir. Zeminler ve yuvaları: `robot` (sensor, kol, beyin, pil, teker, toplayici) · `vinc` (motor, disli, makara, kanca) · `sema` (ust, sag, alt, sol: devre halkasının dört kenarı) · `sera` (tavan, duvar, toprak, su) · `tezgah` (a, b, c, d: dört genel yer).
 - `bagla` **Kabloyu bağla.** `{t:'bagla',q,cift:[[resimSol,'Sol ad',resimSag,'Sağ ad'],...]}` 3-4 çift. Resim yoksa `null`. `mono:true` kod yazısı için.
 - `oyna` `{t:'oyna',sahne,q,tip,neden,...}` aşağıdaki sahneler.
+- `ogret` **Makineye öğret.** `{t:'ogret',q,sahne:'meyve'|'parca'|'atik'|'gece',kac:3,tip}` Çocuk örnek seçer, makine en yakın komşuyla öğrenip sınava girer. `kac` azaldıkça zorlaşır. `{sahne:'yuz',bozuk:true}` yanlış etiketli örneği çıkarır.
+- `istem` **Bilge'ye iste.** `{t:'istem',q,parca:[{m:'Uzay hakkında',g:1,yok:'Eksikse Bilge ne der'},{m:'Adım Elif.',y:'Neden yazılmaz'}],cevap,tip}` Parçalarla istek kurulur. `g:1` gerekli, `y` yazılmaması gereken parça (kişisel bilgi, kopya isteği, belirsiz söz). Zararsız bir şeyi `y` yapma. Cevaplar hazırdır, hiçbir şey internete gitmez.
 
 ## Sahneler
 
