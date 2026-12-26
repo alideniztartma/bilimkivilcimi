@@ -1,4 +1,4 @@
-/* #BilimKıvılcımı · Yapay zekâya giriş (Yazılım 9. ünite) ve "ogret" alıştırması.
+/* #BilimKıvılcımı · Yapay Zeka bölümü: "ogret" ve "istem" alıştırmaları, iki ünite.
    ogret: çocuk örnek seçer, küçük bir makine GERÇEKTEN o örneklerden öğrenir ve sınava girer.
    Makine en yakın komşu yöntemini kullanır: yeni şeyi, gördüğü örneklerden en çok benzeyene bakıp adlandırır.
    Hazır cevap yoktur; az ya da tek çeşit örnek seçilirse makine kendiliğinden yanılır.
@@ -151,10 +151,78 @@ Object.assign(FIG,{
 })();
 
 /* ===================== 9. ÜNİTE: YAPAY ZEKÂYA GİRİŞ ===================== */
-const YAZ9={id:'u9',field:'yazilim',ord:5.7,icon:'robot',title:'Yapay Zekâya Giriş',desc:'Makineye örneklerle öğret.',badge:'Makine Öğretmeni',deco:'wow',
- guide:[{h:'Makine örneklerden öğrenir',p:'Bazı işleri kuralla anlatmak zordur. O zaman makineye bol bol örnek gösteririz. Makine örneklere bakıp yeni bir şeyi tahmin eder.'},
-        {h:'İyi örnek, iyi sonuç',p:'Örnekler çeşitli ve etiketleri doğru olmalı. Eksik ya da yanlış örnekle öğrenen makine yanılır.'},
-        {h:'Tahmin yanlış çıkabilir',p:'Yapay zekâ her zaman haklı değildir. Önemli bilgiyi başka bir yerden de kontrol et ve bir büyüğüne sor.'}],
+
+/* ===================== İSTEM: sohbet robotuna iyi bir istek yaz =====================
+   Çocuk mesaj parçalarına dokunup bir istek kurar, Bilge'ye gönderir. Bilge'nin cevapları HAZIR yazılmıştır:
+   hiçbir şey internete gitmez, gerçek bir yapay zekâya bağlanmaz.
+     {t:'istem', q, parca:[{m:'Uzay hakkında', g:1, yok:'Parça eksikse Bilge ne der'}, {m:'Adım Elif.', y:'Neden yazılmamalı'}], cevap:'Doğru istekte Bilge ne der', tip}
+   g:1 gerekli parça (yoksa Bilge "yok" cevabını verir). y: yazılmaması gereken parça (kişisel bilgi, kopya isteği, belirsiz söz). */
+(function(){
+if(!document.getElementById('ist-css')){const st=document.createElement('style');st.id='ist-css';st.textContent=`
+.ist{display:grid;gap:12px;min-width:0}
+.ist-chat{display:grid;gap:10px;padding:12px;border:2px solid var(--line);border-radius:16px;background:var(--tessera,var(--raised))}
+.ist-m{display:grid;gap:4px;max-width:92%;padding:10px 12px;border-radius:14px;font:600 1rem/1.4 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.ist-m b{font:800 .78rem/1 var(--body);letter-spacing:.02em;color:var(--muted)}
+.ist-ben{justify-self:end;background:var(--terra-soft);border:2px solid var(--terra);border-bottom-right-radius:4px}
+.ist-ben p{margin:0;min-height:1.4em}.ist-ben p.bos{color:var(--muted);font-weight:600;font-style:italic}
+.ist-bot{justify-self:start;background:var(--raised);border:2px solid var(--line);border-bottom-left-radius:4px}
+.ist-bot p{margin:0;white-space:pre-line}
+.ist-bot.ok{border-color:var(--olive);background:var(--olive-soft)}.ist-bot.bad{border-color:var(--garnet);background:var(--garnet-soft)}
+.ist-bot .ist-ad{display:flex;align-items:center;gap:6px}.ist-bot .ist-ad .ic{width:16px;height:16px}
+.ist-p{display:flex;flex-wrap:wrap;gap:8px}
+.ist-k{min-height:44px;padding:8px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--raised);color:var(--ink);font:700 .95rem/1.25 var(--body);cursor:pointer;touch-action:manipulation;text-align:left;transition:translate .15s,background-color .15s,border-color .15s}
+.ist-k[aria-pressed="true"]{border-color:var(--terra);background:var(--terra-soft);translate:0 -2px}
+.ist-k:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ist-k:disabled{cursor:default;opacity:.75}
+.ist-not{margin:0;font-size:.78rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.ist-k{transition:none}}`;document.head.appendChild(st)}
+const az=()=>typeof reduce!=='undefined'&&reduce;
+const bekle=ms=>new Promise(r=>setTimeout(r,az()?Math.min(ms,20):ms));
+const ses=k=>{try{if(typeof sfx==='object'&&sfx[k])sfx[k]()}catch(e){}};
+const DUR=new WeakMap();
+/* Seçime göre Bilge'nin cevabı: önce yazılmaması gereken parça, sonra eksik gerekli parça */
+function sonuc(ex,sec){const P=ex.parca,s=sec.map(i=>P[i]);
+  const y=s.find(p=>p.y);if(y)return {ok:false,cevap:y.y,neden:'Mesajında yazmaman gereken bir parça vardı: "'+y.m+'"'};
+  const e=P.find(p=>p.g&&!s.includes(p));if(e)return {ok:false,cevap:e.yok,neden:'Mesajında bir parça eksikti: "'+e.m+'"'};
+  return {ok:true,cevap:ex.cevap}}
+const cozum=ex=>ex.parca.map((p,i)=>p.g?i:-1).filter(i=>i>=0);
+EXT.istem={btn:'Gönder',hintFirst:true,
+ hint(ex){const s=(DUR.get(ex)||[]).map(i=>ex.parca[i]);
+  if(s.some(p=>p.y))return 'Mesajında Bilge’ye yazmaman gereken bir parça var. Hangisi gereksiz ya da sana özel?';
+  const k=ex.parca.filter(p=>p.g&&!s.includes(p)).length;
+  if(s.length&&k)return k===1?'Bir parça daha eksik. Konuyu, ne istediğini ve ayrıntıyı düşün.':'Birkaç parça eksik. Konuyu, ne istediğini ve ayrıntıyı düşün.';
+  return ex.tip||'Ne istediğini açıkça yaz: konu, istek ve ayrıntı.'},
+ build(ex,c){const {el,o}=c,P=ex.parca;let sec=[];DUR.set(ex,sec);
+  const sira=typeof shuffle==='function'?shuffle(P.map((_,i)=>i)):P.map((_,i)=>i);
+  el.innerHTML=c.qHead(ex,c.top)+`<div class="ist"><div class="ist-chat" aria-live="polite">
+    <div class="ist-m ist-ben"><b>Sen</b><p class="ist-yaz bos">Parçalara dokunup mesajını yaz.</p></div></div>
+   <div class="ist-p" role="group" aria-label="Mesaj parçaları">${sira.map(i=>`<button type="button" class="ist-k" data-i="${i}" aria-pressed="false">${esc(P[i].m)}</button>`).join('')}</div>
+   <p class="ist-not">Bu bir oyun: Bilge’nin cevapları önceden yazıldı, mesajın hiçbir yere gönderilmez.</p></div>`;
+  const yaz=$('.ist-yaz',el);
+  const ciz=()=>{yaz.textContent=sec.length?sec.map(i=>P[i].m).join(' '):'Parçalara dokunup mesajını yaz.';yaz.classList.toggle('bos',!sec.length);
+   $$('.ist-k',el).forEach(b=>b.setAttribute('aria-pressed',String(sec.includes(+b.dataset.i))));DUR.set(ex,sec);c.ch()};
+  const dokun=i=>{if(o.done||o.busy)return;sec=sec.includes(i)?sec.filter(x=>x!==i):[...sec,i];ses(sec.includes(i)?'pick':'tap');ciz()};
+  el.addEventListener('click',e=>{const b=e.target.closest('.ist-k');if(b)dokun(+b.dataset.i)});
+  o.key=t=>{const x=+t;if(x>=1&&x<=P.length)dokun(sira[x-1])};
+  o.ready=()=>sec.length>0;
+  ciz();
+  o.check=async()=>{o.busy=true;o.done=true;$$('.ist-k',el).forEach(b=>b.disabled=true);
+   const R=sonuc(ex,sec),ch=$('.ist-chat',el),m=document.createElement('div');
+   m.className='ist-m ist-bot';m.innerHTML=`<b class="ist-ad">${typeof ic==='function'?ic('robot',16):''}Bilge</b><p>…</p>`;ch.appendChild(m);
+   if(m.scrollIntoView)m.scrollIntoView({block:'nearest',behavior:az()?'auto':'smooth'});
+   await bekle(700);const p=$('p',m),t=String(R.cevap);
+   if(az()||!el.isConnected)p.textContent=t;else{const adim=Math.max(1,Math.ceil(t.length/60));for(let i=adim;i<t.length+adim;i+=adim){if(!el.isConnected)break;p.textContent=t.slice(0,i);await bekle(18)}p.textContent=t}
+   m.classList.add(R.ok?'ok':'bad');ses(R.ok?'pick':'tap');
+   o.busy=false;return {ok:R.ok,ans:R.ok?'':R.neden,tip:ex.tip}}}
+ };
+Object.defineProperty(EXT.istem,'_t',{value:{sonuc,cozum},enumerable:false});
+})();
+
+/* ===================== YAPAY ZEKA 1. ÜNİTE: YAPAY ZEKÂ NASIL ÖĞRENİR? (kimlik u9, eski Yazılım 9. ünite) ===================== */
+const YAZ9={id:'u9',field:'yapayzeka',ord:5.7,icon:'robot',title:'Yapay Zekâ Nasıl Öğrenir?',desc:'Makineye örneklerle öğret.',badge:'Makine Öğretmeni',deco:'wow',
+ guide:[{h:'Makine örneklerden öğrenir',p:'Bazı işleri kuralla anlatmak zordur. O zaman makineye çok sayıda örnek gösteririz.'},
+        {h:'İyi örnek, iyi sonuç',p:'Örnekler çeşit çeşit, etiketleri doğru olmalı. Eksik ya da yanlış örnekle öğrenen makine yanılır.'},
+        {h:'Tahmin yanlış çıkabilir',p:'Makine çok emin olsa bile yanılabilir. Önemli bir şeyi başka yerden de kontrol et.'}],
  gloss:[
   ['Yapay zekâ','Görme, tanıma, konuşma gibi işleri yapabilen bilgisayar programları.'],
   ['Makine öğrenmesi','Programın kuralları tek tek yazmak yerine örneklerden öğrenmesi.'],
@@ -163,51 +231,166 @@ const YAZ9={id:'u9',field:'yazilim',ord:5.7,icon:'robot',title:'Yapay Zekâya Gi
   ['Sınama','Makineyi daha önce görmediği örneklerle denemek.']],
  lessons:[
  {id:'u9l1',title:'Makine nasıl öğrenir?',ex:[
-  {t:'tahmin',once:'yzaBos',sonra:'yzaKor',q:'Bu makine yalnız elma gördü. Ona limon gösterirsek ne der?',opts:['"Elma" der','"Limon" der','"Muz" der'],a:0,neden:'Limonu hiç görmedi. Bildiği tek şey elma olduğu için ona elma dedi.',tip:'Makine yalnız gördüğü örnekleri bilir.'},
-  {t:'info',fig:'yzaOgren',h:'Örneklerle öğretmek',p:'<b>Yapay zekâ</b> çoğu zaman örneklerden öğrenir.',adim:['Ona örnek gösteririz.','Her örneğin ne olduğunu söyleriz. Buna <b>etiket</b> denir.','Makine yeni bir şey görünce en çok neye benzediğine bakar.']},
-  {t:'ogret',q:'Makineye elma ile limonu öğret. 4 örnek seç!',sahne:'meyve',kac:4,tip:'Hem elma hem limon göster. Farklı renkte elmalar da seç.'},
-  {t:'mc',q:'Örneğin ne olduğunu söyleyen isme ne denir?',opts:['Etiket','Döngü','Pil'],a:0,tip:'Kavanozun üstündeki etiket gibi: içinde ne olduğunu söyler.'},
-  {t:'ayir',q:'Bunu kuralla mı yazarız, örneklerle mi öğretiriz?',kutular:['Kural yeter','Örnek gerekir'],ogeler:[['Saat 8’de zil çal',0],['Fotoğraftaki kediyi bul',1],['İki sayıyı topla',0],['El yazısını oku',1]],tip:'Tek cümleyle anlatabildiğin iş için kural yeter. Kediyi tek cümleyle tarif etmek zordur.'},
-  {t:'mc',boss:true,q:'Makineye 100 kedi resmi gösterdik, hiç köpek göstermedik. Köpek görünce büyük olasılıkla ne der?',opts:['Kedi','Köpek','Hiçbiri, kendini kapatır'],a:0,tip:'Bildiği tek hayvan kedi.'}
+  {t:'tahmin',once:'yzaBos',sonra:'yzaKor',q:'Bu makine yalnız elma gördü. Ona limon gösterirsek ne der?',opts:['"Elma" der','"Limon" der','"Bilmiyorum" der'],a:0,neden:'Limonu hiç görmedi. Bildiği tek şey elma olduğu için ona da elma dedi.',tip:'Makine yalnız gördüğü örneklerin adını bilir.'},
+  {t:'info',fig:'yzaOgren',h:'Örneklerle öğrenir',p:'<b>Yapay zekâ</b> çoğu zaman örneklerden öğrenir. Her örneğe ne olduğunu söyleriz, buna <b>etiket</b> denir.'},
+  {t:'ogret',q:'Makineye elma ile limonu öğret. Örnekleri seç.',sahne:'meyve',kac:3,tip:'Hem elma hem limon göster. Farklı renkte elmalar da seç.',neden:'Çeşitli örnek gören makine yeni meyveleri de tanır.',
+   sv:[{kac:4},{kac:3},{kac:2,tip:'Yalnız iki örnek seçebilirsin. Makine renge bakıyor, hangi ikisi en çok şey öğretir?'}]},
+  {t:'ayir',q:'Bu işi kuralla mı yazarız, örnekle mi öğretiriz?',kutular:['Kural yeter','Örnek gerekir'],ogeler:[['Saat 8’de zil çal',0],['Fotoğraftaki kediyi bul',1],['İki sayıyı topla',0],['El yazısını oku',1]],tip:'Tek cümleyle anlatabildiğin iş için kural yeter. Bir kediyi tek cümleyle tarif edebilir misin?',neden:'Kediyi ya da el yazısını tarif etmek zordur, makine bunları örneklerden öğrenir.',
+   sv:[{ogeler:[['Saat 8’de zil çal',0],['Fotoğraftaki kediyi bul',1],['İki sayıyı topla',0]]},{},{ogeler:[['Saat 8’de zil çal',0],['Fotoğraftaki kediyi bul',1],['İki sayıyı topla',0],['El yazısını oku',1],['Kelimeleri alfabeye diz',0],['Sesten kimin konuştuğunu bul',1]]}]},
+  {t:'mc',boss:true,q:'Makine 100 kedi gördü, hiç köpek görmedi. Köpeğe ne der?',opts:['Kedi','Köpek','"Bilmiyorum"'],a:0,tip:'Makine yalnız gördüğü hayvanların adını bilir.',neden:'Köpeği hiç görmediği için ona en çok benzeyen şeyin, kedinin adını verir.'}
  ]},
  {id:'u9l2',title:'İyi örnek seç',ex:[
-  {t:'info',h:'Çeşit çeşit örnek',p:'Makineye hep aynı şeyi gösterirsek yanlış şeyi öğrenebilir.',adim:['Bütün toplar turuncuysa makine "turuncu olan toptur" sanar.','Mavi top görünce şaşırır.','Farklı renk, boy ve şekilde örnekler gösterelim.']},
-  {t:'ogret',q:'Robot, topu koniden ayırsın. 4 örnek seç!',sahne:'parca',kac:4,tip:'Turuncu top da koni de var, mavi top da koni de. Makine renge değil şekle baksın.'},
-  {t:'mc',q:'Makine mavi topa "koni" dedi. Öğrenirken neyi görmemiş olabilir?',opts:['Mavi bir top','Büyük bir koni','Turuncu bir top'],a:0,tip:'Mavi olarak yalnız koni gördüyse mavi olan her şeyi koni sanır.'},
-  {t:'mc',q:'Köpekleri tanıyan bir makine yapacağız. Hangi resimler daha iyi öğretir?',opts:['Büyük, küçük, siyah ve beyaz köpekler','Aynı köpeğin 50 resmi','Yalnız küçük köpekler'],a:0,tip:'Ne kadar çeşitli örnek, o kadar iyi.'},
-  {t:'info',h:'Sınav ayrı olsun',p:'Makineyi, öğrenirken <b>görmediği</b> örneklerle sınarız. Gördüğü örneği sorarsak ezberlemiş olabilir.'},
-  {t:'mc',boss:true,q:'Makine öğrendiği 10 resmin 10’unu bildi, 10 yeni resmin 3’ünü bildi. Ne olmuş?',opts:['Öğrenmemiş, ezberlemiş','Çok iyi öğrenmiş','Yeni resimler bozuk'],a:0,tip:'Gerçek öğrenme, yeni resimlerde de bilmektir.'}
+  {t:'ogret',q:'Makine topu koniden ayırsın. Örnekleri seç.',sahne:'parca',kac:3,tip:'Turuncu top da koni de var, mavi top da koni de. Makine renge değil şekle baksın.',neden:'Her renkten top ve koni gören makine şekle bakmayı öğrenir.',
+   sv:[{kac:4},{kac:3},{kac:2,tip:'Yalnız iki örnek seçebilirsin. Renkleri karıştırırsan makine şekle bakmak zorunda kalır.'}]},
+  {t:'info',h:'Çeşit çeşit örnek',p:'Hep turuncu top gösterirsek makine "turuncu olan toptur" sanar. Bu yüzden farklı renk, boy ve şekilde örnekler seçeriz.'},
+  {t:'hizli',q:'Köpek tanıyan makine için bu örnekler iyi mi?',sol:'Kötü',sag:'İyi',sure:30,kartlar:[['Büyük, küçük, siyah, beyaz köpekler',1],['Aynı köpeğin 50 resmi',0],['Yalnız yavru köpekler',0],['Farklı açılardan çekilmiş köpekler',1],['Hepsi aynı bahçede çekilmiş',0],['Gece ve gündüz çekilmiş köpekler',1]],tip:'Makine, gördüğü örnekler kadar çeşitli düşünür.',neden:'Çeşitli örnekler, makinenin her köpeği tanımasını sağlar.',
+   sv:[{kartlar:[['Büyük, küçük, siyah, beyaz köpekler',1],['Aynı köpeğin 50 resmi',0],['Farklı açılardan çekilmiş köpekler',1],['Yalnız yavru köpekler',0]]},{},{sure:22}]},
+  {t:'info',h:'Sınav ayrı olsun',p:'Makineyi daha önce <b>görmediği</b> resimlerle sınarız. Gördüğü resmi sorarsak ezberlemiş olabilir.'},
+  {t:'mc',boss:true,q:'Makine eski 10 resmin hepsini, yeni 10 resmin 3’ünü bildi. Ne olmuş?',opts:['Ezberlemiş, iyi öğrenmemiş','Çok iyi öğrenmiş','Sınav çok kısa olmuş'],a:0,tip:'Gerçek öğrenme, yeni resimlerde de bilmektir.',neden:'Yalnız gördüğü resimleri biliyorsa onları ezberlemiştir.'}
  ]},
  {id:'u9l3',title:'Yanlış etiketi bul',ex:[
-  {t:'info',fig:'yzaEtiket',h:'Etiket yanlışsa',p:'Makine bize güvenir. Gülen yüze "Üzgün" dersek, o da öyle öğrenir.'},
-  {t:'ogret',q:'Bir yüzün etiketi yanlış. Ona dokunup çıkar!',sahne:'yuz',bozuk:true,tip:'Gülen bir yüzün altında "Üzgün" yazıyor.'},
-  {t:'hizli',q:'Etiket doğruysa sağa, yanlışsa sola at.',sol:'Yanlış',sag:'Doğru',sure:25,kartlar:[['Limon → meyve',1],['Kedi → araba',0],['Bisiklet → taşıt',1],['Muz → hayvan',0],['Serçe → kuş',1],['Masa → yiyecek',0]],tip:'Kedi araba değildir, muz hayvan değildir, masa yenmez.'},
-  {t:'line',plain:true,q:'Makineyi eğitme adımlarında hangisi yanlış yerde?',lines:['Örnekleri topla','Makineyi sına','Örnekleri etiketle','Makineyi eğit'],a:[1],tip:'Sınav en sona gelir. Önce öğretmek gerekir.'},
-  {t:'order',lines:true,q:'Doğru sırayla diz.',items:['Örnekleri topla','Her örneği etiketle','Makineyi eğit','Yeni örneklerle sına'],tip:'Topla, etiketle, eğit, sına.'},
-  {t:'mc',boss:true,q:'Makine sık yanılıyor. İlk olarak ne yaparsın?',opts:['Örneklere ve etiketlere bakarım','Ekranı büyütürüm','Makineye kızarım'],a:0,tip:'Makine ne gördüyse onu öğrenir. Hata çoğu zaman örneklerdedir.'}
+  {t:'hizli',q:'Etiket doğruysa sağa, yanlışsa sola at.',sol:'Yanlış',sag:'Doğru',sure:25,kartlar:[['Limon → meyve',1],['Kedi → araba',0],['Bisiklet → taşıt',1],['Muz → hayvan',0],['Serçe → kuş',1],['Masa → yiyecek',0]],tip:'Resmin adı ile etiketi aynı şeyi mi söylüyor?',neden:'Yanlış etiket, makineye yanlış şeyi öğretir.',
+   sv:[{kartlar:[['Limon → meyve',1],['Kedi → araba',0],['Serçe → kuş',1],['Masa → yiyecek',0]]},{},{sure:18,kartlar:[['Limon → meyve',1],['Kedi → araba',0],['Bisiklet → taşıt',1],['Muz → hayvan',0],['Serçe → kuş',1],['Masa → yiyecek',0],['Yunus → balık',0],['Domates → meyve',1]]}]},
+  {t:'info',fig:'yzaEtiket',h:'Etiket yanlışsa',p:'Makine bize güvenir. Gülen yüze "Üzgün" dersek o da öyle öğrenir.'},
+  {t:'ogret',q:'Bir yüzün etiketi yanlış. Ona dokunup çıkar.',sahne:'yuz',bozuk:true,tip:'Her yüze ve altındaki yazıya bak. Biri birbirine uymuyor.',neden:'Yanlış etiketli örneği çıkarınca makine doğru öğrendi.'},
+  {t:'tamir',q:'Makineyi eğitme planında bir adım yanlış. Bul ve onar.',kod:'Örnekleri topla\nEtiketleri sil\nMakineyi eğit\nYeni örnekle sına',hata:1,sec:['Örnekleri etiketle','Örnekleri karıştır','Makineyi kapat'],cikti:['Makine öğrendi'],duz:true,tip:'Makine bir örneğin ne olduğunu nereden bilir?',neden:'Etiketsiz örnekten makine neyin ne olduğunu öğrenemez.',
+   sv:[{kod:'Örnekleri topla\nEtiketleri sil\nMakineyi eğit'},{},{kod:'Örnekleri topla\nEtiketleri sil\nMakineyi eğit\nEski örneklerle sına',hata:1,tip:'İki satır şüpheli görünebilir. Önce, makinenin öğrenmesini imkânsız yapan adımı bul.'}]},
+  {t:'mc',boss:true,q:'Makine sık sık yanılıyor. İlk neye bakarsın?',opts:['Örneklere ve etiketlere','Ekranın parlaklığına','İnternetin hızına'],a:0,tip:'Makine ne gördüyse onu öğrenir.',neden:'Hatanın kaynağı çoğu zaman eksik örnek ya da yanlış etikettir.'}
  ]},
- {id:'u9l4',title:'Akıllıca kullan',ex:[
-  {t:'info',fig:'yzaGuven',h:'Emin mi, değil mi?',p:'Makine tahmin ederken ne kadar emin olduğunu da hesaplar. %92 çok emin demektir ama yine de <b>yanılabilir</b>.'},
-  {t:'kod',dil:'py',q:'Robot yalnız çok eminse topu alsın. Eminlik 60, bu yüzden beklemeli. Sınırı seç.',kod:'eminlik = 60\nif eminlik > {0}:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',sec:[['80','50','10']],hedef:{cikti:['Tekrar bak']},tip:'60 > 80 yanlıştır, bu yüzden robot tekrar bakar.'},
-  {t:'mc',q:'Yapay zekâ sana ödevinle ilgili bir bilgi verdi. Ne yaparsın?',opts:['Kitaptan ya da öğretmenimden de kontrol ederim','Hemen yazarım, hep doğrudur','Kimseye söylemem'],a:0,tip:'Yapay zekâ yanlış bilgiyi de çok emin bir şekilde söyleyebilir.'},
-  {t:'ayir',q:'Yapay zekâ ile konuşurken hangisini yazabilirsin?',kutular:['Yazabilirim','Yazmam'],ogeler:[['Dinozorlar neden yok oldu?',0],['Ev adresim',1],['Bir hikâye fikri',0],['Şifrem',1],['Okulumun adı ve sınıfım',1]],tip:'Adres, şifre, okul gibi kişisel bilgiler paylaşılmaz.'},
-  {t:'match',q:'Eşleştir.',pairs:[['Örnek','Makineye gösterdiğimiz resim'],['Etiket','Resimde ne olduğu'],['Eğitim','Örneklerle öğretmek'],['Sınama','Yeni resimle denemek']]},
-  {t:'mc',boss:true,q:'Gördüğün bir video gerçek mi, yapay zekâ ile mi yapılmış? Emin değilsin. En doğrusu ne?',opts:['Paylaşmadan önce bir büyüğümle kontrol ederim','Hemen herkese gönderirim','Her video gerçektir'],a:0,tip:'Yapay zekâ gerçek gibi görünen resim ve video yapabilir.'}
+ {id:'u9l4',title:'Emin mi, değil mi?',ex:[
+  {t:'kod',dil:'py',q:'Robot yalnız çok eminse topu alsın. Sınırı seç, robot beklesin.',kod:'eminlik = 60\nif eminlik > {0}:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',sec:[['80','50','10']],hedef:{cikti:['Tekrar bak']},tip:'Robotun beklemesi için koşul yanlış çıkmalı. 60 hangi sayıdan büyük değildir?',neden:'60, 80’den büyük olmadığı için robot tekrar bakar.',
+   sv:[{kod:'eminlik = 20\nif eminlik > {0}:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',sec:[['70','10','5']]},{},{kod:'eminlik = 75\nif eminlik > {0}:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',sec:[['90','70','50']]}]},
+  {t:'info',fig:'yzaGuven',h:'Ne kadar emin?',p:'Makine tahmin ederken ne kadar emin olduğunu da söyler. %92 çok emin demektir ama yine de <b>yanılabilir</b>.'},
+  {t:'hizli',q:'Robot sınırı %80 olan bir tahminde topu alır mı?',sol:'Bekler',sag:'Alır',sure:25,kartlar:[['%92',1],['%45',0],['%81',1],['%79',0],['%80',0],['%99',1]],tip:'Sınırın üstünde mi? Tam 80, 80’den büyük değildir.',neden:'Robot yalnız %80’in üstündeki tahminlerde topu alır.',
+   sv:[{kartlar:[['%92',1],['%45',0],['%99',1],['%30',0]]},{},{sure:18,kartlar:[['%92',1],['%45',0],['%81',1],['%79',0],['%80',0],['%99',1],['%80,5',1],['%8',0]]}]},
+  {t:'iz',q:'Eminlik 70. Robot ne yapacak? Kodu sen çalıştır.',code:'eminlik = 70\nif eminlik > 80:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',adim:[{s:0,k:'eminlik',v:'70',oto:1},{s:1,k:'kosul',v:'yanlış',y:['doğru'],ip:'70, 80’den büyük mü?'},{s:4,k:'ekran',v:'Tekrar bak',y:['Topu al'],ip:'Koşul yanlış olunca else bölümü çalışır.'}]},
+  {t:'mc',boss:true,q:'Makine "%95 kedi" dedi. Bu ne demek?',opts:['Büyük olasılıkla kedi ama yanılabilir','Kesinlikle kedi','Resmin %95’i kedi'],a:0,tip:'Eminlik, makinenin kendi tahminine ne kadar güvendiğidir.',neden:'Çok emin olmak her zaman haklı olmak demek değildir.'}
  ]},
- {id:'u9l5',title:'Görev: Ayıran robot',ex:[
-  {t:'info',h:'Geri dönüşüm günü',p:'Çark, okul bahçesindeki atıkları ayıracak. Ama plastiği kâğıttan ayırmayı bilmiyor. Ona sen öğreteceksin!'},
-  {t:'order',lines:true,q:'Önce planı yap.',items:['Atık resimleri topla','Resimleri etiketle','Çark’ı eğit','Yeni atıklarla sına'],extra:['Resimleri sil'],tip:'Topla, etiketle, eğit, sına.'},
-  {t:'ogret',q:'Çark’a üç çeşit atığı öğret. 4 örnek seç!',sahne:'atik',kac:4,tip:'Her çeşitten en az bir örnek göster. Kâğıt buruşuk da olabilir.'},
-  {t:'kod',dil:'py',q:'Çark kâğıdı mavi kutuya atsın.',kod:'tahmin = "kâğıt"\nif tahmin == {0}:\n    print("Mavi kutu")\nelse:\n    print("Başka kutu")',sec:[['"kâğıt"','"plastik"','kutu']],hedef:{cikti:['Mavi kutu']},tip:'Tahmin "kâğıt" olunca koşul doğru olmalı.'},
-  {t:'type',q:'Çark 10 atığın 8’ini doğru ayırdı. Kaç tanesinde yanıldı?',a:['2','iki'],tip:'10 − 8 = 2.'},
-  {t:'mc',boss:true,q:'Çark ıslak kâğıtlarda hep yanılıyor. Onu nasıl geliştirirsin?',opts:['Islak kâğıt örnekleri de gösteririm','Kâğıt atmayı yasaklarım','Aynı örnekleri tekrar gösteririm'],a:0,tip:'Makine neyi bilmiyorsa onun örneği eksiktir.'}
+ {id:'u9l5',title:'Görev: Ayıran robot',gorev:{h:'Geri dönüşüm günü',p:'Çark okul bahçesindeki atıkları ayıracak ama plastiği kâğıttan ayıramıyor. Ona sen öğreteceksin.'},ex:[
+  {t:'sira',q:'Önce planı yap. Adımları sırala.',kart:[['kamera','Atık resimlerini topla'],['yazi:Etiket','Resimleri etiketle'],['cip','Çark’ı eğit'],['yazi:Sınav','Yeni atıklarla sına']]},
+  {t:'ogret',q:'Çark’a üç çeşit atığı öğret. Örnekleri seç.',sahne:'atik',kac:4,tip:'Her çeşitten en az bir örnek göster. Kâğıt buruşuk da olabilir.',neden:'Her çeşitten örnek gören Çark, yeni atıkları da doğru ayırdı.',
+   sv:[{kac:5},{kac:4},{kac:3,tip:'Üç örnek seçebilirsin, üç de çeşit var. Her çeşitten en çok şey öğreten örneği bul.'}]},
+  {t:'bagla',q:'Her atığı kendi kutusuna bağla.',cift:[['karton','Karton kutu',null,'Kâğıt kutusu'],['bardak','Plastik bardak',null,'Plastik kutusu'],['yazi:Kabuk','Muz kabuğu',null,'Kompost kutusu']],tip:'Atığın neyden yapıldığını düşün.',neden:'Doğru kutuya giden atık yeniden kullanılabilir.'},
+  {t:'kod',dil:'py',q:'Çark kâğıdı mavi kutuya atsın. Boşluğu doldur.',kod:'tahmin = "kâğıt"\nif tahmin == {0}:\n    print("Mavi kutu")\nelse:\n    print("Başka kutu")',sec:[['"kâğıt"','"plastik"','kutu']],hedef:{cikti:['Mavi kutu']},tip:'Tahmin "kâğıt" olunca koşul doğru olmalı.',neden:'İki yazı birebir aynı olunca koşul doğru olur.',
+   sv:[{sec:[['"kâğıt"','"plastik"']]},{},{sec:[['"kâğıt"','kâğıt','"Kâğıt"']],tip:'Yazılar tırnak içinde ve harf harf aynı olmalı. Büyük harf de fark eder.'}]},
+  {t:'mc',boss:true,q:'Çark ıslak kâğıtlarda hep yanılıyor. Onu nasıl geliştirirsin?',opts:['Islak kâğıt örnekleri de gösteririm','Kuru kâğıtları daha çok gösteririm','Çark’ı daha hızlı çalıştırırım'],a:0,tip:'Makine neyi bilmiyorsa onun örneği eksiktir.',neden:'Islak kâğıt örneği gören Çark onu da tanımayı öğrenir.'}
  ]}
 ],
  kupa:[
-  {t:'mc',q:'Makine öğrenmesinde program neyle öğrenir?',opts:['Örneklerle','Pille','Şansla','Uyuyarak'],a:0},
-  {t:'mc',q:'Makineyi hangi örneklerle sınarız?',opts:['Daha önce görmediği','Yalnız ezberlediği','Etiketi yanlış','Boş'],a:0,tip:'Yeni örnekte biliyorsa gerçekten öğrenmiştir.'},
-  {t:'mc',q:'Makine yalnız kırmızı araba gördü. Hangisinde yanılması daha olasıdır?',opts:['Beyaz araba','Kırmızı araba','Koyu kırmızı araba'],a:0},
-  {t:'order',lines:true,q:'Eğitme adımlarını sırala.',items:['Örnek topla','Etiketle','Eğit','Sına']},
-  {t:'mc',q:'Hangisini yapay zekâ sohbetine yazmamalısın?',opts:['Ev adresini','En sevdiğin rengi','Bir bilmeceyi','Bir şiir fikrini'],a:0},
-  {t:'mc',q:'Yapay zekâ çok emin konuşuyor. Bu ne demek?',opts:['Yine de yanılabilir','Kesin doğrudur','Bozulmuştur'],a:0}
+  {t:'mc',q:'Makine öğrenmesinde program neyle öğrenir?',opts:['Örneklerle','Rastgele tahminle','Hiç örnek görmeden'],a:0,tip:'Elmayı tanıyan makineye ne göstermiştik?'},
+  {t:'ayir',q:'Kural mı yeter, örnek mi gerekir?',kutular:['Kural yeter','Örnek gerekir'],ogeler:[['Alarmı 7’de çal',0],['Sesten kimin konuştuğunu bul',1],['İki sayıyı çarp',0],['Resimdeki kuşu bul',1]],tip:'Tek cümleyle anlatılabiliyor mu?'},
+  {t:'mc',q:'Makineyi hangi resimlerle sınarız?',opts:['Daha önce görmediği','Eğitimde gördüğü','Etiketi olmayan'],a:0,tip:'Yeni resimde de biliyorsa gerçekten öğrenmiştir.'},
+  {t:'bagla',q:'Her sözcüğü anlamına bağla.',cift:[[null,'Örnek',null,'Makineye gösterilen resim'],[null,'Etiket',null,'Resimdeki şeyin adı'],[null,'Sınama',null,'Yeni resimle deneme']],tip:'Etiket, kavanozun üstündeki yazı gibidir.'},
+  {t:'mc',q:'Makine yalnız kırmızı araba gördü. Hangisinde yanılabilir?',opts:['Beyaz araba','Kırmızı araba','Koyu kırmızı araba'],a:0,tip:'Hangisi gördüklerine hiç benzemiyor?'},
+  {t:'tamir',q:'Plandaki yanlış adımı bul ve onar.',kod:'Örnekleri topla\nEtiketle\nEski örneklerle sına',hata:2,sec:['Yeni örneklerle sına','Örnekleri sil','Sınavı atla'],cikti:['Makine sınandı'],duz:true,tip:'Gördüğü resimleri sorarsak ezberlemiş olabilir.'}
+ ]};
+
+/* ===================== YAPAY ZEKA 2. ÜNİTE: YAPAY ZEKÂYI KULLAN ===================== */
+const YZK2={id:'yzk',field:'yapayzeka',ord:5.75,icon:'bulb',title:'Yapay Zekâyı Kullan',desc:'İyi soru sor, cevabı kontrol et, güvende kal.',badge:'Akıllı Kullanıcı',deco:'happy',
+ guide:[{h:'Açık ve net sor',p:'İyi bir istekte konu, ne istediğin ve ayrıntı olur. Açık yazarsan cevap işine yarar.'},
+        {h:'Cevabı kontrol et',p:'Sohbet robotu yanlış bilgiyi de emin bir dille yazabilir. Önemli bilgiyi kitaptan ya da öğretmeninden kontrol et.'},
+        {h:'Güvende kal, öğrenmek için kullan',p:'Adresini, okulunu, şifreni yazma. Ödevini ona yazdırma, anlamadığını sor.'}],
+ gloss:[
+  ['Sohbet robotu','Yazdığın mesaja cevap yazan yapay zekâ programı.'],
+  ['İstek','Yapay zekâya yazdığın mesaj. İyi bir istekte konu, istek ve ayrıntı olur.','"Kediler hakkında 3 kısa bilgi ver."'],
+  ['Kişisel bilgi','Seni tanıtan bilgiler: tam adın, adresin, okulun, telefonun, şifren.'],
+  ['Kaynak','Bir bilginin geldiği yer: kitap, ansiklopedi, öğretmen.']],
+ lessons:[
+ {id:'yzk1',title:'Sohbet robotu',ex:[
+  {t:'istem',q:'Bilge’den kediler hakkında bir bilmece iste.',parca:[
+    {m:'Kediler hakkında',g:1,yok:'Tabii, bilmece sorabilirim. Ama ne hakkında olsun? Bana bir konu söyle.'},
+    {m:'bana bir bilmece sor.',g:1,yok:'Kediler günde 12 ile 16 saat uyur. Bıyıklarıyla dar yerlerin genişliğini ölçer. Başka ne öğrenmek istersin?'},
+    {m:'Adım Elif Yılmaz.',y:'Bilmece için tam adını yazmana gerek yok. Adın soyadın kişisel bilgidir, yazmamak daha güvenli.'}],
+   cevap:'Dört ayağım var, mırlarım,\nFare görünce hemen koşarım.\nBen kimim?',tip:'Bilge’ye konuyu ve ne istediğini söylemelisin.',neden:'Konuyu ve isteği yazınca Bilge tam istediğini yaptı.',
+   sv:[{parca:[{m:'Kediler hakkında',g:1,yok:'Tabii, bilmece sorabilirim. Ama ne hakkında olsun? Bana bir konu söyle.'},{m:'bana bir bilmece sor.',g:1,yok:'Kediler günde 12 ile 16 saat uyur. Bıyıklarıyla dar yerlerin genişliğini ölçer. Başka ne öğrenmek istersin?'},{m:'Bir şeyler yap.',y:'"Bir şeyler" çok belirsiz. Ne istediğini açıkça yazınca seni daha iyi anlarım.'}]},{},
+       {parca:[{m:'Kediler hakkında',g:1,yok:'Tabii, bilmece sorabilirim. Ama ne hakkında olsun? Bana bir konu söyle.'},{m:'bana bir bilmece sor.',g:1,yok:'Kediler günde 12 ile 16 saat uyur. Bıyıklarıyla dar yerlerin genişliğini ölçer. Başka ne öğrenmek istersin?'},{m:'Adım Elif Yılmaz.',y:'Bilmece için tam adını yazmana gerek yok. Adın soyadın kişisel bilgidir, yazmamak daha güvenli.'},{m:'Kedim Pamuk 3 yaşında.',y:'Bunu bilmem gerekmiyor. Bilmeceyle ilgisi olmayan şeyleri yazmasan da olur.'}]}]},
+  {t:'info',h:'Sohbet robotu',p:'Sohbet robotu, yazdığın mesaja cevap yazan bir yapay zekâdır. Çok sayıda yazıdan öğrenmiştir ama <b>düşünen bir insan değildir</b>.'},
+  {t:'hizli',q:'Sohbet robotu bunu yapabilir mi?',sol:'Yapamaz',sag:'Yapabilir',sure:30,kartlar:[['Hikâye fikri vermek',1],['Bir konuyu basitçe anlatmak',1],['Her zaman doğruyu bilmek',0],['Yazındaki hataları göstermek',1],['Senin gibi hissetmek',0],['Senin yerine düşünmek',0]],tip:'Yazıyla yapılabilen işleri düşün.',neden:'Sohbet robotu yazıyla yardım eder ama her şeyi bilmez ve hissetmez.',
+   sv:[{kartlar:[['Hikâye fikri vermek',1],['Her zaman doğruyu bilmek',0],['Bir konuyu basitçe anlatmak',1],['Senin gibi hissetmek',0]]},{},{sure:22}]},
+  {t:'istem',q:'Bilge’den dinozorlar hakkında kısa bilgi iste.',parca:[
+    {m:'Dinozorlar hakkında',g:1,yok:'Bilgi verebilirim ama hangi konuda? Hayvanlar, uzay, yemekler... Bir konu seç.'},
+    {m:'bana 3 kısa bilgi ver.',g:1,yok:'Dinozorlar çok ilginç canlılardı! Ne öğrenmek istersin: nerede yaşadıklarını mı, ne yediklerini mi, neden yok olduklarını mı?'},
+    {m:'Telefonum 0532 123 45 67.',y:'Telefon numaranı yazmana hiç gerek yok. Numaran kişisel bilgidir, kimseyle paylaşma.'},
+    {m:'Lütfen',y:'Kibar olman güzel! Ama "lütfen" tek başına ne istediğini söylemiyor. Bu oyunda yalnız gereken parçaları seç.'}],
+   cevap:'1. Dinozorlar milyonlarca yıl önce yaşadı.\n2. Bazıları ot, bazıları et yiyordu.\n3. Kuşlar, dinozorların bugünkü akrabalarıdır.',tip:'Konu ve istek tamam mı? Gereksiz bir şey ekledin mi?',neden:'Kısa ve açık istek, kısa ve işe yarar bir cevap getirdi.',
+   sv:[{parca:[{m:'Dinozorlar hakkında',g:1,yok:'Bilgi verebilirim ama hangi konuda? Hayvanlar, uzay, yemekler... Bir konu seç.'},{m:'bana 3 kısa bilgi ver.',g:1,yok:'Dinozorlar çok ilginç canlılardı! Ne öğrenmek istersin: nerede yaşadıklarını mı, ne yediklerini mi, neden yok olduklarını mı?'},{m:'Telefonum 0532 123 45 67.',y:'Telefon numaranı yazmana hiç gerek yok. Numaran kişisel bilgidir, kimseyle paylaşma.'}]},{},{}]},
+  {t:'mc',boss:true,q:'Sohbet robotu bir bilgiyi çok emin yazdı. Bu, bilginin doğru olduğunu gösterir mi?',opts:['Hayır, emin yazsa da yanılabilir','Evet, emin yazıyorsa doğrudur','Evet, çünkü çok şey okumuş'],a:0,tip:'Robot ne kadar emin görünürse görünsün yanılabilir mi?',neden:'Sohbet robotu yanlış bilgiyi de emin bir dille yazabilir.'}
+ ]},
+ {id:'yzk2',title:'Açık ve net sor',ex:[
+  {t:'istem',q:'Bilge’den 4 satırlık bir uzay şiiri iste.',parca:[
+    {m:'Uzay hakkında',g:1,yok:'Şiir yazmayı severim! Ne hakkında olsun? Deniz, okul, uzay...'},
+    {m:'bir şiir yaz,',g:1,yok:'Uzay çok büyüktür. İçinde milyarlarca yıldız ve gezegen vardır. Güneş de bir yıldızdır. Ne öğrenmek istersin?'},
+    {m:'4 satır olsun.',g:1,yok:'Gece olunca yıldızlar yanar,\nAy dede gülüp bize bakar.\nRoketime binip uçarım,\nUzayda yeni dostlar bulurum.\nGezegenler sırayla döner,\nKuyruklu yıldız gelir geçer...\n(Şiir uzadıkça uzadı. Kaç satır istediğini söylemedin.)'},
+    {m:'bir şeyler yap,',y:'"Bir şeyler" çok belirsiz. Ne istediğini açıkça yazınca seni daha iyi anlarım.'}],
+   cevap:'Gece olunca yıldızlar yanar,\nAy dede gülüp bize bakar.\nRoketime binip uçarım,\nUzayda yeni dostlar bulurum.',tip:'İyi bir istekte konu, ne istediğin ve ayrıntı olur.',neden:'Konu, istek ve ayrıntı birlikte olunca Bilge tam istediğini yazdı.',
+   sv:[{parca:[{m:'Uzay hakkında',g:1,yok:'Şiir yazmayı severim! Ne hakkında olsun? Deniz, okul, uzay...'},{m:'bir şiir yaz.',g:1,yok:'Uzay çok büyüktür. İçinde milyarlarca yıldız ve gezegen vardır. Güneş de bir yıldızdır. Ne öğrenmek istersin?'},{m:'bir şeyler yap.',y:'"Bir şeyler" çok belirsiz. Ne istediğini açıkça yazınca seni daha iyi anlarım.'}],cevap:'Gece olunca yıldızlar yanar,\nAy dede gülüp bize bakar.\nRoketime binip uçarım,\nUzayda yeni dostlar bulurum.',q:'Bilge’den bir uzay şiiri iste.'},{},{}]},
+  {t:'info',h:'İyi bir istek',p:'İyi bir istekte <b>konu</b>, <b>ne istediğin</b> ve <b>ayrıntı</b> olur. Ne kadar açık yazarsan cevap o kadar işine yarar.'},
+  {t:'hizli',q:'Bu istek açık mı, belirsiz mi?',sol:'Belirsiz',sag:'Açık',sure:30,kartlar:[['Bir şey anlat',0],['Kuşlar neden uçar? Kısaca anlat.',1],['Ödev',0],['Kedime 3 isim öner',1],['Şunu yap',0],['Kesirleri pizza örneğiyle anlat',1]],tip:'Okuyan biri ne istediğini hemen anlar mı?',neden:'Açık istekte konu ve ne istendiği bellidir.',
+   sv:[{kartlar:[['Bir şey anlat',0],['Kedime 3 isim öner',1],['Ödev',0],['Kuşlar neden uçar? Kısaca anlat.',1]]},{},{sure:22,kartlar:[['Bir şey anlat',0],['Kuşlar neden uçar? Kısaca anlat.',1],['Ödev',0],['Kedime 3 isim öner',1],['Şunu yap',0],['Kesirleri pizza örneğiyle anlat',1],['Güzel bir şey yaz',0],['Mevsimleri 3 cümleyle anlat',1]]}]},
+  {t:'tamir',q:'Bu istekte bir satır belirsiz. Bul ve onar.',kod:'Konu: Hatay yemekleri\nİstek: bir şeyler yaz\nAyrıntı: 3 madde olsun',hata:1,sec:['İstek: en ünlü yemekleri listele','İstek: güzel bir şey yap','İstek: hepsini yaz'],cikti:['1. Künefe','2. Oruk','3. Humus'],duz:true,tip:'Hangi satır ne istediğini söylemiyor?',neden:'"Yemekleri listele" ne istediğini açıkça söyler.',
+   sv:[{kod:'Konu: Hatay yemekleri\nİstek: bir şeyler yaz'},{},{kod:'Konu: Hatay yemekleri\nİstek: bir şeyler yaz\nAyrıntı: 3 madde olsun\nBiçim: kısa yaz',tip:'Dört satırdan hangisi Bilge’ye hiçbir şey söylemiyor?'}]},
+  {t:'istem',boss:true,q:'Bilge’den kesirleri anlamana yardım etmesini iste.',parca:[
+    {m:'Bana kesirleri',g:1,yok:'Yardım ederim! Ama hangi konuyu anlatayım? Kesirler mi, çarpım tablosu mu?'},
+    {m:'pizza örneğiyle',g:1,yok:'Kesir, bir bütünün eşit parçalarını gösteren sayıdır. Üstteki sayıya pay, alttakine payda denir.'},
+    {m:'basitçe anlat.',g:1,yok:'Kesirler, a ve b tam sayı ve b sıfırdan farklı olmak üzere a/b biçiminde yazılan rasyonel sayılardır. Pizza dilimleri buna örnektir.'},
+    {m:'Adım Ali, 5-B’deyim.',y:'Kesirleri anlatmam için adını ve sınıfını bilmem gerekmiyor. Bunlar kişisel bilgidir, yazmasan daha iyi.'},
+    {m:'Çok hızlı yaz.',y:'Hızlı ya da yavaş, cevabı aynı sürede yazarım. Bu parça isteğe bir şey katmıyor.'}],
+   cevap:'Bir pizzayı 4 eşit dilime böldüğünü düşün. 1 dilim yersen pizzanın 1/4’ünü yemiş olursun. Alttaki sayı bütün dilimler, üstteki sayı yediğin dilimler.',tip:'Konu, nasıl anlatılacağı ve ne kadar basit olacağı yazılı mı?',neden:'Örnek isteyince Bilge kesirleri gözünde canlanacak şekilde anlattı.',
+   sv:[{parca:[{m:'Bana kesirleri',g:1,yok:'Yardım ederim! Ama hangi konuyu anlatayım? Kesirler mi, çarpım tablosu mu?'},{m:'pizza örneğiyle anlat.',g:1,yok:'Kesir, bir bütünün eşit parçalarını gösteren sayıdır. Üstteki sayıya pay, alttakine payda denir.'},{m:'Adım Ali, 5-B’deyim.',y:'Kesirleri anlatmam için adını ve sınıfını bilmem gerekmiyor. Bunlar kişisel bilgidir, yazmasan daha iyi.'}]},{},{}]}
+ ]},
+ {id:'yzk3',title:'Cevabı kontrol et',ex:[
+  {t:'hizli',q:'Bilge bunları yazdı. Hangisi doğru, hangisi yanlış?',sol:'Yanlış',sag:'Doğru',sure:30,kartlar:[['Örümceğin 8 bacağı vardır.',1],['Güneş, Dünya’nın çevresinde döner.',0],['Bir haftada 7 gün vardır.',1],['Türkiye’nin başkenti İstanbul’dur.',0],['Su 100 °C’de kaynar.',1],['Balina bir balıktır.',0]],tip:'Bildiğin bir şeyle karşılaştır. Emin değilsen kitaba bakarsın.',neden:'Sohbet robotu doğru ve yanlış bilgiyi aynı emin dille yazabilir.',
+   sv:[{kartlar:[['Örümceğin 8 bacağı vardır.',1],['Türkiye’nin başkenti İstanbul’dur.',0],['Bir haftada 7 gün vardır.',1],['Güneş, Dünya’nın çevresinde döner.',0]]},{},{sure:22,kartlar:[['Örümceğin 8 bacağı vardır.',1],['Güneş, Dünya’nın çevresinde döner.',0],['Bir haftada 7 gün vardır.',1],['Türkiye’nin başkenti İstanbul’dur.',0],['Su 100 °C’de kaynar.',1],['Balina bir balıktır.',0],['Yarasa bir memelidir.',1],['Ay kendi ışığını üretir.',0]]}]},
+  {t:'info',h:'Yapay zekâ yanılabilir',p:'Sohbet robotu bazen yanlış bilgiyi çok emin bir dille yazar. Önemli bir bilgiyi <b>kitaptan ya da öğretmeninden</b> kontrol et.'},
+  {t:'bagla',q:'Her bilgiyi kontrol edebileceğin yere bağla.',cift:[[null,'Bir kelimenin anlamı',null,'Sözlük'],[null,'Yarın yağmur yağacak mı?',null,'Hava durumu'],[null,'Fen dersindeki bir konu',null,'Ders kitabı']],tip:'Bu bilgi en çok nerede yazar?',neden:'Her bilginin en güvenilir olduğu bir kaynak vardır.',
+   sv:[{},{},{cift:[[null,'Bir kelimenin anlamı',null,'Sözlük'],[null,'Yarın yağmur yağacak mı?',null,'Hava durumu'],[null,'Fen dersindeki bir konu',null,'Ders kitabı'],[null,'Bir ilacın nasıl kullanılacağı',null,'Doktor ya da eczacı']]}]},
+  {t:'tamir',q:'Bilge’nin cevabında bir satır yanlış. Bul ve düzelt.',kod:'Ay, Dünya’nın uydusudur.\nAy kendi ışığını üretir.\nAy’a ilk kez 1969’da insan indi.',hata:1,sec:['Ay, Güneş’in ışığını yansıtır.','Ay’ın ışığı yıldızlardan gelir.','Ay geceleri ateş gibi yanar.'],cikti:['Cevap düzeldi'],duz:true,tip:'Ay geceleri neden parlak görünür?',neden:'Ay ışık üretmez, Güneş’ten gelen ışığı yansıtır.',
+   sv:[{kod:'Ay, Dünya’nın uydusudur.\nAy kendi ışığını üretir.'},{},{kod:'Ay, Dünya’nın uydusudur.\nAy kendi ışığını üretir.\nAy’a ilk kez 1969’da insan indi.\nAy’da hava yoktur.',tip:'Dört satırı tek tek düşün. Ay geceleri neden parlak görünür?'}]},
+  {t:'mc',boss:true,q:'Bilge ödevin için bir tarih yazdı. Kitabında başka bir tarih var. Ne yaparsın?',opts:['Öğretmenime sorup doğrusunu bulurum','Bilge’ninkini yazarım, o daha yeni','İkisini de yazarım'],a:0,tip:'İki kaynak farklı söylüyorsa hangisine güvenirsin?',neden:'Ders kitabı ve öğretmen, sohbet robotundan daha güvenilir kaynaklardır.'}
+ ]},
+ {id:'yzk4',title:'Güvende kal',ex:[
+  {t:'istem',q:'Bilge’den doğum günü partin için oyun fikri iste.',parca:[
+    {m:'Doğum günü partim için',g:1,yok:'Oyun fikri verebilirim! Ama ne için? Teneffüs, araba yolculuğu, parti...'},
+    {m:'3 oyun fikri ver.',g:1,yok:'Doğum günün kutlu olsun! Partin harika geçsin. Sana nasıl yardım edebilirim?'},
+    {m:'Ev adresim Cumhuriyet Mahallesi 12.',y:'Adresini yazmana gerek yok. Ev adresi kişisel bilgidir, internette kimseyle paylaşılmaz.'},
+    {m:'Annemin telefonu 0555 000 00 00.',y:'Telefon numarası kişisel bilgidir. Ne seninkini ne de ailenden birininkini yaz.'}],
+   cevap:'1. Sandalye kapmaca\n2. Hazine avı\n3. Balon patlatma yarışı',tip:'Oyun fikri için hangi bilgiler gerçekten gerekli?',neden:'Kişisel bilgi yazmadan da istediğin cevabı aldın.',
+   sv:[{parca:[{m:'Doğum günü partim için',g:1,yok:'Oyun fikri verebilirim! Ama ne için? Teneffüs, araba yolculuğu, parti...'},{m:'3 oyun fikri ver.',g:1,yok:'Doğum günün kutlu olsun! Partin harika geçsin. Sana nasıl yardım edebilirim?'},{m:'Ev adresim Cumhuriyet Mahallesi 12.',y:'Adresini yazmana gerek yok. Ev adresi kişisel bilgidir, internette kimseyle paylaşılmaz.'}]},{},
+       {parca:[{m:'Doğum günü partim için',g:1,yok:'Oyun fikri verebilirim! Ama ne için? Teneffüs, araba yolculuğu, parti...'},{m:'3 oyun fikri ver.',g:1,yok:'Doğum günün kutlu olsun! Partin harika geçsin. Sana nasıl yardım edebilirim?'},{m:'Ev adresim Cumhuriyet Mahallesi 12.',y:'Adresini yazmana gerek yok. Ev adresi kişisel bilgidir, internette kimseyle paylaşılmaz.'},{m:'Annemin telefonu 0555 000 00 00.',y:'Telefon numarası kişisel bilgidir. Ne seninkini ne de ailenden birininkini yaz.'},{m:'Partim cumartesi saat 3’te.',y:'Ne zaman evde olmadığını ya da nerede olacağını yazmamak daha güvenli. Oyun fikri için gerekmiyor.'}]}]},
+  {t:'info',h:'Kişisel bilgi senindir',p:'Tam adın, adresin, okulun, telefonun ve şifren <b>kişisel bilgidir</b>. Bunları sohbet robotuna yazmayız.'},
+  {t:'ayir',q:'Sohbet robotuna bunu yazar mısın?',kutular:['Yazarım','Yazmam'],ogeler:[['Dinozorlar neden yok oldu?',0],['Ev adresim',1],['Bir hikâye fikri',0],['Şifrem',1],['Okulumun adı ve sınıfım',1],['En sevdiğim renk',0]],tip:'Seni bulmaya ya da hesabına girmeye yarayan bilgi kişiseldir.',neden:'Adres, şifre ve okul gibi bilgiler seni korumak için gizli kalır.',
+   sv:[{ogeler:[['Dinozorlar neden yok oldu?',0],['Ev adresim',1],['Bir hikâye fikri',0],['Şifrem',1]]},{},{ogeler:[['Dinozorlar neden yok oldu?',0],['Ev adresim',1],['Bir hikâye fikri',0],['Şifrem',1],['Okulumun adı ve sınıfım',1],['En sevdiğim renk',0],['Bir matematik sorusu',0],['Yüzümün fotoğrafı',1]]}]},
+  {t:'sec',q:'Bir uygulama bunlardan birini istedi. Hangisini asla vermezsin?',kart:[['kitap','Kitap önerisi'],['yazi:****','Şifren'],['cicek','Çiçek resmi']],a:1,tip:'Hangisini bilen biri senin hesabına girebilir?',neden:'Şifreni yalnız sen ve ailen bilmelisin.',
+   sv:[{},{q:'Sohbette bunlardan biri istendi. Hangisini yazmazsın?',kart:[['yazi:Mavi','En sevdiğin renk'],['yazi:Ev','Ev adresin'],['kitap','Sevdiğin kitap']],a:1},{q:'Bunlardan hangisi kişisel bilgidir?',kart:[['yazi:Uzay','Merak ettiğin konu'],['yazi:Okul','Okulunun adı'],['yazi:7×8','Bir çarpma sorusu']],a:1}]},
+  {t:'mc',boss:true,q:'Bir uygulama "Fotoğrafını yükle, seni çizgi film yapayım" diyor. Ne yaparsın?',opts:['Önce ailemden izin alırım','Hemen yüklerim, nasılsa eğlenceli','Arkadaşımın fotoğrafını yüklerim'],a:0,tip:'Yüzün de kişisel bilgidir.',neden:'Bir fotoğraf internete bir kez gidince geri almak çok zordur.'}
+ ]},
+ {id:'yzk5',title:'Görev: Ödev arkadaşı',gorev:{h:'Ödev arkadaşı',p:'Elif’in fen ödevi var: Bitkiler nasıl beslenir? Bilge’yi kopya için değil, öğrenmek için kullanmasına yardım et.'},ex:[
+  {t:'hizli',q:'Bu istek öğrenmek için mi, kopya için mi?',sol:'Kopya',sag:'Öğrenmek',sure:30,kartlar:[['Ödevimi baştan sona yaz',0],['Fotosentezi basitçe anlat',1],['Yazdığım paragraftaki hatayı göster',1],['Cevapları ver, ben kopyalarım',0],['Bana 3 soru sor, ben cevaplayayım',1],['Benim yazmışım gibi bir ödev yaz',0]],tip:'İşi kim yapıyor, sen mi Bilge mi?',neden:'Öğrenen, işi kendisi yapan ve anlamadığını soran kişidir.',
+   sv:[{kartlar:[['Ödevimi baştan sona yaz',0],['Fotosentezi basitçe anlat',1],['Cevapları ver, ben kopyalarım',0],['Bana 3 soru sor, ben cevaplayayım',1]]},{},{sure:22}]},
+  {t:'istem',q:'Bilge’den fotosentezi anlamak için yardım iste.',parca:[
+    {m:'Fotosentezi',g:1,yok:'Sana yardım ederim! Hangi konuyu anlatayım?'},
+    {m:'bir çocuğa anlatır gibi',g:1,yok:'Fotosentez, klorofil içeren hücrelerde ışık enerjisinin kimyasal enerjiye dönüştürüldüğü ve glikoz sentezlendiği süreçtir.'},
+    {m:'kısaca anlat.',g:1,yok:'Bitkiler güneş ışığını yakalar... Bir de köklerin yapısı var... Yaprakların içinde küçük yeşil parçalar bulunur... (Cevap çok uzadı. Kısa istediğini yazmadın.)'},
+    {m:'Ödevimi de sen yaz.',y:'Ödevini senin yerine yazarsam sen öğrenemezsin. Önce sen yaz, ben okuyup yardım edeyim.'}],
+   cevap:'Bitkiler yapraklarıyla güneş ışığını yakalar. Kökleriyle su, havadan da karbondioksit alır. Bunlardan kendi besinini yapar ve havaya oksijen verir.',tip:'Konu, nasıl anlatılacağı ve uzunluk yazılı mı? Kopya isteği var mı?',neden:'Anlamak için istediğin cevap, ödevini kendin yazmana yardım eder.',
+   sv:[{parca:[{m:'Fotosentezi',g:1,yok:'Sana yardım ederim! Hangi konuyu anlatayım?'},{m:'bir çocuğa anlatır gibi anlat.',g:1,yok:'Fotosentez, klorofil içeren hücrelerde ışık enerjisinin kimyasal enerjiye dönüştürüldüğü ve glikoz sentezlendiği süreçtir.'},{m:'Ödevimi de sen yaz.',y:'Ödevini senin yerine yazarsam sen öğrenemezsin. Önce sen yaz, ben okuyup yardım edeyim.'}]},{},{}]},
+  {t:'sira',q:'Elif ödevini hangi sırayla yapmalı?',kart:[['kitap','Konuyu kitaptan oku'],['yazi:Soru','Anlamadığını Bilge’ye sor'],['yazi:Yaz','Kendi cümlelerinle yaz']]},
+  {t:'tamir',q:'Elif’in isteğinde bir satır kopya istiyor. Bul ve onar.',kod:'Konu: Bitkilerin beslenmesi\nİstek: Ödevimi sen yaz\nAyrıntı: 5. sınıfa uygun olsun',hata:1,sec:['İstek: Yazdığımı oku, eksiğimi söyle','İstek: Ödevi daha uzun yaz','İstek: Cevapları gizlice ver'],cikti:['Eksiğin: Oksijeni yazmamışsın.'],duz:true,tip:'Hangi istekte Elif işi kendisi yapıyor?',neden:'Eksiğini öğrenen Elif ödevini kendisi tamamlar.'},
+  {t:'istem',boss:true,q:'Bilge’den ödevini kontrol etmesini iste.',parca:[
+    {m:'Fen ödevimdeki paragrafı',g:1,yok:'Kontrol edebilirim! Ama neyi kontrol edeyim? Bana yazını gönder.'},
+    {m:'okuyup hatalarımı söyle,',g:1,yok:'Senin için yepyeni bir paragraf yazdım, bunu kopyalayabilirsin: "Bitkiler güneş ışığıyla..." (Ama böyle sen öğrenemezsin.)'},
+    {m:'düzeltmeyi ben yapacağım.',g:1,yok:'Hatalarını buldum ve hepsini düzelttim. İşte yeni hâli... (Düzeltmeyi senin yapmak istediğini söylemedin, sen bir şey öğrenmedin.)'},
+    {m:'Okul numaram 1234.',y:'Okul numaran kişisel bilgidir. Ödevi kontrol etmem için gerekmiyor.'},
+    {m:'Baştan sen yaz.',y:'Ödevi baştan ben yazarsam sen öğrenemezsin. Sen yaz, ben hatalarını göstereyim.'}],
+   cevap:'Paragrafın güzel! İki yere bakmanı öneririm: Bitkiler suyu yapraktan değil, kökten alır. Bir de oksijenin nereye gittiğini yazmamışsın.',tip:'Bilge ne yapsın, sen ne yapacaksın? Gereksiz ya da kişisel bir parça var mı?',neden:'Hatalarını öğrenip kendin düzeltince hem ödevin hem bilgin senin olur.',
+   sv:[{parca:[{m:'Fen ödevimdeki paragrafı',g:1,yok:'Kontrol edebilirim! Ama neyi kontrol edeyim? Bana yazını gönder.'},{m:'okuyup hatalarımı söyle.',g:1,yok:'Senin için yepyeni bir paragraf yazdım, bunu kopyalayabilirsin: "Bitkiler güneş ışığıyla..." (Ama böyle sen öğrenemezsin.)'},{m:'Baştan sen yaz.',y:'Ödevi baştan ben yazarsam sen öğrenemezsin. Sen yaz, ben hatalarını göstereyim.'}]},{},{}]}
+ ]}
+],
+ kupa:[
+  {t:'mc',q:'Sohbet robotu cevaplarını nasıl yazar?',opts:['Okuduğu çok sayıda yazıdan öğrendiklerine göre','Bizim gibi düşünüp hissederek','İçinde gizlenen bir insan yazar'],a:0,tip:'Makine örneklerden öğrenir, sohbet robotu da öyle.'},
+  {t:'ayir',q:'Sohbet robotuna bunu yazar mısın?',kutular:['Yazarım','Yazmam'],ogeler:[['Bir bilmece',0],['Şifrem',1],['Uzay hakkında bir soru',0],['Ev adresim',1]],tip:'Seni bulmaya ya da hesabına girmeye yarayan bilgi kişiseldir.'},
+  {t:'mc',q:'Bir videoda ünlü biri çok tuhaf şeyler söylüyor. Ne düşünürsün?',opts:['Yapay zekâyla yapılmış olabilir, kontrol ederim','Videodaysa kesin gerçektir','Hemen arkadaşlarıma gönderirim'],a:0,tip:'Yapay zekâ gerçek gibi görünen video da yapabilir.'},
+  {t:'tamir',q:'Bu istekte bir satır belirsiz. Bul ve onar.',kod:'Konu: Deniz canlıları\nİstek: bir şey yaz\nAyrıntı: kısa olsun',hata:1,sec:['İstek: 3 deniz canlısını anlat','İstek: güzel olsun','İstek: hepsini yaz'],cikti:['1. Yunus 2. Ahtapot 3. Deniz yıldızı'],duz:true,tip:'Hangi satır ne istediğini söylemiyor?'},
+  {t:'mc',q:'Hangisi yapay zekâyı öğrenmek için kullanmaktır?',opts:['Anlamadığım konuyu basitçe anlatmasını istemek','Ödevimi baştan sona yazdırmak','Sınav cevaplarını sormak'],a:0,tip:'İşi kim yapıyor, sen mi robot mu?'},
+  {t:'bagla',q:'Her bilgiyi kontrol edebileceğin yere bağla.',cift:[[null,'Kelimenin anlamı',null,'Sözlük'],[null,'Yarınki hava',null,'Hava durumu'],[null,'Fen konusu',null,'Ders kitabı']],tip:'Bu bilgi en çok nerede yazar?'}
  ]};

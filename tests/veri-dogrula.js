@@ -114,6 +114,14 @@ window.bkDogrula = function () {
         if (tekrar(O.map(o => o[0]))) ekle(yer, ex.t + ': aynı öğe iki kez var');
         if (new Set(O.map(o => o[1])).size < 2) ekle(yer, ex.t + ': bütün öğeler aynı kutuda');
         break; }
+      case 'istem': {
+        const P = ex.parca || [];
+        if (P.length < 3 || P.some(p => bos(p.m))) { ekle(yer, 'istem: en az 3 parça gerekli'); break; }
+        if (!P.some(p => p.g)) ekle(yer, 'istem: gerekli parça yok');
+        if (tekrar(P.map(p => p.m))) ekle(yer, 'istem: aynı parça iki kez var');
+        P.forEach(p => { if (p.g && bos(p.yok)) ekle(yer, 'istem: gerekli parçanın eksik cevabı yok (' + p.m + ')'); if (!p.g && bos(p.y)) ekle(yer, 'istem: fazla parçanın açıklaması yok (' + p.m + ')'); });
+        if (bos(ex.cevap)) ekle(yer, 'istem: doğru cevap yok');
+        break; }
       case 'tahmin':
         if (!Array.isArray(ex.opts) || !idx(ex.a, ex.opts.length) || tekrar(ex.opts)) ekle(yer, 'tahmin: şıklar ya da cevap hatalı');
         if (typeof FIG === 'object') [ex.once, ex.sonra].forEach(f => { if (f && !FIG[f]) ekle(yer, 'tahmin: görsel yok (' + f + ')'); });
@@ -145,7 +153,7 @@ window.bkDogrula = function () {
     [e].concat(e.sv || []).forEach(x => { if (x.q && x.q.length > 95) ekle(yer + '#' + i, 'soru uzun: ' + x.q); }); });
   U.filter(u => !u.ilk).forEach(u => { u.lessons.forEach(l => { kural(l.ex, l.id);
       if (l.ex.filter(e => e.sv).length < 2) ekle(l.id, 'zorluğu uyarlanan en az 2 alıştırma gerekli');
-      if (l.ex.filter(e => e.t === 'mc').length > 1) ekle(l.id, 'birden çok mc'); if (!l.ex.some(e => ['oyna', 'yerlestir', 'bagla', 'devre', 'kod', 'kaydir', 'canli', 'robot'].includes(e.t))) ekle(l.id, 'elle oynanan alıştırma yok'); });
+      if (l.ex.filter(e => e.t === 'mc').length > 1) ekle(l.id, 'birden çok mc'); if (!l.ex.some(e => ['oyna', 'yerlestir', 'bagla', 'devre', 'kod', 'kaydir', 'canli', 'robot', 'ogret', 'istem', 'kopru', 'pwm', 'agirlik', 'cad', 'lehim', 'oyun'].includes(e.t))) ekle(l.id, 'elle oynanan alıştırma yok'); });
     kural(u.kupa, 'kupa ' + u.id); });
   const lids = ALL_LESSONS.map(l => l.id);
   if (tekrar(lids)) ekle('dersler', 'ders kimliği tekrar ediyor');

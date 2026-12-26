@@ -1,13 +1,14 @@
-/* #BilimKıvılcımı · Alanlar: Yazılım, Mekanik, Elektronik
+/* #BilimKıvılcımı · Alanlar: Yazılım, Mekanik, Elektronik, Yapay Zeka
    Her alan, kodlama yolundaki gibi ünitelerden oluşan bir yol haritasıdır.
    Yeni ünite eklemek için U.push(...) ile field alanı verilmiş bir ünite ekleyin.
    Ünitenin dersleri, rehberi (guide) ve kupa adı (badge) olmalı. "soon" listesi yolun sonunda "Yakında" diye görünür. */
 'use strict';
 
 const FIELDS=[
- {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, yapay zekâdan kendi oyununa kadar.',soon:[]},
+ {id:'yazilim',title:'Yazılım',icon:'code',desc:'Algoritmadan Python\'a, fonksiyonlardan kendi oyununa kadar.',soon:[]},
  {id:'mekanik',title:'Mekanik',icon:'gear',desc:'Kuvvetten dişlilere, basit makinelerden robotun mekanik sistemlerine.',soon:[]},
- {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, sensörlerden Arduino ile kodlamaya.',soon:[]}
+ {id:'elektronik',title:'Elektronik',icon:'chip',desc:'Akımdan devrelere, sensörlerden Arduino ile kodlamaya.',soon:[]},
+ {id:'yapayzeka',title:'Yapay Zeka',icon:'bulb',desc:'Makine nasıl öğrenir, yapay zekâ akıllıca nasıl kullanılır.',soon:[]}
 ];
 U.forEach(u=>{if(!u.field)u.field='yazilim'});
 U.forEach((u,i)=>{if(!u.badge)u.badge=['Algoritmacı','Döngü Ustası','Karar Verici','Kutu Bekçisi','Pythoncu'][i]});
@@ -41,5 +42,7 @@ U.push(ELK7,MEK7);
 U.push(YAZ10);
 /* Mekanik 8. ünite (CAD ile Robot Tasarımı) ve Elektronik 8. ünite (Lehim ve Konnektörler): js/cadlehim.js */
 U.push(MEK8,ELK8);
+/* Yapay Zeka 2. ünite (Yapay Zekâyı Kullan): js/yapayzeka.js. 1. ünite YAZ9 (u9) bu alana taşındı. */
+U.push(YZK2);
 
 /* Ders listeleri, sözlük ve kimlikler js/dersler.js içinde kurulur. */

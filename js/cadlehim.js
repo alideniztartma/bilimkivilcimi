@@ -98,104 +98,155 @@ Object.assign(FIG,{
 const MEK8={id:'mk8',field:'mekanik',ord:8.7,icon:'printer',title:'CAD ile Robot Tasarımı',desc:'Parçanı önce bilgisayarda yap.',badge:'Tasarım Kaptanı',
  guide:[{h:'CAD nedir?',p:'CAD, parçaları bilgisayarda üç boyutlu çizmektir. Kesmeden ve basmadan önce hataları görürüz.'},
         {h:'Üç adım',p:'Önce düz bir eskiz çiz, sonra ölçü ver, en son kalınlık ver.'},
-        {h:'Boşluk bırak',p:'3 mm cıvata tam 3 mm deliğe zor girer. Deliği biraz geniş yaparız.'}],
+        {h:'Boşluk bırak',p:'3 mm cıvata tam 3 mm deliğe zor girer. Deliği biraz geniş yaparız, örneğin 3,2 mm.'}],
  gloss:[
   ['CAD','Parçaları bilgisayarda çizip tasarlama.'],
   ['Eskiz','Parçanın düz, kalınlığı olmayan ilk çizimi.'],
   ['Milimetre (mm)','Küçük uzunluk birimi. 10 mm = 1 cm.'],
   ['Montaj','Parçaların bilgisayarda birleştirilmiş hâli.'],
+  ['Çakışma','Ekranda iki parçanın iç içe girmesi.'],
   ['3B yazıcı','Tasarımı kat kat eriterek gerçek parçaya çeviren makine.']],
  lessons:[
  {id:'mkc1',title:'Önce bilgisayarda',ex:[
-  {t:'info',fig:'clAdim',h:'Çiz, ölç, kalınlaştır',p:'<b>CAD</b> programında parça üç adımda doğar.',adim:['Düz bir <b>eskiz</b> çiz.','Kenarlara <b>ölçü</b> ver.','<b>Kalınlık</b> ver: çizim gerçek bir parçaya dönüşür.']},
-  {t:'cad',q:'İlk parçan! Ölçüleri hedefe getir.',bas:{en:20,boy:20},hedef:{en:60,boy:40,kal:10,delik:0},ac:['en','boy'],goster:true,tip:'En sağa doğru, boy arkaya doğru uzar.'},
-  {t:'order',lines:true,q:'CAD adımlarını sırala.',items:['Eskiz çiz','Ölçü ver','Kalınlık ver'],tip:'Kalınlık en son gelir.'},
-  {t:'mc',q:'Parçayı kesmeden önce neden bilgisayarda çizeriz?',opts:['Hatayı malzeme harcamadan görürüz','Bilgisayar ısınsın diye','Parça ağırlaşsın diye'],a:0,tip:'Ekranda düzeltmek bedavadır.'},
-  {t:'mc',boss:true,q:'Eskiz çizdin ama parça hâlâ kâğıt gibi düz. Hangi adım eksik?',opts:['Kalınlık vermek','Renk vermek','Kaydetmek'],a:0,tip:'Kalınlık verince üç boyutlu olur.'}
+  {t:'cad',q:'İlk parçan. Kaydırıcılarla ölçüleri hedefe getir.',bas:{en:20,boy:20},hedef:{en:60,boy:40,kal:10,delik:0},ac:['en','boy'],goster:true,tip:'En sağa doğru, boy arkaya doğru uzar.',neden:'Ekranda ölçü değiştirmek bedavadır, malzeme harcanmaz.',
+   sv:[{bas:{en:20,boy:20},hedef:{en:50,boy:40,kal:10,delik:0}},
+       {},
+       {q:'İlk parçan. Üç ölçüyü de hedefe getir.',bas:{en:20,boy:20,kal:5},hedef:{en:70,boy:50,kal:15,delik:0},ac:['en','boy','kal']}]},
+  {t:'info',fig:'clAdim',h:'Çiz, ölç, kalınlaştır',p:'<b>CAD</b>, parçayı bilgisayarda çizmektir. Parça üç adımda doğar.',adim:['Önce düz bir <b>eskiz</b> çizip kenarlara ölçü verirsin.','Sonra <b>kalınlık</b> verirsin, çizim gerçek bir parçaya dönüşür.']},
+  {t:'sira',q:'CAD adımlarına sırayla dokun.',kart:[['yazi:Eskiz','Eskiz çiz'],['yazi:40 mm','Ölçü ver'],['yazi:Kalınlık','Kalınlık ver'],['yazi:3B','Yazıcıda bas']],tip:'Yazıcı kâğıt gibi düz bir çizimi basamaz.',
+   sv:[{kart:[['yazi:Eskiz','Eskiz çiz'],['yazi:40 mm','Ölçü ver'],['yazi:Kalınlık','Kalınlık ver']]},
+       {},
+       {kart:[['olcualeti','Gerçek parçayı ölç'],['yazi:Eskiz','Eskiz çiz'],['yazi:40 mm','Ölçü ver'],['yazi:Kalınlık','Kalınlık ver'],['yazi:3B','Yazıcıda bas']]}]},
+  {t:'hizli',q:'Bu iş ekranda mı yapılır, atölyede mi? Hızlıca ayır.',sol:'Atölyede',sag:'Ekranda',sure:25,kartlar:[['Eskiz çizmek',1],['Parçayı zımparalamak',0],['Kalınlık vermek',1],['Cıvatayı sıkmak',0],['Ölçüyü değiştirmek',1],['Basılan parçayı takmak',0]],tip:'Elinde bir alet gerekiyorsa atölye işidir.'},
+  {t:'mc',q:'Parçayı kesmeden önce neden bilgisayarda çizeriz?',opts:['Hatayı malzeme harcamadan görürüz','Bilgisayarda çizilen parça daha sağlam olur','Böylece hiç ölçü almamıza gerek kalmaz'],a:0,tip:'Ekranda bir hatayı düzeltmek sana neye mal olur?',neden:'Ekranda düzeltmek bedavadır, kesilmiş malzeme ise geri gelmez.'},
+  {t:'tamir',duz:true,boss:true,q:'Bu planla parça kâğıt gibi düz çıkar. Hatayı bul ve onar.',kod:'Kare bir eskiz çiz\nKenarlara 40 mm yaz\nKalınlığı 0 mm yap\nYazıcıda bas',hata:2,sec:['Kalınlığı 10 mm yap','Kenarları 80 mm yap','Eskizi daire yap'],cikti:['40 × 40 × 10 mm bir parça'],tip:'Hangi satır parçayı üç boyutlu yapacaktı?',neden:'Kalınlık sıfır olursa parça yalnızca düz bir çizim olarak kalır.'}
  ]},
  {id:'mkc2',title:'Milimetrik iş',ex:[
-  {t:'info',h:'Mühendisler milimetre konuşur',p:'CAD’de ölçüler çoğu zaman <b>milimetre</b> ile yazılır. 1 santimetre 10 milimetredir.'},
-  {t:'type',q:'Parça 6 cm uzunluğunda. Kaç mm yazarız?',a:['60','altmış'],tip:'6 × 10 = 60.'},
-  {t:'cad',q:'Çizimde 5 cm en, 3 cm boy yazıyor. Milimetreye çevirip ayarla.',bas:{en:20,boy:60},hedef:{en:50,boy:30,kal:10,delik:0},ac:['en','boy'],tip:'5 cm = 50 mm, 3 cm = 30 mm.'},
-  {t:'tahmin',once:'clParca',sonra:'clDelik',q:'3 mm cıvata, tam 3 mm deliğe girer mi?',opts:['Çok zor girer','Rahatça girer','Delikten düşer'],a:0,neden:'Yazıcı ve matkap kusursuz değildir. Deliği biraz geniş çizeriz, örneğin 3,2 mm.',tip:'İkisi aynı ölçüde olunca hiç boşluk kalmaz.'},
-  {t:'line',plain:true,q:'5 mm cıvata için hangi delik en uygun?',lines:['4,8 mm','5 mm','5,3 mm','9 mm'],a:[2],tip:'Biraz geniş olmalı. 9 mm ise çok bol kalır.'},
-  {t:'mc',boss:true,q:'Yanlışlıkla 50 mm yerine 50 cm yazdın. Parça ne kadar büyük olur?',opts:['10 kat uzun','2 kat uzun','Aynı kalır'],a:0,tip:'50 cm = 500 mm.'}
+  {t:'cad',q:'Çizimde en 5 cm, boy 3 cm yazıyor. Milimetreye çevirip ayarla.',bas:{en:20,boy:60},hedef:{en:50,boy:30,kal:10,delik:0},ac:['en','boy'],tip:'Her santimetrede 10 milimetre vardır.',neden:'5 cm = 50 mm, 3 cm = 30 mm.',
+   sv:[{q:'Parça 4 cm eninde. Eni milimetreyle ayarla.',bas:{en:20},hedef:{en:40,boy:40,kal:10,delik:0},ac:['en'],neden:'4 cm = 40 mm.'},
+       {},
+       {q:'En 8 cm, boy 6 cm, kalınlık 1,5 cm. Hepsini mm ile ayarla.',bas:{en:20,boy:20,kal:5},hedef:{en:80,boy:60,kal:15,delik:0},ac:['en','boy','kal'],neden:'8 cm = 80 mm, 6 cm = 60 mm, 1,5 cm = 15 mm.'}]},
+  {t:'info',h:'Mühendisler milimetre konuşur',p:'CAD’de ölçüler çoğu zaman <b>milimetre</b> (mm) ile yazılır. 1 cm, 10 mm eder.'},
+  {t:'bagla',q:'Her ölçüyü milimetre karşılığına bağla.',cift:[[null,'2 cm',null,'20 mm'],[null,'7 cm',null,'70 mm'],[null,'0,5 cm',null,'5 mm'],[null,'12 cm',null,'120 mm']],tip:'Santimetreyi 10 ile çarp. Virgüllü sayıda da aynısı geçerli.',
+   sv:[{cift:[[null,'2 cm',null,'20 mm'],[null,'5 cm',null,'50 mm'],[null,'9 cm',null,'90 mm']]},
+       {},
+       {cift:[[null,'1,2 cm',null,'12 mm'],[null,'12 cm',null,'120 mm'],[null,'0,3 cm',null,'3 mm'],[null,'3 cm',null,'30 mm']]}]},
+  {t:'tahmin',once:'clParca',sonra:'clDelik',q:'3 mm cıvata, tam 3 mm deliğe girer mi?',opts:['Çok zor girer, belki hiç girmez','Rahatça girer','Delikten geçip düşer'],a:0,tip:'İkisi aynı ölçüdeyse aralarında ne kadar boşluk kalır?',neden:'Yazıcı ve matkap kusursuz değildir. Deliği biraz geniş çizeriz, örneğin 3,2 mm.'},
+  {t:'sec',q:'5 mm cıvata için hangi delik en uygun?',kart:[['yazi:4,8 mm','4,8 mm'],['yazi:5 mm','5 mm'],['yazi:5,3 mm','5,3 mm'],['yazi:9 mm','9 mm']],a:2,tip:'Biraz pay olmalı ama cıvata delikte sallanmamalı.',neden:'Delik cıvatadan biraz geniş olunca rahat girer ve sallanmaz.',
+   sv:[{q:'3 mm cıvata için hangi delik en uygun?',kart:[['yazi:2,5 mm','2,5 mm'],['yazi:3,2 mm','3,2 mm'],['yazi:8 mm','8 mm']],a:1},
+       {},
+       {q:'8 mm mil için hangi delik en uygun?',kart:[['yazi:7,8 mm','7,8 mm'],['yazi:8 mm','8 mm'],['yazi:8,4 mm','8,4 mm'],['yazi:12 mm','12 mm']],a:2}]},
+  {t:'mc',boss:true,q:'50 mm yazacaktın, yanlışlıkla 50 cm yazdın. Parça ne olur?',opts:['10 kat uzun olur','2 kat uzun olur','Aynı kalır, sayı değişmedi'],a:0,tip:'50 cm kaç milimetre eder? Önce onu hesapla.',neden:'50 cm = 500 mm, bu da 50 mm’nin 10 katı.'}
  ]},
  {id:'mkc3',title:'Parçalar buluşuyor',ex:[
-  {t:'info',h:'Montaj',p:'Parçaları ekranda birleştirmeye <b>montaj</b> denir. İki parça iç içe geçiyorsa program bunu gösterir. Buna <b>çakışma</b> denir.'},
-  {t:'cad',q:'Sensör 40 mm geniş. İki yanında 10’ar mm boşluk kalsın. En kaç olmalı?',bas:{en:30},hedef:{en:60,boy:40,kal:10,delik:0},ac:['en'],tip:'10 + 40 + 10 = 60.'},
-  {t:'cad',q:'Üstüne 10 mm delik aç, kalınlığı 15 mm yap.',bas:{kal:5,delik:0},hedef:{en:60,boy:50,kal:15,delik:10},ac:['kal','delik'],tip:'Delik kaydırıcısı ortadaki deliğin çapını ayarlar.'},
-  {t:'mc',q:'Ekranda motor, tekerleğin içine giriyor. Ne yaparız?',opts:['Yerini ya da ölçüsünü değiştiririz','Görmezden geliriz','Motoru kırarız'],a:0,tip:'Gerçekte iki parça aynı yerde duramaz.'},
-  {t:'type',q:'100 mm profilde iki ucundan 20’şer mm içeride birer delik var. Delikler arası kaç mm?',a:['60','altmış'],tip:'100 − 20 − 20 = 60.'},
-  {t:'mc',boss:true,q:'Bastığın parça çok ağır oldu ama sağlamlığı fazla bile. Ne denersin?',opts:['İçinden boşluklar çıkarırım','Daha kalın yaparım','Boyarım'],a:0,tip:'Robot parçalarındaki delikler bu yüzdendir: hafif ve yine sağlam.'}
+  {t:'cad',q:'Sensör 40 mm geniş. İki yanına 10’ar mm pay bırak, eni ayarla.',bas:{en:30},hedef:{en:60,boy:40,kal:10,delik:0},ac:['en'],tip:'Pay sensörün iki yanına da eklenir.',neden:'10 + 40 + 10 = 60 mm.',
+   sv:[{q:'Sensör 30 mm geniş. İki yanına 10’ar mm pay bırak, eni ayarla.',hedef:{en:50,boy:40,kal:10,delik:0},neden:'10 + 30 + 10 = 50 mm.'},
+       {},
+       {q:'Sensör 50 mm eninde, 30 mm boyunda. Her yanına 10 mm pay bırak.',bas:{en:30,boy:20},hedef:{en:70,boy:50,kal:10,delik:0},ac:['en','boy'],neden:'En 10 + 50 + 10 = 70 mm, boy 10 + 30 + 10 = 50 mm.'}]},
+  {t:'info',h:'Montaj',p:'Parçaları ekranda birleştirmeye <b>montaj</b> denir. İki parça iç içe girerse buna <b>çakışma</b> denir.'},
+  {t:'evet',q:'Ekrandaki bu durum bir çakışma mı?',kart:[['motor','Motor tekerin içine girmiş',true],['civata','Cıvata deliğinden geçiyor',false],['kutu','İki kutu birbirinin içine girmiş',true],['mesafesensor','Sensör tutucuya değiyor ama girmiyor',false]],tip:'Gerçekte iki katı parça aynı yeri paylaşabilir mi?'},
+  {t:'cad',q:'Tutucunun ortasına 10 mm delik aç, kalınlığı 15 mm yap.',bas:{kal:5,delik:0},hedef:{en:60,boy:50,kal:15,delik:10},ac:['kal','delik'],tip:'Delik kaydırıcısı ortadaki deliğin çapını ayarlar.'},
+  {t:'sec',q:'100 mm çubukta iki uçtan 20’şer mm içeride delik var. Aralarında kaç mm?',kart:[['yazi:60 mm','60 mm'],['yazi:80 mm','80 mm'],['yazi:140 mm','140 mm']],a:0,tip:'Çubuğun boyundan iki uçtaki payı çıkar.',neden:'100 − 20 − 20 = 60 mm.',
+   sv:[{q:'80 mm çubukta iki uçtan 10’ar mm içeride delik var. Aralarında kaç mm?',kart:[['yazi:60 mm','60 mm'],['yazi:70 mm','70 mm'],['yazi:100 mm','100 mm']],neden:'80 − 10 − 10 = 60 mm.'},
+       {},
+       {q:'120 mm çubukta iki uçtan 15’er mm içeride delik var. Aralarında kaç mm?',kart:[['yazi:90 mm','90 mm'],['yazi:105 mm','105 mm'],['yazi:150 mm','150 mm']],neden:'120 − 15 − 15 = 90 mm.'}]},
+  {t:'mc',boss:true,q:'Bastığın parça çok ağır ama gereğinden sağlam. Ne denersin?',opts:['Az yük taşıyan yerlerden boşluk açarım','Bütün parçayı yarı kalınlığa inceltirim','Delikleri kapatıp düz yaparım'],a:0,tip:'Hem hafif olsun hem de sağlam kalsın istiyorsun.',neden:'Robot parçalarındaki delikler bu yüzden var: az malzeme, yine sağlam.'}
  ]},
- {id:'mkcg',title:'Görev: Sensör tutucu',ex:[
-  {t:'info',h:'Çark’ın gözü düşüyor!',p:'Çark’ın mesafe sensörü sallanıyor. Ona bir tutucu tasarlayıp 3B yazıcıda basacağız.'},
-  {t:'order',lines:true,q:'İşi sırala.',items:['Sensörü ölç','CAD’de tutucuyu çiz','3B yazıcıda bas','Takıp dene'],tip:'Ölçmeden çizersek parça uymaz.'},
-  {t:'cad',q:'Sensör 50 mm geniş, 20 mm boyunda. Her yandan 10 mm pay bırak.',bas:{en:30,boy:20},hedef:{en:70,boy:40,kal:10,delik:0},ac:['en','boy'],tip:'En: 10 + 50 + 10 = 70. Boy: 10 + 20 + 10 = 40.'},
-  {t:'type',q:'Yazıcı 1 mm kalınlığı 4 dakikada basıyor. 10 mm kaç dakika sürer?',a:['40','kırk','kirk'],tip:'10 × 4 = 40.'},
-  {t:'match',q:'Sorunu çözümüyle eşleştir.',pairs:[['Cıvata girmiyor','Deliği biraz genişlet'],['Parça esniyor','Kalınlaştır'],['Sensör sığmıyor','Eni artır'],['Çok ağır','İçini boşalt']]},
-  {t:'mc',boss:true,q:'İlk bastığın tutucu 1 mm dar geldi. Ne yaparsın?',opts:['Çizimde ölçüyü düzeltip yeniden basarım','Sensörü keserim','Vazgeçerim'],a:0,tip:'İlk denemede tutmaması çok normaldir. Ölçüyü değiştirmek bir dakika sürer.'}
+ {id:'mkcg',title:'Görev: Sensör tutucu',gorev:{h:'Çark’ın gözü düşüyor',p:'Çark’ın mesafe sensörü sallanıyor. Ona bir tutucu çizip 3B yazıcıda basacaksın.'},ex:[
+  {t:'sira',q:'İşi doğru sırayla yap.',kart:[['mesafesensor','Sensörü ölç'],['yazi:CAD','Tutucuyu çiz'],['yazi:3B','Yazıcıda bas'],['robot','Takıp dene']],tip:'Ölçmeden çizersen parça uymaz.'},
+  {t:'cad',q:'Sensör 50 mm eninde, 20 mm boyunda. Her yanına 10 mm pay bırak.',bas:{en:30,boy:20},hedef:{en:70,boy:40,kal:10,delik:0},ac:['en','boy'],tip:'Pay sensörün iki yanına da eklenir.',neden:'En 10 + 50 + 10 = 70 mm, boy 10 + 20 + 10 = 40 mm.',
+   sv:[{q:'Sensör 40 mm eninde, 20 mm boyunda. Her yanına 10 mm pay bırak.',hedef:{en:60,boy:40,kal:10,delik:0},neden:'En 10 + 40 + 10 = 60 mm, boy 10 + 20 + 10 = 40 mm.'},
+       {},
+       {q:'Sensör eni 50, boyu 30 mm. Her yana 10 mm pay, kalınlık 15 mm.',bas:{en:30,boy:20,kal:5},hedef:{en:70,boy:50,kal:15,delik:0},ac:['en','boy','kal'],neden:'En 10 + 50 + 10 = 70 mm, boy 10 + 30 + 10 = 50 mm.'}]},
+  {t:'sec',q:'Yazıcı 1 mm kalınlığı 4 dakikada basıyor. 10 mm kaç dakika sürer?',kart:[['yazi:40 dk','40 dakika'],['yazi:14 dk','14 dakika'],['yazi:2,5 dk','2,5 dakika']],a:0,tip:'Her milimetre için 4 dakika eklenir.',neden:'10 × 4 = 40 dakika.',
+   sv:[{q:'Yazıcı 1 mm kalınlığı 4 dakikada basıyor. 5 mm kaç dakika sürer?',kart:[['yazi:20 dk','20 dakika'],['yazi:9 dk','9 dakika'],['yazi:1 dk','1 dakika']],neden:'5 × 4 = 20 dakika.'},
+       {},
+       {q:'Yazıcı 1 mm kalınlığı 4 dakikada basıyor. 15 mm kaç dakika sürer?',kart:[['yazi:60 dk','60 dakika'],['yazi:19 dk','19 dakika'],['yazi:45 dk','45 dakika']],neden:'15 × 4 = 60 dakika, yani tam 1 saat.'}]},
+  {t:'bagla',q:'Her sorunu çözümüne bağla.',cift:[[null,'Cıvata girmiyor',null,'Deliği biraz genişlet'],[null,'Parça esniyor',null,'Kalınlaştır'],[null,'Sensör sığmıyor',null,'Eni artır'],[null,'Parça çok ağır',null,'İçinden boşluk aç']],tip:'Her sorunda hangi ölçü yetmiyor ya da fazla geliyor?'},
+  {t:'mc',q:'İlk bastığın tutucu 1 mm dar geldi. Ne yaparsın?',opts:['Çizimde ölçüyü düzeltip yeniden basarım','Sensörü zımparalayıp inceltirim','Tutucuyu zorlayıp takarım'],a:0,tip:'Sorun nerede doğdu: çizimde mi, sensörde mi?',neden:'İlk denemede tutmaması normaldir. Çizimde ölçüyü değiştirmek bir dakika sürer.'},
+  {t:'tamir',duz:true,boss:true,q:'Tutucu planında bir ölçü cıvatayı sıkıştırıyor. Bul ve onar.',kod:'Sensör eni: 50 mm\nTutucu eni: 70 mm\nCıvata: 3 mm\nCıvata deliği: 3 mm',hata:3,sec:['Cıvata deliği: 3,2 mm','Cıvata deliği: 2,8 mm','Cıvata deliği: 6 mm'],cikti:['Cıvata rahatça girdi, sensör oturdu'],tip:'Cıvata ile delik aynı ölçüde olursa ne olur?',neden:'Delik cıvatadan biraz geniş olmalı ama sallanacak kadar bol olmamalı.'}
  ]}
 ],
  kupa:[
-  {t:'mc',q:'CAD ne işe yarar?',opts:['Parçayı bilgisayarda tasarlamaya','Metal kesmeye','Pil ölçmeye','Müzik yapmaya'],a:0},
-  {t:'type',q:'8 cm kaç mm eder?',a:['80','seksen']},
-  {t:'cad',q:'20 mm’lik parça için her yanda 10 mm pay bırak: en kaç olur?',bas:{en:70},hedef:{en:40,boy:40,kal:10,delik:0},ac:['en'],tip:'10 + 20 + 10 = 40.'},
-  {t:'mc',q:'4 mm cıvata için delik nasıl çizilir?',opts:['4 mm’den biraz geniş','4 mm’den dar','Tam 4 mm','Kare'],a:0},
-  {t:'order',lines:true,q:'Sırala.',items:['Eskiz','Ölçü','Kalınlık']},
-  {t:'mc',q:'İki parça ekranda iç içe geçiyorsa buna ne denir?',opts:['Çakışma','Eskiz','Döngü','Lehim'],a:0}
+  {t:'mc',q:'CAD ne işe yarar?',opts:['Parçayı bilgisayarda tasarlamaya','Parçayı metalden kesmeye','Parçanın ağırlığını tartmaya','Kabloları lehimlemeye'],a:0,tip:'Kesmeden ve basmadan önce yapılan iş hangisi?'},
+  {t:'sec',q:'8 cm kaç milimetre eder?',kart:[['yazi:80 mm','80 mm'],['yazi:8 mm','8 mm'],['yazi:800 mm','800 mm']],a:0,tip:'1 cm içinde 10 mm vardır.'},
+  {t:'cad',q:'20 mm’lik parçaya her yanda 10 mm pay bırak. En kaç olur?',bas:{en:70},hedef:{en:40,boy:40,kal:10,delik:0},ac:['en'],tip:'Pay iki yana da eklenir.'},
+  {t:'evet',q:'4 mm cıvata için bu delik uygun mu?',kart:[['yazi:4,3 mm','4,3 mm',true],['yazi:3,8 mm','3,8 mm',false],['yazi:4 mm','Tam 4 mm',false],['yazi:4,5 mm','4,5 mm',true]],tip:'Cıvata rahat girmeli ama delikte sallanmamalı.'},
+  {t:'bagla',q:'Her CAD sözcüğünü anlamına bağla.',cift:[[null,'Eskiz',null,'Düz ilk çizim'],[null,'Kalınlık',null,'Parçayı üç boyutlu yapar'],[null,'Montaj',null,'Parçaları ekranda birleştirir']],tip:'Parça hangi adımda kâğıttan gerçeğe döner?'},
+  {t:'mc',q:'İki parça ekranda iç içe geçiyorsa buna ne denir?',opts:['Çakışma','Eskiz','Montaj','Kalınlık'],a:0,tip:'Gerçekte iki parça aynı yeri paylaşamaz.'}
  ]};
 
 /* ===================== ELEKTRONİK 8. ÜNİTE: LEHİM VE KONNEKTÖRLER ===================== */
 const ELK8={id:'ek8',field:'elektronik',ord:11.7,icon:'bolt',title:'Lehim ve Konnektörler',desc:'Kabloları sağlam bağla.',badge:'Bağlantı Ustası',
  guide:[{h:'Lehim nedir?',p:'Lehim, ısınınca eriyen bir metaldir. Soğuyunca iki parçayı hem tutar hem de elektriği iletir.'},
-        {h:'Önce güvenlik',p:'Havyanın ucu yaklaşık 350 derecedir. Lehim her zaman bir büyükle, gözlükle ve havadar yerde yapılır.'},
+        {h:'Önce güvenlik',p:'Havyanın ucu yaklaşık 350 °C’dir. Lehim her zaman bir büyükle, gözlükle ve havadar yerde yapılır.'},
         {h:'Konnektör',p:'Sık sökülen yerlere lehim yerine konnektör takarız. Böylece kablo kolayca çıkar ve ters takılmaz.'}],
  gloss:[
   ['Lehim','Isınınca eriyip parçaları birbirine bağlayan metal tel.'],
   ['Havya','Lehimi eriten, ucu çok ısınan alet.'],
   ['Soğuk lehim','Yeterince ısınmadığı için sağlam tutmayan lehim.'],
+  ['Kısa devre','Akımın olması gereken yolu atlayıp kısa yoldan geçmesi.'],
   ['Konnektör','Kabloları söküp takmayı sağlayan parça.'],
   ['Makaron','Isıtınca büzülüp kabloyu saran plastik boru.']],
  lessons:[
  {id:'ekl1',title:'Lehimle tanış',ex:[
-  {t:'info',h:'Eriyen metal',p:'<b>Lehim</b> ince bir metal teldir. <b>Havya</b> onu eritir. Soğuyunca kabloyla kartı birbirine bağlar ve elektriği iletir.'},
-  {t:'ayir',guvenlik:true,q:'Lehim yaparken hangisi güvenli?',kutular:['Güvenli','Tehlikeli'],ogeler:[['Yanımda bir büyük var',0],['Havyanın ucuna dokunmak',1],['Gözlük takmak',0],['Pencereyi açmak',0],['Havyayı masaya bırakıp gitmek',1]],tip:'Havyanın ucu yaklaşık 350 derecedir ve kapatınca da uzun süre sıcak kalır.'},
-  {t:'mc',guvenlik:true,q:'Havyayı elinden bırakacaksın. Nereye koyarsın?',opts:['Kendi standına','Masanın üstüne','Kabloların yanına'],a:0,tip:'Sıcak uç masayı ve kabloları yakar.'},
-  {t:'match',q:'Eşleştir.',pairs:[['Havya','Isıtır'],['Lehim teli','Erir ve bağlar'],['Stand','Sıcak havyayı tutar'],['Gözlük','Gözü korur']]},
-  {t:'mc',boss:true,q:'Yapıştırıcı yerine neden lehim kullanırız?',opts:['Lehim elektriği iletir','Lehim daha renklidir','Yapıştırıcı çok ağırdır'],a:0,tip:'Yapıştırıcı tutar ama elektrik geçirmez.'}
+  {t:'sec',q:'Kabloyu karta hem tutturan hem de elektrik ileten hangisi?',kart:[['yazi:Lehim','Lehim'],['yazi:Silikon','Sıcak silikon'],['yazi:Bant','Selobant']],a:0,tip:'Metaller elektriği iletir, plastik ve yapıştırıcı iletmez.',neden:'Lehim bir metaldir: erir, soğuyunca tutar ve elektriği iletir.'},
+  {t:'info',h:'Eriyen metal',p:'<b>Lehim</b> ince bir metal teldir, <b>havya</b> onu eritir. Soğuyunca kabloyu karta bağlar ve elektriği iletir.'},
+  {t:'ayir',guvenlik:true,q:'Lehim yaparken hangisi güvenli, hangisi tehlikeli?',kutular:['Güvenli','Tehlikeli'],ogeler:[['Yanımda bir büyük var',0],['Havyanın ucuna dokunmak',1],['Gözlük takmak',0],['Pencereyi açmak',0],['Havyayı masaya bırakıp gitmek',1]],tip:'Havyanın ucu yaklaşık 350 °C’dir ve kapatınca da bir süre sıcak kalır.',
+   sv:[{ogeler:[['Yanımda bir büyük var',0],['Havyanın ucuna dokunmak',1],['Gözlük takmak',0],['Havyayı masaya bırakıp gitmek',1]]},
+       {},
+       {ogeler:[['Yanımda bir büyük var',0],['Havyanın ucuna dokunmak',1],['Gözlük takmak',0],['Pencereyi açmak',0],['Havyayı kapatınca hemen eline almak',1],['İş bitince elimi yıkamak',0]]}]},
+  {t:'bagla',q:'Her aleti işine bağla.',cift:[[null,'Havya',null,'Lehimi eritir'],[null,'Lehim teli',null,'Erir ve bağlar'],[null,'Stand',null,'Sıcak havyayı tutar'],[null,'Gözlük',null,'Gözü korur']],tip:'Her alet işin hangi parçasını yapıyor, onu düşün.',
+   sv:[{cift:[[null,'Havya',null,'Lehimi eritir'],[null,'Stand',null,'Sıcak havyayı tutar'],[null,'Gözlük',null,'Gözü korur']]},
+       {},
+       {cift:[[null,'Havya',null,'Lehimi eritir'],[null,'Lehim teli',null,'Erir ve bağlar'],[null,'Makaron',null,'Açık teli sarar'],[null,'Kablo soyucu',null,'Teli plastiğinden ayırır']]}]},
+  {t:'mc',guvenlik:true,q:'Havyayı elinden bırakacaksın. Nereye koyarsın?',opts:['Kendi standına','Masanın kenarına, ucu dışarıda','Kapatıp kabloların üstüne'],a:0,tip:'Sıcak uç neye değerse onu yakar.',neden:'Stand sıcak ucu havada tutar, hiçbir şeye değmez.'},
+  {t:'evet',guvenlik:true,boss:true,q:'Lehime başlamadan bak: bu durum uygun mu?',kart:[['yetiskin','Yanımda bir büyük var',true],['goz','Gözlüğüm takılı',true],['pil','Devrede pil takılı',false],['yazi:Kapalı','Oda kapalı, pencere yok',false],['bardak','Masada su bardağı var',false]],tip:'Her kartta ısıya, dumana ya da elektriğe dikkat edilmiş mi?'}
  ]},
  {id:'ekl2',title:'Doğru an',ex:[
-  {t:'info',fig:'clLehim',h:'Az da olmaz, çok da',p:'İyi lehim <b>parlaktır</b> ve küçük bir dağa benzer.',adim:['Az ısınırsa top gibi kalır, tutmaz: <b>soğuk lehim</b>.','Çok ısınırsa kartın yolu yanar.','Doğru süre 2–3 saniyedir.']},
-  {t:'lehim',q:'Basılı tut, gösterge yeşile gelince bırak!',adet:2,tip:'İyi lehim 2–3 saniyede olur.'},
-  {t:'order',lines:true,q:'Lehim adımlarını sırala.',items:['Havyayla bacağı ve yolu ısıt','Lehim telini değdir','Teli çek','Havyayı çek'],tip:'Önce ısıt, sonra lehimi ver. Havya en son çekilir.'},
-  {t:'mc',q:'LED bazen yanıyor, kabloyu kıpırdatınca sönüyor. En olası neden ne?',opts:['Soğuk lehim','Fazla ışık','Pilin rengi'],a:0,tip:'Soğuk lehim tam tutmaz, bağlantı gidip gelir.'},
-  {t:'lehim',q:'Üç bacağı da parlak lehimle!',adet:3,tip:'Acele etme ama fazla da bekleme.'},
-  {t:'mc',boss:true,q:'İki komşu bacağın lehimi birbirine değmiş. Ne olabilir?',opts:['Kısa devre olur','LED daha parlak yanar','Hiçbir şey olmaz'],a:0,tip:'Birbirine değmemesi gereken iki yol birleşmiş olur. Pil takmadan önce temizlenir.'}
+  {t:'lehim',q:'Basılı tut, gösterge yeşile gelince bırak.',adet:2,tip:'Çizgiyi izle. Yeşil bölge ne zaman başlıyor?',
+   sv:[{adet:1},{},{adet:3}]},
+  {t:'info',fig:'clLehim',h:'Az da olmaz, çok da',p:'İyi lehim <b>parlaktır</b> ve küçük bir dağa benzer. Havyayla 2 ile 3 saniye ısıtmak yeter.',adim:['Az ısınırsa top gibi kalır, tutmaz: <b>soğuk lehim</b>.','Çok ısınırsa karttaki bakır yol kalkar.']},
+  {t:'sira',q:'Lehim adımlarına sırayla dokun.',kart:[['yazi:Isıt','Bacakla yolu ısıt'],['yazi:Lehim','Lehim telini değdir'],['yazi:Tel','Teli çek'],['yazi:Havya','Havyayı çek']],tip:'Lehim soğuk bir yüzeye değerse tutmaz.'},
+  {t:'hizli',q:'İyi lehim mi, kötü lehim mi? Hızlı karar ver.',sol:'Kötü',sag:'İyi',sure:25,kartlar:[['Parlak, küçük bir dağ gibi',1],['Mat, top gibi duruyor',0],['Kararmış, yol kalkmış',0],['Bacağı her yandan sarmış',1],['Yandaki bacağa değiyor',0],['Dibinde parlak bir koni var',1]],tip:'Parlaklığa ve şekle bak.',neden:'İyi lehim parlak ve koni gibidir, başka bir bacağa değmez.',
+   sv:[{sure:35},{},{sure:16}]},
+  {t:'evet',q:'Bu belirti soğuk lehim yüzünden olabilir mi?',kart:[['led','Kablo kıpırdayınca LED sönüyor',true],['yazi:Mat','Lehim mat ve top gibi',true],['led:on','LED hep düzgün yanıyor',false],['pil','Pil bitince LED sönüyor',false]],tip:'Soğuk lehim bağlantıyı tam kurmaz, bağlantı gidip gelir.'},
+  {t:'mc',boss:true,q:'İki komşu bacağın lehimi birleşmiş. Pili takarsan ne olur?',opts:['Kısa devre olur','LED daha parlak yanar','Lehim kendiliğinden ayrılır'],a:0,tip:'Akım hangi yolu seçer: uzun olanı mı, kısa olanı mı?',neden:'Akım kısa yoldan geçer ve devre ısınır. Pili takmadan önce fazla lehim temizlenir.'}
  ]},
  {id:'ekl3',title:'Tak çıkar: konnektör',ex:[
-  {t:'info',fig:'clKonnektor',h:'Ters takılmaz',p:'<b>Konnektör</b> kabloyu söküp takmayı sağlar. Tırnağı sayesinde yalnızca <b>tek yönde</b> girer, böylece artı ile eksi karışmaz.'},
-  {t:'ayir',q:'Buraya lehim mi, konnektör mü?',kutular:['Lehim','Konnektör'],ogeler:[['Sık değişen robot pili',1],['Karttaki LED’in bacağı',0],['Sökülüp takılan motor',1],['Hiç sökülmeyen direnç',0]],tip:'Sık sökülen yer konnektör ister.'},
-  {t:'spot',q:'Konnektörün ters takılmasını önleyen parçaya dokun.',img:'clKonnektor',spots:[[115,37,'Tırnak'],[50,58,'Kırmızı kablo'],[306,84,'Siyah kablo']],a:0,tip:'Konnektörün üstündeki küçük çıkıntı.'},
-  {t:'mc',guvenlik:true,q:'Kablonun plastiği soyulmuş, içindeki tel görünüyor. Ne yaparız?',opts:['Pili çıkarıp bir büyükle makaron ya da bant takarız','Olduğu gibi bırakırız','Suyla yıkarız'],a:0,tip:'Açık tel başka bir tele değerse kısa devre olur.'},
-  {t:'mc',q:'Konnektör girmiyor. Ne yaparsın?',opts:['Yönünü kontrol ederim','Çekiçle vururum','Tırnağını keserim'],a:0,tip:'Zorlamak yerine tırnağa bak: muhtemelen ters tutuyorsun.'},
-  {t:'mc',boss:true,q:'Kabloyu sökerken nereden tutarız?',opts:['Konnektörün gövdesinden','Kablodan çekerek','Ucundan ısırarak'],a:0,tip:'Kablodan çekersen tel içeriden kopabilir.'}
+  {t:'sec',q:'Robotun pilini her gün söküp şarj edeceksin. Nasıl bağlarsın?',kart:[['yazi:Lehim','Lehimle'],['yazi:Soket','Konnektörle'],['yazi:Bant','Bantla sararak']],a:1,tip:'Her gün sökeceğin bir bağlantıyı her seferinde lehimlemek ister misin?',neden:'Konnektör saniyede çıkar ve takılır, kablo yıpranmaz.'},
+  {t:'info',fig:'clKonnektor',h:'Ters takılmaz',p:'<b>Konnektör</b> kabloyu söküp takmayı sağlar. Tırnağı sayesinde tek yönde girer, artı ile eksi karışmaz.'},
+  {t:'ayir',q:'Buraya lehim mi, konnektör mü?',kutular:['Lehim','Konnektör'],ogeler:[['Sık değişen robot pili',1],['Karttaki LED’in bacağı',0],['Sökülüp takılan motor',1],['Hiç sökülmeyen direnç',0]],tip:'Sık sökülecek bir yer mi, hiç sökülmeyecek bir yer mi?',
+   sv:[{ogeler:[['Sık değişen robot pili',1],['Hiç sökülmeyen direnç',0],['Sökülüp takılan motor',1]]},
+       {},
+       {ogeler:[['Sık değişen robot pili',1],['Karttaki LED’in bacağı',0],['Sökülüp takılan motor',1],['Hiç sökülmeyen direnç',0],['Yeni modelle değişecek sensör',1],['Karta oturan kondansatör',0]]}]},
+  {t:'bagla',q:'Her parçayı görevine bağla.',cift:[[null,'Kırmızı kablo',null,'Artı (+)'],[null,'Siyah kablo',null,'Eksi (−)'],[null,'Tırnak',null,'Ters takılmayı önler'],[null,'Makaron',null,'Açık teli sarar']],tip:'Pilin üstündeki işaretleri ve konnektörün şeklini hatırla.',
+   sv:[{cift:[[null,'Kırmızı kablo',null,'Artı (+)'],[null,'Siyah kablo',null,'Eksi (−)'],[null,'Tırnak',null,'Ters takılmayı önler']]},
+       {},
+       {cift:[[null,'Tırnak',null,'Ters takılmayı önler'],[null,'Makaron',null,'Açık teli sarar'],[null,'Lehim',null,'Kalıcı bağlantı yapar'],[null,'Konnektör',null,'Söküp takmayı sağlar']]}]},
+  {t:'mc',guvenlik:true,q:'Kablonun plastiği soyulmuş, içindeki tel görünüyor. Ne yaparız?',opts:['Pili çıkarır, bir büyükle makaronla kapatırız','Pil takılıyken üstünü bantla sararız','Tel ince, sorun olmaz deriz'],a:0,tip:'Açık tel başka bir tele değerse ne olur?',neden:'Açık tel başka tele değerse kısa devre olur. Önce pil çıkarılır.'},
+  {t:'tamir',duz:true,boss:true,q:'Motoru sökme planında bir adım yanlış. Bul ve onar.',kod:'Robotu kapat\nKablodan tutup çek\nKonnektörü kenara koy',hata:1,sec:['Tırnağa basıp gövdesinden çek','Kabloyu iki elle çek','Tırnağı kesip çek'],cikti:['Kablo sağlam çıktı'],tip:'Çekince kuvvet en zayıf yere biner. Neresi zayıf?',neden:'Kablodan çekersen tel konnektörün içinde kopabilir.'}
  ]},
- {id:'eklg',title:'Görev: Kopan kablo',ex:[
-  {t:'info',h:'Yarışa on dakika!',p:'Çark’ın sol tekeri dönmüyor: motor kablosu kopmuş. Ekiple birlikte onarma zamanı.'},
-  {t:'order',lines:true,q:'Onarımı sırala.',items:['Pili çıkar','Kopan yeri bul','Lehimle','Makaronla kapat','Pili takıp dene'],tip:'Elektrik varken asla lehim yapılmaz.'},
-  {t:'lehim',q:'Motorun iki ucunu lehimle.',adet:2,tip:'Yeşil bölgede bırak.'},
-  {t:'line',plain:true,q:'Çark hâlâ dönmüyor. Kontrol listesinde hangisi hata?',lines:['Pil dolu','Kırmızı artıya, siyah eksiye bağlı','Konnektör yarım takılı','Lehim parlak'],a:[2],tip:'Konnektör "tık" diye oturmalı.'},
-  {t:'type',q:'Robotta 4 motor var. Her motor 2 noktadan lehimleniyor. Toplam kaç lehim noktası olur?',a:['8','sekiz'],tip:'4 × 2 = 8.'},
-  {t:'mc',boss:true,q:'Motor kablosu her maçta aynı yerden kopuyor. En iyi çözüm ne?',opts:['Kabloyu gövdeye sabitleyip gerilmesini önlemek','Daha çok lehim koymak','Motoru sökmek'],a:0,tip:'Kopmanın nedeni çekilmek. Kabloyu sabitleyince lehime yük binmez.'}
+ {id:'eklg',title:'Görev: Kopan kablo',gorev:{h:'Yarışa on dakika',p:'Çark’ın sol tekeri dönmüyor, motor kablosu kopmuş. Ekiple birlikte onarma zamanı.'},ex:[
+  {t:'sira',q:'Onarımı doğru sırayla yap.',kart:[['pil','Pili çıkar'],['yazi:Makaron','Makaronu kabloya geçir'],['yazi:Lehim','Kabloyu lehimle'],['yazi:Isıt','Makaronu ısıtıp büz'],['teker','Pili takıp dene']],tip:'Elektrik varken lehim yapılmaz. Makaron kabloya hangi uçtan girer?'},
+  {t:'lehim',q:'Motorun iki ucunu lehimle.',adet:2,tip:'Göstergeyi izle, yeşil bölgede bırak.',
+   sv:[{q:'Kopan kabloyu motora lehimle.',adet:1},
+       {},
+       {q:'Motorun iki ucunu ve iki konnektör ucunu lehimle.',adet:4}]},
+  {t:'tamir',duz:true,q:'Çark hâlâ dönmüyor. Kontrol listesindeki hatayı bul ve onar.',kod:'Pil dolu\nKırmızı artıya, siyah eksiye bağlı\nKonnektör yarım takılı\nLehim parlak',hata:2,sec:['Konnektör tık diye yerine oturdu','Konnektör ters takıldı','Konnektör yanına bantlandı'],cikti:['Teker dönüyor'],tip:'Hangi satır bağlantının tam olmadığını söylüyor?'},
+  {t:'sec',q:'4 motorun her biri 2 noktadan lehimlenecek. Kaç lehim noktası olur?',kart:[['yazi:8','8 nokta'],['yazi:6','6 nokta'],['yazi:16','16 nokta']],a:0,tip:'Her motor için 2 nokta. Kaç motor var?',neden:'4 × 2 = 8 nokta.',
+   sv:[{q:'2 motorun her biri 2 noktadan lehimlenecek. Kaç lehim noktası olur?',kart:[['yazi:4','4 nokta'],['yazi:2','2 nokta'],['yazi:6','6 nokta']],neden:'2 × 2 = 4 nokta.'},
+       {},
+       {q:'Her lehim 3 saniye. 4 motor var, her biri 2 nokta. Toplam kaç saniye?',kart:[['yazi:24 sn','24 saniye'],['yazi:9 sn','9 saniye'],['yazi:12 sn','12 saniye']],tip:'Önce kaç nokta olduğunu bul, sonra süreyle çarp.',neden:'4 × 2 = 8 nokta, 8 × 3 = 24 saniye.'}]},
+  {t:'bagla',q:'Her belirtiyi olası nedenine bağla.',cift:[[null,'Kablo kıpırdayınca motor duruyor',null,'Soğuk lehim'],[null,'Pil hemen ısınıyor',null,'Kısa devre'],[null,'Motor ters dönüyor',null,'Kablolar ters bağlı'],[null,'Hiçbir şey çalışmıyor',null,'Pil bitmiş']],tip:'Belirti ne zaman ortaya çıkıyor, ona bak.'},
+  {t:'mc',boss:true,q:'Motor kablosu her maçta aynı yerden kopuyor. En iyi çözüm ne?',opts:['Kabloyu gövdeye sabitleyip gerilmesini önlemek','Kopan yere daha çok lehim koymak','Daha güçlü bir motor takmak'],a:0,tip:'Kablo neden hep aynı yerden kopuyor? Oraya ne yük biniyor?',neden:'Kopmanın nedeni çekilmesi. Kabloyu sabitleyince lehime yük binmez.'}
  ]}
 ],
  kupa:[
-  {t:'mc',guvenlik:true,q:'Lehim yaparken hangisi şarttır?',opts:['Yanımda bir büyük olması','Müzik açık olması','Işığın kapalı olması','Elin ıslak olması'],a:0},
-  {t:'mc',q:'İyi bir lehim nasıl görünür?',opts:['Parlak, küçük bir dağ gibi','Kapkara','Top gibi','Tüylü'],a:0},
-  {t:'lehim',q:'Bir nokta lehimle.',adet:1},
-  {t:'mc',q:'Soğuk lehim neden kötüdür?',opts:['Sağlam tutmaz, bağlantı gider gelir','Eli üşütür','Çok parlaktır','Ağırdır'],a:0},
-  {t:'mc',q:'Konnektörün tırnağı ne işe yarar?',opts:['Ters takılmayı önler','Işık verir','Kabloyu keser','Pili şarj eder'],a:0},
-  {t:'mc',guvenlik:true,q:'Onarıma başlamadan ilk ne yapılır?',opts:['Pil çıkarılır','Motor çalıştırılır','Lehim eritilir','Kablo çekilir'],a:0}
+  {t:'mc',guvenlik:true,q:'Lehim yaparken hangisi şarttır?',opts:['Yanımda bir büyük olması','Havyanın ucunu parmakla denemek','Pencereleri kapatmak','Pil takılıyken çalışmak'],a:0,tip:'Hangisi seni korur, hangisi tehlikeye sokar?'},
+  {t:'lehim',q:'Bir noktayı parlak lehimle.',adet:1,tip:'Yeşil bölgeyi bekle, sonra bırak.'},
+  {t:'evet',q:'Bu lehim iyi mi?',kart:[['yazi:Parlak','Parlak, küçük bir dağ gibi',true],['yazi:Top','Mat, top gibi',false],['yazi:Kara','Kararmış, yol kalkmış',false]],tip:'Parlaklığa ve şekle bak.'},
+  {t:'mc',q:'Soğuk lehim neden kötüdür?',opts:['Sağlam tutmaz, bağlantı gidip gelir','Elektriği fazla iletir','Kartı ısıtıp yakar','Çok ağırdır'],a:0,tip:'Adı soğuk: yeterince ısınmış mı?'},
+  {t:'bagla',q:'Her parçayı işine bağla.',cift:[[null,'Konnektör tırnağı',null,'Ters takılmayı önler'],[null,'Makaron',null,'Açık teli sarar'],[null,'Havya standı',null,'Sıcak havyayı tutar']],tip:'Önce en emin olduğun parçayla başla.'},
+  {t:'mc',guvenlik:true,q:'Onarıma başlamadan önce ilk ne yapılır?',opts:['Pil çıkarılır','Motor çalıştırılıp denenir','Havya ısıtılır','Kopan kablo hemen lehimlenir'],a:0,tip:'Elektrik varken çalışmak güvenli mi?'}
  ]};

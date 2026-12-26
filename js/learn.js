@@ -888,7 +888,7 @@ const BADGES=[
  {id:'ressam',name:'Kod Ressamı',desc:'Çizim atölyesinde 3 şekil çiz.',icon:'pen',t:()=>CHAL.filter(c=>!c.free&&S.draw[c.id]).length>=3},
  {id:'hizli',name:'Şimşek',desc:'Hızlı turda 10 doğru yap.',icon:'timer',t:()=>S.speedBest>=10},
  {id:'bulmaca',name:'Bulmaca Kurdu',desc:'Günün bulmacasını çöz.',icon:'puzzle',t:()=>Object.keys(S.dailyDone).length>0},
- {id:'brans',name:'Çok Yönlü Mühendis',desc:'Yazılım, Mekanik ve Elektronik alanlarının her birinden bir ders bitir.',icon:'tools',t:()=>FIELDS.every(f=>ALL_LESSONS.some(l=>l.field===f.id&&S.done[l.id]))},
+ {id:'brans',name:'Çok Yönlü Mühendis',desc:'Yazılım, Mekanik ve Elektronik alanlarının her birinden bir ders bitir.',icon:'tools',t:()=>['yazilim','mekanik','elektronik'].every(f=>ALL_LESSONS.some(l=>l.field===f&&S.done[l.id]))},
  {id:'lab',name:'Laboratuvar Kâşifi',desc:'Laboratuvarda bir deney oyununun ilk bölümünü bitir.',icon:'flask',t:()=>labDoneCount()>=1},
  {id:'bilimci',name:'Genç Bilim İnsanı',desc:'Bütün deney oyunlarında en az bir bölüm bitir.',icon:'eye',t:()=>EXPS.every(x=>labExpDone(x.id)>0)},
  {id:'labusta',name:'Laboratuvar Ustası',desc:'Laboratuvardaki bütün bölümleri bitir.',icon:'trophy',t:()=>labDoneCount()>=labTotal()},

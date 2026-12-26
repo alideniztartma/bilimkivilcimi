@@ -997,7 +997,7 @@ section.pg-in>*:nth-child(2){animation-delay:.03s}section.pg-in>*:nth-child(3){a
 .fbtn:hover,.fbtn[aria-expanded="true"]{border-color:var(--terra)}
 .fbi{width:26px;height:26px;display:grid;place-items:center;border-radius:3px;background:var(--terra);color:var(--on-terra)}
 .fcar{color:var(--muted)}
-.fmenu{position:fixed;z-index:40;width:min(360px,calc(100vw - 16px));background:var(--raised);border:2px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(47,46,36,.22);padding:12px;display:grid;gap:8px;animation:fmIn .18s ease-out}
+.fmenu{position:fixed;z-index:40;width:min(360px,calc(100vw - 16px));max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;background:var(--raised);border:2px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(47,46,36,.22);padding:12px;display:grid;gap:8px;animation:fmIn .18s ease-out}
 @keyframes fmIn{from{opacity:0;transform:translateY(-6px)}}
 .fmh{font:700 1.05rem/1.2 var(--display);padding:2px 4px}
 .fmf{font-size:.8rem;color:var(--muted);padding:2px 4px}
@@ -1532,7 +1532,7 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
   .oq-hero{grid-template-columns:66px minmax(0,1fr);min-height:66px;gap:12px;margin:0 0 2px}
   .oq-face{width:66px;height:66px}.oq-face .anka{width:61px}
   .oq-intro{gap:2px}.oq-intro h1{font-size:1.4rem}.oq-intro p{font-size:.84rem}
-  .oq-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .oq-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .onb-quick .oq-field{min-height:70px;padding:7px 8px;gap:8px;border-radius:14px}
   .oq-field .oq-art{width:42px;height:42px;border-radius:11px}.oq-field .oq-art>.ic{width:25px;height:25px}
   .onb-quick .oq-field .otx b{font-size:.9rem}.onb-quick .oq-field .otx small{font-size:.72rem}.oq-field .oq-pick{display:none}

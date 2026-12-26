@@ -22,7 +22,7 @@ async function at(page,n) {
 test('3 adım: küçük telefon, geri, takma ad ve ilk ders',async ({page})=>{
   const hatalar=await hazirla(page,null);await page.setViewportSize({width:320,height:640});await ac(page);
   await greet(page);await at(page,1);await expect(title(page)).toHaveText('Neyi keşfedelim?');
-  await expect(page.locator('#onb [data-of]')).toHaveCount(3);await expect(next(page)).toBeDisabled();
+  await expect(page.locator('#onb [data-of]')).toHaveCount(4);await expect(next(page)).toBeDisabled();
   await page.locator('#onb [data-of=mekanik]').click();await expect(next(page)).toBeEnabled();await next(page).click();
   await at(page,2);await expect(title(page)).toHaveText('Sana ne diyeyim?');
   expect(await page.evaluate(()=>document.activeElement.id)).not.toBe('oname');

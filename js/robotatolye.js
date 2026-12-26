@@ -133,47 +133,58 @@ const ELK7={id:'ek7',field:'elektronik',ord:11.6,icon:'bolt',title:'Motor Sürü
   ['analogWrite','PWM gücünü 0 ile 255 arasında ayarlar.','analogWrite(9, 255)']],
  lessons:[
  {id:'ekm1',title:'Motor neden sürücü ister?',ex:[
-  {t:'tahmin',once:'raDogrudan',sonra:'raYandi',q:'Robotun motorunu doğrudan Arduino pinine bağlarsak ne olabilir?',opts:['Pin zorlanır, kart bozulabilir','Motor daha hızlı döner','Pil şarj olur'],a:0,neden:'Motor, bir pinin verebileceğinden çok daha fazla akım ister.',tip:'Pin bir LED yakabilir ama robotu taşıyan motor için zayıftır.'},
-  {t:'info',fig:'raSurucu',h:'Araya sürücü koy',p:'<b>Motor sürücü</b> bir musluk gibidir.',adim:['Arduino küçük bir komut yollar.','Sürücü, pilin büyük akımını motora açar.','Arduino güvende kalır.']},
-  {t:'match',q:'Parçayı göreviyle eşleştir.',pairs:[['Arduino','Karar verir'],['Sürücü','Büyük akımı açıp kapatır'],['Pil','Enerji verir'],['Motor','Tekerleği döndürür']]},
-  {t:'mc',q:'Motorun döndüğü enerji nereden gelir?',opts:['Pilden','Arduino pininden','Tekerlekten'],a:0,tip:'Arduino yalnız komut verir. Güç pilden gelir.'},
-  {t:'order',lines:true,q:'Tekerlek dönene kadar neler olur? Sırala.',items:['Kod "ileri" der','Arduino pini açar','Sürücü akımı motora yollar','Tekerlek döner'],tip:'Önce karar, sonra komut, sonra güç, en son hareket.'},
-  {t:'mc',boss:true,guvenlik:true,q:'Sürücü kartı çok ısındı, koku geliyor. İlk ne yaparsın?',opts:['Pili çıkarır, bir büyüğe söylerim','Üflerim','Motoru hızlandırırım'],a:0,tip:'Koku ve ısı tehlike işaretidir. Önce elektriği kes, karta dokunma.'}
+  {t:'tahmin',once:'raDogrudan',sonra:'raYandi',q:'Motoru doğrudan Arduino pinine bağlarsak ne olur?',opts:['Pin zorlanır, kart bozulabilir','Motor sorunsuz döner','Motor daha hızlı döner'],a:0,neden:'Motor, bir pinin verebileceğinden çok daha fazla akım ister.',tip:'Pin bir LED yakabilir. Robotu taşıyan motor ise çok daha güçlüdür.'},
+  {t:'oyna',sahne:'transistor',q:'Motor dönsün. Kartın sinyal kablosunu nereye bağlarsın?',tip:'Kart az akım verir, motor ise çok ister. Araya ne girmeli?',neden:'Transistör küçük sinyali alır, pilin büyük akımını motora açar.'},
+  {t:'info',fig:'raSurucu',h:'Araya sürücü koy',p:'<b>Motor sürücü</b> bir musluk gibidir. Arduino musluğu açar, akımı pil verir.'},
+  {t:'hizli',q:'Bu işe Arduino pini yeter mi, sürücü mü gerekir?',sol:'Pin yeter',sag:'Sürücü gerek',sure:30,kartlar:[['LED yakmak',0],['Motor döndürmek',1],['Sensör okumak',0],['Su pompası çalıştırmak',1],['Düğme okumak',0],['Fan döndürmek',1]],tip:'Bir şeyi döndüren ya da su basan parça çok akım çeker.',neden:'LED ve sensör az akımla çalışır. Motorlu parçalar çok daha fazlasını ister.',
+   sv:[{sure:30,kartlar:[['LED yakmak',0],['Motor döndürmek',1],['Sensör okumak',0],['Fan döndürmek',1]]},{sure:30,kartlar:[['LED yakmak',0],['Motor döndürmek',1],['Sensör okumak',0],['Su pompası çalıştırmak',1],['Düğme okumak',0]]},{sure:24}]},
+  {t:'sec',q:'Pin 20 mA verir, motor 200 mA ister. Kaç katı?',kart:[['yazi:10 kat','10 katı'],['yazi:180','180 katı'],['yazi:2 kat','2 katı']],a:0,tip:'Kaç katı olduğunu bulmak için büyük sayıyı küçüğe böl.',neden:'200 ÷ 20 = 10. Motor, pinin verdiğinin 10 katını ister.',
+   sv:[{q:'Pin 20 mA verir, motor 100 mA ister. Kaç katı?',kart:[['yazi:5 kat','5 katı'],['yazi:80','80 katı'],['yazi:2 kat','2 katı']],a:0,neden:'100 ÷ 20 = 5. Motor, pinin verdiğinin 5 katını ister.'},
+       {},
+       {q:'Pin 20 mA verir, motor 500 mA ister. Kaç katı?',kart:[['yazi:25 kat','25 katı'],['yazi:480','480 katı'],['yazi:50 kat','50 katı']],a:0,neden:'500 ÷ 20 = 25. Motor, pinin verdiğinin 25 katını ister.'}]},
+  {t:'mc',boss:true,guvenlik:true,q:'Sürücü kartı çok ısındı, yanık kokusu var. İlk ne yaparsın?',opts:['Pili çıkarır, bir büyüğe söylerim','Kartı parmağımla yoklarım','Motoru yavaşlatıp devam ederim'],a:0,tip:'Koku bir şeyin yandığını gösterir. Önce ne durmalı?',neden:'Elektrik kesilince ısınma durur. Sıcak karta dokunmak eli yakar.'}
  ]},
  {id:'ekm2',title:'H köprüsü',ex:[
-  {t:'info',fig:'raHkopru',h:'Dört anahtar, iki yön',p:'Motorun uçlarını yer değiştirirsek ters döner. <b>H köprüsü</b> bunu dört anahtarla yapar.'},
-  {t:'kopru',q:'Motoru ileri döndür! Anahtarlara dokunup dene.',hedef:'ileri',tip:'1 ve 4 kapanınca elektrik motorun içinden soldan sağa geçer.'},
-  {t:'kopru',q:'Şimdi geri döndür.',hedef:'geri',tip:'2 ve 3 kapanınca elektrik ters yönden geçer.'},
-  {t:'mc',guvenlik:true,q:'Aynı taraftaki üst ve alt anahtar birlikte kapanırsa ne olur?',opts:['Kısa devre olur','Motor iki kat hızlanır','Robot zıplar'],a:0,tip:'Elektrik motora uğramadan artıdan eksiye akar. Kablolar çok ısınır.'},
-  {t:'kopru',q:'Motoru frenle: iki ucu aynı yere bağlansın.',hedef:'fren',tip:'İki ucu birleşen motor dönmeye direnir ve çabuk durur.'},
-  {t:'mc',boss:true,q:'Sol motor ileri, sağ motor geri dönüyor. Robot ne yapar?',opts:['Olduğu yerde sağa döner','Dümdüz ileri gider','Geri geri gider'],a:0,tip:'Sol taraf ileri iter, sağ taraf geri çeker.'}
+  {t:'kopru',q:'Anahtarlara dokunup dene. Motor ileri dönsün.',hedef:'ileri',tip:'Akım pilin artısından çıkıp motorun içinden geçmeli.',neden:'1 ve 4 kapanınca akım motordan soldan sağa geçer.'},
+  {t:'info',fig:'raHkopru',h:'Dört anahtar, iki yön',p:'Motorun uçlarını ters bağlarsan motor ters döner. <b>H köprüsü</b> bunu dört anahtarla yapar.'},
+  {t:'mc',guvenlik:true,q:'Aynı taraftaki üst ve alt anahtar birlikte kapanırsa ne olur?',opts:['Kısa devre olur, kablolar ısınır','Motor iki kat hızlı döner','Motor frenler'],a:0,tip:'Bu yolda akım motora uğruyor mu, bak.',neden:'Akım motora uğramadan artıdan eksiye akar. Kablolar ve pil çok ısınır.'},
+  {t:'kopru',q:'Şimdi motoru geri döndür.',hedef:'geri',tip:'Akım motorun içinden bu kez ters yönde geçmeli.',neden:'2 ve 3 kapanınca akım motordan sağdan sola geçer.'},
+  {t:'evet',q:'Bu iki anahtar kapanınca motor döner mi?',kart:[['yazi:1 ve 4','1 ve 4 kapalı',true],['yazi:1 ve 3','1 ve 3 kapalı',false],['yazi:2 ve 3','2 ve 3 kapalı',true],['yazi:1 ve 2','1 ve 2 kapalı',false],['yazi:3 ve 4','3 ve 4 kapalı',false],['yazi:2 ve 4','2 ve 4 kapalı',false]],tip:'Motorun dönmesi için akım onun içinden geçmeli.',neden:'Yalnız çapraz ikililer akımı motordan geçirir.',
+   sv:[{kart:[['yazi:1 ve 4','1 ve 4 kapalı',true],['yazi:1 ve 3','1 ve 3 kapalı',false],['yazi:2 ve 3','2 ve 3 kapalı',true]]},{kart:[['yazi:1 ve 4','1 ve 4 kapalı',true],['yazi:1 ve 3','1 ve 3 kapalı',false],['yazi:2 ve 3','2 ve 3 kapalı',true],['yazi:1 ve 2','1 ve 2 kapalı',false]]},{}]},
+  {t:'kopru',q:'Motoru frenle. İki ucu aynı yere bağlansın.',hedef:'fren',tip:'Motorun iki ucunu aynı noktaya bağlayan ikiliyi ara.',neden:'Uçları birleşen motor dönmeye direnir ve çabuk durur.'},
+  {t:'sec',boss:true,q:'Sol motor ileri, sağ motor geri dönüyor. Robot ne yapar?',kart:[['ok:sag','Yerinde sağa döner'],['ok:yukari','Dümdüz ileri gider'],['ok:sol','Yerinde sola döner']],a:0,tip:'Her tekerin robotun o yanını hangi yöne ittiğini düşün.',neden:'Sol yan öne, sağ yan geri gidince robot yerinde sağa döner.',
+   sv:[{q:'İki motor da ileri dönüyor. Robot ne yapar?',a:1,neden:'İki teker aynı hızda öne itince robot düz gider.'},{},{q:'Sol motor geri, sağ motor ileri dönüyor. Robot ne yapar?',a:2,neden:'Sağ yan öne, sol yan geri gidince robot yerinde sola döner.'}]}
  ]},
  {id:'ekm3',title:'Hızı ayarla: PWM',ex:[
-  {t:'info',fig:'raPwm',h:'Çok hızlı aç kapa',p:'Lambayı çok hızlı açıp kapatırsan gözün onu kısık görür. Motor da öyle: açık kaldığı süre <b>azsa yavaş</b>, <b>çoksa hızlı</b> döner. Buna <b>PWM</b> denir.'},
-  {t:'pwm',q:'Motor yarım güçle dönsün.',bas:10,hedef:[45,55],tip:'Zamanın yarısında açık, yarısında kapalı: %50.'},
-  {t:'info',h:'Kodda PWM',p:'<code>analogWrite</code> gücü <b>0 ile 255</b> arasında ister.',adim:['0: kapalı','128: yaklaşık yarım güç','255: tam güç'],code:'analogWrite(9, 128);'},
-  {t:'fill',q:'Motor tam güçle dönsün.',code:'analogWrite(9, ___);',opts:['255','100','0'],a:0,tip:'En büyük değer 255’tir.'},
-  {t:'pwm',q:'Robot dar yoldan geçiyor. Yavaş ama durmadan gitsin.',bas:90,hedef:[20,35],tip:'Çok az güçte motor dönmeye bile başlayamaz.'},
-  {t:'kod',dil:'ino',q:'Motor önce dönsün, 1 saniye sonra dursun. Boşluğu doldur.',kod:'void setup() {\n  pinMode(9, OUTPUT);\n  analogWrite(9, 200);\n  delay(1000);\n  analogWrite(9, {0});\n}\n\nvoid loop() {\n}',sec:[['0','255','9']],hedef:{yan:{9:1},son:{9:0}},tip:'0 güç, motor durur.'},
-  {t:'mc',boss:true,q:'Robot düz gitmek yerine hafifçe sağa kayıyor. Hangi motorun gücünü azaltırsın?',opts:['Sol motorun','Sağ motorun','İkisinin de'],a:0,tip:'Sağa kayıyorsa sol taraf daha hızlı gidiyordur.'}
+  {t:'pwm',q:'Kaydırıcıyı oynat. Motor yarım güçle dönsün.',bas:10,hedef:[45,55],tip:'Elektrik zamanın ne kadarında açık kalırsa yarım güç olur?',neden:'Yarı süre açık, yarı süre kapalı: %50.',
+   sv:[{hedef:[40,60]},{},{hedef:[50,50]}]},
+  {t:'info',fig:'raPwm',h:'Çok hızlı aç kapa',p:'Elektriği saniyede yüzlerce kez açıp kapatırız. Buna <b>PWM</b> denir.',adim:['Açık kalma süresi uzarsa motor hızlanır.','<code>analogWrite</code> 0 ile 255 arası bir sayı alır.'],code:'analogWrite(9, 128);  // yarım güç'},
+  {t:'bagla',q:'analogWrite sayısını motorun hızıyla bağla.',cift:[[null,'0',null,'Duruyor'],[null,'128',null,'Yarım güç'],[null,'255',null,'Tam güç']],tip:'En küçük sayı hiç güç yok, en büyük sayı tam güç demek.',neden:'255 tam güçtür. Onun yarısı yaklaşık 128 eder.',
+   sv:[{},{cift:[[null,'64',null,'Çeyrek güç'],[null,'128',null,'Yarım güç'],[null,'255',null,'Tam güç']],neden:'255 tam güç. 128 onun yarısı, 64 ise dörtte biri.'},
+       {cift:[[null,'64',null,'%25 güç'],[null,'128',null,'%50 güç'],[null,'191',null,'%75 güç'],[null,'255',null,'%100 güç']],neden:'255’i dörde bölersen her parça yaklaşık 64 eder.'}]},
+  {t:'tamir',q:'Motor tam güçle dönmeli ama duruyor. Satırı bul, onar.',kod:'pinMode(9, OUTPUT);\nanalogWrite(9, 0);',hata:1,sec:['analogWrite(9, 255);','analogWrite(9, 100);','analogWrite(9, 1023);'],cikti:['Motor duruyor'],tip:'analogWrite’ın alabildiği en büyük sayıyı hatırla.',neden:'255 en büyük değerdir. Pin hep açık kalır, motor tam güçle döner.'},
+  {t:'pwm',q:'Dar yoldasın. Robot yavaş ama durmadan gitsin.',bas:90,hedef:[20,35],tip:'Çok az güçte motor dönmeye başlayamaz. Çok güçte de hızlanır.',neden:'Motorlar çok az güçte kıpırdamaz. %25-30 civarı yavaş ama yeterlidir.'},
+  {t:'kod',dil:'ino',q:'Motor 1 saniye dönüp dursun. Boşluğa hangi sayı gelir?',kod:'void setup() {\n  pinMode(9, OUTPUT);\n  analogWrite(9, 200);\n  delay(1000);\n  analogWrite(9, {0});\n}\n\nvoid loop() {\n}',sec:[['0','255','9']],hedef:{yan:{9:1},son:{9:0}},tip:'Durmak, motora hiç güç vermemek demek.',neden:'0 değeri pini hep kapalı tutar, motor durur.'},
+  {t:'mc',boss:true,q:'Robot düz gitmesi gerekirken sağa kayıyor. Hangi motoru yavaşlatırsın?',opts:['Sol motoru','Sağ motoru','İkisini de aynı oranda'],a:0,tip:'Sağa kayan robotta hangi yan öne geçiyor?',neden:'Sağa kayıyorsa sol teker daha hızlıdır. Onu biraz yavaşlatınca robot düzelir.'}
  ]},
- {id:'ekmg',title:'Görev: Çark yola çıkıyor',ex:[
-  {t:'info',h:'İlk sürüş!',p:'Çark’ın yeni motorları takıldı. Bahçedeki yarış başlamadan sürücüsünü hazırlayalım.'},
-  {t:'order',lines:true,q:'Kabloları doğru sırayla bağla. Pil en son!',items:['Motorları sürücüye bağla','Sürücüyü Arduino’ya bağla','Kabloları kontrol et','Pili tak'],tip:'Elektrik en son verilir. Önce kontrol!'},
-  {t:'kopru',q:'Çark kutuya çarptı. Motoru geri döndür!',hedef:'geri',tip:'2 ve 3 kapalı: geri.'},
-  {t:'pwm',q:'Düz yol! Çark neredeyse tam güçle gitsin.',bas:20,hedef:[85,95],tip:'%90 civarı neredeyse tam güçtür.'},
-  {t:'line',q:'Çark hiç durmuyor. Hangi satır yanlış?',lines:['analogWrite(9, 200);','delay(2000);','analogWrite(9, 255);'],a:[2],tip:'Durmak için son satırda 0 yazmalı.'},
-  {t:'match',q:'Eşleştir.',mono:true,pairs:[['analogWrite(9, 0)','Dur'],['analogWrite(9, 128)','Yarım güç'],['analogWrite(9, 255)','Tam güç']]},
-  {t:'mc',boss:true,q:'Çark kalkarken Bluetooth bağlantısı kopuyor. En olası neden ne?',opts:['Motorlar çok akım çekince pilin gerilimi düşüyor','Tekerlekler çok yuvarlak','Kod çok kısa'],a:0,tip:'Kalkışta motor çok akım ister. Dolu pil ve yavaş kalkış yardımcı olur.'}
+ {id:'ekmg',title:'Görev: Çark yola çıkıyor',gorev:{h:'İlk sürüş',p:'Çark’ın yeni motorları takıldı. Bahçedeki yarıştan önce sürücüsünü birlikte hazırlayalım.'},ex:[
+  {t:'sira',q:'Kabloları güvenli sırayla bağla.',kart:[['motor','Motorları sürücüye bağla'],['arduino','Sürücüyü Arduino’ya bağla'],['goz','Kabloları kontrol et'],['pil','Pili tak']],tip:'Elektrik ne zaman verilmeli?',neden:'Pil en son takılır. Yanlış bir kablo varken elektrik akmaz.'},
+  {t:'kopru',q:'Çark kutuya çarptı. Motoru geri döndür.',hedef:'geri',tip:'Geri gitmek için akım motordan ters yönde geçmeli.',neden:'2 ve 3 kapalıyken akım motordan sağdan sola geçer.'},
+  {t:'pwm',q:'Düz yol geldi. Çark neredeyse tam güçle gitsin.',bas:20,hedef:[85,95],tip:'Tam güç %100. Neredeyse tam, ona çok yakın demek.',neden:'%90 civarı neredeyse tam güçtür.',
+   sv:[{hedef:[80,100]},{},{q:'Düz yol geldi. Çark’a tam %90 güç ver.',hedef:[90,90]}]},
+  {t:'tamir',q:'Çark hiç durmuyor. Hatalı satırı bul, onar.',kod:'analogWrite(9, 200);\ndelay(2000);\nanalogWrite(9, 255);',hata:2,sec:['analogWrite(9, 0);','analogWrite(9, 128);','delay(0);'],cikti:['Motor dönmeye devam ediyor'],tip:'Son satır motora ne kadar güç veriyor?',neden:'0 değeri motoru durdurur.'},
+  {t:'hizli',q:'analogWrite sayısına bak. Motor döner mi?',sol:'Durur',sag:'Döner',sure:30,kartlar:[['0',0],['200',1],['5',0],['255',1],['150',1],['10',0]],tip:'Çok küçük güç motoru kıpırdatmaya yetmez.',neden:'0 ve çok küçük sayılarda motor durur. Büyük sayılarda döner.',
+   sv:[{kartlar:[['0',0],['200',1],['5',0],['255',1]]},{kartlar:[['0',0],['200',1],['5',0],['255',1],['150',1]]},{sure:24}]},
+  {t:'mc',boss:true,q:'Çark kalkarken Bluetooth bağlantısı kopuyor. En olası neden ne?',opts:['Motorlar çok akım çekip pilin gerilimini düşürüyor','Bluetooth kodu çok uzun','Tekerlekler zeminde kayıyor'],a:0,tip:'Kalkış anında en çok akımı kim çeker? Pile ne olur?',neden:'Kalkışta motor çok akım çeker, pilin gerilimi bir an düşer. Dolu pil ve yavaş kalkış yardım eder.'}
  ]}
 ],
  kupa:[
-  {t:'mc',q:'Motor sürücü ne işe yarar?',opts:['Küçük komutla motorun büyük akımını yönetir','Pili şarj eder','Işık verir','Ses çıkarır'],a:0},
-  {t:'kopru',q:'Motoru ileri döndür.',hedef:'ileri'},
-  {t:'mc',q:'analogWrite(9, 0) ne yapar?',opts:['Motoru durdurur','Motoru en hızlı döndürür','Motoru ters döndürür','Pini okur'],a:0},
-  {t:'pwm',q:'Gücü %75 yap.',bas:20,hedef:[70,80]},
-  {t:'mc',guvenlik:true,q:'Devreyi kurarken pil ne zaman takılır?',opts:['En son, kontrolden sonra','En başta','Kabloları takarken','Hiçbir zaman'],a:0},
-  {t:'mc',q:'Motorun iki ucu yer değiştirirse ne olur?',opts:['Ters yöne döner','Hızlanır','Bozulur','Isınmaz'],a:0}
+  {t:'mc',q:'Motor sürücü ne işe yarar?',opts:['Küçük komutla motorun büyük akımını yönetir','Pili şarj eder','Motorun hep aynı yöne dönmesini sağlar','Arduino’ya enerji verir'],a:0,tip:'Arduino ile motorun arasında duran parçayı düşün.'},
+  {t:'kopru',q:'Motoru ileri döndür.',hedef:'ileri',tip:'Akım motorun içinden soldan sağa geçmeli.'},
+  {t:'tamir',q:'Motor yarım güçle dönmeli. Hatalı satırı onar.',kod:'pinMode(9, OUTPUT);\nanalogWrite(9, 50);',hata:1,sec:['analogWrite(9, 128);','analogWrite(9, 500);','analogWrite(9, 255);'],cikti:['Motor çok yavaş'],tip:'Buradaki sayılar yüzde değil, 0 ile 255 arası.'},
+  {t:'pwm',q:'Motorun gücünü %75 yap.',bas:20,hedef:[70,80],tip:'%75, dört parçadan üçü açık demek.'},
+  {t:'mc',guvenlik:true,q:'Devreyi kurarken pil ne zaman takılır?',opts:['En son, kontrolden sonra','En başta','Motoru bağlarken','Arduino’yu bağlamadan önce'],a:0,tip:'Kablo takarken elektrik varsa ne olabilir?'},
+  {t:'sec',q:'Sol motor geri, sağ motor ileri dönüyor. Robot ne yapar?',kart:[['ok:sol','Yerinde sola döner'],['ok:sag','Yerinde sağa döner'],['ok:yukari','Dümdüz ileri gider']],a:0,tip:'Her tekerin robotun o yanını hangi yöne ittiğini düşün.'}
  ]};
 
 /* ===================== MEKANİK 7. ÜNİTE: ATÖLYEDE ŞASİ YAPIMI ===================== */
@@ -188,50 +199,64 @@ const MEK7={id:'mk7',field:'mekanik',ord:8.6,icon:'tools',title:'Atölyede Şasi
   ['Ağırlık merkezi','Ağırlığın dengede durduğu nokta.']],
  lessons:[
  {id:'mks1',title:'Atölyeye hoş geldin',ex:[
-  {t:'info',fig:'raGuvenlik',h:'Önce güvenlik',p:'Atölyeye girince üç şey yaparız.',adim:['Koruyucu gözlük takarız.','Yanımızda bir büyük olur.','İşimiz bitince aletleri toplarız.']},
-  {t:'ayir',guvenlik:true,q:'Atölyede hangisi güvenli?',kutular:['Güvenli','Tehlikeli'],ogeler:[['Gözlük takmak',0],['Matkapla tek başına oynamak',1],['Saçı toplamak',0],['Dönen parçaya dokunmak',1],['Alet kutusunu kapatmak',0]],tip:'Dönen parçalara dokunulmaz. Matkap gibi aletleri eğitimli bir büyük kullanır.'},
-  {t:'mc',guvenlik:true,q:'Metal keserken neden gözlük takılır?',opts:['Küçük parçalar göze sıçrayabilir','Daha havalı görünür','Işık azalsın diye'],a:0,tip:'Minik metal parçaları gözü yaralayabilir.'},
-  {t:'match',q:'Aleti işiyle eşleştir.',pairs:[['Metre','Uzunluk ölçer'],['Testere','Keser'],['Matkap','Delik açar'],['Anahtar','Somun sıkar']]},
-  {t:'mc',boss:true,q:'Şasi robotun neyine benzer?',opts:['İskeletine','Beynine','Gözüne'],a:0,tip:'İskelet gibi bütün parçaları taşır.'}
+  {t:'ayir',guvenlik:true,q:'Atölyede hangisi güvenli, hangisi tehlikeli?',kutular:['Güvenli','Tehlikeli'],ogeler:[['Gözlük takmak',0],['Matkabı tek başına kullanmak',1],['Saçı toplamak',0],['Dönen parçaya dokunmak',1],['Aleti yerine koymak',0],['Bol kollu giysiyle çalışmak',1]],tip:'Kendine sor: bu davranış bir kazaya yol açabilir mi?',neden:'Dönen parça eli, bol kol ve açık saç makineyi yakalar. Matkap gibi aletleri bir büyükle kullanırız.',
+   sv:[{ogeler:[['Gözlük takmak',0],['Matkabı tek başına kullanmak',1],['Saçı toplamak',0],['Dönen parçaya dokunmak',1]]},{ogeler:[['Gözlük takmak',0],['Matkabı tek başına kullanmak',1],['Saçı toplamak',0],['Dönen parçaya dokunmak',1],['Aleti yerine koymak',0]]},{}]},
+  {t:'info',fig:'raGuvenlik',h:'Önce güvenlik',p:'Atölyede kurallar seni korur.',adim:['Gözlüğünü tak, bir büyükle çalış.','İşin bitince aletleri topla.']},
+  {t:'bagla',q:'Aleti yaptığı işe bağla.',cift:[[null,'Metre',null,'Uzunluk ölçer'],[null,'Testere',null,'Keser'],[null,'Matkap',null,'Delik açar'],[null,'Anahtar',null,'Somun sıkar']],tip:'Her aletin ucuna bak: ölçen mi, kesen mi, delen mi?',neden:'Doğru alet işi hem kolay hem güvenli yapar.',
+   sv:[{cift:[[null,'Metre',null,'Uzunluk ölçer'],[null,'Testere',null,'Keser'],[null,'Matkap',null,'Delik açar']]},{},{cift:[[null,'Gönye',null,'Köşe dik mi bakar'],[null,'Eğe',null,'Kesik kenarı düzeltir'],[null,'Matkap',null,'Delik açar'],[null,'Anahtar',null,'Somun sıkar']]}]},
+  {t:'mc',guvenlik:true,q:'Metal keserken neden koruyucu gözlük takarız?',opts:['Küçük metal parçaları göze sıçrayabilir','Testerenin ışığı gözü yorar','Kesilecek çizgiyi daha iyi görmek için'],a:0,tip:'Testere metali keserken etrafa ne saçılır?',neden:'Minik metal talaşları gözü yaralayabilir.'},
+  {t:'evet',boss:true,q:'Atölyede bu durum güvenli mi?',kart:[['yazi:Gözlük','Gözlüğümü taktım',true],['yetiskin','Öğretmenim yanımda',true],['yazi:Saç','Uzun saçım açık',false],['parmak','Elim yağlı ve kaygan',false],['canta','Çantam yolun ortasında',false],['ayakkabi','Kapalı ayakkabı giydim',true]],tip:'Her durumda kendine sor: burada kim, nasıl yaralanabilir?',neden:'Açık saç dönen makineye takılır, yoldaki çanta insanı düşürür, kaygan el aleti kaçırır.',
+   sv:[{kart:[['yazi:Gözlük','Gözlüğümü taktım',true],['yetiskin','Öğretmenim yanımda',true],['yazi:Saç','Uzun saçım açık',false],['canta','Çantam yolun ortasında',false]]},{kart:[['yazi:Gözlük','Gözlüğümü taktım',true],['yetiskin','Öğretmenim yanımda',true],['yazi:Saç','Uzun saçım açık',false],['parmak','Elim yağlı ve kaygan',false],['canta','Çantam yolun ortasında',false]]},{}]}
  ]},
  {id:'mks2',title:'Ölç, çiz, kes',ex:[
-  {t:'info',h:'İki kez ölç, bir kez kes',p:'Uzun kesilen parça kısaltılır ama kısa kesilen parça <b>uzatılamaz</b>. Bu yüzden iki kez ölçeriz.'},
-  {t:'order',lines:true,q:'Profil kesme adımlarını sırala.',items:['Ölç','Kalemle işaretle','Bir daha ölç','Büyüğün kessin'],tip:'Kesmeden hemen önce ikinci kez ölçülür.'},
-  {t:'type',q:'Şasi için 2 tane 50 cm ve 2 tane 30 cm profil gerekiyor. Toplam kaç cm?',a:['160','yüz altmış','yüzaltmış'],tip:'50 + 50 + 30 + 30 = 160.'},
-  {t:'mc',q:'Parça 30 cm olmalıydı, 32 cm kestik. Ne yaparız?',opts:['2 cm daha keseriz','Çekip uzatırız','Yenisini alırız'],a:0,tip:'Uzunsa kurtarabiliriz.'},
-  {t:'type',q:'200 cm profilden 45 cm’lik parçalar kesiyoruz. En çok kaç parça çıkar?',a:['4','dört','dort'],tip:'4 × 45 = 180. Kalan 20 cm yetmez.'},
-  {t:'mc',boss:true,q:'Dikdörtgen şasinin köşeleri tam dik mi? Nasıl anlarız?',opts:['Köşeden köşeye iki çaprazı ölçeriz, eşitse diktir','Rengine bakarız','Tartarız'],a:0,tip:'Karşılıklı kenarları eşit olan şasinin iki çaprazı da eşitse köşeleri diktir.'}
+  {t:'sec',q:'Parça 30 cm olmalı. Hangisi kurtarılabilir?',kart:[['yazi:32 cm','32 cm kesilmiş'],['yazi:28 cm','28 cm kesilmiş']],a:0,tip:'Kesilmiş bir parça kısaltılabilir mi, uzatılabilir mi?',neden:'Uzun parçanın fazlası kesilir. Kısa parça ise uzatılamaz.',
+   sv:[{},{kart:[['yazi:31 cm','31 cm kesilmiş'],['yazi:29 cm','29 cm kesilmiş'],['yazi:25 cm','25 cm kesilmiş']]},{q:'Parça 30 cm olmalı. Hangisi en az işle kurtarılır?',kart:[['yazi:35 cm','35 cm kesilmiş'],['yazi:31 cm','31 cm kesilmiş'],['yazi:29 cm','29 cm kesilmiş']],a:1,neden:'31 cm’lik parçadan yalnız 1 cm kesmek yeter. 29 cm’lik parça uzatılamaz.'}]},
+  {t:'info',h:'İki kez ölç, bir kez kes',p:'Uzun kesilen parça kısaltılır ama kısa kesilen parça <b>uzatılamaz</b>. Bu yüzden kesmeden önce bir daha ölçeriz.'},
+  {t:'yerlestir',q:'Kesme tezgâhını hazırla. Her aleti görevine sürükle.',zemin:'tezgah',yuva:{a:'Uzunluğu ölçer',b:'Kesilecek yeri çizer',c:'Parçayı sabit tutar',d:'Gözü korur'},parca:[['yazi:Metre','Metre','a'],['yazi:Kalem','Kalem','b'],['yazi:Mengene','Mengene','c'],['yazi:Gözlük','Gözlük','d']],fazla:[['yazi:Fırça','Fırça']],tip:'Kesilen parça kayarsa ne olur? Onu ne tutar?',neden:'Mengene parçayı sıkıca tutar. Kayan parçayla kesmek tehlikelidir.'},
+  {t:'sira',q:'Profil kesme adımlarını sırala.',kart:[['yazi:Ölç','Ölç ve not al'],['yazi:Çiz','Kalemle işaretle'],['goz','Bir daha ölç'],['yetiskin','Büyüğün kessin']],tip:'Kesmeden hemen önce ne yapılmalı?'},
+  {t:'sec',q:'2 tane 50 cm, 2 tane 30 cm profil lazım. Toplam kaç cm?',kart:[['yazi:80 cm','80 cm'],['yazi:160 cm','160 cm'],['yazi:130 cm','130 cm']],a:1,tip:'Dört parçanın hepsini topla, ikişer tane olduklarını unutma.',neden:'50 + 50 + 30 + 30 = 160 cm.',
+   sv:[{q:'2 tane 50 cm’lik profil lazım. Toplam kaç cm?',kart:[['yazi:50 cm','50 cm'],['yazi:100 cm','100 cm'],['yazi:150 cm','150 cm']],a:1,neden:'50 + 50 = 100 cm.'},{},{q:'2 tane 45 cm, 2 tane 32 cm profil lazım. Toplam kaç cm?',kart:[['yazi:77 cm','77 cm'],['yazi:154 cm','154 cm'],['yazi:144 cm','144 cm']],a:1,neden:'45 + 45 + 32 + 32 = 154 cm.'}]},
+  {t:'mc',q:'200 cm profilden 45 cm’lik kaç parça çıkar?',opts:['4 parça','5 parça','4,4 parça'],a:0,tip:'Yarım parça işe yarar mı? 45’i 200’e kaç kez sığdırabilirsin?',neden:'4 × 45 = 180 cm. Kalan 20 cm bir parçaya yetmez.'},
+  {t:'evet',boss:true,q:'Karşılıklı kenarlar eşit. Çaprazlara bak: köşeler dik mi?',kart:[['yazi:50 / 50','Çaprazlar 50 ve 50 cm',true],['yazi:48 / 52','Çaprazlar 48 ve 52 cm',false],['yazi:61 / 61','Çaprazlar 61 ve 61 cm',true],['yazi:60 / 62','Çaprazlar 60 ve 62 cm',false],['yazi:45 / 45','Çaprazlar 45 ve 45 cm',true],['yazi:47 / 44','Çaprazlar 47 ve 44 cm',false]],tip:'Şasi yamulunca bir çapraz uzar, öbürü kısalır.',neden:'Çaprazları eşit olan dikdörtgen şasinin köşeleri diktir.',
+   sv:[{kart:[['yazi:50 / 50','Çaprazlar 50 ve 50 cm',true],['yazi:48 / 52','Çaprazlar 48 ve 52 cm',false],['yazi:61 / 61','Çaprazlar 61 ve 61 cm',true],['yazi:60 / 62','Çaprazlar 60 ve 62 cm',false]]},{kart:[['yazi:50 / 50','Çaprazlar 50 ve 50 cm',true],['yazi:48 / 52','Çaprazlar 48 ve 52 cm',false],['yazi:61 / 61','Çaprazlar 61 ve 61 cm',true],['yazi:60 / 62','Çaprazlar 60 ve 62 cm',false],['yazi:45 / 45','Çaprazlar 45 ve 45 cm',true]]},{}]}
  ]},
  {id:'mks3',title:'Sağlam bağla',ex:[
-  {t:'info',fig:'raGonye',h:'Köşeleri güçlendir',p:'<b>Köşebent</b> iki profili köşeden tutar. <b>Cıvata</b> delikten geçer, <b>somun</b> öbür taraftan sıkar.'},
-  {t:'spot',q:'Köşeyi sabitleyen turuncu parçaya dokun.',img:'raGonye',spots:[[62,86,'Turuncu köşebent'],[40,34,'Dik profil'],[270,90,'Somun']],a:0,tip:'İki profilin birleştiği köşeye bak.'},
-  {t:'mc',q:'Köşede tek cıvata var. Ne olabilir?',opts:['Parça cıvatanın etrafında dönebilir','Daha sağlam olur','Hafifler, hızlanır'],a:0,tip:'İki cıvata parçanın dönmesini engeller.'},
-  {t:'order',lines:true,q:'Dört cıvatayı takma sırası nasıl olmalı?',items:['Hepsini elle gevşekçe tak','Köşeler dik mi bak','Çapraz sırayla sık','Bir daha kontrol et'],tip:'Önce hepsi gevşek takılır ki parçalar yerine otursun.'},
-  {t:'mc',q:'Robot çalışınca cıvatalar gevşiyor. Neden?',opts:['Titreşim yüzünden','Soğuk yüzünden','Boya yüzünden'],a:0,tip:'Titreşim somunu azar azar döndürür. Fiberli somun bunu önler.'},
-  {t:'mc',boss:true,q:'Şasi yandan itilince yamuluyor. En iyi çözüm hangisi?',opts:['Çapraz bir destek eklemek','Daha çok boya sürmek','Tekerleği büyütmek'],a:0,tip:'Çapraz destek üçgen oluşturur. Üçgen kolay yamulmaz.'}
+  {t:'oyna',sahne:'kafes',bolme:3,q:'Kamyon geçecek. Köprüye çapraz çubuk ekleyip sağlamlaştır.',tip:'Her bölmenin şeklini koruyacak bir çubuk düşün.',neden:'Çapraz çubuk dörtgeni iki üçgene böler. Üçgen şeklini korur.',
+   sv:[{bolme:2},{},{bolme:4}]},
+  {t:'info',fig:'raGonye',h:'Köşeleri güçlendir',p:'<b>Köşebent</b> iki profili köşeden tutar. <b>Cıvata</b> delikten geçer, <b>somun</b> onu öbür yandan sıkar.'},
+  {t:'oyna',sahne:'somun',is:'sok',q:'Cıvata yanlış deliğe takılmış. Somunu sök.',tip:'Sıkarken hangi yöne çevrilir? Sökmek için tersini düşün.',neden:'Somunlar saat yönünde sıkılır, ters yönde gevşer.'},
+  {t:'mc',q:'Köşede tek cıvata var. Ne olabilir?',opts:['Parça cıvatanın çevresinde dönebilir','Köşe daha sağlam olur','Somun kendiliğinden sıkışır'],a:0,tip:'Tek çiviyle asılan bir tablo nasıl davranır?',neden:'İkinci cıvata parçanın dönmesini engeller.'},
+  {t:'sira',q:'Dört cıvatayı nasıl sıkarsın? Sırala.',kart:[['civata','Hepsini elle gevşek tak'],['goz','Köşeler dik mi bak'],['somun','Çapraz sırayla sık']],tip:'Parçalar yerine oturmadan sıkarsan ne olur?'},
+  {t:'hizli',boss:true,q:'Bu çerçeve yandan itilince yamulur mu?',sol:'Yamulmaz',sag:'Yamulur',sure:30,kartlar:[['Üçgen',0],['Kare',1],['Çaprazlı kare',0],['Dikdörtgen',1],['Çaprazlı dikdörtgen',0],['Beşgen',1]],tip:'Şeklin içinde üçgen var mı, bak.',neden:'Üçgen yamulmaz. Dörtgen ve beşgen çerçeveye çapraz eklenince üçgenlere bölünür.',
+   sv:[{kartlar:[['Üçgen',0],['Kare',1],['Çaprazlı kare',0],['Dikdörtgen',1]]},{kartlar:[['Üçgen',0],['Kare',1],['Çaprazlı kare',0],['Dikdörtgen',1],['Çaprazlı dikdörtgen',0]]},{sure:24}]}
  ]},
  {id:'mks4',title:'Devrilmeyen robot',ex:[
-  {t:'tahmin',once:'raSoru',sonra:'raDevril',q:'Bütün ağır parçalar robotun bir ucunda. Ne olur?',opts:['O tarafa devrilir','Daha hızlı gider','Hiçbir şey olmaz'],a:0,neden:'Ağırlık merkezi tekerleklerin dışına çıktı. Robot dengede kalamaz.',tip:'Tahterevallinin bir ucuna herkes binerse ne olur?'},
-  {t:'info',h:'Ağırlık merkezi',p:'Bir kalemi parmağında dengede tut. Parmağının durduğu yer kalemin <b>ağırlık merkezidir</b>.',adim:['Robotun ağırlık merkezi tekerleklerin <b>arasında</b> olmalı.','Ne kadar <b>altta</b> olursa robot o kadar zor devrilir.']},
-  {t:'agirlik',q:'Kol önde ağır duruyor. Bataryayı kaydırıp robotu dengele.',sabit:[['Kol',6,7]],parca:[['Batarya',6,8]],hedef:[3.5,4.5],tip:'Batarya, kolun karşı tarafına geçince ağırlık ortalanır.'},
-  {t:'agirlik',q:'Batarya bu kez daha ağır. Yeşil bölgeye getir!',sabit:[['Kol',4,8]],parca:[['Batarya',8,6]],hedef:[3.5,4.5],tip:'Ağır parçayı çok uzağa götürmek gerekmez.'},
-  {t:'mc',q:'Batarya nereye konursa robot en zor devrilir?',opts:['Altta ve ortada','En üstte','Kolun ucunda'],a:0,tip:'Ağır parçalar aşağıda durmalı.'},
-  {t:'mc',boss:true,q:'Robot kolunu yukarı ve öne uzatınca neden kolay devrilir?',opts:['Ağırlık merkezi öne ve yukarı kayar','Pil biter','Tekerlek küçülür'],a:0,tip:'Kol uzadıkça ağırlık tekerleklerin önüne doğru kayar.'}
+  {t:'tahmin',once:'raSoru',sonra:'raDevril',q:'Bütün ağır parçalar robotun bir ucunda. Ne olur?',opts:['O tarafa devrilir','Daha hızlı gider','Dengede kalır, sorun olmaz'],a:0,neden:'Ağırlık merkezi tekerleklerin dışına çıktı. Robot dengede kalamaz.',tip:'Tahterevallinin bir ucuna herkes binerse ne olur?'},
+  {t:'info',h:'Ağırlık merkezi',p:'Kalemi parmağının üstünde dengede tut. Parmağının durduğu yer kalemin <b>ağırlık merkezidir</b>.',adim:['Robotta bu nokta tekerleklerin <b>arasında</b> olmalı.','Ne kadar <b>alçakta</b> olursa robot o kadar zor devrilir.']},
+  {t:'agirlik',q:'Kol önde ve ağır. Bataryayı kaydırıp robotu dengele.',sabit:[['Kol',6,7]],parca:[['Batarya',6,8]],hedef:[3.5,4.5],tip:'Batarya kolun karşı tarafına geçerse ne olur?',neden:'İki eşit ağırlık ortanın iki yanında durunca robot dengelenir.',
+   sv:[{sabit:[['Kol',4,6]],parca:[['Batarya',4,7]],hedef:[3,5]},{},{q:'Batarya bu kez daha ağır. Robotu yeşil bölgeye getir.',sabit:[['Kol',4,8]],parca:[['Batarya',8,7]],hedef:[3.5,4.5],neden:'Ağır batarya ortaya yakın durur, hafif kol uzakta kalır. Böylece denge kurulur.'}]},
+  {t:'oyna',sahne:'devrilme',egim:18,q:'Robot eğik yolda devrilmesin. Tabanı ve pilin yerini seç.',tip:'Geniş taban ve alçakta duran ağırlık robotu nasıl etkiler?',neden:'Geniş taban ve aşağıdaki pil, ağırlık merkezini tabanın içinde tutar.',
+   sv:[{egim:12},{},{egim:24}]},
+  {t:'mc',q:'Robot kolunu yukarı ve öne uzatınca neden kolay devrilir?',opts:['Ağırlık merkezi öne ve yukarı kayar','Robotun toplam ağırlığı artar','Kolun motoru robotu öne iter'],a:0,tip:'Kol uzayınca robotun ağırlığı mı değişir, ağırlığın yeri mi?',neden:'Ağırlık değişmez, yeri değişir. Merkez tekerleklerin önüne yaklaşır.'},
+  {t:'agirlik',boss:true,q:'Batarya ve motoru kaydır. Robot yeşil bölgede dursun.',sabit:[['Kol',6,8],['Sensör',2,7]],parca:[['Batarya',8,6],['Motor',4,5]],hedef:[3.5,4.5],tip:'Önce en ağır parçayı taşı, sonra küçükle ince ayar yap.',neden:'Ağır parçalar kolun karşı yanına geçince ağırlık merkezi ortaya gelir.',
+   sv:[{hedef:[3,5]},{},{hedef:[3.8,4.2]}]}
  ]},
- {id:'mksg',title:'Görev: Çark’ın yeni şasisi',ex:[
-  {t:'info',h:'Yeni iskelet',p:'Çark büyüdü, eski şasisi dar geliyor. Atölye ekibiyle ona yenisini yapalım!'},
-  {t:'order',lines:true,q:'İşin planını sırala.',items:['Çizimi yap','Ölç ve kes','Cıvatalarla birleştir','Dengesini dene'],tip:'Önce kâğıtta düşün, sonra yap, en son dene.'},
-  {t:'type',q:'Dört köşenin her birine 4 cıvata lazım. Toplam kaç cıvata?',a:['16','on altı','onaltı'],tip:'4 × 4 = 16.'},
-  {t:'agirlik',q:'Batarya ve motorları yerleştir. Çark devrilmesin!',sabit:[['Kol',5,8]],parca:[['Batarya',6,7],['Motor',4,6]],hedef:[3.5,4.5],tip:'Kol önde. Öbür parçaları arkaya al.'},
-  {t:'line',plain:true,q:'Hangi adım yanlış?',lines:['Gözlüğünü tak','Köşeleri çapraz ölçerek kontrol et','Cıvataları yarım sıkılı bırak','Robotu yavaşça dene'],a:[2],tip:'Yarım kalan cıvata yolda düşer.'},
-  {t:'mc',boss:true,q:'Çark rampada arkaya devriliyor. Ne denersin?',opts:['Ağır parçaları öne ve aşağı alırım','Rampayı boyarım','Kolu arkaya uzatırım'],a:0,tip:'Yokuş çıkarken ağırlık arkaya kayar. Parçaları öne ve aşağı almak yardımcı olur.'}
+ {id:'mksg',title:'Görev: Çark’ın yeni şasisi',gorev:{h:'Yeni iskelet',p:'Çark büyüdü, eski şasisi dar geliyor. Atölye ekibiyle ona yenisini yapalım.'},ex:[
+  {t:'sira',q:'İşin planını sırala.',kart:[['karton','Kâğıda çiz'],['yazi:Kes','Ölç ve kes'],['civata','Cıvatalarla birleştir'],['teker','Dengesini dene']],tip:'Önce düşün, sonra yap, en son dene.'},
+  {t:'sec',q:'Dört köşenin her birine 4 cıvata lazım. Kaç cıvata alırsın?',kart:[['yazi:8','8 cıvata'],['yazi:16','16 cıvata'],['yazi:20','20 cıvata']],a:1,tip:'Aynı sayıyı köşe sayısı kadar topla.',neden:'4 köşe × 4 cıvata = 16 cıvata.',
+   sv:[{q:'Dört köşenin her birine 2 cıvata lazım. Kaç cıvata alırsın?',kart:[['yazi:6','6 cıvata'],['yazi:8','8 cıvata'],['yazi:4','4 cıvata']],a:1,neden:'4 köşe × 2 cıvata = 8 cıvata.'},{},{q:'Dört köşeye 4’er cıvata ve 2 yedek lazım. Kaç cıvata?',kart:[['yazi:16','16 cıvata'],['yazi:18','18 cıvata'],['yazi:24','24 cıvata']],a:1,neden:'4 × 4 = 16, yedeklerle 16 + 2 = 18 cıvata.'}]},
+  {t:'agirlik',q:'Batarya ve motoru yerleştir. Çark devrilmesin.',sabit:[['Kol',5,8]],parca:[['Batarya',6,7],['Motor',4,6]],hedef:[3.5,4.5],tip:'Kol önde duruyor. Öbür ağır parçalar nereye gitmeli?',neden:'Batarya ve motor arkaya geçince kolun ağırlığını dengeler.',
+   sv:[{hedef:[3,5]},{},{hedef:[3.8,4.2]}]},
+  {t:'tamir',duz:true,q:'Montaj planında bir adım yanlış. Bul ve onar.',kod:'Gözlüğünü tak\nKöşeleri çapraz ölçerek kontrol et\nCıvataları yarım sıkılı bırak\nRobotu yavaşça dene',hata:2,sec:['Cıvataları çapraz sırayla sık','Cıvataları tek tek sonuna kadar sık','Cıvataları bantla sar'],cikti:['Yolda bir cıvata düştü'],tip:'Yarım sıkılı cıvata yolda ne yapar? Sıkma sırasını da hatırla.',neden:'Çapraz sırayla sıkılan cıvatalar parçayı eşit çeker ve gevşemez.'},
+  {t:'oyna',sahne:'somun',is:'sik',q:'Son cıvata kaldı. Somunu sık.',tip:'Sökerken hangi yöne çevirmiştin? Sıkmak için tersini düşün.',neden:'Somunlar saat yönünde çevrilince sıkışır.'},
+  {t:'mc',boss:true,q:'Çark rampa çıkarken arkaya devriliyor. Ne denersin?',opts:['Ağır parçaları öne ve aşağı alırım','Bataryayı en üste koyarım','Kolu arkaya uzatırım'],a:0,tip:'Yokuş çıkarken ağırlık hangi yana kayar?',neden:'Yokuşta ağırlık arkaya kayar. Ağır parçaları öne ve aşağı almak dengeyi geri getirir.'}
  ]}
 ],
  kupa:[
-  {t:'mc',guvenlik:true,q:'Atölyede ilk ne yapılır?',opts:['Koruyucu gözlük takılır','Matkap çalıştırılır','Müzik açılır','Parçalar dağıtılır'],a:0},
-  {t:'mc',q:'"İki kez ölç, bir kez kes" neden önemli?',opts:['Kısa kesilen parça uzatılamaz','Ölçmek eğlencelidir','Testere yorulur','Metre kısadır'],a:0},
-  {t:'agirlik',q:'Robotu dengele.',sabit:[['Kol',6,0]],parca:[['Batarya',6,1]],hedef:[3.5,4.5]},
-  {t:'type',q:'Kenarları 40 cm ve 30 cm olan dikdörtgen şasinin çevresi kaç cm?',a:['140','yüz kırk','yüzkırk'],tip:'40 + 30 + 40 + 30 = 140.'},
-  {t:'mc',q:'Köşebent ne işe yarar?',opts:['İki parçayı köşeden sabitler','Uzunluk ölçer','Elektrik taşır','Metali keser'],a:0},
-  {t:'mc',q:'Ağırlık merkezi nerede olursa robot daha zor devrilir?',opts:['Aşağıda ve ortada','Yukarıda','En önde','Kolun ucunda'],a:0}
+  {t:'mc',guvenlik:true,q:'Atölyede işe başlamadan önce ilk ne yapılır?',opts:['Koruyucu gözlük takılır','Matkap çalıştırılıp denenir','Parçalar hemen kesilir','Aletler masaya dökülür'],a:0,tip:'Bir kaza olmadan önce seni ne korur?'},
+  {t:'agirlik',q:'Kol arkada. Bataryayı kaydırıp robotu dengele.',sabit:[['Kol',6,0]],parca:[['Batarya',6,1]],hedef:[3.5,4.5],tip:'Ağırlık bir yana toplanınca robot o yana devrilir.'},
+  {t:'sec',q:'Kenarları 40 cm ve 30 cm olan şasinin çevresi kaç cm?',kart:[['yazi:70 cm','70 cm'],['yazi:140 cm','140 cm'],['yazi:1200','1200 cm']],a:1,tip:'Çevre, dört kenarın hepsinin toplamıdır.'},
+  {t:'tamir',duz:true,q:'Kesme planında bir yanlış var. Bul ve onar.',kod:'Profili ölç\nKalemle işaretle\nHemen kes\nKenarı eğele',hata:2,sec:['Bir daha ölç, sonra kes','Ölçüye bakmadan tahminle kes','Biraz kısa kes'],cikti:['Parça kısa geldi'],tip:'Atölyedeki iki kez kuralını hatırla.'},
+  {t:'bagla',q:'Parçayı işine bağla.',cift:[[null,'Köşebent',null,'Köşeyi sabitler'],['civata','Cıvata',null,'Delikten geçer'],['somun','Somun',null,'Cıvatayı sıkıştırır'],[null,'Çapraz çubuk',null,'Yamulmayı önler']],tip:'Her parçanın biçimini ve nereye takıldığını düşün.'},
+  {t:'mc',q:'Ağırlık merkezi nerede olursa robot daha zor devrilir?',opts:['Alçakta ve tekerleklerin arasında','Yüksekte ve ortada','En önde','Kolun ucunda'],a:0,tip:'Ağır bir sırt çantasını aşağıda mı taşımak kolay, yukarıda mı?'}
  ]};

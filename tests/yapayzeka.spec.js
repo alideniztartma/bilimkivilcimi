@@ -44,3 +44,41 @@ test('dar ve kısa ekranda öğretme sorusu yana taşmaz', async ({ page }) => {
     expect(tasan).toEqual([]);
   }
 });
+
+/* Yapay Zeka 2. ünite: "istem" (sohbet robotuna istek yazma). Bilge'nin cevapları hazırdır, hiçbir şey dışarı gitmez. */
+const ISTEM = () => [...ALL_LESSONS.flatMap(l => l.ex), ...U.flatMap(u => u.kupa || [])].filter(e => e.t === 'istem').flatMap(e => (e.sv || [{}]).map((s, k) => {
+  const x = Object.assign({}, e, s); delete x.sv; return { id: (e.id || 'kupa') + '.' + k, x, coz: EXT.istem._t.cozum(x) };
+}));
+
+test('Yapay Zeka ayrı bir bölüm ve her istek sorusu çözülebilir', async ({ page }) => {
+  const hatalar = await hazirla(page); await ac(page);
+  const r = await page.evaluate(() => ({ alan: FIELDS.map(f => f.id), uniteler: fieldUnits('yapayzeka').map(x => x.u.id) }));
+  expect(r.alan).toContain('yapayzeka');
+  expect(r.uniteler).toEqual(['u9', 'yzk']);
+  const sorular = await page.evaluate(ISTEM);
+  expect(sorular.length).toBeGreaterThanOrEqual(6);
+  for (const s of sorular) {
+    const sonuc = await page.evaluate(([x, c]) => EXT.istem._t.sonuc(x, c), [s.x, s.coz]);
+    expect(sonuc.ok, s.id + ' gerekli parçalarla geçilmiyor').toBe(true);
+    const eksik = await page.evaluate(([x, c]) => EXT.istem._t.sonuc(x, c.slice(1)), [s.x, s.coz]);
+    expect(eksik.ok, s.id + ' eksik istekle geçiliyor').toBe(false);
+    const fazla = s.x.parca.findIndex(p => p.y);
+    if (fazla >= 0) expect((await page.evaluate(([x, c]) => EXT.istem._t.sonuc(x, c), [s.x, s.coz.concat(fazla)])).ok, s.id + ' kişisel bilgiyle geçiliyor').toBe(false);
+  }
+  hataYok(hatalar);
+});
+
+test('istek sorusu: parçalara dokunup gönderince Bilge cevap verir, eksik istekte nedenini söyler', async ({ page }) => {
+  const hatalar = await hazirla(page, { name: 'Test' }); await page.emulateMedia({ reducedMotion: 'reduce' }); await ac(page);
+  const s = (await page.evaluate(ISTEM)).find(s => s.id.endsWith('.1'));
+  for (const [sec, bekle] of [[s.coz, 'ok'], [s.coz.slice(1), 'bad']]) {
+    await page.evaluate(id => { if (L) closeLesson(); startMode('preview', { lesson: { id: 'x', title: 'x', ex: [EXBYID[id]] } }); }, s.id.replace(/\.\d+$/, ''));
+    await expect(page.locator('#lbtn')).toBeDisabled();
+    for (const i of sec) await page.locator(`.ist-k[data-i="${i}"]`).click();
+    await page.locator('#lbtn').click();
+    await expect(page.locator('#lfoot')).toHaveClass(new RegExp('\\b' + bekle + '\\b'));
+    await expect(page.locator('.ist-bot')).toBeVisible();
+  }
+  await page.evaluate(() => { if (L) closeLesson(); });
+  hataYok(hatalar);
+});
