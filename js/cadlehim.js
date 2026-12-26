@@ -195,7 +195,7 @@ const ELK8={id:'ek8',field:'elektronik',ord:11.7,icon:'bolt',title:'Lehim ve Kon
   {t:'ayir',guvenlik:true,q:'Lehim yaparken hangisi güvenli, hangisi tehlikeli?',kutular:['Güvenli','Tehlikeli'],ogeler:[['Yanımda bir büyük var',0],['Havyanın ucuna dokunmak',1],['Gözlük takmak',0],['Pencereyi açmak',0],['Havyayı masaya bırakıp gitmek',1]],tip:'Havyanın ucu yaklaşık 350 °C’dir ve kapatınca da bir süre sıcak kalır.',
    sv:[{ogeler:[['Yanımda bir büyük var',0],['Havyanın ucuna dokunmak',1],['Gözlük takmak',0],['Havyayı masaya bırakıp gitmek',1]]},
        {},
-       {ogeler:[['Yanımda bir büyük var',0],['Havyanın ucuna dokunmak',1],['Gözlük takmak',0],['Pencereyi açmak',0],['Havyayı kapatınca hemen eline almak',1],['İş bitince elimi yıkamak',0]]}]},
+       {ogeler:[['Yanımda bir büyük var',0],['Havyanın ucuna dokunmak',1],['Gözlük takmak',0],['Pencereyi açmak',0],['Kapattığın havyanın ucunu hemen tutmak',1],['İş bitince elimi yıkamak',0]]}]},
   {t:'bagla',q:'Her aleti işine bağla.',cift:[[null,'Havya',null,'Lehimi eritir'],[null,'Lehim teli',null,'Erir ve bağlar'],[null,'Stand',null,'Sıcak havyayı tutar'],[null,'Gözlük',null,'Gözü korur']],tip:'Her alet işin hangi parçasını yapıyor, onu düşün.',
    sv:[{cift:[[null,'Havya',null,'Lehimi eritir'],[null,'Stand',null,'Sıcak havyayı tutar'],[null,'Gözlük',null,'Gözü korur']]},
        {},
@@ -210,7 +210,7 @@ const ELK8={id:'ek8',field:'elektronik',ord:11.7,icon:'bolt',title:'Lehim ve Kon
   {t:'sira',q:'Lehim adımlarına sırayla dokun.',kart:[['yazi:Isıt','Bacakla yolu ısıt'],['yazi:Lehim','Lehim telini değdir'],['yazi:Tel','Teli çek'],['yazi:Havya','Havyayı çek']],tip:'Lehim soğuk bir yüzeye değerse tutmaz.'},
   {t:'hizli',q:'İyi lehim mi, kötü lehim mi? Hızlı karar ver.',sol:'Kötü',sag:'İyi',sure:25,kartlar:[['Parlak, küçük bir dağ gibi',1],['Mat, top gibi duruyor',0],['Kararmış, yol kalkmış',0],['Bacağı her yandan sarmış',1],['Yandaki bacağa değiyor',0],['Dibinde parlak bir koni var',1]],tip:'Parlaklığa ve şekle bak.',neden:'İyi lehim parlak ve koni gibidir, başka bir bacağa değmez.',
    sv:[{sure:35},{},{sure:16}]},
-  {t:'evet',q:'Bu belirti soğuk lehim yüzünden olabilir mi?',kart:[['led','Kablo kıpırdayınca LED sönüyor',true],['yazi:Mat','Lehim mat ve top gibi',true],['led:on','LED hep düzgün yanıyor',false],['pil','Pil bitince LED sönüyor',false]],tip:'Soğuk lehim bağlantıyı tam kurmaz, bağlantı gidip gelir.'},
+  {t:'evet',q:'Bu, soğuk lehim işareti olabilir mi?',kart:[['led','Kablo kıpırdayınca LED sönüyor',true],['yazi:Mat','Lehim mat ve top gibi',true],['led:on','LED hep düzgün yanıyor',false],['pil','Pil bitince LED sönüyor',false]],tip:'Soğuk lehim bağlantıyı tam kurmaz, bağlantı gidip gelir.'},
   {t:'mc',boss:true,q:'İki komşu bacağın lehimi birleşmiş. Pili takarsan ne olur?',opts:['Kısa devre olur','LED daha parlak yanar','Lehim kendiliğinden ayrılır'],a:0,tip:'Akım hangi yolu seçer: uzun olanı mı, kısa olanı mı?',neden:'Akım kısa yoldan geçer ve devre ısınır. Pili takmadan önce fazla lehim temizlenir.'}
  ]},
  {id:'ekl3',title:'Tak çıkar: konnektör',ex:[

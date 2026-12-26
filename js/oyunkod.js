@@ -129,7 +129,7 @@ const YAZ10={id:'u10',field:'yazilim',ord:5.8,icon:'puzzle',title:'Oyun Programl
        {code:'kare = 0\nfor saniye in range(3):\n    kare = kare + 60\nprint(kare)',
         adim:[{s:0,k:'kare',v:'0',oto:1},{s:2,k:'kare',v:'60',y:['1','0'],ip:'Kutudaki 0’a 60 ekle.'},{s:2,k:'kare',v:'120',y:['61','60'],ip:'Kutuda artık 60 var. Bir 60 daha ekle.'},{s:2,k:'kare',v:'180',y:['121','120'],ip:'Döngü 3 kez döner. Bir 60 daha ekle.'},{s:3,k:'ekran',v:'180',y:['kare','120'],ip:'print kutudaki sayıyı yazar, kutunun adını değil.'}]}]},
   {t:'tamir',boss:true,q:'Çark ekranda hiç kıpırdamıyor. Hatalı satırı bul, onar.',kod:'while oyun_acik:\n    tusa_bak()\n    hesapla()\nciz()',hata:3,sec:['    ciz()','print("ciz")','    hesapla()'],cikti:['Çark hareket ediyor'],tip:'Döngü her turda yalnız içeri girintili satırları çalıştırır.',neden:'Çizim döngünün içinde olmalı. Yoksa ekrana hiç yeni kare gelmez.',
-   sv:[{kod:'while oyun_acik:\n    tusa_bak()\n    hesapla()\n    bekle()',sec:['    ciz()','    hesapla()','    tusa_bak()'],tip:'Bir oyun turunda yapılan üç işi hatırla. Hangisi eksik?',neden:'Döngü çizmezse ekrana yeni kare gelmez.'},
+   sv:[{kod:'while oyun_acik:\n    tusa_bak()\n    hesapla()\n    tusa_bak()',sec:['    ciz()','    hesapla()','    bekle()'],tip:'Bir oyun turunda yapılan üç işi hatırla. Hangisi iki kez var, hangisi hiç yok?',neden:'Döngü çizmezse ekrana yeni kare gelmez.'},
        {},
        {kod:'x = 0\nwhile oyun_acik:\n    tusa_bak()\n    x = 0\n    ciz(x)',sec:['    x = x + 5','    x = 5','    x = x'],tip:'Her turda x kutusunda hangi sayı kalıyor? Turları tek tek düşün.',neden:'x her turda 5 artarsa Çark her karede biraz ilerler.'}]}
  ]},
