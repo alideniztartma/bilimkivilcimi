@@ -55,7 +55,14 @@ const SAHNE={
    {s:0,ad:'mavi şişe',f:[.9,0,.6],c:()=>CIZ.sise('#8FC1DC')},{s:1,ad:'düz kâğıt',f:[.55,0,0],c:()=>CIZ.kagit('#FFFFFF')},
    {s:2,ad:'muz kabuğu',f:[.3,.5,.55],c:()=>CIZ.muz(SARI)},{s:1,ad:'buruşuk kâğıt',f:[.1,.9,.05],c:()=>CIZ.burusuk('#FFFFFF')},
    {s:0,ad:'küçük şişe',f:[.75,0,.5],c:()=>CIZ.sise('#A9D3B0',.85)},{s:1,ad:'sarı kâğıt',f:[.55,.05,.2],c:()=>CIZ.kagit('#F7EBC0')}],
-  sinav:[{s:1,ad:'buruşuk kâğıt',f:[.15,.8,.15],c:()=>CIZ.burusuk('#F3EFE2')},{s:0,ad:'şişe',f:[.85,.05,.55],c:()=>CIZ.sise('#9CCBE0',.95)},{s:2,ad:'muz kabuğu',f:[.35,.55,.65],c:()=>CIZ.muz('#D9B53A')}]}
+  sinav:[{s:1,ad:'buruşuk kâğıt',f:[.15,.8,.15],c:()=>CIZ.burusuk('#F3EFE2')},{s:0,ad:'şişe',f:[.85,.05,.55],c:()=>CIZ.sise('#9CCBE0',.95)},{s:2,ad:'muz kabuğu',f:[.35,.55,.65],c:()=>CIZ.muz('#D9B53A')}]},
+ /* şekil (0 yuvarlak - 1 sivri), karanlık (0 gündüz - 1 gece). Gece şekiller bulanık görünür: gece örneği görmeyen makine yanılır. */
+ gece:{sinif:['Top','Koni'],bak:'şekline ve ışığına',
+  ornek:[
+   {s:0,ad:'gündüz top',f:[0,0],c:()=>CIZ.top(TURUNCU)},{s:1,ad:'gündüz koni',f:[.8,0],c:()=>CIZ.koni(TURUNCU)},
+   {s:0,ad:'gece çekilmiş top',f:[.35,1],c:()=>CIZ.top('#4A4A6A')},{s:1,ad:'gece çekilmiş koni',f:[.7,1],c:()=>CIZ.koni('#4A4A6A')},
+   {s:0,ad:'büyük gündüz top',f:[.05,.05],c:()=>CIZ.top('#D97F22',1.12)},{s:1,ad:'mavi gündüz koni',f:[.75,.05],c:()=>CIZ.koni(MAVI)}],
+  sinav:[{s:0,ad:'gündüz top',f:[.05,0],c:()=>CIZ.top('#E59A45',.9)},{s:0,ad:'gece çekilmiş top',f:[.5,.95],c:()=>CIZ.top('#3F4560',.9)},{s:1,ad:'gece çekilmiş koni',f:[.7,.95],c:()=>CIZ.koni('#3F4560',.9)}]}
 };
 const etiket=o=>o.e!=null?o.e:o.s;
 /* Makinenin kendisi: örnekler (indeks listesi) -> her sınav sorusu için en yakın örnek ve tahmin */
@@ -393,4 +400,91 @@ const YZK2={id:'yzk',field:'yapayzeka',ord:5.75,icon:'bulb',title:'Yapay Zekây�
   {t:'tamir',q:'Bu istekte bir satır belirsiz. Bul ve onar.',kod:'Konu: Deniz canlıları\nİstek: bir şey yaz\nAyrıntı: kısa olsun',hata:1,sec:['İstek: 3 deniz canlısını anlat','İstek: güzel olsun','İstek: hepsini yaz'],cikti:['1. Yunus 2. Ahtapot 3. Deniz yıldızı'],duz:true,tip:'Hangi satır ne istediğini söylemiyor?'},
   {t:'mc',q:'Hangisi yapay zekâyı öğrenmek için kullanmaktır?',opts:['Anlamadığım konuyu basitçe anlatmasını istemek','Ödevimi baştan sona yazdırmak','Sınav cevaplarını sormak'],a:0,tip:'İşi kim yapıyor, sen mi robot mu?'},
   {t:'bagla',q:'Her bilgiyi kontrol edebileceğin yere bağla.',cift:[[null,'Kelimenin anlamı',null,'Sözlük'],[null,'Yarınki hava',null,'Hava durumu'],[null,'Fen konusu',null,'Ders kitabı']],tip:'Bu bilgi en çok nerede yazar?'}
+ ]};
+
+/* ===================== YAPAY ZEKA 3. ÜNİTE: YAPAY ZEKÂ VE BİZ ===================== */
+const YZU3={id:'yzu',field:'yapayzeka',ord:5.76,icon:'eye',title:'Yapay Zekâ ve Biz',desc:'Gerçeği ayırt et, adil ve dürüst kullan.',badge:'Bilinçli Kâşif',deco:'wow',
+ guide:[{h:'Gerçek mi, yapay mı?',p:'Yapay zekâ gerçek gibi görünen resim ve video yapabilir. Şaşırtıcı bir şeyi paylaşmadan önce kaynağına bak.'},
+        {h:'Adil makine',p:'Makine yalnız bir çeşit örnek görürse ötekilerde yanılır. Örnekler herkesi temsil etmeli.'},
+        {h:'Emek senin',p:'Yapay zekâdan fikir alabilirsin, ama işi sen yaparsın. Yardım aldıysan söylemek dürüstlüktür.'}],
+ gloss:[
+  ['Sahte görüntü','Yapay zekâyla yapılmış, gerçek gibi görünen resim ya da video.'],
+  ['Adil','Herkese eşit davranan. Adil bir makine herkesi temsil eden örneklerle öğrenir.'],
+  ['Emek','Bir işi yapmak için harcanan çaba.']],
+ lessons:[
+ {id:'yzu1',title:'Gerçek mi, yapay mı?',ex:[
+  {t:'ayir',q:'Bir resmin yapay zekâyla yapıldığını hangisi gösterebilir?',kutular:['İpucu olabilir','İpucu değil'],ogeler:[['Elde altı parmak',0],['Yazılar anlamsız harflerden',0],['Gölgeler ters yönde',0],['Fotoğraf renkli',1],['Kişi gülümsüyor',1],['Fotoğraf yatay çekilmiş',1]],tip:'Gerçek dünyada olamayacak şeylere bak.',neden:'Garip eller, anlamsız yazılar ve ters gölgeler yapay resimlerde sık görülür, ama her zaman değil.',
+   sv:[{ogeler:[['Elde altı parmak',0],['Fotoğraf renkli',1],['Yazılar anlamsız harflerden',0],['Kişi gülümsüyor',1]]},{},{ogeler:[['Elde altı parmak',0],['Yazılar anlamsız harflerden',0],['Gölgeler ters yönde',0],['Fotoğraf renkli',1],['Kişi gülümsüyor',1],['Fotoğraf yatay çekilmiş',1],['Kulaklar birbirinden çok farklı',0],['Arkada ağaçlar var',1]]}]},
+  {t:'info',h:'Yapay zekâ resim de yapar',p:'Yapay zekâ gerçek gibi görünen resim, ses ve video yapabilir. Çok şaşırtıcı bir şey görürsen paylaşmadan önce <b>kaynağına bak</b>.'},
+  {t:'tamir',q:'Şaşırtıcı bir video gördün. Plandaki yanlış adımı bul ve onar.',kod:'Videoyu dikkatle izle\nHemen herkese gönder\nKimin paylaştığına bak',hata:1,sec:['Emin olana kadar bekle','Daha çok gruba gönder','Altına yorum yaz'],cikti:['Yanlış bilgi yayılmadı'],duz:true,tip:'Bir şey gerçek olmayabilirse ne zaman paylaşmalısın?',neden:'Emin olmadan paylaşılan sahte bir video çok hızlı yayılır.',
+   sv:[{kod:'Videoyu dikkatle izle\nHemen herkese gönder'},{},{kod:'Videoyu dikkatle izle\nHemen herkese gönder\nKimin paylaştığına bak\nBir büyüğüne sor',tip:'Dört adımdan hangisi diğerlerinin işini boşa çıkarır?'}]},
+  {t:'istem',q:'Bilge’ye bir resmin gerçek olup olmadığını nasıl anlayacağını sor.',parca:[
+    {m:'Bir fotoğrafın yapay zekâyla',g:1,yok:'Neyin yapay zekâyla yapıldığını soruyorsun? Bir resim mi, bir ses mi, bir yazı mı?'},
+    {m:'yapılıp yapılmadığını nasıl anlarım?',g:1,yok:'Evet, yapay zekâ fotoğraf yapabilir. Başka ne merak ediyorsun?'},
+    {m:'Fotoğraftaki arkadaşımın adı Can Demir.',y:'Arkadaşının adını yazmana gerek yok. Başkalarının bilgisi de onların kişisel bilgisidir.'}],
+   cevap:'Ellere, yazılara ve gölgelere dikkatle bak. Fotoğrafı kimin, nerede paylaştığını kontrol et. Emin değilsen bir büyüğüne sor.',tip:'Ne hakkında soruyorsun, ne öğrenmek istiyorsun? Başkasının bilgisi gerekli mi?',neden:'Açık bir soru sorunca Bilge işine yarayan ipuçları verdi.',
+   sv:[{},{},{parca:[{m:'Bir fotoğrafın yapay zekâyla',g:1,yok:'Neyin yapay zekâyla yapıldığını soruyorsun? Bir resim mi, bir ses mi, bir yazı mı?'},{m:'yapılıp yapılmadığını nasıl anlarım?',g:1,yok:'Evet, yapay zekâ fotoğraf yapabilir. Başka ne merak ediyorsun?'},{m:'Fotoğraftaki arkadaşımın adı Can Demir.',y:'Arkadaşının adını yazmana gerek yok. Başkalarının bilgisi de onların kişisel bilgisidir.'},{m:'Fotoğrafı okul grubundan aldım.',y:'Fotoğrafın nereden geldiğini yazmana gerek yok. Bu soru için gerekli değil.'}]}]},
+  {t:'mc',boss:true,q:'Arkadaşın, öğretmeninizin yapay zekâyla değiştirilmiş komik bir resmini gönderdi. Ne yaparsın?',opts:['Paylaşmam, incitici olabileceğini söylerim','Gruba gönderirim, nasılsa şaka','Ben de bir tane yapıp gönderirim'],a:0,tip:'Resimdeki kişi bunu görse ne hisseder?',neden:'Birinin görüntüsünü izinsiz değiştirip paylaşmak onu incitebilir.'}
+ ]},
+ {id:'yzu2',title:'Adil makine',ex:[
+  {t:'ogret',q:'Robot topu koniden ayırsın, gece de. Örnekleri seç.',sahne:'gece',kac:4,tip:'Robot gece de çalışacak. Gece çekilmiş örnekler de göster.',neden:'Gündüz ve gece örneği gören makine iki durumda da doğru tanıdı.',
+   sv:[{kac:5},{kac:4},{kac:3,tip:'Yalnız üç örnek seçebilirsin. Gece şekiller bulanıklaşır, makinenin en çok neyi görmesi gerekir?'}]},
+  {t:'info',h:'Adil makine',p:'Makine yalnız bir çeşit örnek görürse ötekilerde daha çok yanılır. Adil olması için örnekler <b>herkesi ve her durumu</b> içermeli.'},
+  {t:'hizli',q:'Bu örnekler makineye adil öğretir mi?',sol:'Eksik',sag:'Adil',sure:30,kartlar:[['Yalnız yetişkin sesleri',0],['Çocuk ve yetişkin sesleri',1],['Yalnız açık tenli yüzler',0],['Farklı yaş ve tende yüzler',1],['Yalnız tek bir şehrin konuşması',0],['Farklı şehirlerden konuşmalar',1]],tip:'Herkes bu örneklerde kendine benzeyen birini bulabilir mi?',neden:'Çeşitli örneklerle öğrenen makine herkese daha iyi hizmet eder.',
+   sv:[{kartlar:[['Yalnız yetişkin sesleri',0],['Çocuk ve yetişkin sesleri',1],['Yalnız açık tenli yüzler',0],['Farklı yaş ve tende yüzler',1]]},{},{sure:22}]},
+  {t:'bagla',q:'Her eksik örneği sonucuna bağla.',cift:[[null,'Yalnız büyük köpekler gördü',null,'Yavru köpeği tanımaz'],[null,'Yalnız gündüz resmi gördü',null,'Gece yanılır'],[null,'Yalnız yetişkin sesi duydu',null,'Çocuğu anlamaz']],tip:'Makine neyi hiç görmedi ya da duymadı?',neden:'Makine, örneklerinde olmayan şeyde yanılır.'},
+  {t:'mc',boss:true,q:'Bir ses asistanı Hatay ağzıyla konuşanları iyi anlamıyor. Neden olabilir?',opts:['Öğrenirken bu ağızla yeterince konuşma duymamış','Hatay ağzı yanlış bir konuşmadır','Telefonun sesi çok kısık'],a:0,tip:'Makine neyi duymadıysa onu öğrenemez.',neden:'Her bölgenin konuşması doğrudur. Eksik olan, makinenin örnekleridir.'}
+ ]},
+ {id:'yzu3',title:'Fikir arkadaşı',ex:[
+  {t:'istem',q:'Bilge’den kısa hikâyen için 3 fikir iste.',parca:[
+    {m:'Kısa bir hikâye için',g:1,yok:'Fikir verebilirim! Ama ne için? Bir resim, bir oyun, bir hikâye...'},
+    {m:'bana 3 fikir ver,',g:1,yok:'Bir zamanlar uzak bir ülkede küçük bir robot yaşarmış... (Bilge hikâyeyi kendisi yazmaya başladı. Fikir istediğini söylemedin.)'},
+    {m:'hikâyeyi ben yazacağım.',g:1,yok:'İşte üç fikir ve birinden yazdığım hikâye... (Hikâyeyi senin yazmak istediğini söylemedin, Bilge hepsini yazdı.)'},
+    {m:'Adım Zeynep Kaya.',y:'Fikir vermem için tam adını bilmem gerekmiyor. Ad soyad kişisel bilgidir.'}],
+   cevap:'1. Sahibini arayan kayıp bir robot köpek\n2. Bulutların üstünde bir okul\n3. Konuşan yaşlı bir zeytin ağacı',tip:'Ne için, ne istediğini ve işi kimin yapacağını yazdın mı?',neden:'Fikirleri Bilge verdi, hikâyeyi sen yazacaksın. İşte doğru yardım bu.',
+   sv:[{parca:[{m:'Kısa bir hikâye için',g:1,yok:'Fikir verebilirim! Ama ne için? Bir resim, bir oyun, bir hikâye...'},{m:'bana 3 fikir ver.',g:1,yok:'Bir zamanlar uzak bir ülkede küçük bir robot yaşarmış... (Bilge hikâyeyi kendisi yazmaya başladı. Fikir istediğini söylemedin.)'},{m:'Adım Zeynep Kaya.',y:'Fikir vermem için tam adını bilmem gerekmiyor. Ad soyad kişisel bilgidir.'}]},{},{}]},
+  {t:'info',h:'Emek senin',p:'Yapay zekâ sana fikir verebilir, ama <b>işi sen yaparsın</b>. Yardım aldıysan bunu söylemek dürüstlüktür.'},
+  {t:'hizli',q:'Bu davranış dürüst mü?',sol:'Dürüst değil',sag:'Dürüst',sure:30,kartlar:[['Yapay zekânın şiirini benim diye göndermek',0],['Fikir aldım, şiiri kendim yazdım',1],['Yardım aldığımı öğretmenime söylemek',1],['Arkadaşımın ödevini değiştirip benim demek',0],['Hatalarımı bulmasını istemek',1],['Yapay zekânın resmini ben çizdim demek',0]],tip:'İşi kim yaptı, söylenen doğru mu?',neden:'Dürüst olmak, kendi emeğini ve aldığın yardımı doğru söylemektir.',
+   sv:[{kartlar:[['Yapay zekânın şiirini benim diye göndermek',0],['Fikir aldım, şiiri kendim yazdım',1],['Yardım aldığımı öğretmenime söylemek',1],['Yapay zekânın resmini ben çizdim demek',0]]},{},{sure:22}]},
+  {t:'evet',q:'Bu istek fikir almak mı?',kart:[['kitap','Kitabım için başlık önerileri',true],['yazi:Ödev','Ödevin tamamını yazdırmak',false],['cicek','Resmim için renk önerileri',true],['yazi:Sınav','Sınav cevaplarını istemek',false]],tip:'Fikirden sonra işi sen mi yapıyorsun?',neden:'Fikir almak sana yol gösterir, işi senin yerine yapmaz.'},
+  {t:'istem',boss:true,q:'Bilge’den deniz resmin için renk önerisi iste.',parca:[
+    {m:'Deniz resmim için',g:1,yok:'Renk önerebilirim! Ama ne için? Bir oda, bir kıyafet, bir resim...'},
+    {m:'hangi renkleri kullanabileceğimi öner,',g:1,yok:'Deniz genelde mavidir. Başka bir sorun var mı?'},
+    {m:'resmi ben çizeceğim.',g:1,yok:'Senin için hazır bir deniz resmi yaptım! (Resmi senin çizmek istediğini söylemedin, Bilge yaptı.)'},
+    {m:'Resmi sen yap, ben imzalarım.',y:'Resmi ben yapıp sen imzalarsan o resim senin olmaz. Ben fikir vereyim, sen çiz.'}],
+   cevap:'Gökyüzü için açık mavi, deniz için lacivert ve turkuaz, köpükler için beyaz kullanabilirsin. Güneş batıyorsa turuncu ve pembe ekle.',tip:'Ne için, ne istediğini ve işi kimin yapacağını yazdın mı?',neden:'Renkleri Bilge önerdi, resmi sen çizeceksin. Emek senin.',
+   sv:[{parca:[{m:'Deniz resmim için',g:1,yok:'Renk önerebilirim! Ama ne için? Bir oda, bir kıyafet, bir resim...'},{m:'hangi renkleri kullanabileceğimi öner.',g:1,yok:'Deniz genelde mavidir. Başka bir sorun var mı?'},{m:'Resmi sen yap, ben imzalarım.',y:'Resmi ben yapıp sen imzalarsan o resim senin olmaz. Ben fikir vereyim, sen çiz.'}]},{},{}]}
+ ]},
+ {id:'yzu4',title:'Robotun gözü',ex:[
+  {t:'kod',dil:'py',q:'Kamera koni gördü. Robot yalnız topu alsın. Boşluğu doldur.',kod:'gorulen = "koni"\nif gorulen == {0}:\n    print("Topu al")\nelse:\n    print("Aramaya devam")',sec:[['"top"','"koni"','gorulen']],hedef:{cikti:['Aramaya devam']},tip:'Robot hangi şeyi görünce topu almalı?',neden:'"koni", "top" ile aynı olmadığı için robot aramaya devam eder.',
+   sv:[{sec:[['"top"','"koni"']]},{},{q:'Kamera top gördü. Robot topu alsın. Boşluğu doldur.',kod:'gorulen = "top"\nif gorulen == {0}:\n    print("Topu al")\nelse:\n    print("Aramaya devam")',sec:[['"top"','"koni"','top']],hedef:{cikti:['Topu al']},tip:'Yazılar tırnak içinde olmalı. Tırnaksız top bir yazı değildir.',neden:'"top" ile "top" aynı olduğu için koşul doğru olur.'}]},
+  {t:'info',h:'Robotun gözü',p:'Robotlar kamerayla gördüğünü yapay zekâyla tanıyabilir. Kamera görür, yapay zekâ ne olduğunu tahmin eder, kod karar verir.'},
+  {t:'yerlestir',q:'Topu tanıyıp alan robotu tamamla.',zemin:'robot',yuva:{sensor:'Topu görür',beyin:'Ne olduğunu tahmin eder',kol:'Topu alır'},parca:[['kamera','Kamera','sensor'],['cip','Yapay zekâ çipi','beyin'],['kol','Tutucu kol','kol']],fazla:[['pil','Pil']],tip:'Görmek, tanımak ve almak üç ayrı iştir.',neden:'Kamera görür, çip tanır, kol alır.'},
+  {t:'iz',q:'Robot topa yaklaştıkça daha emin oluyor. Kodu sen çalıştır.',code:'eminlik = 50\nwhile eminlik < 80:\n    eminlik = eminlik + 20\nprint(eminlik)',
+   adim:[{s:0,k:'eminlik',v:'50',oto:1},{s:1,k:'kosul',v:'doğru',y:['yanlış'],ip:'50, 80’den küçük mü?'},{s:2,k:'eminlik',v:'70',y:['50','20'],ip:'Kutudaki 50’ye 20 ekle.'},{s:1,k:'kosul',v:'doğru',y:['yanlış'],ip:'70, 80’den küçük mü?'},{s:2,k:'eminlik',v:'90',y:['70','80'],ip:'Kutudaki 70’e 20 ekle.'},{s:1,k:'kosul',v:'yanlış',y:['doğru'],ip:'90, 80’den küçük mü?'},{s:3,k:'ekran',v:'90',y:['80','eminlik'],ip:'print kutudaki sayıyı yazar.'}],
+   sv:[{code:'eminlik = 60\nwhile eminlik < 80:\n    eminlik = eminlik + 20\nprint(eminlik)',adim:[{s:0,k:'eminlik',v:'60',oto:1},{s:1,k:'kosul',v:'doğru',y:['yanlış'],ip:'60, 80’den küçük mü?'},{s:2,k:'eminlik',v:'80',y:['60','20'],ip:'Kutudaki 60’a 20 ekle.'},{s:1,k:'kosul',v:'yanlış',y:['doğru'],ip:'Tam 80, 80’den küçük mü?'},{s:3,k:'ekran',v:'80',y:['60','eminlik'],ip:'print kutudaki sayıyı yazar.'}]},{},
+       {code:'eminlik = 40\nwhile eminlik < 80:\n    eminlik = eminlik + 20\nprint(eminlik)',adim:[{s:0,k:'eminlik',v:'40',oto:1},{s:1,k:'kosul',v:'doğru',y:['yanlış'],ip:'40, 80’den küçük mü?'},{s:2,k:'eminlik',v:'60',y:['40','20'],ip:'Kutudaki 40’a 20 ekle.'},{s:1,k:'kosul',v:'doğru',y:['yanlış'],ip:'60, 80’den küçük mü?'},{s:2,k:'eminlik',v:'80',y:['60','100'],ip:'Kutudaki 60’a 20 ekle.'},{s:1,k:'kosul',v:'yanlış',y:['doğru'],ip:'Tam 80, 80’den küçük mü?'},{s:3,k:'ekran',v:'80',y:['100','eminlik'],ip:'print kutudaki sayıyı yazar.'}]}]},
+  {t:'mc',boss:true,q:'Robotun kamerası karanlık salonda topu tanıyamıyor. En iyi çözüm ne?',opts:['Karanlıkta çekilmiş top resimleriyle de eğitmek','Robotu daha hızlı sürmek','Kameranın rengini değiştirmek'],a:0,tip:'Makine hangi örneği hiç görmedi?',neden:'Karanlık örnekleri de gören makine o ışıkta da tanımayı öğrenir.'}
+ ]},
+ {id:'yzu5',title:'Görev: Sınıf gazetesi',gorev:{h:'Sınıf gazetesi',p:'Sınıfınız bir gazete çıkaracak. Sen yapay zekâ köşesini hazırlıyorsun. Bilge’yi akıllıca kullan.'},ex:[
+  {t:'istem',q:'Bilge’den gazete için 3 başlık önerisi iste.',parca:[
+    {m:'Sınıf gazetemiz için',g:1,yok:'Başlık önerebilirim! Ama ne için? Bir hikâye, bir şarkı, bir gazete...'},
+    {m:'3 başlık öner.',g:1,yok:'Gazeteler haberleri yazar ve çoğaltır. İlk gazeteler yüzlerce yıl önce çıktı. Başka ne öğrenmek istersin?'},
+    {m:'Sınıf listemizi ekliyorum.',y:'Arkadaşlarının adları onların kişisel bilgisidir. Başlık için gerekmiyor.'}],
+   cevap:'1. Kıvılcım Haber\n2. Sınıfın Sesi\n3. Meraklı Kalemler',tip:'Ne için ve ne istediğini yazdın mı? Başkalarının bilgisi gerekli mi?',neden:'Kişisel bilgi vermeden de güzel başlıklar aldın.',
+   sv:[{},{},{parca:[{m:'Sınıf gazetemiz için',g:1,yok:'Başlık önerebilirim! Ama ne için? Bir hikâye, bir şarkı, bir gazete...'},{m:'3 başlık öner.',g:1,yok:'Gazeteler haberleri yazar ve çoğaltır. İlk gazeteler yüzlerce yıl önce çıktı. Başka ne öğrenmek istersin?'},{m:'Sınıf listemizi ekliyorum.',y:'Arkadaşlarının adları onların kişisel bilgisidir. Başlık için gerekmiyor.'},{m:'Öğretmenimizin telefonu da şu.',y:'Öğretmeninin telefon numarası da kişisel bilgidir. Kimseyle paylaşma.'}]}]},
+  {t:'hizli',q:'Bilge bunları yazdı. Gazeteye koymadan önce kontrol et.',sol:'Yanlış',sag:'Doğru',sure:30,kartlar:[['Ay’a ilk insan 1969’da indi.',1],['Örümcekler böcektir.',0],['Hatay, Akdeniz kıyısındadır.',1],['Güneş bir gezegendir.',0],['Işık sesten hızlıdır.',1],['Yarasalar kördür.',0]],tip:'Bildiğinle karşılaştır, emin değilsen kitaba bakarsın.',neden:'Bilge doğru ve yanlış bilgiyi aynı emin dille yazabilir.',
+   sv:[{kartlar:[['Ay’a ilk insan 1969’da indi.',1],['Güneş bir gezegendir.',0],['Hatay, Akdeniz kıyısındadır.',1],['Örümcekler böcektir.',0]]},{},{sure:22,kartlar:[['Ay’a ilk insan 1969’da indi.',1],['Örümcekler böcektir.',0],['Hatay, Akdeniz kıyısındadır.',1],['Güneş bir gezegendir.',0],['Işık sesten hızlıdır.',1],['Yarasalar kördür.',0],['Penguenler uçamaz.',1],['Balinalar balıktır.',0]]}]},
+  {t:'sec',q:'Gazeteye hangi fotoğrafı koyabilirsin?',kart:[['cicek','Okul bahçesindeki çiçekler'],['yazi:Yüz','Arkadaşının izinsiz yüz fotoğrafı'],['yazi:Kapı','Evinin kapı numarası']],a:0,tip:'Hangisi kimsenin özel bilgisini göstermez?',neden:'Birinin yüzünü ya da evini izinsiz paylaşmak onun özel hayatına girer.'},
+  {t:'tamir',q:'Köşenin imza satırı dürüst değil. Bul ve onar.',kod:'Başlık: Yapay Zekâ Köşesi\nYazan: Bilge yazdı, ben imzaladım\nKaynak: Ders kitabı',hata:1,sec:['Yazan: Ben yazdım, Bilge fikir verdi','Yazan: Kimse yazmadı','Yazan: İnternet'],cikti:['Dürüst bir köşe'],duz:true,tip:'Yazıyı kim yazdı, yardımı kim verdi?',neden:'Kendi emeğini ve aldığın yardımı doğru yazmak dürüstlüktür.'},
+  {t:'mc',boss:true,q:'Yapay zekâ köşesinin son cümlesi hangisi olmalı?',opts:['Yapay zekâ yardımcıdır, kontrol etmek bize düşer.','Yapay zekâ her zaman haklıdır.','Yapay zekâ ödevlerimizi yapar.'],a:0,tip:'Bu ünitede öğrendiklerini düşün.',neden:'Yapay zekâ işimizi kolaylaştırır, ama düşünmek ve kontrol etmek bize düşer.'}
+ ]}
+],
+ kupa:[
+  {t:'mc',q:'Yapay zekâ neler yapabilir?',opts:['Gerçek gibi görünen resim yapabilir','Her zaman doğruyu söyler','İnsanlar gibi hisseder'],a:0,tip:'Bu ünitedeki şaşırtıcı videoyu hatırla.'},
+  {t:'ayir',q:'Bu örnekler çeşitli mi, eksik mi?',kutular:['Çeşitli','Eksik'],ogeler:[['Farklı yaşlardan sesler',0],['Yalnız tek bir şehrin konuşması',1],['Farklı tenlerden yüzler',0],['Yalnız gündüz resimleri',1]],tip:'Herkes ve her durum bu örneklerde var mı?'},
+  {t:'mc',q:'Yapay zekâdan fikir aldın, şiiri kendin yazdın. Ne yaparsın?',opts:['Yardım aldığımı söylerim','Söylemem, nasılsa fark edilmez','Şiiri Bilge yazdı derim'],a:0,tip:'Dürüst olmak neyi söylemektir?'},
+  {t:'bagla',q:'Robotta her parçayı işine bağla.',cift:[[null,'Kamera',null,'Görür'],[null,'Yapay zekâ',null,'Ne olduğunu tahmin eder'],[null,'Kod',null,'Karar verir']],tip:'Görmek, tanımak ve karar vermek ayrı işlerdir.'},
+  {t:'mc',q:'Bir resimde elde altı parmak var. Bu ne olabilir?',opts:['Yapay zekâyla yapılmış olabilir','Kesinlikle gerçek bir fotoğraf','Kameranın pili bitmiş'],a:0,tip:'Gerçek dünyada olmayan bir şey görünce ne düşünürsün?'},
+  {t:'tamir',q:'Plandaki yanlış adımı bul ve onar.',kod:'Videoyu izle\nHemen paylaş\nKimin paylaştığına bak',hata:1,sec:['Emin olana kadar bekle','Daha çok kişiye gönder','Videoyu baştan izle'],cikti:['Yanlış bilgi yayılmadı'],duz:true,tip:'Emin olmadan paylaşmak doğru mu?'}
  ]};

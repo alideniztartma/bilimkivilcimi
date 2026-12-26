@@ -44,5 +44,7 @@ U.push(YAZ10);
 U.push(MEK8,ELK8);
 /* Yapay Zeka 2. ünite (Yapay Zekâyı Kullan): js/yapayzeka.js. 1. ünite YAZ9 (u9) bu alana taşındı. */
 U.push(YZK2);
+/* Yapay Zeka 3. ünite (Yapay Zekâ ve Biz): js/yapayzeka.js */
+U.push(YZU3);
 
 /* Ders listeleri, sözlük ve kimlikler js/dersler.js içinde kurulur. */

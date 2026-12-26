@@ -54,7 +54,7 @@ test('Yapay Zeka ayrı bir bölüm ve her istek sorusu çözülebilir', async ({
   const hatalar = await hazirla(page); await ac(page);
   const r = await page.evaluate(() => ({ alan: FIELDS.map(f => f.id), uniteler: fieldUnits('yapayzeka').map(x => x.u.id) }));
   expect(r.alan).toContain('yapayzeka');
-  expect(r.uniteler).toEqual(['u9', 'yzk']);
+  expect(r.uniteler).toEqual(['u9', 'yzk', 'yzu']);
   const sorular = await page.evaluate(ISTEM);
   expect(sorular.length).toBeGreaterThanOrEqual(6);
   for (const s of sorular) {
