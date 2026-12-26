@@ -114,7 +114,8 @@ const PLAY_T={
 const BOSS={
  yazilim:{ad:'Böcek-9',renk:'#4F6D3A',not:'Kodları karıştıran hata böceği!'},
  mekanik:{ad:'Paslı Pala',renk:'#8F5314',not:'Dişlileri kilitleyen paslı dev!'},
- elektronik:{ad:'Kısa Devre',renk:'#2F6FB0',not:'Bütün sigortaları attıran kıvılcım canavarı!'}
+ elektronik:{ad:'Kısa Devre',renk:'#2F6FB0',not:'Bütün sigortaları attıran kıvılcım canavarı!'},
+ yapayzeka:{ad:'Emin Bot',renk:'#7B4FB0',not:'Hep çok emin konuşan ama sık sık yanılan bot!'}
 };
 const BOSS_HP=6,ANKA_HP=3;
 function bossOf(ui){const f=(U[ui]&&U[ui].field)||'yazilim';return Object.assign({f},BOSS[f]||BOSS.yazilim)}
@@ -122,6 +123,7 @@ function bossSvg(b,cls=''){
   const c=b.renk,I=GK.ink;
   const extra=b.f==='yazilim'?`<path d="M44 18Q38 6 30 8M76 18Q82 6 90 8" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="8" r="4" fill="${GK.red}"/><circle cx="90" cy="8" r="4" fill="${GK.red}"/>`
    :b.f==='mekanik'?`<circle cx="44" cy="40" r="5" fill="#B5652B" opacity=".8"/><circle cx="82" cy="70" r="7" fill="#B5652B" opacity=".8"/><path d="M60 14V6M54 8H66" stroke="${I}" stroke-width="3"/>`
+   :b.f==='yapayzeka'?`<text x="60" y="14" text-anchor="middle" font-size="16" font-weight="900" fill="${GK.yellow}" stroke="${I}" stroke-width="1">?!</text>`
    :`<path d="M62 2L52 18H62L56 30" fill="none" stroke="${GK.yellow}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
   return `<svg class="bossbot ${cls}" viewBox="0 0 120 120" aria-hidden="true"><g class="bb-body">
    <rect x="34" y="18" width="52" height="38" rx="9" fill="${c}" stroke="${I}" stroke-width="3"/>

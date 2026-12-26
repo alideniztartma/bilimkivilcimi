@@ -1013,7 +1013,8 @@ function onboard(){
   const cards={
     yazilim:{line:'Robotlara komut ver, oyunlarla kodla.',color:'#526DB6',bg:'#E7EDFF',badge:'KOD'},
     mekanik:{line:'Dişlilerle ve makinelerle keşfet.',color:'#A35D23',bg:'#FFEDD7',badge:'HAREKET'},
-    elektronik:{line:'Işıkları yak, kendi devreni kur.',color:'#287D6D',bg:'#DCF3E9',badge:'DEVRE'}
+    elektronik:{line:'Işıkları yak, kendi devreni kur.',color:'#287D6D',bg:'#DCF3E9',badge:'DEVRE'},
+    yapayzeka:{line:'Makineye öğret, yapay zekâyı akıllıca kullan.',color:'#7B4FB0',bg:'#F0E8FB',badge:'YZ'}
   };
   let finishing=false,lastAdvance=0;
   const bg=$('.app'),wasInert=!!(bg&&bg.inert);
