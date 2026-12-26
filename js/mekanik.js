@@ -268,7 +268,7 @@ const MEK=[
 /* ===== 3. ÜNİTE ===== */
 {id:'mk3',field:'mekanik',icon:'gear',title:'Dişliler ve Hareket Aktarımı',desc:'Hareket bir parçadan ötekine nasıl geçer?',badge:'Dişli Ustası',
  guide:[{h:'Hareketi aktarmak',p:'Dişli, kayış ve zincir hareketi bir parçadan ötekine taşır.'},
-        {h:'Dişli oranı',p:'Oran = çevrilen dişlinin dişi ÷ çeviren dişlinin dişi. 20 diş 40 dişi çevirirse oran 2 olur: 40 ÷ 20. Hız yarıya iner, ideal durumda tork iki katına çıkar; güç artmaz.'},
+        {h:'Dişli oranı',p:'20 dişli bir dişli 40 dişliyi çevirirse oran 2 olur. Büyük dişli iki kat yavaş ama daha güçlü döner.'},
         {h:'Her yerde',p:'Robotlarda, bisikletlerde ve saatlerde bu sistemler var.'}],
  gloss:[
   ['Dişli','Kenarında dişler olan çark.'],
