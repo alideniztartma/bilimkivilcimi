@@ -233,12 +233,13 @@ function addHint(ex,keyEx){
       const ans=ex.t==='mc'||ex.t==='fill'?ex.opts[ex.a]:ex.t==='type'?ex.a[0]:'';
       /* Canlı durumu okuyan ipuçları (EXT[tür].hintFirst) açıklamanın önüne geçer */
       const eh=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hintFirst&&EXT[ex.t].hint;
-      let t=eh?EXT[ex.t].hint(ex):String(ex.tip||'').split(/(?<=[.!?])\s+/)[0]||'';
+      let t=eh?EXT[ex.t].hint(typeof uyarla==='function'?uyarla(ex):ex):String(ex.tip||'').split(/(?<=[.!?])\s+/)[0]||'';
       if(!t||(ans&&norm(t).includes(norm(ans))))t=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hint?EXT[ex.t].hint(ex):ex.t==='robot'?'Robotun hangi yöne baktığına dikkat et. Komutları tek tek aklından çalıştır.':ex.t==='match'?'Önce bildiğin eşleri seç, kalanlar kolaylaşır.':ex.t==='order'?'İlk adımı bul, sonra sırayla devam et.':'Soruyu bir kez daha yavaşça oku. Cevap sorunun içinde saklı olabilir.';
       msg=t}
     p.textContent=msg};
 }
-function buildEx(ex,ch){if(typeof pickify==='function')ex=pickify(ex);const o=buildEx0(ex,ch);o.ex=ex;if(ex.fig&&typeof figHtml==='function'){const at=o.el.querySelector('.say,.qh');if(at)at.insertAdjacentHTML('afterend',figHtml(ex.fig))}return o}
+function buildEx(ex,ch){if(typeof uyarla==='function')ex=uyarla(ex);if(typeof pickify==='function')ex=pickify(ex);const o=buildEx0(ex,ch);o.ex=ex;if(ex.fig&&typeof figHtml==='function'){const at=o.el.querySelector('.say,.qh');if(at)at.insertAdjacentHTML('afterend',figHtml(ex.fig))}
+  if(ex._sv!=null){const b=o.el.querySelector('.qbub');if(b)b.insertAdjacentHTML('beforeend',`<span class="svr" role="img" aria-label="Zorluk ${ex._sv+1} / 3">${[0,1,2].map(i=>`<i${i<=ex._sv?' class="on"':''}></i>`).join('')}</span>`)}return o}
 function buildEx0(ex,ch){
   const el=document.createElement('div');el.className='ex';
   const o={el,ready:()=>false,check:()=>({ok:false})};
@@ -466,7 +467,7 @@ async function mainBtn(){
     /* Art arda ikinci yanlışta Anka 'Doğru cevap:' yerine cesaret verir, doğrusu altında yazar */
     const enc=!ok&&(L.wrongRun||0)>=2,pk=v=>Array.isArray(v)?pickL(v):v,okLine=L.combo>=8?pk(ANKA.combo8):L.combo===5?pk(ANKA.combo5):L.combo===3?pk(ANKA.combo3):comeback&&ANKA.comeback?pickL(ANKA.comeback):pickL(ANKA.ok);
     if(free){$('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>${extra?'Güzel deneme! Birlikte öğreniyoruz.':'Güzel tahmin! Şimdi nedenini öğrenelim.'}</h3>${r.ans?`<p>Doğrusu: ${esc(r.ans)}</p>`:''}${r.tip?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;btn.textContent='Devam';btn.className='b3 warn';btn.disabled=false;L.state='fb';btn.focus();return}
-    $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot||enc?pickL(ANKA.bad):'Doğru cevap:'}</h3>${ok&&typeof funLine==='function'?funLine():''}${!ok&&r.ans?(r.mono?`${enc&&!r.robot?'<p>Doğrusu:</p>':''}<pre>${esc(r.ans)}</pre>`:`<p>${enc&&!r.robot?'Doğrusu: ':''}${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc')?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
+    $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot||enc?pickL(ANKA.bad):'Doğru cevap:'}</h3>${ok&&typeof funLine==='function'?funLine():''}${!ok&&r.ans?(r.mono?`${enc&&!r.robot?'<p>Doğrusu:</p>':''}<pre>${esc(r.ans)}</pre>`:`<p>${enc&&!r.robot?'Doğrusu: ':''}${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc'||r.goster)?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
     btn.textContent=ok?'Devam':ex.guvenlik&&MODES[L.mode].requeue?'Tekrar dene':'Anladım';btn.className='b3 '+(ok?'olive':'garnet');btn.disabled=false;L.state='fb';btn.focus();
     if(ok&&!extra&&typeof adaptiveChallenge==='function'){const next=adaptiveChallenge(L);if(next){L.adaptiveOffered=true;$('#fb').classList.add('adapt-fb');$('#fb').insertAdjacentHTML('beforeend','<button type="button" id="adaptTry" class="b3 ghost sm">Ek alıştırma dene</button>');$('#adaptTry').onclick=()=>{if(L!==lesson||L.state!=='fb')return;L.queue.splice(1,0,next);L.total++;advance(true)}}}
     if(!ok&&kalpli()&&S.hearts<=0&&!ex.guvenlik)L.state='dead';

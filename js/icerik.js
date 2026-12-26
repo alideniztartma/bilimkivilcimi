@@ -18,13 +18,13 @@ const icQ=s=>typeof s==='string'?s.slice(0,600):'';
 const icPlain=s=>typeof s==='string'?s.slice(0,400).replace(/</g,'‹'):'';
 const icStrs=(a,max=12)=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,max).map(x=>x.slice(0,400)):[];
 const icCode=s=>typeof s==='string'?s.slice(0,3000):'';
-/* Nesne alanları (devre parçaları, hedefler, öğeler) için derin ama sınırlı kopya: yalnızca düz veri, en çok 4 kat;
+/* Nesne alanları (devre parçaları, hedefler, öğeler) için derin ama sınırlı kopya: yalnızca düz veri, en çok 7 kat;
    metinlerde < işareti etkisizleşir, işlev/özel anahtar geçmez */
 function icObj(v,d=0){
   if(typeof v==='string')return v.slice(0,400).replace(/</g,'‹');
   if(typeof v==='number')return isFinite(v)?v:undefined;
   if(typeof v==='boolean')return v;
-  if(!v||typeof v!=='object'||d>=4)return undefined;
+  if(!v||typeof v!=='object'||d>=7)return undefined;
   if(Array.isArray(v))return v.slice(0,16).map(x=>icObj(x,d+1)).filter(x=>x!==undefined);
   const o={};Object.keys(v).filter(k=>/^[a-zA-Z_]\w{0,23}$/.test(k)&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype').slice(0,24).forEach(k=>{const x=icObj(v[k],d+1);if(x!==undefined)o[k]=x});return o}
 const icFig=n=>typeof n==='string'&&n.length<=60&&(typeof FIG!=='object'||!!FIG[n]);

@@ -41,12 +41,23 @@ const ADAPT_MODES=new Set(['lesson','practice']);
 const ADAPT_NEUTRAL=new Set(['info','story','gor','oyna']);
 function adaptiveKey(lesson,ex){const u=ex&&U[ex.ui],f=lesson&&lesson.field||u&&u.field;return FIELDS.some(x=>x.id===f)?f+':'+((lesson&&lesson.ilk||ex&&ex.ilk||u&&u.ilk)?'ilk':'normal'):null}
 function adaptiveHistory(key){const a=key&&S.adaptive&&S.adaptive[key];return Array.isArray(a)?a.filter(v=>v===0||v===.5||v===1).slice(-8):[]}
-function adaptiveEligible(L,ex){return L&&ADAPT_MODES.has(L.mode)&&ex&&!ADAPT_NEUTRAL.has(ex.t)&&!ex.oyna&&!ex._adaptiveExtra&&!!adaptiveKey(L.lesson,ex)}
+function adaptiveEligible(L,ex){return L&&ADAPT_MODES.has(L.mode)&&ex&&(!ADAPT_NEUTRAL.has(ex.t)||ex.t==='oyna'&&!ex.ilk)&&!ex.oyna&&!ex._adaptiveExtra&&!!adaptiveKey(L.lesson,ex)}
+/* Üç basamaklı alıştırma: ex.sv=[kolay,orta,zor]. Basamak son denemelere göre seçilir; soru yeniden gelirse bir basamak iner.
+   Sınavlarda herkese orta basamak gelir. Aynı soru ekrandayken basamak değişmez. */
+function seviyeSec(ex){
+  if(!L||!ADAPT_MODES.has(L.mode))return L&&L.svZorla!=null?L.svZorla:1;
+  const m=L.svm||(L.svm=new Map()),tekrar=!!(L.first&&L.first.has(ex)),eski=m.get(ex);
+  if(eski&&eski.tekrar===tekrar)return eski.n;
+  const h=adaptiveHistory(adaptiveKey(L.lesson,ex)).slice(-6),ort=h.reduce((a,b)=>a+b,0)/(h.length||1);
+  let n=h.length<3?1:ort>=.8?2:ort<=.45?0:1;if(tekrar)n=Math.max(0,(eski?eski.n:n)-1);
+  m.set(ex,{n,tekrar});return n}
+function uyarla(ex){if(!ex||!Array.isArray(ex.sv)||!ex.sv.length)return ex;
+  const n=Math.min(ex.sv.length-1,seviyeSec(ex)),y=Object.assign({},ex,ex.sv[n],{_sv:n,_k:ex});delete y.sv;return y}
 function adaptiveRecord(L,ex,o,ok){
   if(!adaptiveEligible(L,ex))return;
   const key=adaptiveKey(L.lesson,ex),seen=L.adaptiveSeen||(L.adaptiveSeen=new Set());
   if(seen.has(ex.id||ex))return;seen.add(ex.id||ex);
-  const history=adaptiveHistory(key),value=!ok||o.miss?0:o.assisted ? .5 : 1;
+  const history=adaptiveHistory(key),value=!ok?0:o.deney?(o.miss>2?0:o.miss||o.assisted?.5:1):o.miss?0:o.assisted ? .5 : 1;
   history.push(value);if(!S.adaptive||typeof S.adaptive!=='object'||Array.isArray(S.adaptive))S.adaptive={};
   S.adaptive[key]=history.slice(-8);L.adaptiveAttempts=(L.adaptiveAttempts||0)+1;save()
 }
@@ -55,10 +66,10 @@ function adaptiveChallenge(L){
   const key=adaptiveKey(L.lesson,L.queue[0]),h=adaptiveHistory(key);
   if(h.length<5||!h.slice(-5).every(v=>v===1))return null;
   const queued=new Set(L.queue.map(e=>e.id)),answered=new Set([...(L.ans||[])].map(e=>e.id));
-  const pool=ALL_LESSONS.filter(l=>S.done[l.id]&&adaptiveKey(l)===key).flatMap(l=>l.ex).filter(e=>e.id&&!queued.has(e.id)&&!answered.has(e.id)&&!e.guvenlik&&!e.boss&&!ADAPT_NEUTRAL.has(e.t)&&['order','match','robot','tahmin','kaydir','line','fill','sira','evet','devre','kod'].includes(e.t));
+  const pool=ALL_LESSONS.filter(l=>S.done[l.id]&&adaptiveKey(l)===key).flatMap(l=>l.ex).filter(e=>e.id&&!queued.has(e.id)&&!answered.has(e.id)&&!e.guvenlik&&!e.boss&&!ADAPT_NEUTRAL.has(e.t)&&['order','match','robot','tahmin','kaydir','line','fill','sira','evet','devre','kod','iz','tamir','bagla'].includes(e.t));
   if(!pool.length)return null;
   /* Bildiği bir alandan tek, gönüllü bir uygulama; mevcut dersi/ödülü değiştirmez. */
-  const active=pool.filter(e=>['order','robot','kod','devre','sira','kaydir','line'].includes(e.t));const choices=active.length?active:pool;
+  const active=pool.filter(e=>['order','robot','kod','devre','sira','kaydir','line','iz','tamir'].includes(e.t));const choices=active.length?active:pool;
   return Object.assign({},choices[Math.random()*choices.length|0],{_adaptiveExtra:true,boss:false})
 }
 function flowAssist(o,L){try{
@@ -76,7 +87,7 @@ function flowAssist(o,L){try{
     if(opts.length>2&&bad.length){const x=bad[Math.random()*bad.length|0];x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');msg='Bir yanlış seçeneği çıkardım.'}}
   if(!msg&&adapt){
     const hint=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hint;
-    msg=hint?EXT[ex.t].hint(ex):ex.tip||({robot:'Robotun yönünü ve ilk adımı kontrol et.',match:'Önce bildiğin eşleri bul.',order:'Önce ilk adımı seç.'}[ex.t]||'Sorudaki bilgileri tek tek kontrol et.');
+    msg=hint?EXT[ex.t].hint(uyarla(ex)):ex.tip||({robot:'Robotun yönünü ve ilk adımı kontrol et.',match:'Önce bildiğin eşleri bul.',order:'Önce ilk adımı seç.'}[ex.t]||'Sorudaki bilgileri tek tek kontrol et.');
   }
   if(!msg)return;if(adapt){L.adaptiveAutoAt=attempts;o.assisted=true}
   const at=o.el.querySelector('.opts,.chips,.lines-pick,.ia-kartlar,.ia-ev,.robo,.ans,.match'),p=document.createElement('p');p.className='flowh';p.setAttribute('role','status');p.textContent='Anka: '+msg;

@@ -1,6 +1,6 @@
 /* #BilimKıvılcımı · Ders verisi doğrulayıcı
    Tarayıcıda, uygulama yüklendikten sonra çalışır: window.bkDogrula() bir sorun listesi döndürür.
-   Testler (tests/uygulama.spec.js) bu dosyayı sayfaya enjekte eder. */
+   Testler (tests/dersler.spec.js) bu dosyayı sayfaya enjekte eder. */
 window.bkDogrula = function () {
   const sorun = [];
   const ekle = (yer, msg) => sorun.push(yer + ': ' + msg);
@@ -33,8 +33,14 @@ window.bkDogrula = function () {
     return false;
   }
 
+  const resimVar = (r, yer) => { if (r && !RES[String(r).split(':')[0]]) ekle(yer, 'resim yok (' + r + ')'); };
+  const cozumVar = (ex, sahne, yer) => { let c; try { c = OYN[sahne].coz(Object.assign({}, ex, { sahne })); } catch (e) { return ekle(yer, 'çözüm üretilemedi: ' + e.message); }
+    if (!Array.isArray(c) || !c.length || c.some(k => /undefined|NaN|-1/.test(k))) ekle(yer, 'sahnenin çözümü yok (' + ex.t + ' ' + sahne + ')'); };
+
   function exDogrula(ex, yer) {
     if (!ex || typeof ex !== 'object') return ekle(yer, 'alıştırma nesne değil');
+    if (Array.isArray(ex.sv)) { if (ex.sv.length !== 3) ekle(yer, 'sv üç basamaklı olmalı');
+      return ex.sv.forEach((y, n) => { const e = Object.assign({}, ex, y); delete e.sv; exDogrula(e, yer + ' (basamak ' + (n + 1) + ')'); }); }
     if (ex.t !== 'info' && ex.t !== 'story' && ex.t !== 'robot' && bos(ex.q) && bos(ex.h)) ekle(yer, ex.t + ' sorusunun metni (q) yok');
     switch (ex.t) {
       case 'info': if (bos(ex.h) && bos(ex.p)) ekle(yer, 'bilgi kartı boş'); break;
@@ -78,6 +84,39 @@ window.bkDogrula = function () {
         break; }
       case 'oyna':
         if (!OYN[ex.sahne]) { ekle(yer, 'oyna: sahne yok (' + ex.sahne + ')'); break; }
+        cozumVar(ex, ex.sahne, yer);
+        break;
+      case 'iz': {
+        const satir = String(ex.code || '').split('\n').length;
+        if (!Array.isArray(ex.adim) || !ex.adim.some(a => !a.oto)) { ekle(yer, 'iz: öğrencinin seçeceği adım yok'); break; }
+        ex.adim.forEach((a, i) => { if (!idx(a.s, satir)) ekle(yer, `iz: ${i + 1}. adımın satırı kodda yok`); if (a.oto) return;
+          if (bos(a.v) || !Array.isArray(a.y) || !a.y.length || a.y.includes(a.v) || tekrar(a.y)) ekle(yer, `iz: ${i + 1}. adımın seçenekleri hatalı`);
+          if (bos(a.ip)) ekle(yer, `iz: ${i + 1}. adımda ipucu yok`); });
+        break; }
+      case 'tamir': {
+        const S = String(ex.kod || '').split('\n');
+        if (!idx(ex.hata, S.length) || !S[ex.hata].trim()) ekle(yer, 'tamir: hatalı satır kodda yok');
+        else if (!Array.isArray(ex.sec) || ex.sec.length < 2 || new Set(ex.sec).size !== ex.sec.length || ex.sec.includes(S[ex.hata])) ekle(yer, 'tamir: onarım seçenekleri hatalı');
+        break; }
+      case 'yerlestir': {
+        const Y = Object.keys(ex.yuva || {}), P = ex.parca || [], F = ex.fazla || [], Z = OYN._yerlestir.ZEMIN[ex.zemin];
+        if (!Z || Y.some(k => !Z.y[k])) { ekle(yer, 'yerlestir: zemin ya da yuva yok'); break; }
+        if (P.length < 2 || P.map(p => p[2]).sort().join() !== Y.sort().join()) ekle(yer, 'yerlestir: her yuvaya tam bir parça gerekli');
+        P.concat(F).forEach(p => resimVar(p[0], yer)); if (tekrar(P.concat(F).map(p => p[1]))) ekle(yer, 'yerlestir: aynı adlı iki parça var');
+        cozumVar(ex, '_yerlestir', yer); break; }
+      case 'bagla': {
+        const C = ex.cift || []; if (C.length < 2 || C.length > 4) { ekle(yer, 'bagla: 2-4 çift gerekli'); break; }
+        if (tekrar(C.map(c => c[1])) || tekrar(C.map(c => c[3]))) ekle(yer, 'bagla: aynı metin iki kez var (eşleştirme belirsiz)');
+        C.forEach(c => { if (bos(c[1]) || bos(c[3])) ekle(yer, 'bagla: boş kart'); resimVar(c[0], yer); resimVar(c[2], yer); });
+        cozumVar(ex, '_bagla', yer); break; }
+      case 'ayir': case 'hizli': {
+        const O = ex.ogeler || ex.kartlar || []; if (O.length < 2 || O.some(o => bos(o[0]) || o[1] !== 0 && o[1] !== 1 && o[1] !== 2)) { ekle(yer, ex.t + ': öğeler hatalı'); break; }
+        if (tekrar(O.map(o => o[0]))) ekle(yer, ex.t + ': aynı öğe iki kez var');
+        if (new Set(O.map(o => o[1])).size < 2) ekle(yer, ex.t + ': bütün öğeler aynı kutuda');
+        break; }
+      case 'tahmin':
+        if (!Array.isArray(ex.opts) || !idx(ex.a, ex.opts.length) || tekrar(ex.opts)) ekle(yer, 'tahmin: şıklar ya da cevap hatalı');
+        if (typeof FIG === 'object') [ex.once, ex.sonra].forEach(f => { if (f && !FIG[f]) ekle(yer, 'tahmin: görsel yok (' + f + ')'); });
         break;
       case 'robot':
         if (!Array.isArray(ex.map) || ex.map.length !== 5 || ex.map.some(r => r.length !== 5)) { ekle(yer, 'robot: harita 5x5 değil'); break; }
@@ -98,6 +137,16 @@ window.bkDogrula = function () {
     if (String(e.q || '').split(/\s+/).length > 6) ekle(u.id, 'İlk Adım sorusu uzun: ' + e.q);
     if (/\d|÷|×/.test([e.q, e.tip].join(' '))) ekle(u.id, 'İlk Adım sorusunda sayı/hesap var: ' + e.q);
     if (!['sec', 'evet', 'sira', 'gor', 'oyna'].includes(e.t)) ekle(u.id, 'İlk Adım resimsiz tür: ' + e.t); }));
+  /* Oyunlu dersler (docs/oyunlu-ders-rehberi.md): tablo eşleştirme ve sayı yazma yok, aynı tür art arda gelmez, uyarlanan sorular var */
+  const kural = (E, yer) => E.forEach((e, i) => { const o = E[i - 1];
+    if (['match', 'type', 'line'].includes(e.t)) ekle(yer + '#' + i, 'sıkıcı tür kullanılmış: ' + e.t);
+    if (o && o.t === e.t && !(e.t === 'oyna' && o.sahne !== e.sahne)) ekle(yer + '#' + i, 'aynı tür art arda: ' + e.t);
+    if (!['info', 'gor', 'sira', 'iz'].includes(e.t) && bos(e.tip)) ekle(yer + '#' + i, 'ipucu yok');
+    [e].concat(e.sv || []).forEach(x => { if (x.q && x.q.length > 95) ekle(yer + '#' + i, 'soru uzun: ' + x.q); }); });
+  U.filter(u => !u.ilk).forEach(u => { u.lessons.forEach(l => { kural(l.ex, l.id);
+      if (l.ex.filter(e => e.sv).length < 2) ekle(l.id, 'zorluğu uyarlanan en az 2 alıştırma gerekli');
+      if (l.ex.filter(e => e.t === 'mc').length > 1) ekle(l.id, 'birden çok mc'); if (!l.ex.some(e => ['oyna', 'yerlestir', 'bagla', 'devre', 'kod', 'kaydir', 'canli', 'robot'].includes(e.t))) ekle(l.id, 'elle oynanan alıştırma yok'); });
+    kural(u.kupa, 'kupa ' + u.id); });
   const lids = ALL_LESSONS.map(l => l.id);
   if (tekrar(lids)) ekle('dersler', 'ders kimliği tekrar ediyor');
   if (typeof kupaQuestions === 'function') U.forEach((u, ui) => { let q; try { q = kupaQuestions(ui); } catch (e) { return ekle('kupa ' + u.id, 'soru üretilemedi: ' + e.message); }
