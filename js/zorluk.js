@@ -37,6 +37,9 @@ function pickify(ex){
   return Object.assign({},ex,{t:'mc',q,opts:order.map(pkCap),a:order.indexOf(ans),fromType:true})}
 /* Uyarlanabilir zorluk: son sekiz ilk deneme, alan ve İlk Adım ayrı.
    Kimlik/telemetri yok; cihazdaki ilerlemeyle saklanır. Yardımla doğru bağımsız ustalık sayılmaz. */
+/* Serbest pratikte aynı türü arka arkaya dizme. Öğretim sırası ve sınavlar değişmez.
+   Bir türün seçenekleri tükenirse kalanları sıraya al; soru kimlikleri ve sayı korunur. */
+function variedPractice(pool,limit){const remaining=pool.slice(),out=[];while(remaining.length&&out.length<limit){const last=out[out.length-1];let i=last?remaining.findIndex(e=>e.t!==last.t):0;if(i<0)i=0;out.push(remaining.splice(i,1)[0])}return out}
 const ADAPT_MODES=new Set(['lesson','practice']);
 const ADAPT_NEUTRAL=new Set(['info','story','gor','oyna']);
 function adaptiveKey(lesson,ex){const u=ex&&U[ex.ui],f=lesson&&lesson.field||u&&u.field;return FIELDS.some(x=>x.id===f)?f+':'+((lesson&&lesson.ilk||ex&&ex.ilk||u&&u.ilk)?'ilk':'normal'):null}
@@ -87,7 +90,7 @@ function flowAssist(o,L){try{
     if(opts.length>2&&bad.length){const x=bad[Math.random()*bad.length|0];x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');msg='Bir yanlış seçeneği çıkardım.'}}
   if(!msg&&adapt){
     const hint=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hint;
-    msg=hint?EXT[ex.t].hint(uyarla(ex)):ex.tip||({robot:'Robotun yönünü ve ilk adımı kontrol et.',match:'Önce bildiğin eşleri bul.',order:'Önce ilk adımı seç.'}[ex.t]||'Sorudaki bilgileri tek tek kontrol et.');
+    msg=COACH_TYPES.has(ex.t)?learningHint(ex):hint?EXT[ex.t].hint(uyarla(ex)):ex.tip||({robot:'Robotun yönünü ve ilk adımı kontrol et.',match:'Önce bildiğin eşleri bul.',order:'Önce ilk adımı seç.'}[ex.t]||'Sorudaki bilgileri tek tek kontrol et.');
   }
   if(!msg)return;if(adapt){L.adaptiveAutoAt=attempts;o.assisted=true}
   const at=o.el.querySelector('.opts,.chips,.lines-pick,.ia-kartlar,.ia-ev,.robo,.ans,.match'),p=document.createElement('p');p.className='flowh';p.setAttribute('role','status');p.textContent='Anka: '+msg;

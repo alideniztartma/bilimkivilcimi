@@ -80,6 +80,28 @@ test('Salıncak hedef ve son ölçümü anlatır; ip ayarı ile ritim tutar',asy
   await expect(page.locator('#xpWin')).toBeVisible({timeout:12000});
   hataYok(errors);
 });
+test('Salıncak 10 FPS’de de yaklaşık iki saniyeyi doğru ölçer',async({page})=>{
+  const errors=await hazirla(page);await ac(page);
+  // Simulate a slow phone: the physics loop receives a frame every 100 ms.
+  await page.evaluate(()=>{
+    const raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window),timers=new Map();let n=-1;
+    window.requestAnimationFrame=cb=>{const id=n--;timers.set(id,setTimeout(()=>{timers.delete(id);cb(performance.now())},100));return id};
+    window.cancelAnimationFrame=id=>{if(timers.has(id)){clearTimeout(timers.get(id));timers.delete(id)}else caf(id)};
+    renderExp('sarkac');
+  });
+  const up=page.locator('[data-act="lengthen"]'),down=page.locator('[data-act="shorten"]');
+  await expect(page.locator('#xpRope')).toContainText('0,5 m');
+  // 0.5 m + ten 5 cm steps = 1 m, yielding about 2.02 s on Earth.
+  for(let i=0;i<10;i++)await up.tap();
+  await expect(page.locator('#xpRope')).toContainText('1 m');
+  await expect(page.locator('#xpRope')).toContainText('2,02 sn');
+  await page.locator('[data-act="go"]').tap();
+  await expect(up).toBeDisabled();await expect(down).toBeDisabled();
+  await expect(page.locator('#xpWin')).toBeVisible({timeout:12000});
+  await expect(page.locator('#xpWin .xw-stars')).toHaveAttribute('aria-label','3 yıldız');
+  await expect(page.locator('#xpTray')).toContainText(/Son ölçüm: 2,0[12] sn/);
+  hataYok(errors);
+});
 test('Gemide yük eklenip çıkarılabilir ve hedefin üstünde yüzebilir',async({page})=>{
   const errors=await hazirla(page);await ac(page);
   await page.evaluate(()=>{renderExp('yogunluk');startLevel(4)});

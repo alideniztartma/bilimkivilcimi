@@ -18,6 +18,7 @@ OYN.kuvvet={H:288,ip:'Yayı geri çek ve bırak. Araba park çizgisinde dursun.'
  parmak:(s,ex,m)=>s.mesgul?null:m>2?(s.g===ex.guc?{x:296,y:250}:{x:s.g<ex.guc?206:52,y:250}):!s.g?{x:96,y:160,x2:52,y2:160}:null,
  at(s,A){if(!s.g){A.de('Önce yayı biraz çek.');return}s.son=s.g;s.mesgul=1;s.t=0;s.T=.75+s.g*.17;A.ses('whoosh')},
  dokun(s,k,A,ex){if(s.mesgul)return;if(k==='art')s.g=Math.min(6,s.g+1);else if(k==='azal')s.g=Math.max(0,s.g-1);else return this.at(s,A);A.ses('pick')},
+ cekBas:s=>s.g,iptal(s,k,A,ex,bas){if(!s.mesgul)s.g=bas},
  cek(s,k,dx,dy,A){if(s.mesgul)return;const g=cl(Math.round(-dx/11),0,6);if(g!==s.g){s.g=g;A.ses('pick')}},birak(s,k,A){if(!s.mesgul&&s.g)this.at(s,A)},
  ciz(s,ex){const z=ZM[ex.zemin]||ZM.yol;return dunya(288,150,'saha')+`<rect y="150" width="360" height="62" fill="${z[1]}"/><path d="M0 212H360" stroke="${I}" stroke-width="3"/><path d="M0 150H360" stroke="${I}" stroke-width="3"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*46+8} 206h22" stroke="${z[2]}" stroke-width="4" stroke-linecap="round"/>`).join('')}
   <path d="M230 158H292L306 204H216Z" fill="#fff" opacity=".35"/><path d="M230 158L216 204M292 158L306 204" stroke="#FFF3C4" stroke-width="5"/>${etiket(262,124,'P',{s:17,f:GK.blue,c:'#fff'})}<path d="M262 138V158" stroke="${I}" stroke-width="4"/>${etiket(70,24,z[0])}

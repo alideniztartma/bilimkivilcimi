@@ -100,8 +100,8 @@ function renderExp(id){
   GM.ro=new ResizeObserver(()=>fitCv());GM.ro.observe($('#xpStage'));fitCv();
   startLevel(lv);
   const session=GM;let last=performance.now();
-  const loop=t=>{if(GM!==session)return;const dt=Math.min(.033,(t-last)/1000);last=t;if(!document.hidden){if(GM.over){if(GM.wc)try{winAnim(dt)}catch(err){console.error(err)}}else{GM.t+=dt;
-    try{GM.g.frame&&GM.g.frame(dt,GM.t);render(dt);handFrame(dt);if(GM.wc)winAnim(dt)}catch(err){console.error(err)}}}if(GM===session)GM.raf=requestAnimationFrame(loop)};
+  const loop=t=>{if(GM!==session)return;const elapsed=Math.max(0,(t-last)/1000),dt=Math.min(.033,elapsed);last=t;if(!document.hidden){if(GM.over){if(GM.wc)try{winAnim(dt)}catch(err){console.error(err)}}else{GM.t+=dt;
+    try{GM.g.frame&&GM.g.frame(dt,GM.t,Math.min(.25,elapsed));render(dt);handFrame(dt);if(GM.wc)winAnim(dt)}catch(err){console.error(err)}}}if(GM===session)GM.raf=requestAnimationFrame(loop)};
   GM.raf=requestAnimationFrame(loop);
 }
 function fitCv(){if(!GM)return;const st=$('#xpStage'),w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const d=Math.min(window.devicePixelRatio||1,2);
@@ -446,25 +446,34 @@ function mkSarkac(G){
   const seat=()=>{const g=geo();return{x:g.ox+Math.sin(P.th)*P.L*g.px,y:g.oy+Math.cos(P.th)*P.L*g.px}};
   /* Küçük salınım yaklaşımı: ölçümden önce yaklaşık bir tam gidiş-dönüş süresi. */
   const approx=()=>2*Math.PI*Math.sqrt(P.L/gv())*(1+AMP*AMP/16);
-  function tray(){const run=P.mode==='run';G.tray(`<div class="xpt-row"><button type="button" class="xpb go" data-act="go"><b>${run?'Durdur':'Salla!'}</b><small>${run?'ölçülüyor':'bırak ve izle'}</small></button>
-    <div class="xpt-info"><b>Hedef: ${ntr(P.T,1)} sn / tur</b><p>${P.last?`Son ölçüm: ${ntr(P.last,1)} sn. `:''}Yukarı çek: hızlanır. Aşağı çek: yavaşlar.</p></div></div>`)}
+  const ropeText=()=>`İp: ${ntr(P.L,2)} m · ≈ ${ntr(approx(),2)} sn / tur`;
+  function updateRope(){const out=$('#xpRope');if(out)out.textContent=ropeText();
+    const k=$('#xpTray [data-act="shorten"]'),u=$('#xpTray [data-act="lengthen"]');
+    if(k)k.disabled=P.mode==='run'||P.L<=.2;if(u)u.disabled=P.mode==='run'||P.L>=2.5}
+  function tray(){const run=P.mode==='run',focusGo=document.activeElement?.dataset.act==='go';G.tray(`<div class="xpt-row xpt-swing"><button type="button" class="xpb go" data-act="go"><b>${run?'Durdur':'Salla!'}</b><small>${run?'ölçülüyor':'bırak ve izle'}</small></button>
+    <div class="xpt-info"><b>Hedef: ${ntr(P.T,1)} sn / tur</b><output id="xpRope" aria-live="polite">${ropeText()}</output><p>${P.last?`Son ölçüm: ${ntr(P.last,2)} sn. `:''}Kısa ip hızlı, uzun ip yavaş.</p>
+      <div class="xpt-rope"><button type="button" data-act="shorten" aria-label="İpi 5 santimetre kısalt">− Kısalt</button><button type="button" data-act="lengthen" aria-label="İpi 5 santimetre uzat">+ Uzat</button></div></div></div>`);updateRope();
+    if(focusGo)$('#xpTray [data-act="go"]')?.focus({preventScroll:true})}
   function hold(){P.mode='idle';P.th=AMP;P.w=0;P.t=0;P.cr=[];P.beats=0;P.beatT=P.bellT=-9}
   function finish(){const Tm=(P.cr[2]-P.cr[0])/2,err=Math.abs(Tm-P.T)/P.T;P.mode='after';P.last=Tm;P.tries++;tray();
     const st=err<=.03?3:err<=.06?2:err<=.1?1:0;
     if(st){sfx.ok();const s=seat();G.pop(s.x,s.y-60,st===3?'Tam ritim!':'Çok iyi!',K.olive,26);G.win(st)}
     else{sfx.bad();P.res=Tm<P.T?'fast':'slow';G.tip(Tm<P.T?'Çok hızlı! İpi uzat: salıncağı aşağı çek.':'Çok yavaş! İpi kısalt: salıncağı yukarı it.','think');G.goal({active:0})}}
   return{
-    start(i,L){P.pl=L.pl;P.T=L.T;P.L=L.L0;P.last=null;P.tries=0;P.res=null;P.drag=false;hold();tray();G.goal({title:L.title,steps:['Salıncağın oturağını yukarı veya aşağı sürükle','Salla! Bir tam gidiş-dönüşü ölç'],active:0});
+    start(i,L){P.pl=L.pl;P.T=L.T;P.L=L.L0;P.last=null;P.tries=0;P.res=null;P.drag=false;hold();tray();G.goal({title:L.title,steps:['Salıncağın oturağını sürükle veya ipi ayarla','Salla! Bir tam gidiş-dönüşü ölç'],active:0});
       if(L.intro)G.tip(L.intro,'wow');
       if(L.hand){const s=seat();G.hand({from:[s.x,s.y],to:[s.x,s.y+90]})}},
-    act(a){if(a!=='go')return;if(P.mode==='run'){hold();tray();G.tip('Durdurdun. İpi ayarlayıp yeniden salla.','think');return}
+    act(a){if(a==='shorten'||a==='lengthen'){if(P.mode==='run'||G.busy)return;hold();P.L=clamp(Math.round((P.L+(a==='shorten'?-.05:.05))*100)/100,.2,2.5);P.res=null;sfx.tap();updateRope();G.goal({active:0});G.tip('','think');return}
+      if(a!=='go')return;if(P.mode==='run'){hold();tray();G.tip('Durdurdun. İpi ayarlayıp yeniden salla.','think');return}
       hold();P.mode='run';P.res=null;tray();sfx.whoosh();G.goal({active:1});G.tip('Bir tur, salıncağın gidip başladığı yere dönmesidir. Ölçüm bitene kadar izle.','think')},
-    frame(dt){
-      if(P.mode==='run'||P.mode==='after'){const n=12,h=dt/n;for(let k=0;k<n;k++){const th0=P.th,w0=P.w;P.w+=-(gv()/P.L)*Math.sin(P.th)*h;P.th+=P.w*h;P.t+=h;
-          if(P.mode!=='run')continue;if(th0>0&&P.th<=0)P.cr.push(P.t-h+h*th0/(th0-P.th));if(w0>0&&P.w<=0&&P.th>0){P.bellT=P.t;sfx.tick()}}
+    frame(dt,_t,elapsed=dt){
+      /* Sarkaç ölçümü duvar saatine yakın ilerlesin; yavaş bir karede en çok 250 ms yakala.
+         Küçük fizik adımları korunur, diğer deneylerin dt sınırı değiştirilmez. */
+      if(P.mode==='run'||P.mode==='after'){const advance=P.mode==='run'?clamp(elapsed,0,.25):dt,n=Math.max(1,Math.ceil(advance*360)),h=advance/n;for(let k=0;k<n;k++){const th0=P.th,w0=P.w;P.w+=-(gv()/P.L)*Math.sin(P.th)*h;P.th+=P.w*h;P.t+=h;
+          if(P.mode!=='run')continue;if(th0>0&&P.th<=0&&P.cr.length<3)P.cr.push(P.t-h+h*th0/(th0-P.th));if(w0>0&&P.w<=0&&P.th>0){P.bellT=P.t;sfx.tick()}}
         if(P.mode==='run'){const nb=Math.floor(P.t/P.T+1e-6);if(nb>P.beats){P.beats=nb;P.beatT=P.t;sfx.tap()}if(P.cr.length>=3)finish()}else P.w*=1-dt*.06}},
     down(p){if(P.mode==='run'||G.busy)return false;const s=seat();if(Math.hypot(p.x-s.x,p.y-s.y)<56){P.drag=true;hold();P.mode='idle';return true}return false},
-    move(p){if(!P.drag)return;const g=geo();P.L=clamp(Math.round(Math.hypot(p.x-g.ox,p.y-g.oy)/g.px*100)/100,.2,2.5);P.th=AMP},
+    move(p){if(!P.drag)return;const g=geo();P.L=clamp(Math.round(Math.hypot(p.x-g.ox,p.y-g.oy)/g.px*100)/100,.2,2.5);P.th=AMP;P.res=null;updateRope()},
     up(){if(P.drag){P.drag=false;tray()}},
     draw(c,t,W,H){const pl=PLAN[P.pl],g=geo();
       c.fillStyle=pl.s;c.fillRect(0,0,W,H);if(pl.night){skyStars(c,W,H,t);circ(c,W-50,90,22);c.fillStyle='#5B9DB5';c.fill()}

@@ -57,10 +57,46 @@ test('sahnede yanlış deneme nedenini söyler, öğrenci aynı soruda yeniden d
   hataYok(hatalar);
 });
 
-test('eski yanlış kayıtları bir kez temizlenir, İlk Adım kayıtları kalır', async ({ page }) => {
+test('eski yanlışlar arşivlenir, İlk Adım ve yeni yanlışlar kalır', async ({ page }) => {
   const hatalar = await hazirla(page, { wrong: { 'mk01-3': 1, 'mi1-1': 1 }, done: { mk01: 1 } }); await ac(page);
-  expect(await page.evaluate(() => [Object.keys(S.wrong), S.done.mk01])).toEqual([['mi1-1'], 1]);
+  expect(await page.evaluate(() => [Object.keys(S.wrong), S.done.mk01, S.wrongArchive.oyunlu0])).toEqual([['mi1-1'], 1, { 'mk01-3': 1 }]);
   await page.evaluate(() => { S.wrong['mk01-2'] = 1; save(); }); await page.reload(); await page.waitForFunction(() => typeof S !== 'undefined' && typeof startMode === 'function');
-  expect(await page.evaluate(() => Object.keys(S.wrong).sort())).toEqual(['mi1-1', 'mk01-2']);
+  expect(await page.evaluate(() => [Object.keys(S.wrong).sort(), S.done.mk01, S.wrongArchive.oyunlu0, wrongLeft()])).toEqual([['mi1-1', 'mk01-2'], 1, { 'mk01-3': 1 }, 2]);
   hataYok(hatalar);
+});
+
+for (const [w,h] of [[360,740],[390,844]]) test(`trafik ipucu doğru düğmeyi gösterir, geri bildirim anlık (${w}×${h})`, async ({ page }) => {
+  await page.setViewportSize({width:w,height:h});
+  const hatalar=await hazirla(page,{sound:false,tts:false});await HAREKETSIZ(page);await ac(page);
+  await page.evaluate(()=>startMode('preview',{lesson:{id:'x',title:'Trafik',ex:[{t:'oyna',sahne:'trafik',q:'Işıkları ayarla',yaya:true,tip:'Işıkları sıraya koy.'}]}}));
+  const testHint=async k=>{
+    const a=await page.evaluate(k=>{
+      EXT.oyna.hint(L.cur.ex);const finger=document.querySelector('.ia-f .ia-el'),n=document.querySelector(`.ia-c [data-k="${k}"]`),svg=document.querySelector('.ia-stage svg');
+      const x=parseFloat(finger.style.getPropertyValue('--x')),y=parseFloat(finger.style.getPropertyValue('--y')),box=n.getBBox(),p=svg.createSVGPoint();
+      p.x=x;p.y=y;const screen=p.matrixTransform(svg.getScreenCTM());return{inside:x>=box.x&&x<=box.x+box.width&&y>=box.y&&y<=box.y+box.height,hit:document.elementFromPoint(screen.x,screen.y)?.closest('[data-k]')?.getAttribute('data-k'),x:screen.x,y:screen.y};
+    },k);expect(a.inside).toBe(true);expect(a.hit).toBe(k);await page.touchscreen.tap(a.x,a.y);
+  };
+  const tap=async k=>{const b=await page.locator(`.ia-c [data-k="${k}"]`).boundingBox();await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2)};
+  await testHint('i1');expect(await page.evaluate(()=>IA_ST.get(L.cur.ex).st.i[0])).toBe('y');await tap('s2');await tap('yr');await tap('git');
+  await expect(page.locator('.ia-not')).toContainText('çok uzun',{timeout:300});
+  expect(await page.evaluate(()=>L.cur.miss)).toBe(1);
+  await page.waitForFunction(()=>!IA_ST.get(L.cur.ex).st.mesgul);
+  expect(await page.evaluate(()=>L.cur.miss)).toBe(1);
+  await testHint('s1');await tap('yy');await testHint('yr');await testHint('git');
+  await expect(page.locator('.ia-not')).toContainText('Doğru!',{timeout:300});
+  await page.waitForFunction(()=>L.state==='fb'&&L.lastOk);
+  hataYok(hatalar);
+});
+
+test('arşivlenen yanlışların konuları yeni sorularla tekrar edilir, eski kayıt kalır',async({page})=>{
+ const hatalar=await hazirla(page,{wrong:{'mk01-3':1,'ek01-2':1,'mk01-4':1},done:{mk01:1},share:false,sound:false});
+ await ac(page,'atolye');
+ await expect(page.locator('#hOldWrong')).toContainText('2 eski hata konusu');
+ await page.locator('#hOldWrong').tap();
+ const state=await page.evaluate(()=>({mode:L.mode,archive:L.archive,ids:L.queue.map(ex=>ex.id.replace(/-\d+$/,'')),old:S.wrongArchive.oyunlu0}));
+ expect(state.mode).toBe('practice');expect(state.archive).toBe(true);expect(state.ids.length).toBe(6);
+ expect(state.ids.every(id=>['mk01','ek01'].includes(id))).toBe(true);
+ expect(state.old).toEqual({'mk01-3':1,'ek01-2':1,'mk01-4':1});
+ await page.evaluate(()=>closeLesson());await page.reload();await page.waitForFunction(()=>typeof L!=='undefined');
+ await expect(page.locator('#hOldWrong')).toContainText('2 eski hata konusu');hataYok(hatalar);
 });
