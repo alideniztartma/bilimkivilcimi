@@ -102,3 +102,19 @@ Eldekiler: top kup kutu portakal kitap teker disli araba karpuz tuy tas kasik ta
 
 Yeni: makas bisiklet tahterevalli makara makarah rampa cikrik mil rulman civata somun percin kaynak rondela yag zincir kayis motor sasi kol asansor silindir kamera vinc celik ucgen kare karton semsiye sapka trafik:k trafik:s trafik:y telefon mum saat hesap tv kablo direnc led led:on diyot kondansator transistor arduino usb olcualeti isiksensor isisensor mesafesensor dokunmasensor nemsensor mikrofon pompa saksi cip goz kulak parmak termometre bocek klavye ekran canta agac bardak grafit
 Yazılı kart: `yazi:5 V` (en çok 8 karakter, resim yerine büyük yazı).
+
+## Gerçek mobil dokunma taraması
+
+Normal Playwright paketi hızlı regresyonları çalıştırır. Tüm İlk Adım ve ileri
+`oyna`, `yerlestir`, `bagla` sahnelerini her zorluk varyantıyla gerçek
+mobil tarayıcı dokunuşlarıyla ayrıca sınamak için:
+
+1. `cd tests && npm ci && npx playwright install chromium`
+2. Depo kökünde başka bir terminalde `python3 -m http.server 8768`
+3. `tests/` içinde `node mobile-scenes-audit.cjs 390x844 http://localhost:8768/`
+4. Küçük telefon için aynı komutu `320x640` ile tekrarla.
+
+Sadece belirli bir sahne için örneğin `AUDIT_FILTER='boru|balon'` ekle.
+JSON raporunun konumunu `AUDIT_OUTPUT` ile seçebilirsin. Başarısız sahne
+veya sayfa hatası varsa komut sıfır olmayan çıkış kodu verir. Test yalnızca
+yerel sunucuya bağlanır, gerçek öğrenci kaydı veya sunucu verisi kullanmaz.
