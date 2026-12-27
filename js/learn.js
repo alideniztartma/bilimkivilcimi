@@ -208,11 +208,11 @@ const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 const CMD={f:['İleri git','arrowU'],l:['Sola dön','rotL'],r:['Sağa dön','rotR']};
 /* Alıştırma, sınav değildir: ilk yanlışı gör, Anka'nın ipucuyla yeniden düşün.
    Güvenlik içeriğinde ve sınavda yanlış bilgi hemen düzeltilir. */
-const COACH_TYPES=new Set(['mc','fill','spot','line','type','order','sec','robot']);
+const COACH_TYPES=new Set(['mc','fill','spot','line','type','order','sec','robot','circuit']);
 function coachFirstWrong(ex){const base=L&&L.queue[0];return !!(L&&base&&['lesson','practice','mistakes','preview'].includes(L.mode)&&!L.first.has(base)&&!base.guvenlik&&!base.oyna&&!base._adaptiveExtra&&COACH_TYPES.has(ex.t))}
 function learningHint(ex,r){if(ex.t==='robot'&&r&&r.tip)return r.tip;
   if(ex.code&&['mc','type','fill','line'].includes(ex.t))return 'Kodu ilk satırdan başlayarak adım adım takip et. Sonucu tekrar düşün.';
-  const hints={mc:'Sorudaki önemli kelimelere bak. Seçtiğin şık neden uymuyor?',fill:'Boşluktan önceki ve sonraki kodu birlikte oku.',spot:'Resmi bölümlere ayır. Sorulan parçanın ne işe yaradığını düşün.',line:'Her satırın yaptığı işi sırayla kontrol et.',type:'Soruda verilen bilgileri yaz, işlemi adım adım yap.',sec:'Resimlerin farklarına bak. Sorunun istediği özelliği ara.',order:'İlk adımı düşün. Sonra bir sonraki adımı bul.',robot:'Robotun yönünü ve yıldızın yerini kontrol et.',evet:'Resmi incele. Söylenen özellik gerçekten var mı?',sira:'Önce ne olduğunu, sonra ne olduğunu düşün.',match:'Önce bildiğin eşleri bul.'};
+  const hints={mc:'Sorudaki önemli kelimelere bak. Seçtiğin şık neden uymuyor?',fill:'Boşluktan önceki ve sonraki kodu birlikte oku.',spot:'Resmi bölümlere ayır. Sorulan parçanın ne işe yaradığını düşün.',line:'Her satırın yaptığı işi sırayla kontrol et.',type:'Soruda verilen bilgileri yaz, işlemi adım adım yap.',sec:'Resimlerin farklarına bak. Sorunun istediği özelliği ara.',order:'İlk adımı düşün. Sonra bir sonraki adımı bul.',robot:'Robotun yönünü ve yıldızın yerini kontrol et.',circuit:'Kırmızı çerçeveli parçanın görevini düşün. Devrede gerekli parçaları ve kapalı yolu kontrol et.',evet:'Resmi incele. Söylenen özellik gerçekten var mı?',sira:'Önce ne olduğunu, sonra ne olduğunu düşün.',match:'Önce bildiğin eşleri bul.'};
   return hints[ex.t]||'Sorudaki bilgileri tek tek kontrol et.'}
 
 /* İpucu: soru başına 1 kez, ücretsiz; kupa sınavında yok */

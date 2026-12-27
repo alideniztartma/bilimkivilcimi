@@ -33,7 +33,9 @@ const SLOT_POS={1:[[50,110]],2:[[50,110],[310,110]],3:[[50,110],[180,40],[310,11
 const PLAY_T={
  /* ===== Devre kur ===== */
  circuit(ex,o,el,top,ch){
-  const n=ex.slots.length,pos=SLOT_POS[n]||SLOT_POS[3],fill=Array(n).fill(-1);
+  const n=ex.slots.length,pos=SLOT_POS[n]||SLOT_POS[3],key=L.queue[0],drafts=L.circuitDrafts||(L.circuitDrafts=new Map());
+  const sig=JSON.stringify([ex.slots,ex.parts,ex.ordered===true]),old=drafts.get(key);
+  const fill=old&&old.sig===sig?old.fill.slice():Array(n).fill(-1);
   const wire='M50 40H310V180H50Z';
   const draw=()=>{
     const used=new Set(fill.filter(x=>x>=0));
@@ -52,6 +54,9 @@ const PLAY_T={
   o.check=()=>{o.done=true;
     const matched=circuitMatched(ex.slots,fill.map(p=>ex.parts[p]),ex.ordered===true);
     const ok=matched.length===ex.slots.length&&matched.every(Boolean);
+    // İlk yanlıştan sonra aynı devre gelirse doğru parçaları bırak; hatalıları yeniden seç.
+    if(ok||!coachFirstWrong(ex))drafts.delete(key);
+    else drafts.set(key,{sig,fill:fill.map((p,i)=>matched[i]?p:-1)});
     $$('.cslot',el).forEach(g=>{const i=+g.dataset.s;g.classList.add(matched[i]?'ok':'bad')});
     if(ok)$('.cfig',el).classList.add('lit');
     return{ok,ans:ex.slots.map(w=>(Array.isArray(w)?w:[w]).map(k=>PART_LBL[k]).join(' ya da ')).join(', '),tip:ex.tip}};

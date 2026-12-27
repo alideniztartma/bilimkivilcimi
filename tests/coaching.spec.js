@@ -55,3 +55,21 @@ test('serbest pratik soru türlerini karıştırır, kimlikleri çoğaltmaz',asy
   const order=await page.evaluate(()=>variedPractice([{id:1,t:'mc'},{id:2,t:'mc'},{id:3,t:'mc'},{id:4,t:'robot'},{id:5,t:'order'}],5).map(e=>e.id));
   expect(order).toEqual([1,4,2,5,3]);hataYok(errors);
 });
+
+test('devre hatasında cevabı açıklamaz, kalan doğru parçayı yeni denemede tutar',async({page})=>{
+ const errors=await hazirla(page,{anlik:true,sound:false,share:false});await ac(page);
+ await page.evaluate(()=>startMode('lesson',{lesson:{id:'coach-circuit',title:'Devre',field:'elektronik',ex:[{t:'circuit',q:'Motoru döndür.',slots:['pil','motor'],parts:['pil','motor','plastik']}]}}));
+ const hearts=await page.evaluate(()=>S.hearts);
+ await page.locator('.ctray [data-p="1"]').tap();await page.locator('.ctray [data-p="2"]').tap();
+ await expect(page.locator('#fb')).toContainText('Bir ipucu!');
+ await expect(page.locator('#fb')).not.toContainText('Pil, Motor');
+ await expect(page.locator('.cslot.ok')).toHaveCount(1);
+ await expect(page.locator('.cslot.bad')).toHaveCount(1);
+ await page.locator('#lbtn').tap();
+ await expect(page.locator('.cslot.full')).toHaveCount(1);
+ await expect(page.locator('.cslot.full')).toHaveAttribute('aria-label',/Motor/);
+ await page.locator('.ctray [data-p="0"]').tap();
+ await expect(page.locator('.cfig')).toHaveClass(/\blit\b/);
+ await expect(page.locator('#lfoot')).toHaveClass('lfoot ok');
+ expect(await page.evaluate(()=>S.hearts)).toBe(hearts-1);hataYok(errors);
+});

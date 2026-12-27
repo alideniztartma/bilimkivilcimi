@@ -53,3 +53,11 @@ test('kod içinde etiket gibi görünen yazı sayfaya HTML olarak eklenmez',asyn
  expect(await page.locator('#lesson .iz img').count()).toBe(0);
  expect(await page.evaluate(()=>window.__injected||0)).toBe(0);hataYok(errors);
 });
+
+test('bozuk yayınlanmış soru kalan soruları ve eski konumsal kimlikleri kaydırmaz',async({page})=>{
+ const errors=await hazirla(page,{share:false,sound:false});
+ await page.addInitScript(()=>localStorage.setItem('bk-icerik',JSON.stringify({v:1,data:{lessons:{ek02:{rev:10,ex:[{t:'mc',q:'Geçerli soru',opts:['A','B'],a:0},{t:'circuit',q:'Bozuk devre',slots:['pil','motor'],parts:['plastik']}]}}}})));
+ await ac(page);
+ const r=await page.evaluate(()=>({actual:ALL_LESSONS.find(l=>l.id==='ek02').ex.map(e=>e.q||e.h),original:U_ORIG.flatMap(u=>u.lessons).find(l=>l.id==='ek02').ex.map(e=>e.q||e.h)}));
+ expect(r.actual).toEqual(r.original);expect(r.actual.length).toBeGreaterThan(2);hataYok(errors);
+});

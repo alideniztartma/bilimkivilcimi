@@ -164,7 +164,7 @@ function icApply(d){
   U.forEach(u=>{const x=us[u.id];if(x){if(x.title)u.title=icPlain(x.title);if(x.desc!=null)u.desc=icSafe(x.desc)}
     u.lessons.forEach(l=>{const y=ls[l.id];if(!y)return;if(y.title)l.title=icPlain(y.title);
       /* Yayındaki alıştırmalar yalnızca aynı içerik sürümündeki derse uygulanır (rev yoksa 1 sayılır) */
-      if(Array.isArray(y.ex)&&icRev(y)===icRev(l)){const ex=y.ex.map(icEx).filter(Boolean);if(ex.length)l.ex=ex}})});
+      if(Array.isArray(y.ex)&&icRev(y)===icRev(l)){const ex=y.ex.map(icEx);/* Bozuk soru varsa bütün yerleşik dersi koru: soru sırası ve yanlış kimlikleri kaymasın. */if(ex.length&&ex.every(Boolean))l.ex=ex}})});
 }
 try{if(ICV&&ICV.data)icApply(ICV.data)}catch(e){console.warn('İçerik uygulanamadı',e)}
 
