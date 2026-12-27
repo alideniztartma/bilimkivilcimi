@@ -44,3 +44,12 @@ test('widget önizlemeleri küçük telefonda sığar, günler ve renkler deği�
  await expect(page.locator('.wm.st2')).toHaveCount(4);
  hataYok(errors);
 });
+
+test('Android 2×1 düzen seçimi manifestte ilan edilen genişlikle aynı',()=>{
+ const xml=fs.readFileSync(path.join(root,'res/xml/anka_widget_wide_info.xml'),'utf8');
+ const minimum=+xml.match(/android:minWidth="(\d+)dp"/)[1];
+ const java=fs.readFileSync(path.join(root,'java/AnkaCore.java'),'utf8');
+ expect(+java.match(/WIDE_MIN_DP = (\d+)/)[1]).toBe(minimum);
+ expect(java).toContain('new android.util.SizeF(WIDE_MIN_DP, 40f)');
+ expect(java).toContain('w >= WIDE_MIN_DP ? 1 : 2');
+});

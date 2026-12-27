@@ -123,6 +123,8 @@ public final class AnkaCore {
      Uygulamaya girilmedikçe Anka garipleşir: uyuyakalır, üzülür, ağlar, tozlanır, örümcek ağı kaplar, en sonunda bayılır.
      Akşam 20'den sonra ders yapılmadıysa telaşlanır. */
   static final Class<?>[] WIDGETS = { AnkaWidget.class, AnkaWidgetWide.class, AnkaWidgetSmall.class, AnkaWidgetWeek.class };
+  // Match the provider XML minimum sizes on both old and new Android launchers.
+  static final int WIDE_MIN_DP = 110, SQUARE_MIN_DP = 110, WEEK_MIN_W_DP = 240, WEEK_MIN_H_DP = 100;
   static final int[] LAYOUTS = { R.layout.anka_widget, R.layout.anka_widget_wide, R.layout.anka_widget_small, R.layout.anka_widget_week };
 
   /* Widget'ın o günkü görünüşü */
@@ -189,15 +191,15 @@ public final class AnkaCore {
             /* Android 12+: telefon, widget'ın o anki boyutuna en uygun düzeni kendisi seçer (büyütüp küçültünce de) */
             java.util.Map<android.util.SizeF, RemoteViews> m = new java.util.HashMap<>();
             m.put(new android.util.SizeF(40f, 40f), build(c, 2, L));
-            m.put(new android.util.SizeF(125f, 40f), build(c, 1, L));
-            m.put(new android.util.SizeF(110f, 110f), build(c, 0, L));
-            if (k == 3) m.put(new android.util.SizeF(240f, 100f), buildWeek(c, L));
+            m.put(new android.util.SizeF(WIDE_MIN_DP, 40f), build(c, 1, L));
+            m.put(new android.util.SizeF(SQUARE_MIN_DP, SQUARE_MIN_DP), build(c, 0, L));
+            if (k == 3) m.put(new android.util.SizeF(WEEK_MIN_W_DP, WEEK_MIN_H_DP), buildWeek(c, L));
             rv = new RemoteViews(m);
           } else {
             /* Eski Android: boyuta bakıp düzeni biz seçeriz */
             android.os.Bundle o = wm.getAppWidgetOptions(id);
             int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0), h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
-            int lay = w == 0 ? k : (k == 3 && w >= 240 && h >= 100 ? 3 : h >= 100 && w >= 100 ? 0 : w >= 125 ? 1 : 2);
+            int lay = w == 0 ? k : (k == 3 && w >= WEEK_MIN_W_DP && h >= WEEK_MIN_H_DP ? 3 : h >= SQUARE_MIN_DP && w >= SQUARE_MIN_DP ? 0 : w >= WIDE_MIN_DP ? 1 : 2);
             rv = lay == 3 ? buildWeek(c, L) : build(c, lay, L);
           }
           wm.updateAppWidget(id, rv);
