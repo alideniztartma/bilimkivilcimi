@@ -32,6 +32,25 @@ const icNum=v=>typeof v==='number'&&isFinite(v);
 /* Etkileşimli türler (js/etkilesim.js) */
 const IC_NEWT=['devre','kaydir','ayir','tahmin','canli'];
 
+/* Tek halkalı devrede elemanların birbirlerine göre konumu sonucu değiştirmez.
+   Her fiziksel parça en fazla bir gereksinimi karşılar. Alternatif parça listelerinde
+   açgözlü seçim yerine eşleştirme yolunu yeniden kur (ör. [A/B, A] için A+B). */
+function circuitMatched(wants,parts,ordered=false){
+  const accepts=(w,k)=>k!=null&&(Array.isArray(w)?w:[w]).includes(k);
+  if(ordered)return parts.map((k,i)=>i<wants.length&&accepts(wants[i],k));
+  const owner=Array(parts.length).fill(-1);
+  function assign(i,seen){
+    for(let j=0;j<parts.length;j++){
+      if(seen[j]||!accepts(wants[i],parts[j]))continue;
+      seen[j]=true;
+      if(owner[j]<0||assign(owner[j],seen)){owner[j]=i;return true}
+    }
+    return false;
+  }
+  wants.forEach((_,i)=>assign(i,Array(parts.length).fill(false)));
+  return owner.map(i=>i>=0);
+}
+
 /* Bir alıştırmayı denetle ve temizle. Bozuksa null döner (o alıştırma atlanır). */
 function icEx(e){
   if(!e||typeof e!=='object')return null;
@@ -61,8 +80,10 @@ function icEx(e){
       return o.spots.length>=2&&o.a>=0&&o.a<o.spots.length?o:null}
     case 'circuit':{const P=typeof PART_LBL==='object'?PART_LBL:{pil:'Pil',kablo:'Kablo',anahtar:'Anahtar',lamba:'Lamba',led:'LED',direnc:'Direnç',motor:'Motor',zil:'Zil',buzzer:'Zil',bakir:'Bakır tel',civi:'Demir çivi',silgi:'Silgi',tahta:'Tahta',plastik:'Plastik',kasik:'Kaşık'};if(!Array.isArray(e.slots)||!Array.isArray(e.parts))return null;
       o.q=icQ(e.q);o.slots=e.slots.slice(0,5).map(w=>Array.isArray(w)?w.filter(k=>P[k]):P[w]?w:null);o.parts=e.parts.filter(k=>P[k]).slice(0,8);
-      if(o.slots.some(w=>!w||(Array.isArray(w)&&!w.length))||o.parts.length<o.slots.length)return null;
-      const pool=o.parts.slice();for(const w of o.slots){const j=pool.findIndex(k=>(Array.isArray(w)?w:[w]).includes(k));if(j<0)return null;pool.splice(j,1)}return o}
+      if(!o.slots.length||o.slots.some(w=>!w||(Array.isArray(w)&&!w.length))||o.parts.length<o.slots.length)return null;
+      if(circuitMatched(o.slots,o.parts).filter(Boolean).length!==o.slots.length)return null;
+      if(e.ordered===true)o.ordered=true;
+      return o}
     case 'gear':{if(!Array.isArray(e.teeth)||e.teeth.length<2||e.teeth.length>5||e.teeth.some(t=>!(t>=6&&t<=60)))return null;o.q=icQ(e.q);o.teeth=e.teeth.map(Number);
       o.ask=e.ask==='fast'?'fast':'dir';o.first=e.first===-1?-1:1;o.target=e.target|0;
       if(o.ask==='dir'&&(o.target<1||o.target>=o.teeth.length))return null;

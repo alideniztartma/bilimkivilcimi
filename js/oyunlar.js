@@ -28,7 +28,6 @@ function partSvg(k){
   return '';
 }
 const partBtn=(k,i,extra='')=>`<button class="pt" type="button" data-p="${i}" ${extra}><svg viewBox="-26 -26 52 52" aria-hidden="true">${partSvg(k)}</svg><span>${esc(PART_LBL[k]||k)}</span></button>`;
-const slotOk=(want,k)=>(Array.isArray(want)?want:[want]).includes(k);
 const SLOT_POS={1:[[50,110]],2:[[50,110],[310,110]],3:[[50,110],[180,40],[310,110]],4:[[50,110],[115,40],[245,40],[310,110]],5:[[50,110],[115,40],[245,40],[310,110],[180,180]]};
 
 const PLAY_T={
@@ -50,8 +49,10 @@ const PLAY_T={
     const s=e.target.closest('.cslot');if(s){const i=+s.dataset.s;if(fill[i]>=0){fill[i]=-1;sfx.tap();sel=i;draw()}else{sel=i;$$('.cslot',el).forEach(g=>g.classList.toggle('sel',+g.dataset.s===i))}}});
   draw();
   o.ready=()=>fill.every(x=>x>=0);
-  o.check=()=>{o.done=true;const ok=fill.every((p,i)=>slotOk(ex.slots[i],ex.parts[p]));
-    $$('.cslot',el).forEach(g=>{const i=+g.dataset.s;g.classList.add(slotOk(ex.slots[i],ex.parts[fill[i]])?'ok':'bad')});
+  o.check=()=>{o.done=true;
+    const matched=circuitMatched(ex.slots,fill.map(p=>ex.parts[p]),ex.ordered===true);
+    const ok=matched.length===ex.slots.length&&matched.every(Boolean);
+    $$('.cslot',el).forEach(g=>{const i=+g.dataset.s;g.classList.add(matched[i]?'ok':'bad')});
     if(ok)$('.cfig',el).classList.add('lit');
     return{ok,ans:ex.slots.map(w=>(Array.isArray(w)?w:[w]).map(k=>PART_LBL[k]).join(' ya da ')).join(', '),tip:ex.tip}};
   return o},

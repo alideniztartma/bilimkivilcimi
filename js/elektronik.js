@@ -400,7 +400,7 @@ const ELK=[
   {t:'info',fig:'ekLed',h:'Diyot: tek yönlü turnike',p:'<b>Diyot</b> elektriği sadece <b>tek yönde</b> geçirir.',adim:['Ters yönden gelen elektrik geçemez.','<b>LED</b> ışık veren bir diyottur. Az enerji harcar.','Yeni standart LED’de uzun bacak (anot) artıya, kısa bacak (katot) eksiye gelecek yöndedir. Seri koruma direnci gerekir.']},
   {t:'line',q:'Hangisi tek yönlü bir kapıya benzer?',lines:['Direnç','Diyot','Kablo'],a:[1],plain:true},
   {t:'spot',q:'Işık veren ama ters takılınca yanmayan parçaya dokun.',img:'ekLed',spots:[[80,62,'LED'],[264,70,'Diyot sembolü']],a:0,tip:'LED ışık veren bir diyottur.'},
-  {t:'circuit',q:'LED’e seri koruma direnci ekle. Bu çizimde direnç soldaki yuvaya gelsin.',slots:['pil','direnc','led'],parts:['pil','led','direnc','silgi'],tip:'Direnç LED’in iki yanından birinde seri olabilir. Bu çizimde soldaki yuva ayrıldı.'},
+  {t:'circuit',q:'LED’i koruyan seri devreyi kur.',slots:['pil','direnc','led'],parts:['pil','led','direnc','silgi'],tip:'Direnç LED’in iki yanından birinde seri olabilir.'},
   {t:'devre',q:'Robotun sol gözünü yak. Boşluğa doğru malzemeyi koy, anahtarı kapat.',yap:'seri',kollar:[[{k:'anahtar',acik:true},{k:'direnc'},{k:'led',id:'L1'},{k:'bosluk'}]],tepsi:['bakir','plastik','lastik'],hedef:{yanik:['L1']},tip:'Boşluğa bakır koy, anahtarı kapat.'},
   {t:'devre',boss:true,q:'Robotun iki gözü de yansın. Boş kolda tuzak var, oraya iletken koyma.',yap:'paralel',ana:[{k:'anahtar',acik:true}],kollar:[[{k:'direnc'},{k:'led',id:'L1'},{k:'bosluk'}],[{k:'direnc'},{k:'led',id:'L2'},{k:'bosluk'}],[{k:'direnc'},{k:'bosluk'}]],tepsi:['bakir','plastik','demir'],hedef:{yanik:['L1','L2']},tip:'İki göz koluna iletken koy, ana anahtarı kapat. LED\'siz kola iletken koyma.'}
  ]},
@@ -419,7 +419,7 @@ const ELK=[
   {t:'mc',q:'Simülasyonda LED doğrudan pile bağlandı ve fazla akımdan bozuldu. Ne unutuldu?',opts:['Direnç','Kondansatör','Anahtar'],a:0,tip:'Direnç LED\'i çok akımdan korur.'},
   {t:'match',q:'Parçayı oyuncaktaki göreviyle eşleştir.',pairs:[['LED','Farları yakar'],['Direnç','LED\'i korur'],['Transistör','Motoru açıp kapatır'],['Diyot','Ters takılan pile karşı korur']]},
   {t:'type',q:'Korna her basışta 3 saniye çalıyor. 4 kez basarsan toplam kaç saniye çalar?',a:['12','on iki','oniki'],tip:'4 × 3 = 12.'},
-  {t:'circuit',boss:true,q:'Far devresini kur: soldan anahtar, direnç ve LED. Direnç akımı sınırlar.',slots:['pil','anahtar','direnc','led'],parts:['pil','led','plastik','direnc','anahtar']}
+  {t:'circuit',boss:true,q:'Far devresini kur: pil, anahtar, direnç ve LED. Direnç akımı sınırlar.',slots:['pil','anahtar','direnc','led'],parts:['pil','led','plastik','direnc','anahtar']}
  ]}
 ],
  kupa:[
