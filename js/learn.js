@@ -206,6 +206,15 @@ const qTxt=ex=>String(ex.q==null?'':ex.q).replace(/^\s*BÜYÜK MEYDAN OKUMA\s*[:
 const qHead=(ex,extra='')=>`${extra}<div class="qh">${mini()}<div class="qbub"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}`;
 const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 const CMD={f:['İleri git','arrowU'],l:['Sola dön','rotL'],r:['Sağa dön','rotR']};
+/* Alıştırma, sınav değildir: ilk yanlışı gör, Anka'nın ipucuyla yeniden düşün.
+   Güvenlik içeriğinde ve sınavda yanlış bilgi hemen düzeltilir. */
+const COACH_TYPES=new Set(['mc','fill','spot','line','type','order','sec','robot','circuit']);
+function coachFirstWrong(ex){const base=L&&L.queue[0];return !!(L&&base&&['lesson','practice','mistakes','preview'].includes(L.mode)&&!L.first.has(base)&&!base.guvenlik&&!base.oyna&&!base._adaptiveExtra&&COACH_TYPES.has(ex.t))}
+function learningHint(ex,r){if(ex.t==='robot'&&r&&r.tip)return r.tip;
+  if(ex.code&&['mc','type','fill','line'].includes(ex.t))return 'Kodu ilk satırdan başlayarak adım adım takip et. Sonucu tekrar düşün.';
+  const hints={mc:'Sorudaki önemli kelimelere bak. Seçtiğin şık neden uymuyor?',fill:'Boşluktan önceki ve sonraki kodu birlikte oku.',spot:'Resmi bölümlere ayır. Sorulan parçanın ne işe yaradığını düşün.',line:'Her satırın yaptığı işi sırayla kontrol et.',type:'Soruda verilen bilgileri yaz, işlemi adım adım yap.',sec:'Resimlerin farklarına bak. Sorunun istediği özelliği ara.',order:'İlk adımı düşün. Sonra bir sonraki adımı bul.',robot:'Robotun yönünü ve yıldızın yerini kontrol et.',circuit:'Kırmızı çerçeveli parçanın görevini düşün. Devrede gerekli parçaları ve kapalı yolu kontrol et.',evet:'Resmi incele. Söylenen özellik gerçekten var mı?',sira:'Önce ne olduğunu, sonra ne olduğunu düşün.',match:'Önce bildiğin eşleri bul.'};
+  return hints[ex.t]||'Sorudaki bilgileri tek tek kontrol et.'}
+
 /* İpucu: soru başına 1 kez, ücretsiz; kupa sınavında yok */
 function addHint(ex,keyEx){
   const hk=keyEx||ex,hb=$('#lhint');
@@ -225,16 +234,18 @@ function addHint(ex,keyEx){
       const x=c.length&&live>2?c[Math.floor(Math.random()*c.length)]:null;
       if(x){x.disabled=true;x.classList.add('hinted');x.setAttribute('aria-disabled','true');msg='Bir yanlış seçeneği çıkardım.'}
     }
+    if(!msg&&COACH_TYPES.has(ex.t)){msg=learningHint(ex)}
     if(!msg){
       const ans=ex.t==='mc'||ex.t==='fill'?ex.opts[ex.a]:ex.t==='type'?ex.a[0]:'';
       /* Canlı durumu okuyan ipuçları (EXT[tür].hintFirst) açıklamanın önüne geçer */
       const eh=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hintFirst&&EXT[ex.t].hint;
-      let t=eh?EXT[ex.t].hint(ex):String(ex.tip||'').split(/(?<=[.!?])\s+/)[0]||'';
+      let t=eh?EXT[ex.t].hint(typeof uyarla==='function'?uyarla(ex):ex):String(ex.tip||'').split(/(?<=[.!?])\s+/)[0]||'';
       if(!t||(ans&&norm(t).includes(norm(ans))))t=typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].hint?EXT[ex.t].hint(ex):ex.t==='robot'?'Robotun hangi yöne baktığına dikkat et. Komutları tek tek aklından çalıştır.':ex.t==='match'?'Önce bildiğin eşleri seç, kalanlar kolaylaşır.':ex.t==='order'?'İlk adımı bul, sonra sırayla devam et.':'Soruyu bir kez daha yavaşça oku. Cevap sorunun içinde saklı olabilir.';
       msg=t}
     p.textContent=msg};
 }
-function buildEx(ex,ch){if(typeof pickify==='function')ex=pickify(ex);const o=buildEx0(ex,ch);o.ex=ex;if(ex.fig&&typeof figHtml==='function'){const at=o.el.querySelector('.say,.qh');if(at)at.insertAdjacentHTML('afterend',figHtml(ex.fig))}return o}
+function buildEx(ex,ch){if(typeof uyarla==='function')ex=uyarla(ex);if(typeof pickify==='function')ex=pickify(ex);const o=buildEx0(ex,ch);o.ex=ex;if(ex.fig&&typeof figHtml==='function'){const at=o.el.querySelector('.say,.qh');if(at)at.insertAdjacentHTML('afterend',figHtml(ex.fig))}
+  if(ex._sv!=null){const b=o.el.querySelector('.qbub');if(b)b.insertAdjacentHTML('beforeend',`<span class="svr" role="img" aria-label="Zorluk ${ex._sv+1} / 3">${[0,1,2].map(i=>`<i${i<=ex._sv?' class="on"':''}></i>`).join('')}</span>`)}return o}
 function buildEx0(ex,ch){
   const el=document.createElement('div');el.className='ex';
   const o={el,ready:()=>false,check:()=>({ok:false})};
@@ -259,7 +270,7 @@ function buildEx0(ex,ch){
     const pickI=i=>{const b=$('.opt[data-i="'+i+'"]',el);if(o.done||!b||b.disabled)return;sel=i;$$('.opt',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));ch();autoCheck(o)};
     el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pickI(+b.dataset.i)});
     o.key=k=>{const n=+k;if(n>=1&&n<=order.length)pickI(order[n-1])};
-    o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.opt',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a)});
+    o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.opt',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a&&(sel===ex.a||!coachFirstWrong(ex)));b.classList.toggle('bad',i===sel&&i!==ex.a)});
       return{ok:sel===ex.a,ans:ex.opts[ex.a],mono:ex.mono,tip:ex.tip}};return o}
   if(ex.t==='order'){
     let pool=shuffle(ex.items.concat(ex.extra||[]).map((t,i)=>({t,i})));for(let k=0;k<12&&ex.items.length>1&&pool.filter(p=>p.i<ex.items.length).every((p,j,arr)=>!j||arr[j-1].i<p.i);k++)pool=shuffle(pool);const ans=[];
@@ -299,14 +310,14 @@ function buildEx0(ex,ch){
     const pick=i=>{if(o.done)return;sel=i;$$('.spot',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));sfx.tap();ch();autoCheck(o)};
     el.addEventListener('click',e=>{const b=e.target.closest('.spot');if(b)pick(+b.dataset.i)});
     o.key=k=>{const n=+k;if(n>=1&&n<=ex.spots.length)pick(n-1)};
-    o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.spot',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a)});
+    o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.spot',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a&&(sel===ex.a||!coachFirstWrong(ex)));b.classList.toggle('bad',i===sel&&i!==ex.a)});
       return{ok:sel===ex.a,ans:ex.spots[ex.a][2]||(ex.a+1)+'. nokta',tip:ex.tip}};return o}
   if(ex.t==='line'){
     let sel=-1;
     el.innerHTML=`${top}<div class="qh">${mini('think')}<div class="qbub"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div></div><div class="lines-pick">${ex.lines.map((t,i)=>`<button class="lr ${ex.plain?'plain':''}" type="button" data-i="${i}" aria-pressed="false"><span>${i+1}</span><span class="lt">${ex.plain?esc(t):hl(t)}</span></button>`).join('')}</div>`;
     el.addEventListener('click',e=>{const b=e.target.closest('.lr');if(!b||o.done)return;sel=+b.dataset.i;$$('.lr',el).forEach(x=>x.setAttribute('aria-pressed',x===b));ch();autoCheck(o)});
     o.key=k=>{const n=+k;if(n>=1&&n<=ex.lines.length)$$('.lr',el)[n-1].click()};
-    o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.lr',el).forEach(x=>{const i=+x.dataset.i;x.classList.toggle('ok',ex.a.includes(i));x.classList.toggle('bad',i===sel&&!ex.a.includes(i))});
+    o.ready=()=>sel>=0;o.check=()=>{o.done=true;$$('.lr',el).forEach(x=>{const i=+x.dataset.i;x.classList.toggle('ok',ex.a.includes(i)&&(ex.a.includes(sel)||!coachFirstWrong(ex)));x.classList.toggle('bad',i===sel&&!ex.a.includes(i))});
       return{ok:ex.a.includes(sel),ans:'"'+ex.lines[ex.a[0]].trim()+'" ('+(ex.a[0]+1)+'. satır)',mono:!ex.plain,tip:ex.tip}};return o}
   if(ex.t==='type'){
     el.innerHTML=qHead(ex,top)+`<input class="tin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" enterkeyhint="done" placeholder="Cevabını buraya yaz" aria-label="Cevabın">`;
@@ -314,7 +325,8 @@ function buildEx0(ex,ch){
     o.ready=()=>inp.value.trim().length>0;
     o.check=()=>{inp.disabled=true;return{ok:ex.a.map(norm).includes(norm(inp.value)),ans:ex.a[0][0].toLocaleUpperCase('tr')+ex.a[0].slice(1),tip:ex.tip}};return o}
   if(ex.t==='robot'){
-    let prog=[],n=3;const loop=!!ex.loop;let walls=new Set(),stars=[],R0;
+    const key=L.queue[0],drafts=L.robotDrafts||(L.robotDrafts=new Map()),sig=JSON.stringify([ex.map,ex.dir,!!ex.loop,ex.max]),saved=drafts.get(key);
+    let prog=saved&&saved.sig===sig?saved.prog.slice():[],n=saved&&saved.sig===sig?saved.n:3;const loop=!!ex.loop;let walls=new Set(),stars=[],R0;
     ex.map.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==='#')walls.add(x+','+y);if(c==='*')stars.push({x,y});if(c==='R')R0={x,y}}));
     el.innerHTML=`${top}<div class="qh">${mini('think')}<div class="qbub"><h2>${esc(qTxt(ex))}</h2>${spkBtn(qTxt(ex))}</div></div><div class="robo"><div class="rgrid">${ex.map.map((row,y)=>[...row].map((c,x)=>`<div class="rc5 ${c==='#'?'w':''}">${c==='*'?`<span class="rstar" data-s="${x},${y}">${fi('star',40)}</span>`:''}</div>`).join('')).join('')}
       <div class="rbot" style="--x:${R0.x};--y:${R0.y};--r:${ex.dir*90}"><div>${botSVG()}</div></div></div>
@@ -347,7 +359,10 @@ function buildEx0(ex,ch){
           if(stars.some(q=>q.x===x&&q.y===y)&&!got.has(x+','+y)){got.add(x+','+y);$(`[data-s="${x},${y}"]`,el).classList.add('got');sfx.coin()}
           if(got.size===stars.length)break}}
       if(!crash)bl.forEach(b=>b.classList.remove('run'));P.classList.remove('running');if(lh)lh.textContent=n;
-      const ok=got.size===stars.length;if(ok){bot.classList.add('yay');await sleep(500)}
+      const ok=got.size===stars.length;
+      // A failed run's program is available to edit, but only for the identical map/variant.
+      if(el.isConnected&&L&&L.cur===o){if(ok)drafts.delete(key);else drafts.set(key,{sig,prog:prog.slice(),n})}
+      if(ok){bot.classList.add('yay');await sleep(360)}
       return{ok,robot:true,ans:crash?'Robot duvara ya da kenara çarptı.':ok?'':'Robot bütün yıldızlara ulaşamadı.',tip:crash?'Robotun hangi yöne baktığını unutma.':'Komutları tek tek takip ederek dene.'}};
     return o}
   /* Etkileşimli alıştırmalar (js/etkilesim.js): devre, kaydir, ayir, tahmin ... */
@@ -372,8 +387,8 @@ function startMode(mode,o={}){
   if(mode==='lesson'&&ex[0]&&ex[0].t==='info'){const j=ex.findIndex((e,i)=>i>0&&i<=3&&!e.guvenlik&&!e.boss&&(e.t==='tahmin'||e.t==='kaydir'));
     if(j>0){const p=Object.assign({},ex[j],{oyna:true});ex.splice(j,1);ex.unshift(p)}}
   if(mode==='lesson'&&typeof storyEx==='function'&&!S.done[o.lesson.id]){const ui=U.findIndex(u=>u.lessons[0]&&u.lessons[0].id===o.lesson.id);const st=ui>=0&&storyEx(ui);if(st)ex.unshift(st)}
-  else if(mode==='practice')ex=shuffle(gradables(ALL_LESSONS.filter(l=>S.done[l.id]).flatMap(l=>l.ex))).slice(0,6);
-  else if(mode==='mistakes')ex=shuffle(Object.keys(S.wrong).map(id=>EXBYID[id]).filter(Boolean)).slice(0,8);
+  else if(mode==='practice')ex=variedPractice(shuffle(gradables((o.archive?archivedWrongLessons():ALL_LESSONS.filter(l=>S.done[l.id])).flatMap(l=>l.ex))),6);
+  else if(mode==='mistakes')ex=variedPractice(shuffle(Object.keys(S.wrong).map(id=>EXBYID[id]).filter(Boolean)),8);
   else if(mode==='daily')ex=[Object.assign({t:'robot',id:'daily'},dailyPuzzle())];
   else if(mode==='speed')ex=shuffle(ALL_LESSONS.filter(l=>S.done[l.id]).flatMap(l=>l.ex).filter(e=>['mc','fill','line'].includes(e.t)));
   else if(mode==='exam')ex=kupaQuestions(o.ui);
@@ -441,7 +456,7 @@ async function mainBtn(){
     if(r.more){btn.textContent=r.btn||'Devam';btn.disabled=false;return}
     L.cur.el.classList.add('lock-ui');
     if(r.silent){advance(true);return}
-    const ok=r.ok,extra=!!ex._adaptiveExtra,free=!ok&&((!!ex.oyna&&!ex.guvenlik)||extra);L.lastOk=ok||free;
+    const ok=r.ok,coaching=!ok&&coachFirstWrong(cur.ex),extra=!!ex._adaptiveExtra,free=!ok&&((!!ex.oyna&&!ex.guvenlik)||extra);L.lastOk=ok||free;
     if(!extra)(L.ans=L.ans||new Set()).add(ex);
     if(typeof adaptiveRecord==='function')adaptiveRecord(L,ex,L.cur,ok);
     if(!ok&&ex.guvenlik&&L.mode==='exam')L.safetyMiss=true;
@@ -462,15 +477,34 @@ async function mainBtn(){
     /* Art arda ikinci yanlışta Anka 'Doğru cevap:' yerine cesaret verir, doğrusu altında yazar */
     const enc=!ok&&(L.wrongRun||0)>=2,pk=v=>Array.isArray(v)?pickL(v):v,okLine=L.combo>=8?pk(ANKA.combo8):L.combo===5?pk(ANKA.combo5):L.combo===3?pk(ANKA.combo3):comeback&&ANKA.comeback?pickL(ANKA.comeback):pickL(ANKA.ok);
     if(free){$('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>${extra?'Güzel deneme! Birlikte öğreniyoruz.':'Güzel tahmin! Şimdi nedenini öğrenelim.'}</h3>${r.ans?`<p>Doğrusu: ${esc(r.ans)}</p>`:''}${r.tip?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;btn.textContent='Devam';btn.className='b3 warn';btn.disabled=false;L.state='fb';btn.focus();return}
-    $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot||enc?pickL(ANKA.bad):'Doğru cevap:'}</h3>${ok&&typeof funLine==='function'?funLine():''}${!ok&&r.ans?(r.mono?`${enc&&!r.robot?'<p>Doğrusu:</p>':''}<pre>${esc(r.ans)}</pre>`:`<p>${enc&&!r.robot?'Doğrusu: ':''}${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc')?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
+    if(coaching){
+      $('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>Bir ipucu!</h3>${r.robot&&r.ans?`<p>${esc(r.ans)}</p>`:''}<p class="tp">${esc(learningHint(cur.ex,r))}</p></div>`;
+      btn.textContent='Devam';btn.className='b3 garnet';btn.disabled=false;L.state='fb';btn.focus();
+      // First error remains counted exactly once, including a heart if appropriate.
+      if(kalpli()&&S.hearts<=0){L.state='dead';return}
+      if(cur.ex.t==='robot')offerRobotReplay(lesson,cur,btn);
+      return;
+    }
+    $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot||enc?pickL(ANKA.bad):'Doğru cevap:'}</h3>${ok&&typeof funLine==='function'?funLine():''}${!ok&&r.ans?(r.mono?`${enc&&!r.robot?'<p>Doğrusu:</p>':''}<pre>${esc(r.ans)}</pre>`:`<p>${enc&&!r.robot?'Doğrusu: ':''}${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc'||r.goster)?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
     btn.textContent=ok?'Devam':ex.guvenlik&&MODES[L.mode].requeue?'Tekrar dene':'Anladım';btn.className='b3 '+(ok?'olive':'garnet');btn.disabled=false;L.state='fb';btn.focus();
     if(ok&&!extra&&typeof adaptiveChallenge==='function'){const next=adaptiveChallenge(L);if(next){L.adaptiveOffered=true;$('#fb').classList.add('adapt-fb');$('#fb').insertAdjacentHTML('beforeend','<button type="button" id="adaptTry" class="b3 ghost sm">Ek alıştırma dene</button>');$('#adaptTry').onclick=()=>{if(L!==lesson||L.state!=='fb')return;L.queue.splice(1,0,next);L.total++;advance(true)}}}
     if(!ok&&kalpli()&&S.hearts<=0&&!ex.guvenlik)L.state='dead';
-  }else if(L.state==='fb')advance(L.lastOk);
+    if(!ok&&cur.ex.t==='robot'&&['lesson','practice','mistakes','preview'].includes(L.mode)&&!extra&&L.state==='fb')offerRobotReplay(lesson,cur,btn);
+  }else if(L.state==='fb'){
+    if(L.robotReplay){L.robotReplay=false;showEx();return}
+    advance(L.lastOk)
+  }
   else if(L.state==='moment'){clearTimeout(L.momT);$('#lbtn').style.visibility='';showEx()}
   else if(L.state==='gorev'){sfx.tap();showEx()}
   else if(L.state==='dead'){if(S.hearts>0){L.state='fb';advance(L.lastOk);return}heartsOut(true)}
   else if(L.state==='end')L.endStep&&L.endStep();
+}
+function offerRobotReplay(lesson,cur,btn){
+  btn.textContent='Düzenle ve dene';
+  $('#fb').classList.add('adapt-fb');
+  $('#fb').insertAdjacentHTML('beforeend','<button type="button" id="robotLater" class="b3 ghost sm">Sonra dene</button>');
+  $('#robotLater').onclick=()=>{if(L===lesson&&L.cur===cur&&L.state==='fb'){L.robotReplay=false;advance(false)}};
+  L.robotReplay=true;
 }
 function advance(ok){
   const ex=L.queue.shift();
@@ -543,6 +577,13 @@ function labBtn(){const id=L&&L.lesson&&L.lesson.lab,x=typeof id==='string'&&typ
   return x?`<button class="b3 ghost labgo" type="button" id="goLab" data-lab="${esc(x.id)}">${ic(x.icon||'flask',20)} Laboratuvarda oyna: ${esc(x.title)}</button>`:''}
 /* Hata defterinde kalan soru sayısı: içerik güncellenip artık var olmayan sorular sayılmaz (yoksa defter hiç 'tertemiz' olmazdı) */
 const wrongLeft=()=>Object.keys(S.wrong).filter(id=>EXBYID[id]).length;
+/* Eski soru kayıtları yeni konumsal kimliklere bağlanmaz. Bunun yerine aynı
+   dersin güncel etkinlikleriyle konu tekrarı öner; arşiv olduğu gibi kalır. */
+function archivedWrongLessons(){
+  const old=isObj(S.wrongArchive)&&isObj(S.wrongArchive.oyunlu0)?S.wrongArchive.oyunlu0:{};
+  const topics=new Set(Object.keys(old).map(id=>id.replace(/-\d+$/,'')));
+  return ALL_LESSONS.filter(l=>topics.has(l.id)&&gradables(l.ex).length);
+}
 function finish(){
   if(!L||L.state==='end')return;L.checking=false;clearInterval(timerI);dayCheck();/* gece yarısını geçen ders bugünün hedefine yazılsın */
   const m=L.mode,secs=Math.round((Date.now()-L.t0)/1000),acc=(()=>{/* Doğruluk: cevaplanan sorular üzerinden (seviye sınavı ve erken biten kupa sınavında soru sayısı baştan belli değil) */
@@ -563,7 +604,7 @@ function finish(){
     S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;
     gems=(first?5:2)+(perfect?2:0)+(gv&&first?10:0)+(L.bonus||0);
     if(gv&&first&&typeof robotNewPart==='function')extra=robotNewPart()+extra;extra+=labBtn()}
-  else if(m==='practice'){xp=5;S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;S.day.lessons++;title='Alıştırma bitti!';sub='+1 kalp kazandın.'}
+  else if(m==='practice'){xp=5;S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;S.day.lessons++;title=L.archive?'Konu tekrarı tamamlandı!':'Alıştırma bitti!';sub='+1 kalp kazandın.'}
   else if(m==='mistakes'){xp=5;S.day.lessons++;const left=wrongLeft();title='Hatalarını düzelttin!';sub=left?`Defterinde ${left} soru kaldı.`:'Hata defterin tertemiz!'}
   else if(m==='daily'){const fresh=!S.dailyDone[today];if(fresh){xp=10;gems=15;S.dailyDone[today]=1}title='Günün bulmacası çözüldü!';sub=fresh?'Yarın yeni bir bulmaca gelecek.':'Bugünün ödülünü daha önce almıştın.'}
   else if(m==='speed'){xp=Math.min(20,L.score);const rec=L.score>S.speedBest;if(rec)S.speedBest=L.score;title=rec&&L.score>0?'Yeni rekor!':'Süre doldu!';sub=`60 saniyede ${L.score} doğru cevap. En iyi skorun: ${S.speedBest}.`;mood=L.score?'cheer':'wow'}
@@ -665,7 +706,7 @@ function renderQuests(){
 /* ================= ATÖLYE ================= */
 function dailyPuzzle(){return DAILY[dayNum(dkey())%DAILY.length]}
 function renderHub(){
-  const anyDone=ALL_LESSONS.some(l=>S.done[l.id]),nWrong=wrongLeft(),dDone=!!S.dailyDone[dkey()];
+  const anyDone=ALL_LESSONS.some(l=>S.done[l.id]),nWrong=wrongLeft(),oldTopics=archivedWrongLessons().length,dDone=!!S.dailyDone[dkey()];
   const drawn=Object.keys(S.draw).length,gl=GLOSS.filter(g=>glossOpen(g)).length;
   const gm=(id,href,col,icon,t,sub,dis)=>(href?'<a href="'+href+'"':'<button type="button" id="'+id+'"'+(dis?' disabled':''))+' class="gmc"><span class="gmc-i" style="background:'+col+'">'+ic(icon,26)+'</span><span><b>'+t+'</b><small>'+sub+'</small></span></'+(href?'a':'button')+'>';
   $('#pgHub').innerHTML='<div class="atl-head"><div><h1>Atölye ve Laboratuvar</h1><p class="sub">Bir deneye dokun, dene ve yıldız topla.</p></div><span class="atl-stars">'+STAR(20)+' '+labAllStars()+' yıldız</span></div>'
@@ -680,12 +721,14 @@ function renderHub(){
   +gm('hSpeed','','var(--olive)','timer','Hızlı tur',anyDone?'60 saniyede hızlı sorular · Rekor: '+S.speedBest:'Önce bir ders bitir',!anyDone)
   +gm('hWrong','','var(--garnet)','bug','Hata avı',nWrong?'Yanlışlarını çöz · '+nWrong+' soru':'Kaçan hata yok',!nWrong)
   +gm('hPract','','var(--rust)','loop','Karışık tekrar',anyDone?'Karışık sorularla +1 kalp kazan':'Önce bir ders bitir',!anyDone)
+  +(oldTopics?gm('hOldWrong','','var(--olive)','loop','Eski konuları pekiştir',oldTopics+' eski hata konusu · güncel oyunlar'):'')
   +gm('','#sozluk','var(--olive-deep)','book','Sözlük','Kelimelere göz at · '+gl+' / '+GLOSS.length)
   +'</div>';
   $('#hDaily').onclick=()=>startMode('daily');
   $('#hSpeed').onclick=()=>startMode('speed');
   $('#hWrong').onclick=()=>startMode('mistakes');
   $('#hPract').onclick=()=>startMode('practice');
+  const oldReview=$('#hOldWrong');if(oldReview)oldReview.onclick=()=>startMode('practice',{archive:true});
   $$('#pgHub .stn.locked').forEach(a=>a.onclick=e=>{e.preventDefault();sfx.bad();toast('Bu deney kilitli. Önce diğer deneylerden birini dene.')});
 }
 const glossOpen=g=>{const u=U[g.u],fu=fieldUnits(u.field),k=fu.findIndex(x=>x.ui===g.u);return k<=0||u.lessons.some(l=>S.done[l.id])||fu[k-1].u.lessons.every(l=>S.done[l.id])};

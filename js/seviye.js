@@ -4,7 +4,7 @@
    Geçilen ünitelerin dersleri tamamlanmış sayılır; kupalar verilmez, kupa sınavları yolda bekler.
    Kalp gitmez, hata defterine yazılmaz. */
 'use strict';
-const PLACE_T=['mc','fill','line','type','order','sec','evet'];
+const PLACE_T=['mc','fill','line','type','order','sec','evet','iz','tamir','bagla','ayir'];
 function placePool(ui){
   const ok=e=>e&&PLACE_T.includes(e.t)&&!e.oyna;
   const k=shuffle((typeof KUPA==='object'&&KUPA[ui]||[]).filter(ok));

@@ -18,15 +18,21 @@ const icQ=s=>typeof s==='string'?s.slice(0,600):'';
 const icPlain=s=>typeof s==='string'?s.slice(0,400).replace(/</g,'‹'):'';
 const icStrs=(a,max=12)=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,max).map(x=>x.slice(0,400)):[];
 const icCode=s=>typeof s==='string'?s.slice(0,3000):'';
-/* Nesne alanları (devre parçaları, hedefler, öğeler) için derin ama sınırlı kopya: yalnızca düz veri, en çok 4 kat;
-   metinlerde < işareti etkisizleşir, işlev/özel anahtar geçmez */
-function icObj(v,d=0){
-  if(typeof v==='string')return v.slice(0,400).replace(/</g,'‹');
+/* Yalnızca sınırlı düz veri. Kod alanları güvenli kod renklendirici ile kaçışlanır;
+   metin alanlarında HTML etiketi başlangıcını etkisizleştir, < ve <= karşılaştırmaları kalır.
+   Eş çiftindeki null resim yer tutucusudur; Arduino hedeflerindeki sayılar pin kimliğidir. */
+function icObj(v,d=0,alan=''){
+  if(typeof v==='string'){
+    if(['code','kod'].includes(alan))return v.slice(0,3000);
+    if(alan==='sec')return v.slice(0,400);
+    return v.slice(0,400).replace(/<(?=[A-Za-z!?/])/g,'‹');
+  }
   if(typeof v==='number')return isFinite(v)?v:undefined;
   if(typeof v==='boolean')return v;
-  if(!v||typeof v!=='object'||d>=4)return undefined;
-  if(Array.isArray(v))return v.slice(0,16).map(x=>icObj(x,d+1)).filter(x=>x!==undefined);
-  const o={};Object.keys(v).filter(k=>/^[a-zA-Z_]\w{0,23}$/.test(k)&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype').slice(0,24).forEach(k=>{const x=icObj(v[k],d+1);if(x!==undefined)o[k]=x});return o}
+  if(v===null)return alan==='cift'?null:undefined;
+  if(!v||typeof v!=='object'||d>=7)return undefined;
+  if(Array.isArray(v))return v.slice(0,16).map(x=>icObj(x,d+1,alan)).filter(x=>x!==undefined);
+  const pin=['yan','son','renk'].includes(alan),o={};Object.keys(v).filter(k=>(/^[a-zA-Z_]\w{0,23}$/.test(k)||pin&&/^\d{1,3}$/.test(k))&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype').slice(0,24).forEach(k=>{const x=icObj(v[k],d+1,k);if(x!==undefined)o[k]=x});return o}
 const icFig=n=>typeof n==='string'&&n.length<=60&&(typeof FIG!=='object'||!!FIG[n]);
 const icNum=v=>typeof v==='number'&&isFinite(v);
 /* Etkileşimli türler (js/etkilesim.js) */
@@ -51,8 +57,29 @@ function circuitMatched(wants,parts,ordered=false){
   return owner.map(i=>i>=0);
 }
 
-/* Bir alıştırmayı denetle ve temizle. Bozuksa null döner (o alıştırma atlanır). */
+/* Varyantları ayrı ayrı aynı doğrulayıcıdan geçir. İlk yanlışın öğretici açıklaması
+   ve güvenlik işareti, yayınlanan içerikte de yerleşik içerikteki gibi korunur. */
 function icEx(e){
+  const o=icEx0(e);if(!o)return null;
+  if(typeof e.neden==='string')o.neden=icQ(e.neden);
+  if(e.guvenlik===true)o.guvenlik=true;
+  if(e.keepType===true)o.keepType=true;
+  if(Array.isArray(e.sv)&&e.sv.length&&e.sv.length<=3){
+    const vars=e.sv.map(v=>{
+      if(!v||typeof v!=='object'||Array.isArray(v))return null;
+      const base=Object.assign(Object.create(null),e,v,{t:e.t,sv:undefined});
+      if(e.guvenlik===true)base.guvenlik=true;
+      const clean=icEx(base);if(!clean)return null;
+      const delta={};Object.keys(v).forEach(k=>{if(!['t','sv','id','ui','field','__proto__','constructor','prototype'].includes(k)&&Object.prototype.hasOwnProperty.call(clean,k))delta[k]=clean[k]});
+      return delta;
+    });
+    if(vars.every(Boolean))o.sv=vars;
+  }
+  return o;
+}
+
+/* Bir alıştırmayı denetle ve temizle. Bozuksa null döner (o alıştırma atlanır). */
+function icEx0(e){
   if(!e||typeof e!=='object')return null;
   const o={t:e.t};
   ['fig','mono','monoL','monoR','plain','lines','loop'].forEach(k=>{if(e[k]!=null&&typeof e[k]!=='object')o[k]=e[k]});
@@ -62,7 +89,7 @@ function icEx(e){
   if(e.boss===true)o.boss=true;
   /* Yeni ya da EXT'e kayıtlı türler: düz veriyi sınırlı kopyala, metin alanlarını ayrıca temizle, sonra türe göre denetle */
   const ext=IC_NEWT.includes(e.t)||(typeof EXT==='object'&&EXT&&typeof e.t==='string'&&Object.prototype.hasOwnProperty.call(EXT,e.t)&&!['info','mc','fill','type','order','line','match','robot'].includes(e.t));
-  if(ext){const g=icObj(e)||{};['t','q','tip','neden','code','fig','id','ui','field'].forEach(k=>delete g[k]);Object.keys(g).forEach(k=>{if(!(k in o))o[k]=g[k]});
+  if(ext){const g=icObj(e)||{};['t','q','tip','neden','code','fig','id','ui','field','sv'].forEach(k=>delete g[k]);Object.keys(g).forEach(k=>{if(!(k in o))o[k]=g[k]});
     o.q=icQ(e.q);if(typeof e.neden==='string')o.neden=icQ(e.neden)}
   switch(e.t){
     case 'info':o.h=icSafe(e.h);o.p=icSafe(e.p);if(Array.isArray(e.adim)){const a=icStrs(e.adim,8).map(icSafe);if(a.length)o.adim=a}return o.h||o.p||o.adim?o:null;
@@ -79,11 +106,14 @@ function icEx(e){
       o.spots=e.spots.filter(p=>Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1])).slice(0,6).map(p=>[+p[0],+p[1],icPlain(String(p[2]||''))]);o.a=e.a|0;
       return o.spots.length>=2&&o.a>=0&&o.a<o.spots.length?o:null}
     case 'circuit':{const P=typeof PART_LBL==='object'?PART_LBL:{pil:'Pil',kablo:'Kablo',anahtar:'Anahtar',lamba:'Lamba',led:'LED',direnc:'Direnç',motor:'Motor',zil:'Zil',buzzer:'Zil',bakir:'Bakır tel',civi:'Demir çivi',silgi:'Silgi',tahta:'Tahta',plastik:'Plastik',kasik:'Kaşık'};if(!Array.isArray(e.slots)||!Array.isArray(e.parts))return null;
-      o.q=icQ(e.q);o.slots=e.slots.slice(0,5).map(w=>Array.isArray(w)?w.filter(k=>P[k]):P[w]?w:null);o.parts=e.parts.filter(k=>P[k]).slice(0,8);
+      o.q=icQ(e.q);const valid=k=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(P,k);o.slots=e.slots.slice(0,5).map(w=>Array.isArray(w)?w.filter(valid):valid(w)?w:null);o.parts=e.parts.filter(valid).slice(0,8);
       if(!o.slots.length||o.slots.some(w=>!w||(Array.isArray(w)&&!w.length))||o.parts.length<o.slots.length)return null;
       if(circuitMatched(o.slots,o.parts).filter(Boolean).length!==o.slots.length)return null;
       if(e.ordered===true)o.ordered=true;
       return o}
+    case 'bagla':{
+      if(!Array.isArray(o.cift)||o.cift.length<2||o.cift.length>5||!o.cift.every(p=>Array.isArray(p)&&p.length===4&&[0,2].every(i=>p[i]===null||typeof p[i]==='string')&&[1,3].every(i=>typeof p[i]==='string'&&p[i].trim())))return null;
+      return o.q?o:null}
     case 'gear':{if(!Array.isArray(e.teeth)||e.teeth.length<2||e.teeth.length>5||e.teeth.some(t=>!(t>=6&&t<=60)))return null;o.q=icQ(e.q);o.teeth=e.teeth.map(Number);
       o.ask=e.ask==='fast'?'fast':'dir';o.first=e.first===-1?-1:1;o.target=e.target|0;
       if(o.ask==='dir'&&(o.target<1||o.target>=o.teeth.length))return null;
@@ -134,7 +164,7 @@ function icApply(d){
   U.forEach(u=>{const x=us[u.id];if(x){if(x.title)u.title=icPlain(x.title);if(x.desc!=null)u.desc=icSafe(x.desc)}
     u.lessons.forEach(l=>{const y=ls[l.id];if(!y)return;if(y.title)l.title=icPlain(y.title);
       /* Yayındaki alıştırmalar yalnızca aynı içerik sürümündeki derse uygulanır (rev yoksa 1 sayılır) */
-      if(Array.isArray(y.ex)&&icRev(y)===icRev(l)){const ex=y.ex.map(icEx).filter(Boolean);if(ex.length)l.ex=ex}})});
+      if(Array.isArray(y.ex)&&icRev(y)===icRev(l)){const ex=y.ex.map(icEx);/* Bozuk soru varsa bütün yerleşik dersi koru: soru sırası ve yanlış kimlikleri kaymasın. */if(ex.length&&ex.every(Boolean))l.ex=ex}})});
 }
 try{if(ICV&&ICV.data)icApply(ICV.data)}catch(e){console.warn('İçerik uygulanamadı',e)}
 

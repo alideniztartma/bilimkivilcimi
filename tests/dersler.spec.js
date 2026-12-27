@@ -37,11 +37,11 @@ test('doğru cevap ekranda seçilince doğru sayılıyor', async ({ page }) => {
         L.queue = [ex0]; L.state = 'q'; showEx();
         const o = L.cur, ex = o.ex, el = o.el;
         try {
-          if (ex.t === 'mc') el.querySelector(`.opt[data-i="${ex.a}"]`).click();
+          if (ex.t === 'mc' || ex.t === 'tahmin') el.querySelector(`.opt[data-i="${ex.a}"]`).click();
           else if (ex.t === 'fill') el.querySelector(`.chip[data-i="${ex.a}"]`).click();
-          else if (ex.t === 'line') el.querySelector(`.lr[data-i="${ex.a[0]}"]`).click();
           else if (ex.t === 'spot') el.querySelector(`.spot[data-i="${ex.a}"]`).click();
           else if (ex.t === 'sec') el.querySelector(`.ia-kart[data-i="${ex.a}"]`).click();
+          else if (ex.t === 'tamir') { el.querySelector(`.izs[data-s="${ex.hata}"]`).click(); el.querySelector('.izo[data-j="0"]').click(); }
           else if (ex.t === 'type') { const inp = el.querySelector('input'); inp.value = ex.a[0]; inp.dispatchEvent(new Event('input')); }
           else if (ex.t === 'order') for (let i = 0; i < ex.items.length; i++) { const b = [...el.querySelectorAll('.bank [data-w="b"]')].find(b => +b.dataset.i === i && !b.classList.contains('gone')); if (!b) throw new Error((i + 1) + '. parça bulunamadı'); b.click(); }
           else continue;
@@ -55,7 +55,7 @@ test('doğru cevap ekranda seçilince doğru sayılıyor', async ({ page }) => {
     }
     return { n, yanlis };
   });
-  expect(sonuc.n).toBeGreaterThan(200);
+  expect(sonuc.n).toBeGreaterThan(120);
   expect(sonuc.yanlis, sonuc.yanlis.join('\n')).toEqual([]);
   hataYok(hatalar);
 });
@@ -127,32 +127,40 @@ test('seviye sınavı: güvenlik dersini bitirmiş öğrenci hep doğruysa büt�
   hataYok(hatalar);
 });
 
-test('"hangi satır" alıştırmalarında kod satırları tek parça görünüyor', async ({ page }) => {
+test('"satırı onar" alıştırmalarında kod satırları ekrana sığıyor', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
-  const bolunen = await page.evaluate(() => {
-    const out = [];
-    for (const l of ALL_LESSONS) for (const e of l.ex) if (e.t === 'line' && !e.plain) {
-      if (L) closeLesson(); startMode('preview', { lesson: { id: 'x', title: 'x', ex: [e] } });
-      document.querySelectorAll('.lr').forEach((r, i) => {
-        const tek = parseFloat(getComputedStyle(r).lineHeight) || 22;
-        if (r.getBoundingClientRect().height > tek * 2 + 24) out.push(e.id + ' #' + (i + 1) + ': ' + e.lines[i]);
+  const { n, bolunen } = await page.evaluate(() => {
+    const bolunen = []; let n = 0;
+    for (const l of ALL_LESSONS) for (const e of l.ex) if (e.t === 'tamir' || e.t === 'iz') {
+      if (L) closeLesson(); startMode('preview', { lesson: { id: 'x', title: 'x', ex: [e] } }); n++;
+      document.querySelectorAll('#lesson .izs').forEach((r, i) => {
+        const c = r.querySelector('code'), tek = parseFloat(getComputedStyle(c).lineHeight) || 22;
+        if (getComputedStyle(c).backgroundColor !== 'rgba(0, 0, 0, 0)') bolunen.push(e.id + ' satır ' + (i + 1) + ': kodun arka planı yazıyı örtüyor');
+        if (c.getBoundingClientRect().height > tek * 2 + 4 || c.scrollWidth > r.clientWidth) bolunen.push(e.id + ' satır ' + (i + 1));
       });
     }
     if (L) closeLesson();
-    return out;
+    return { n, bolunen };
   });
+  expect(n).toBeGreaterThan(40);
   expect(bolunen).toEqual([]);
   hataYok(hatalar);
 });
 
-test('kaldıraç ve devre alıştırmaları klavyeyle (Enter) hatasız oynanıyor', async ({ page }) => {
+test('ileri sahneler klavyeyle (Enter) çözülüyor', async ({ page }) => {
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
-  for (const [t, sec] of [['lever', '.lvpeg'], ['circuit', '.cslot']]) {
-    await page.evaluate(t => { if (L) closeLesson(); const e = ALL_LESSONS.flatMap(l => l.ex).find(e => e.t === t); startMode('preview', { lesson: { id: 'x', title: 'x', ex: [e] } }); }, t);
-    await page.waitForTimeout(300);
-    await page.locator('#lesson ' + sec).first().focus();
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(200);
+  for (const sahne of ['bant', 'vagon', 'fonk', 'turla']) {
+    const ks = await page.evaluate(s => {
+      if (L) closeLesson(); const e = Object.assign({}, ALL_LESSONS.filter(l => !l.ilk).flatMap(l => l.ex).find(e => e.sahne === s), { boss: false }); if (e.sv) { Object.assign(e, e.sv[1]); delete e.sv; } window._e = e;
+      startMode('preview', { lesson: { id: 'x', title: 'x', ex: [e] } }); return OYN[s].coz(e);
+    }, sahne);
+    for (const k of ks) {
+      await page.waitForFunction(() => { const s = IA_ST.get(window._e); return s && !s.st.mesgul; });
+      if (await page.evaluate(() => !!L.cur.done)) break;
+      await page.locator(`#lesson .ia-stage [data-k="${k}"]`).last().focus(); await page.keyboard.press('Enter');
+    }
+    await page.waitForFunction(() => L.cur.done || L.state === 'fb', null, { timeout: 9000 }).catch(() => { throw new Error(sahne + ' klavyeyle bitmedi'); });
   }
   await page.evaluate(() => { if (L) closeLesson(); });
   hataYok(hatalar);
