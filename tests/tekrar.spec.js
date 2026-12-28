@@ -72,3 +72,14 @@ test('kart ekranda değilken sol altta Tekrar düğmesi çıkar ve tekrarı baş
   await expect(d).toBeHidden();
   hataYok(hatalar);
 });
+
+test('profilde Hafızadaki ders sayısı ve bugün bekleyen tekrar görünür', async ({ page }) => {
+  const hatalar = await hazirla(page, { name: 'Test', done: { u1l1: 1, u1l2: 1, u1l3: 1 } }); await ac(page);
+  await page.evaluate(() => { const b = tkGun(); S.tekrar = { u1l1: { g: b + 7, a: 2 }, u1l2: { g: b, a: 1 }, u1l3: { g: b + 3, a: 1 } }; save(); });
+  await ac(page, 'profil');
+  const k = page.locator('.tile-hafiza');
+  await expect(k).toBeVisible();
+  await expect(k).toContainText('1/3');
+  await expect(k).toContainText('1 ders bugün tekrar bekliyor');
+  hataYok(hatalar);
+});

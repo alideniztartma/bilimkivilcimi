@@ -1576,3 +1576,4 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
   .mtab .nav svg{width:20px;height:20px}
   .center{padding-bottom:84px}
 }
+.tiles .tile-hafiza{grid-column:1/-1}

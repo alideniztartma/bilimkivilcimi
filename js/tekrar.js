@@ -37,3 +37,7 @@ function tkSpy(){const b=tkDugme();if(!b)return;const n=page==='ogren'?tkVadesi(
 {const _rp=renderPath;renderPath=function(){const r=_rp.apply(this,arguments);setTimeout(tkSpy,0);return r}}
 addEventListener('scroll',tkSpy,{passive:true});addEventListener('resize',tkSpy,{passive:true});addEventListener('hashchange',()=>setTimeout(tkSpy,80));
 {const _m=document.getElementById('main');if(_m)_m.addEventListener('scroll',tkSpy,{passive:true})}
+/* Profil: tekrarı en az iki kez ilk denemede geçen dersler "hafızada" sayılır */
+function tkHafiza(){const t=S.tekrar||{};return ALL_LESSONS.filter(l=>S.done[l.id]&&t[l.id]&&t[l.id].a>=2&&tkUygun(l)).length}
+function hafizaKarti(){const n=tkHafiza(),v=tkVadesi().length,top=ALL_LESSONS.filter(l=>S.done[l.id]&&tkUygun(l)).length;if(!top)return '';
+  return `<div class="card tile tile-hafiza"><span style="color:var(--olive)">${ic('loop',30)}</span><div><b>${n}/${top}</b><span>Hafızadaki ders · ${v?`${v} ders bugün tekrar bekliyor`:'Bugün tekrar yok'}</span></div></div>`}

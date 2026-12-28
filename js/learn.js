@@ -970,6 +970,7 @@ function renderProfile(){
     <div class="card tile"><span style="color:var(--terra)">${ic('trophy',30)}</span><div><b>${Object.keys(S.trophies).length}/${U.length}</b><span>Kupa</span></div></div>
     <div class="card tile"><span style="color:var(--olive)">${ic('flask',30)}</span><div><b>${labDoneCount()}/${labTotal()}</b><span>Deney bölümü</span></div></div>
     <div class="card tile"><span style="color:var(--ember)">${ic('pen',30)}</span><div><b>${CHAL.filter(c=>S.draw[c.id]).length}/${CHAL.length}</b><span>Çizim</span></div></div>
+    ${typeof hafizaKarti==='function'?hafizaKarti():''}
   </div>
   ${typeof robotCard==='function'?`<div class="sec-h">Robotum <small>${Math.min(gorevDone(),ROBOT_PARTS.length)} / ${ROBOT_PARTS.length}</small></div>${robotCard()}`:''}
   <div class="sec-h">Sertifikalarım</div>
