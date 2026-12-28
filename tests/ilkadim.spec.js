@@ -50,7 +50,7 @@ test('✓/✗ ve sıralama kartları: doğru cevaplar geçer, çok yanlış geç
   };
   expect(await oyna('mi2', 1, true)).toBe(true);
   expect(await oyna('mi2', 1, false)).toBe(false);
-  expect(await oyna('yi2', 1, true)).toBe(true);
+  expect(await oyna('yi2', 2, true)).toBe(true);
   hataYok(hatalar);
 });
 
