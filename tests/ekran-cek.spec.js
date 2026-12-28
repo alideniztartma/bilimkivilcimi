@@ -42,3 +42,24 @@ test('küçük telefon turu', async ({ page }, info) => {
   await page.setViewportSize({ width: 740, height: 360 });
   try { await ac(page, 'ogren'); await ekran(page, info.project.name + '-yatay-01-yol'); await ders(page, 'yzk1', 0, 1); await ekran(page, info.project.name + '-yatay-10-yzk1'); } catch (e) {}
 });
+
+/* Açılış süresi: yavaş telefon gibi işlemci 4 kat yavaşlatılır; hangi betik ne kadar sürüyor ölçülür (ekranlar/acilis.json) */
+test('açılış ölçümü', async ({ page }, info) => {
+  test.skip(info.project.name !== 'telefon', 'Yalnız telefonda');
+  test.setTimeout(180000);
+  await hazirla(page, durum);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const olc = [];
+  for (let k = 0; k < 3; k++) {
+    await page.goto('index.html');
+    await page.waitForFunction(() => typeof startMode === 'function' && document.querySelector('#path .node'));
+    olc.push(await page.evaluate(() => { const n = performance.getEntriesByType('navigation')[0];
+      const r = performance.getEntriesByType('resource').filter(e => /\.(js|css)$/.test(e.name)).map(e => ({ ad: e.name.split('/').pop(), kb: Math.round((e.encodedBodySize || 0) / 1024) }));
+      const uzun = performance.getEntriesByType('longtask') || [];
+      return { dcl: Math.round(n.domContentLoadedEventEnd), load: Math.round(n.loadEventEnd), yol: Math.round(performance.now()), dosya: r.length, kb: r.reduce((a, b) => a + b.kb, 0) }; }));
+  }
+  /* betik başına çalışma süresi: her betiği ayrı ölç */
+  const prof = await page.evaluate(async () => { const out = []; for (const s of [...document.scripts].filter(s => s.src)) { const t = performance.now(); const r = await fetch(s.src); const x = await r.text(); try { new Function(x); } catch (e) {} out.push([s.src.split('/').pop(), Math.round(performance.now() - t), Math.round(x.length / 1024)]); } return out.sort((a, b) => b[1] - a[1]).slice(0, 15); });
+  fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(path.join(DIR, 'acilis.json'), JSON.stringify({ olc, prof }, null, 1));
+});

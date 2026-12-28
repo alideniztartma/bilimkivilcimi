@@ -32,6 +32,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd ekranlar && zip -q ../ekranlar.zip *.png && cd ..
+          cd ekranlar && zip -q ../ekranlar.zip *.png *.json 2>/dev/null || zip -q ../ekranlar.zip *.png && cd ..
           gh release delete bk-ekran --yes --cleanup-tag 2>/dev/null || true
           gh release create bk-ekran --draft --title "Ekran turu ${GITHUB_SHA::7}" --notes "Gece işi ekran görüntüleri" ekranlar.zip
