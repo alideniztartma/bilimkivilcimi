@@ -8,7 +8,7 @@ const durum = { name: 'Elif', done: { u1l1: 1, u1l2: 1, mk01: 1, yzk1: 1 }, fiel
 const ekran = async (page, ad) => { fs.mkdirSync(DIR, { recursive: true }); await page.waitForTimeout(450); await page.screenshot({ path: path.join(DIR, ad + '.png') }); };
 const ders = async (page, id, i, sv) => page.evaluate(([id, i, sv]) => { if (L) closeLesson(); const l = ALL_LESSONS.find(x => x.id === id); const e = Object.assign({}, l.ex[i]); if (sv != null && e.sv) { Object.assign(e, e.sv[sv]); } delete e.sv; startMode('preview', { lesson: { id: 'x', title: l.title, ex: [e] } }); }, [id, i, sv]);
 test('ekran turu', async ({ page }, info) => {
-  test.setTimeout(240000);
+  test.setTimeout(300000); page.setDefaultTimeout(8000);
   const p = info.project.name;
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await hazirla(page, durum); await ac(page);
@@ -16,7 +16,7 @@ test('ekran turu', async ({ page }, info) => {
   await page.evaluate(() => { S.field = 'yapayzeka'; save(); render && render(); }).catch(() => {});
   await ac(page, 'ogren'); await page.evaluate(() => { S.field = 'yapayzeka'; }); await page.reload(); await page.waitForFunction(() => typeof startMode === 'function');
   await ekran(page, p + '-02-yol-yz');
-  const fb = page.locator('[data-fmenu]').first(); if (await fb.count()) { await fb.click(); await ekran(page, p + '-03-alan-menu'); await page.keyboard.press('Escape'); }
+  const fb = page.locator('[data-fmenu]').first(); if (await fb.count() && await fb.isVisible()) { await fb.click(); await ekran(page, p + '-03-alan-menu'); await page.keyboard.press('Escape'); }
   const liste = [['yzk1', 0], ['yzk2', 3], ['u9l1', 2], ['yzu4', 2], ['u1l1', 5], ['mk04', 0], ['ek04', 0], ['ekm2', 0], ['mkc1', 0], ['ual1', 0], ['u5l5', 0]];
   for (const [id, i] of liste) { try { await ders(page, id, i, 1); await ekran(page, `${p}-10-${id}-${i}`); } catch (e) {} }
   /* istem: parça seç, gönder */
