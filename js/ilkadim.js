@@ -54,7 +54,7 @@ const ILK_ELK={id:'ei0',field:'elektronik',icon:'bulb',ord:8.05,ilk:true,title:'
  {id:'ei2',title:'Dikkat, elektrik!',ex:[
   {t:'gor',guvenlik:true,q:'Bunlar tehlikeli!',kart:[['priz','Priz','Prize dokunma!'],['kopuk','Kopuk kablo','Kopuk kabloya dokunma!'],['islak','Islak el','Islak elle elektrikli aletlere dokunma!']]},
   {t:'evet',guvenlik:true,q:'Güvenli mi?',kart:[['fener:on','Feneri yakmak',true],['priz:el','Prize dokunmak',false],['robot','Pilli robotla oynamak',true],['kopuk','Kopuk kabloyu tutmak',false]],tip:'Priz ve kopuk kablo çok tehlikelidir.'},
-  {t:'sira',guvenlik:true,q:'Kopuk kablo gördün. Ne yaparsın? Sırayla dokun.',kart:[['dur','Dur, dokunma'],['yetiskin','Büyüğe söyle'],['anka','Uzakta bekle']],tip:'Önce dur. Sonra hemen bir büyüğe haber ver.'},
+  {t:'sira',guvenlik:true,q:'Kablo kopuk! Sırayla ne yaparsın?',kart:[['dur','Dur, dokunma'],['yetiskin','Büyüğe söyle'],['anka','Uzakta bekle']],tip:'Önce dur. Sonra hemen bir büyüğe haber ver.'},
   {t:'sec',guvenlik:true,q:'Hangisine asla dokunmazsın?',kart:[['priz','Priz'],['top','Top'],['kitap','Kitap']],a:0,tip:'Prize asla dokunma.'}]},
  {id:'ei3',title:'Yolu tamamla',ex:[
   {t:'oyna',q:'Yolu tamamla, lamba yansın!',sahne:'kablo',bos:[1],tip:'Yol tam olunca elektrik dolaşır.'},
@@ -95,7 +95,7 @@ const ILK_YAZ={id:'yi0',field:'yazilim',icon:'robot',ord:-.5,ilk:true,title:'İl
   {t:'sira',q:'Önce hangisi? Sırayla dokun.',kart:[['corap','Çorap'],['ayakkabi','Ayakkabı']],tip:'Çorap ayakkabının içinde kalır.'},
   {t:'sec',q:'Tohum ekildi. Sonra ne çıkar?',kart:[['filiz','Filiz'],['cicek','Çiçek'],['tohum','Tohum']],a:0,tip:'Çiçekten önce küçük bir filiz çıkar.'},
   {t:'sira',q:'Fener nasıl yanar?',kart:[['fener','Sönük fener'],['pil','Pil tak'],['fener:on','Yandı!']],tip:'Pil takılmadan yanmaz.'},
-  {t:'oyna',q:'Önce sağa, sonra yukarı! Robotu yıldıza götür.',sahne:'yol',harita:['.*','R.'],cozum:['sag','yukari']}]},
+  {t:'oyna',q:'Önce sağa, sonra yukarı git!',sahne:'yol',harita:['.*','R.'],cozum:['sag','yukari']}]},
  {id:'yi3',title:'İlk programın',ex:[
   {t:'oyna',q:'Okları diz, sonra çalıştır!',sahne:'yol',prog:true,en:4,harita:['R.*'],cozum:['sag','sag']},
   {t:'oyna',q:'Programı yap, çalıştır!',sahne:'yol',prog:true,en:5,harita:['..*','R..'],cozum:['sag','sag','yukari']},
