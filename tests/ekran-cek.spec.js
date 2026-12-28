@@ -24,6 +24,10 @@ test('ekran turu', async ({ page }, info) => {
   await page.evaluate(() => { if (L) closeLesson(); });
   /* aralıklı tekrar kartı ve oturum sonu */
   try { await page.evaluate(() => { const b = tkGun(); S.field = 'yazilim'; S.tekrar = Object.assign(S.tekrar || {}, { u1l1: { g: b, a: 0 }, u1l2: { g: b - 1, a: 1 } }); save(); }); await page.reload(); await page.waitForFunction(() => typeof startMode === 'function'); await ekran(page, p + '-04-tekrar-karti'); } catch (e) {}
+  /* ders sonu ekranı (tekrar oturumu sonu) */
+  try { await page.locator('#path [data-tekrar]').first().click({ timeout: 4000 }); await page.evaluate(async () => { const bekle = ms => new Promise(r => setTimeout(r, ms)); let adim = 0;
+      while (L && L.state !== 'end' && adim++ < 200) { if (L.state === 'q' && L.cur) { const c = L.cur.check; L.cur.ready = () => true; L.cur.check = async () => { try { await c(); } catch (e) {} return { ok: true }; }; } document.querySelector('#lbtn').disabled = false; await mainBtn(); await bekle(5); } });
+    await page.waitForTimeout(1200); await ekran(page, p + '-05-ders-sonu'); await page.evaluate(() => { if (L) closeLesson(); }); } catch (e) {}
   for (const h of ['profil', 'atolye', 'lab', 'magaza', 'gorevler', 'yuva']) { try { await ac(page, h); await ekran(page, `${p}-20-${h}`); } catch (e) {} }
 });
 
