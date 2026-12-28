@@ -31,13 +31,14 @@ OYN.cek={H:250,ip:'İpin ucundaki halkayı kendine doğru çek.',coz:()=>['ip','
  hareket(svg,s,dt){s.x=s.x+(s.h-s.x)*Math.min(1,dt*6);if(s.x-s.h<1)s.x=s.h;T(q(svg,'ar'),`translate(${s.x.toFixed(1)} 208)`);T(q(svg,'hl'),`translate(${(s.x-96).toFixed(1)} 190)`)}};
 /* Yokuş: top yuvarlanır, küp kalır */
 OYN.yokus={H:260,ip:'Önce topa, sonra kutuya dokun. Ne oluyor, bak.',coz:()=>['top','kup'],
- bas:()=>({t:0,k:0,to:0,ko:0}),parmak:s=>!s.to?{x:58,y:78}:!s.ko?{x:236,y:78}:null,bitti:s=>s.t>=1&&s.k>1.1,
+ bas:()=>({t:0,k:0,to:0,ko:0}),parmak:s=>!s.to?{x:58,y:78}:!s.ko?{x:236,y:78}:null,bitti:s=>s.t>=1&&s.k>=1,
  dokun(s,k,A){if(k==='top'&&!s.to){s.to=1;A.ses('whoosh')}if(k==='kup'&&!s.ko){s.ko=1;A.ses('thud')}},
  ciz(s){const r=x=>`<path d="M${x} 104L${x+118} 212H${x}Z" fill="#D9B27C" ${S3}/>`;
   return bahce(260,212)+r(28)+r(206)+`<g data-k="top" aria-label="Top"><circle cx="58" cy="90" r="38" fill="transparent"/><g data-a="to">${RES.top()}</g></g><g data-k="kup" aria-label="Kutu"><circle cx="236" cy="90" r="38" fill="transparent"/><g data-a="ku">${RES.kutu()}</g></g>`},
- hareket(svg,s,dt){if(s.to&&s.t<1)s.t=Math.min(1,s.t+dt*(.35+s.t*1.6));if(s.ko)s.k+=dt;
+ hareket(svg,s,dt){if(s.to&&s.t<1)s.t=Math.min(1,s.t+dt*(.35+s.t*1.6));if(s.ko&&s.k<1)s.k=Math.min(1,s.k+dt*(.3+s.k*1.1));
   const p=s.t,x=p<.72?56+p/.72*106:162+(p-.72)/.28*20,y=p<.72?100+p/.72*88:189;T(q(svg,'to'),`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(.58) rotate(${(p*560).toFixed(0)})`);
-  const d=s.ko?Math.sin(Math.min(1,s.k*3)*Math.PI/2)*7:0;T(q(svg,'ku'),`translate(${(244+d).toFixed(1)} ${(100+d*.92).toFixed(1)}) rotate(42.500) scale(.52)`)}};
+  /* Kutu yuvarlanmaz ama dik yokuşta kayar: top gibi dönmeden, sürtünme yüzünden daha yavaş iner; dipte devrilip yere oturur. */
+  const k=s.k,a=Math.min(1,k/.75),b=k>.75?(k-.75)/.25:0,kx=244+a*70+b*20,ky=100+a*64+b*29,kr=42.5*(1-b);T(q(svg,'ku'),`translate(${kx.toFixed(1)} ${ky.toFixed(1)}) rotate(${kr.toFixed(1)}) scale(.52)`)}};
 /* Arabaya teker tak */
 OYN.teker={H:290,ip:'Hangi teker yuvarlanır? Onu arabaya tak.',coz:()=>['u','k','y'],
  bas:()=>({sec:null,t:0,x:0}),parmak:s=>s.sec?null:{x:68,y:238,x2:150,y2:150},bitti:s=>s.sec==='y'&&s.x>250,

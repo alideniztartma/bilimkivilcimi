@@ -19,6 +19,10 @@ test('ekran turu', async ({ page }, info) => {
   const fb = page.locator('[data-fmenu]').first(); if (await fb.count() && await fb.isVisible()) { await fb.click(); await ekran(page, p + '-03-alan-menu'); await page.keyboard.press('Escape'); }
   const liste = [['yzk1', 0], ['yzk2', 3], ['u9l1', 2], ['yzu4', 2], ['u1l1', 5], ['mk04', 0], ['ek04', 0], ['ekm2', 0], ['mkc1', 0], ['ual1', 0], ['u5l5', 0]];
   for (const [id, i] of liste) { try { await ders(page, id, i, 1); await ekran(page, `${p}-10-${id}-${i}`); } catch (e) {} }
+  /* İlk Adım yokuş: top yuvarlanır, kutu kayar */
+  try { await page.evaluate(() => { if (L) closeLesson(); const l = ALL_LESSONS.find(x => x.id === 'mi2'); const e = Object.assign({}, l.ex[0]); startMode('preview', { lesson: { id: 'x', title: 'x', ilk: true, ex: [e] } }); });
+    for (const k of ['top', 'kup']) { const bb = await page.locator(`#lesson .ia-c [data-k="${k}"]`).boundingBox(); await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.waitForTimeout(250); }
+    await ekran(page, p + '-12-yokus-kayiyor'); await page.waitForTimeout(1800); await ekran(page, p + '-12-yokus-son'); } catch (e) {}
   /* istem: parça seç, gönder */
   try { await ders(page, 'yzk1', 0, 1); const k = page.locator('.ist-k'); const n = await k.count(); for (let j = 0; j < n; j++) { const t = await k.nth(j).textContent(); if (!/Elif|Okulum|Bir şeyler/.test(t)) await k.nth(j).click(); } await page.locator('#lbtn').click(); await page.waitForTimeout(1500); await ekran(page, p + '-11-istem-cevap'); } catch (e) {}
   await page.evaluate(() => { if (L) closeLesson(); });
