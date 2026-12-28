@@ -51,6 +51,24 @@ test('eski ilerleme yığılmaz: biten dersler önümüzdeki günlere dağıtıl
   const hatalar = await hazirla(page, { name: 'Test', done: { u1l1: 1, u1l2: 1, u1l3: 1, u1l4: 1, mk01: 1, ek01: 1, u2l1: 1 } }); await ac(page);
   const r = await page.evaluate(() => { const b = tkGun(); return { bugun: tkVadesi().length, gunler: Object.values(S.tekrar).map(e => e.g - b) }; });
   expect(r.bugun).toBe(0);
+  /* plan cihazda kalır: yeniden açılışta aynı günler */
+  await page.reload(); await page.waitForFunction(() => typeof tkGun === 'function');
+  const r2 = await page.evaluate(() => { const b = tkGun(); return Object.values(S.tekrar).map(e => e.g - b); });
+  expect(r2).toEqual(r.gunler);
   expect(Math.min(...r.gunler)).toBe(1); expect(Math.max(...r.gunler)).toBeLessThanOrEqual(6);
+  hataYok(hatalar);
+});
+
+test('kart ekranda değilken sol altta Tekrar düğmesi çıkar ve tekrarı başlatır', async ({ page }) => {
+  const hatalar = await hazirla(page, { name: 'Test', done: { u1l1: 1, u1l2: 1, u1l3: 1, u1l4: 1, u1l5: 1, u2l1: 1, u2l2: 1 } }); await ac(page);
+  await page.evaluate(() => { const b = tkGun(); S.tekrar = { u1l1: { g: b, a: 0 } }; save(); renderPath(); });
+  await page.evaluate(() => document.querySelector('#path .node.cur').scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(300);
+  const ust = await page.evaluate(() => { const r = document.querySelector('#path .tkart').getBoundingClientRect(); return r.bottom; });
+  const d = page.locator('#tkPill');
+  if (ust < 90) { await expect(d).toBeVisible(); await expect(d).toContainText('1'); await d.click(); await expect(page.locator('#lesson')).toBeVisible(); expect(await page.evaluate(() => !!(L && L.tekrar))).toBe(true); }
+  else { await expect(d).toBeHidden(); }
+  await page.evaluate(() => { if (L) closeLesson(); location.hash = '#profil'; }); await page.waitForTimeout(200);
+  await expect(d).toBeHidden();
   hataYok(hatalar);
 });

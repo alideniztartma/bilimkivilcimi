@@ -26,3 +26,14 @@ function tekrarKarti(){const n=tkVadesi().length;if(!n)return '';
   return `<button type="button" class="card mquest tkart" data-tekrar><span class="mq-i">${ic('loop',22)}</span><span><b>Tekrar zamanı</b><small>${n===1?'1 dersin':n+' dersin'} tekrar zamanı geldi · ${TK_SORU} soru</small></span><span class="mq-go">${ic('arrowU',18)}</span></button>`}
 document.addEventListener('click',e=>{if(e.target.closest('[data-tekrar]')){sfx.tap();startMode('practice',{tekrar:true})}});
 tkHazirla();
+/* Yol sıradaki derse kaydığı için üstteki kart görünmeyebilir: o zaman sol altta küçük bir "Tekrar" düğmesi çıkar. */
+function tkDugme(){let b=document.getElementById('tkPill');if(b||!document.body)return b;
+  b=document.createElement('button');b.id='tkPill';b.type='button';b.className='tkpill';b.hidden=true;b.setAttribute('data-tekrar','');
+  document.body.appendChild(b);return b}
+function tkSpy(){const b=tkDugme();if(!b)return;const n=page==='ogren'?tkVadesi().length:0,k=document.querySelector('#path .tkart');
+  let gizle=!n||!k;if(!gizle){const r=k.getBoundingClientRect();gizle=r.height>0&&r.bottom>90&&r.top<innerHeight-90}
+  if(!gizle){const t=`${ic('loop',20)}<span>Tekrar zamanı</span><b>${n}</b>`;if(b._t!==t){b._t=t;b.innerHTML=t;b.setAttribute('aria-label',`Tekrar zamanı: ${n} ders`)}}
+  b.hidden=gizle}
+{const _rp=renderPath;renderPath=function(){const r=_rp.apply(this,arguments);setTimeout(tkSpy,0);return r}}
+addEventListener('scroll',tkSpy,{passive:true});addEventListener('resize',tkSpy,{passive:true});addEventListener('hashchange',()=>setTimeout(tkSpy,80));
+{const _m=document.getElementById('main');if(_m)_m.addEventListener('scroll',tkSpy,{passive:true})}
