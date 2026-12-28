@@ -19,7 +19,7 @@ const KUPA={
  {t:'fill',q:'Robot bir kareyi çizmeli. Boşluğu doldur.',code:'___ kez tekrarla:\n    İleri git\n    Sağa dön',opts:['4','3','2'],a:0,tip:'Karenin 4 kenarı var.'},
  {t:'type',q:'Bu programın sonunda kaç elma toplanır?',code:'5 kez tekrarla:\n    2 elma topla',a:['10','on'],tip:'5 × 2 = 10.'},
  {t:'mc',q:'Döngü kullanmanın en büyük faydası nedir?',opts:['Programı uzatır','Aynı kodu tekrar tekrar yazmamızı önler','Robotu yavaşlatır','Hataları gizler'],a:1},
- {t:'mc',q:'Duvar sensörlü robota “Duvarın önüne gelene kadar ileri git” dedik. Ne zaman durur?',opts:['Hiç durmaz','Duvarın önüne gelince','10 adım sonra','Hemen'],a:1,tip:'"-e kadar" demek, belirtilen şey olunca durmak demektir. Burada o durum duvara gelmektir.'}],
+ {t:'mc',q:'Duvar sensörlü robota “Duvarın önüne gelene kadar ileri git” dedik. Ne zaman durur?',opts:['Hiç durmaz','Duvarın önüne gelince','10 adım sonra','Hemen'],a:1,tip:'"-e kadar" demek, o şey olunca dur demektir. Robot duvara gelince durur.'}],
 /* 2 · Koşullar */
 2:[
  {t:'mc',q:'"Eğer yağmur yağıyorsa şemsiye al." Güneşli bir günde ne olur?',opts:['Şemsiye alınır','Şemsiye alınmaz','Program hata verir','Yağmur başlar'],a:1,tip:'Koşul doğru değilse içindeki komut çalışmaz.'},
@@ -32,7 +32,7 @@ const KUPA={
 3:[
  {t:'type',q:'Programın sonunda puan kaçtır?',code:'puan = 10\npuan = puan + 5\npuan = puan - 3',a:['12','on iki'],tip:'10 + 5 = 15, 15 − 3 = 12.'},
  {t:'mc',q:'Değişken neye benzer?',opts:['Üstüne isim yazılmış bir kutuya','Bir döngüye','Bir hataya','Bir robota'],a:0,tip:'Değişken, içinde bilgi saklayan isimli bir kutudur.'},
- {t:'type',q:'Bu program ekrana ne yazar?',code:'x = 2\ny = 5\nx = x + y\n"x" değerini yaz',a:['7','yedi'],tip:'x kutusundaki 2\'ye y kutusundaki 5 eklenir: 7. Sonra 7, x kutusuna konur.'},
+ {t:'type',q:'Bu program ekrana ne yazar?',code:'x = 2\ny = 5\nx = x + y\nx kutusundaki sayıyı yaz',a:['7','yedi'],tip:'x kutusundaki 2\'ye y kutusundaki 5 eklenir: 7. Sonra 7, x kutusuna konur.'},
  {t:'mc',q:'Hangisi değişkene iyi bir isimdir?',opts:['x1y2z3','toplam_puan','asdfg','???'],a:1,tip:'İsim, kutuda ne olduğunu anlatmalı.'},
  {t:'fill',q:'Her alkışta sayaç bir artmalı. Boşluğu doldur.',code:'sayac = 0\n3 kez tekrarla:\n    sayac = ___',opts:['sayac + 1','sayac - 1','0'],a:0},
  {t:'type',q:'Döngü bitince sayaç kaçtır?',code:'sayac = 0\n4 kez tekrarla:\n    sayac = sayac + 2',a:['8','sekiz']}],
@@ -63,7 +63,7 @@ const KUPA={
 /* 7 · Hareket ve güç aktarımı */
 7:[
  {t:'mc',q:'Küçük dişli büyük dişliyi döndürüyor. Büyük dişli nasıl döner?',opts:['Daha hızlı ama daha zayıf','Daha yavaş ama daha güçlü','Aynı hızda','Hiç dönmez'],a:1},
- {t:'type',q:'Küçük dişlide 12 diş, büyük dişlide 36 diş var. Oran kaçtır? (sadece sayıyı yaz)',a:['3','3:1','üç'],tip:'36 ÷ 12 = 3.'},
+ {t:'type',q:'Küçük dişlide 12, büyükte 36 diş var. Küçük dişli kaç tur dönünce büyük 1 tur döner?',a:['3','3:1','üç'],tip:'36 ÷ 12 = 3.'},
  {t:'mc',q:'İki dişli birbirine değerek dönerken yönleri nasıldır?',opts:['Aynı yöne','Ters yöne','Biri durur','Rastgele'],a:1},
  {t:'mc',q:'Çapraz olmayan kayış ya da zincirle bağlı iki çark hangi yöne döner?',opts:['Aynı yöne','Ters yöne','Hiç dönmez','Sadece biri döner'],a:0},
  {t:'mc',q:'Her yöne kayabilen, dönerken de ilerleyebilen sürüş sistemi hangisidir?',opts:['Swerve sürüş','Tank sürüş','Tek tekerlek','Paletli'],a:0,tip:'Swerve\'de her teker ayrı ayrı döner.'},

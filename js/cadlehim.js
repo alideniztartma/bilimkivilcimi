@@ -170,7 +170,7 @@ const MEK8={id:'mk8',field:'mekanik',ord:8.7,icon:'printer',title:'CAD ile Robot
  kupa:[
   {t:'mc',q:'CAD ne işe yarar?',opts:['Parçayı bilgisayarda tasarlamaya','Parçayı metalden kesmeye','Parçanın ağırlığını tartmaya','Kabloları lehimlemeye'],a:0,tip:'Kesmeden ve basmadan önce yapılan iş hangisi?'},
   {t:'sec',q:'8 cm kaç milimetre eder?',kart:[['yazi:80 mm','80 mm'],['yazi:8 mm','8 mm'],['yazi:800 mm','800 mm']],a:0,tip:'1 cm içinde 10 mm vardır.'},
-  {t:'cad',q:'20 mm’lik parçaya her yanda 10 mm pay bırak. En kaç olur?',bas:{en:70},hedef:{en:40,boy:40,kal:10,delik:0},ac:['en'],tip:'Pay iki yana da eklenir.'},
+  {t:'cad',q:'Parça 20 mm eninde. İki yanına 10’ar mm pay bırak, eni ayarla.',bas:{en:70},hedef:{en:40,boy:40,kal:10,delik:0},ac:['en'],tip:'Pay iki yana da eklenir.'},
   {t:'evet',q:'4 mm cıvata için bu delik uygun mu?',kart:[['yazi:4,3 mm','4,3 mm',true],['yazi:3,8 mm','3,8 mm',false],['yazi:4 mm','Tam 4 mm',false],['yazi:4,5 mm','4,5 mm',true]],tip:'Cıvata rahat girmeli ama delikte sallanmamalı.'},
   {t:'bagla',q:'Her CAD sözcüğünü anlamına bağla.',cift:[[null,'Eskiz',null,'Düz ilk çizim'],[null,'Kalınlık',null,'Parçayı üç boyutlu yapar'],[null,'Montaj',null,'Parçaları ekranda birleştirir']],tip:'Parça hangi adımda kâğıttan gerçeğe döner?'},
   {t:'mc',q:'İki parça ekranda iç içe geçiyorsa buna ne denir?',opts:['Çakışma','Eskiz','Montaj','Kalınlık'],a:0,tip:'Gerçekte iki parça aynı yeri paylaşamaz.'}
@@ -207,7 +207,7 @@ const ELK8={id:'ek8',field:'elektronik',ord:11.7,icon:'bolt',title:'Lehim ve Kon
   {t:'lehim',q:'Basılı tut, gösterge yeşile gelince bırak.',adet:2,tip:'Çizgiyi izle. Yeşil bölge ne zaman başlıyor?',
    sv:[{adet:1},{},{adet:3}]},
   {t:'info',fig:'clLehim',h:'Az da olmaz, çok da',p:'İyi lehim <b>parlaktır</b> ve küçük bir dağa benzer. Havyayla 2 ile 3 saniye ısıtmak yeter.',adim:['Az ısınırsa top gibi kalır, tutmaz: <b>soğuk lehim</b>.','Çok ısınırsa karttaki bakır yol kalkar.']},
-  {t:'sira',q:'Lehim adımlarına sırayla dokun.',kart:[['yazi:Isıt','Bacakla yolu ısıt'],['yazi:Lehim','Lehim telini değdir'],['yazi:Tel','Teli çek'],['yazi:Havya','Havyayı çek']],tip:'Lehim soğuk bir yüzeye değerse tutmaz.'},
+  {t:'sira',q:'Lehim adımlarına sırayla dokun.',kart:[['yazi:Isıt','Bacağı ve yolu ısıt'],['yazi:Lehim','Lehim telini değdir'],['yazi:Tel','Teli çek'],['yazi:Havya','Havyayı çek']],tip:'Lehim soğuk bir yüzeye değerse tutmaz.'},
   {t:'hizli',q:'İyi lehim mi, kötü lehim mi? Hızlı karar ver.',sol:'Kötü',sag:'İyi',sure:25,kartlar:[['Parlak, küçük bir dağ gibi',1],['Mat, top gibi duruyor',0],['Kararmış, yol kalkmış',0],['Bacağı her yandan sarmış',1],['Yandaki bacağa değiyor',0],['Dibinde parlak bir koni var',1]],tip:'Parlaklığa ve şekle bak.',neden:'İyi lehim parlak ve koni gibidir, başka bir bacağa değmez.',
    sv:[{sure:35},{},{sure:16}]},
   {t:'evet',q:'Bu, soğuk lehim işareti olabilir mi?',kart:[['led','Kablo kıpırdayınca LED sönüyor',true],['yazi:Mat','Lehim mat ve top gibi',true],['led:on','LED hep düzgün yanıyor',false],['pil','Pil bitince LED sönüyor',false]],tip:'Soğuk lehim bağlantıyı tam kurmaz, bağlantı gidip gelir.'},
@@ -224,7 +224,7 @@ const ELK8={id:'ek8',field:'elektronik',ord:11.7,icon:'bolt',title:'Lehim ve Kon
    sv:[{cift:[[null,'Kırmızı kablo',null,'Artı (+)'],[null,'Siyah kablo',null,'Eksi (−)'],[null,'Tırnak',null,'Ters takılmayı önler']]},
        {},
        {cift:[[null,'Tırnak',null,'Ters takılmayı önler'],[null,'Makaron',null,'Açık teli sarar'],[null,'Lehim',null,'Kalıcı bağlantı yapar'],[null,'Konnektör',null,'Söküp takmayı sağlar']]}]},
-  {t:'mc',guvenlik:true,q:'Kablonun plastiği soyulmuş, içindeki tel görünüyor. Ne yaparız?',opts:['Pili çıkarır, bir büyükle makaronla kapatırız','Pil takılıyken üstünü bantla sararız','Tel ince, sorun olmaz deriz'],a:0,tip:'Açık tel başka bir tele değerse ne olur?',neden:'Açık tel başka tele değerse kısa devre olur. Önce pil çıkarılır.'},
+  {t:'mc',guvenlik:true,q:'Kablonun plastiği soyulmuş, içindeki tel görünüyor. Ne yaparız?',opts:['Pili çıkarır, bir büyükle yalıtım bandı ya da makaronla kapatırız','Pil takılıyken üstünü bantla sararız','Tel ince, sorun olmaz deriz'],a:0,tip:'Açık tel başka bir tele değerse ne olur?',neden:'Açık tel başka tele değerse kısa devre olur. Önce pil çıkarılır.'},
   {t:'tamir',duz:true,boss:true,q:'Motoru sökme planında bir adım yanlış. Bul ve onar.',kod:'Robotu kapat\nKablodan tutup çek\nKonnektörü kenara koy',hata:1,sec:['Tırnağa basıp gövdesinden çek','Kabloyu iki elle çek','Tırnağı kesip çek'],cikti:['Kablo sağlam çıktı'],tip:'Çekince kuvvet en zayıf yere biner. Neresi zayıf?',neden:'Kablodan çekersen tel konnektörün içinde kopabilir.'}
  ]},
  {id:'eklg',title:'Görev: Kopan kablo',gorev:{h:'Yarışa on dakika',p:'Çark’ın sol tekeri dönmüyor, motor kablosu kopmuş. Ekiple birlikte onarma zamanı.'},ex:[
@@ -245,7 +245,7 @@ const ELK8={id:'ek8',field:'elektronik',ord:11.7,icon:'bolt',title:'Lehim ve Kon
  kupa:[
   {t:'mc',guvenlik:true,q:'Lehim yaparken hangisi şarttır?',opts:['Yanımda bir büyük olması','Havyanın ucunu parmakla denemek','Pencereleri kapatmak','Pil takılıyken çalışmak'],a:0,tip:'Hangisi seni korur, hangisi tehlikeye sokar?'},
   {t:'lehim',q:'Bir noktayı parlak lehimle.',adet:1,tip:'Yeşil bölgeyi bekle, sonra bırak.'},
-  {t:'evet',q:'Bu lehim iyi mi?',kart:[['yazi:Parlak','Parlak, küçük bir dağ gibi',true],['yazi:Top','Mat, top gibi',false],['yazi:Kara','Kararmış, yol kalkmış',false]],tip:'Parlaklığa ve şekle bak.'},
+  {t:'evet',q:'Bu lehim iyi mi?',kart:[['yazi:Düzgün','Yolu ve bacağı düzgün kaplamış',true],['yazi:Yarım','Bacağa yapışmış, yola değmemiş',false],['yazi:Delik','İçinde delikler ve kabarcıklar var',false]],tip:'Parlaklığa ve şekle bak.'},
   {t:'mc',q:'Soğuk lehim neden kötüdür?',opts:['Sağlam tutmaz, bağlantı gidip gelir','Elektriği fazla iletir','Kartı ısıtıp yakar','Çok ağırdır'],a:0,tip:'Adı soğuk: yeterince ısınmış mı?'},
   {t:'bagla',q:'Her parçayı işine bağla.',cift:[[null,'Konnektör tırnağı',null,'Ters takılmayı önler'],[null,'Makaron',null,'Açık teli sarar'],[null,'Havya standı',null,'Sıcak havyayı tutar']],tip:'Önce en emin olduğun parçayla başla.'},
   {t:'mc',guvenlik:true,q:'Onarıma başlamadan önce ilk ne yapılır?',opts:['Pil çıkarılır','Motor çalıştırılıp denenir','Havya ısıtılır','Kopan kablo hemen lehimlenir'],a:0,tip:'Elektrik varken çalışmak güvenli mi?'}

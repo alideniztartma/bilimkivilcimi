@@ -121,9 +121,9 @@ const YAZ10={id:'u10',field:'yazilim',ord:5.8,icon:'puzzle',title:'Oyun Programl
   {t:'info',fig:'oyDongu',h:'Oyun döngüsü',p:'Oyun hiç durmayan bir <b>döngüdür</b>. Her turda tuşa bakar, yeni yerleri hesaplar ve ekrana bir <b>kare</b> çizer.',adim:['Kare, ekrandaki tek bir resimdir.','Bu döngü saniyede 60 kez döner.']},
   {t:'sira',q:'Oyun döngüsünün bir turunu sırala.',kart:[['klavye','Tuşa bak'],['hesap','Yeni yeri hesapla'],['ekran','Ekrana çiz']]},
   {t:'oyun',q:'İlk oyunun. Zıplama gücünü seç, 3 engeli atla.',kod:'hiz = 5\nyercekimi = 8\nziplama = {0}',ad:['ziplama'],sec:[[8,3]],sabit:{hiz:5,yercekimi:8},hedef:3,tip:'Zıplama sayısı, Çark’ın ne kadar yükseğe çıkacağını belirler. Engelin üstünden geçebilmeli.'},
-  {t:'iz',q:'Oyun her saniye 60 kare çiziyor. Kareleri sen say.',code:'kare = 0\nfor saniye in range(2):\n    kare = kare + 60\nprint(kare)',
+  {t:'iz',q:'Oyun her saniye 60 kare çiziyor. 2 saniyede kaç kare olur? Kodu izle.',code:'kare = 0\nfor saniye in range(2):\n    kare = kare + 60\nprint(kare)',
    adim:[{s:0,k:'kare',v:'0',oto:1},{s:2,k:'kare',v:'60',y:['1','0'],ip:'Kutudaki 0’a 60 ekle.'},{s:2,k:'kare',v:'120',y:['61','60'],ip:'Kutuda artık 60 var. Bir 60 daha ekle.'},{s:3,k:'ekran',v:'120',y:['kare','60'],ip:'print kutudaki sayıyı yazar, kutunun adını değil.'}],
-   sv:[{q:'Bu oyun her saniye 30 kare çiziyor. Kareleri sen say.',code:'kare = 0\nfor saniye in range(2):\n    kare = kare + 30\nprint(kare)',
+   sv:[{q:'Bu oyun her saniye 30 kare çiziyor. 2 saniyede kaç kare olur? Kodu izle.',code:'kare = 0\nfor saniye in range(2):\n    kare = kare + 30\nprint(kare)',
         adim:[{s:0,k:'kare',v:'0',oto:1},{s:2,k:'kare',v:'30',y:['1','0'],ip:'Kutudaki 0’a 30 ekle.'},{s:2,k:'kare',v:'60',y:['31','30'],ip:'Kutuda artık 30 var. Bir 30 daha ekle.'},{s:3,k:'ekran',v:'60',y:['kare','30'],ip:'print kutudaki sayıyı yazar, kutunun adını değil.'}]},
        {},
        {code:'kare = 0\nfor saniye in range(3):\n    kare = kare + 60\nprint(kare)',
@@ -134,7 +134,7 @@ const YAZ10={id:'u10',field:'yazilim',ord:5.8,icon:'puzzle',title:'Oyun Programl
        {kod:'x = 0\nwhile oyun_acik:\n    tusa_bak()\n    x = 0\n    ciz(x)',sec:['    x = x + 5','    x = 5','    x = x'],tip:'Her turda x kutusunda hangi sayı kalıyor? Turları tek tek düşün.',neden:'x her turda 5 artarsa Çark her karede biraz ilerler.'}]}
  ]},
  {id:'ual2',title:'Yer çekimi ve zıplama',ex:[
-  {t:'oyun',q:'Ay’dayız. Çark zıplayınca uçup gidiyor. Yer çekimini düzelt.',kod:'hiz = 5\nyercekimi = {0}\nziplama = 8',ad:['yercekimi'],sec:[[8,1]],sabit:{hiz:5,ziplama:8},hedef:3,tip:'Yer çekimi Çark’ı aşağı çeker. Daha güçlü çekmesi için sayı nasıl olmalı?'},
+  {t:'oyun',q:'Biri yer çekimini Ay’daki gibi çok az yazmış. Çark uçup gidiyor. Düzelt.',kod:'hiz = 5\nyercekimi = {0}\nziplama = 8',ad:['yercekimi'],sec:[[8,1]],sabit:{hiz:5,ziplama:8},hedef:3,tip:'Yer çekimi Çark’ı aşağı çeker. Daha güçlü çekmesi için sayı nasıl olmalı?'},
   {t:'info',fig:'oyYer',h:'Yukarı çık, aşağı in',p:'Zıplayınca yukarı doğru hızın büyüktür. <b>Yer çekimi</b> bu hızı her karede biraz azaltır.',adim:['Hız sıfır olunca en tepedesin.','Sonra aşağı doğru hızlanarak düşersin.']},
   {t:'iz',q:'Çark zıplıyor. Her satırda kutulara ne olur, sen bul.',code:'y = 0\nhiz = 6\ny = y + hiz\nhiz = hiz - 2\ny = y + hiz\nprint(y)',
    adim:[{s:0,k:'y',v:'0',oto:1},{s:1,k:'hiz',v:'6',oto:1},{s:2,k:'y',v:'6',y:['0','8'],ip:'y kutusuna hız kadar ekle.'},{s:3,k:'hiz',v:'4',y:['8','2'],ip:'Yer çekimi hızı 2 azaltır.'},{s:4,k:'y',v:'10',y:['12','4'],ip:'y’de 6 var, hız artık 4.'},{s:5,k:'ekran',v:'10',y:['y','6'],ip:'print, y kutusundaki sayıyı yazar.'}],
