@@ -55,7 +55,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.fmenu'))closeFm
 addEventListener('resize',closeFmenu);
 let PATH_ANIM=true;
 function renderPath(){if(typeof petTick==='function')petTick();
-  const ns=allNodes(),cf=curField(),F=fieldOf(cf);let h=ankaMsg()+mobileQuests()+dailyFactCard(true),gi=0;
+  const ns=allNodes(),cf=curField(),F=fieldOf(cf);let h=ankaMsg()+mobileQuests()+(typeof tekrarKarti==='function'?tekrarKarti():'')+dailyFactCard(true),gi=0;
   fieldUnits(cf).forEach(({u,ui},fi_)=>{
     const un=ns.filter(n=>n.ui===ui),k=fi_+1;
     /* Duolingo gibi: tek yapışkan başlık kartı (#stickyUnit) en üstte; ünitelerin başında yalnızca ince ayırıcı */
@@ -391,6 +391,7 @@ function startMode(mode,o={}){
   if(mode==='lesson'&&ex[0]&&ex[0].t==='info'){const j=ex.findIndex((e,i)=>i>0&&i<=3&&!e.guvenlik&&!e.boss&&(e.t==='tahmin'||e.t==='kaydir'));
     if(j>0){const p=Object.assign({},ex[j],{oyna:true});ex.splice(j,1);ex.unshift(p)}}
   if(mode==='lesson'&&typeof storyEx==='function'&&!S.done[o.lesson.id]){const ui=U.findIndex(u=>u.lessons[0]&&u.lessons[0].id===o.lesson.id);const st=ui>=0&&storyEx(ui);if(st)ex.unshift(st)}
+  else if(mode==='practice'&&o.tekrar){const t=typeof tkSorular==='function'&&tkSorular();ex=t&&t.ex;if(t)o.tekrarIds=t.ids}
   else if(mode==='practice')ex=variedPractice(shuffle(gradables((o.archive?archivedWrongLessons():ALL_LESSONS.filter(l=>S.done[l.id])).flatMap(l=>l.ex))),6);
   else if(mode==='mistakes')ex=variedPractice(shuffle(Object.keys(S.wrong).map(id=>EXBYID[id]).filter(Boolean)),8);
   else if(mode==='daily')ex=[Object.assign({t:'robot',id:'daily'},dailyPuzzle())];
@@ -603,12 +604,13 @@ function finish(){
     $('#lbody').innerHTML=`<div class="done-screen">${anka('cheer',130)}<h1>${g?'Görev tamamlandı!':'Önizleme bitti'}</h1>${g&&g.son?`<p>${icSafe(g.son)}</p>`:''}<p>Önizleme: ders öğrencilere böyle görünecek. ${L.gradable} sorudan ${L.gradable-L.first.size} tanesini ilk denemede bildin.${L.bonus?` Büyük meydan okuma bonusu: +${L.bonus} taş (önizlemede verilmez).`:''}</p>${labBtn()}</div>`;
     const lb=$('#goLab');if(lb)lb.onclick=()=>toast('Öğrenciler bu düğmeyle laboratuvara geçer.');
     L.endStep=()=>closeLesson();return}
-  if(m==='lesson'){const lid=L.lesson.id,store=S.done,first=!store[lid],gv=/^Görev/.test(L.lesson.title);xp=(first?10:5)+(perfect?5:0)+(gv&&first?10:0);store[lid]=(store[lid]||0)+1;S.lessons++;S.day.lessons++;
+  if(m==='lesson'){const lid=L.lesson.id,store=S.done,first=!store[lid],gv=/^Görev/.test(L.lesson.title);xp=(first?10:5)+(perfect?5:0)+(gv&&first?10:0);store[lid]=(store[lid]||0)+1;if(typeof tkPlanla==='function')tkPlanla(lid);S.lessons++;S.day.lessons++;
     title=gv?(perfect?'Kusursuz görev!':'Görev tamamlandı!'):perfect?'Kusursuz ders!':'Ders tamamlandı!';sub=first?(gv?esc(L.lesson.title.replace(/^Görev:\s*/,''))+' görevini başardın. Görev bonusu: +10 DP!':esc(L.lesson.title)+' dersini bitirdin.'):'Tekrar yapmak bilgiyi güçlendirir.';const g=L.lesson.gorev;if(g&&g.son&&!gv)sub=icSafe(g.son);sub+=' +1 kalp kazandın.';
     S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;
     gems=(first?5:2)+(perfect?2:0)+(gv&&first?10:0)+(L.bonus||0);
     if(gv&&first&&typeof robotNewPart==='function')extra=robotNewPart()+extra;extra+=labBtn()}
-  else if(m==='practice'){xp=5;S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;S.day.lessons++;title=L.archive?'Konu tekrarı tamamlandı!':'Alıştırma bitti!';sub='+1 kalp kazandın.'}
+  else if(m==='practice'){xp=5;S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;S.day.lessons++;title=L.archive?'Konu tekrarı tamamlandı!':L.tekrar?'Tekrar tamamlandı!':'Alıştırma bitti!';sub='+1 kalp kazandın.';
+    if(L.tekrarIds&&typeof tkBitir==='function'){const ac=tkBitir(L.tekrarIds,L.first),n=L.tekrarIds.length;sub=(ac===n?'Hepsini hatırladın, bu dersler daha sonra gelecek. ':ac?ac+' ders daha sonra, '+(n-ac)+' ders yarın gelecek. ':'Bu dersler yarın yeniden gelecek. ')+sub}}
   else if(m==='mistakes'){xp=5;S.day.lessons++;const left=wrongLeft();title='Hatalarını düzelttin!';sub=left?`Defterinde ${left} soru kaldı.`:'Hata defterin tertemiz!'}
   else if(m==='daily'){const fresh=!S.dailyDone[today];if(fresh){xp=10;gems=15;S.dailyDone[today]=1}title='Günün bulmacası çözüldü!';sub=fresh?'Yarın yeni bir bulmaca gelecek.':'Bugünün ödülünü daha önce almıştın.'}
   else if(m==='speed'){xp=Math.min(20,L.score);const rec=L.score>S.speedBest;if(rec)S.speedBest=L.score;title=rec&&L.score>0?'Yeni rekor!':'Süre doldu!';sub=`60 saniyede ${L.score} doğru cevap. En iyi skorun: ${S.speedBest}.`;mood=L.score?'cheer':'wow'}

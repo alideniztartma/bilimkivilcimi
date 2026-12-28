@@ -1024,6 +1024,9 @@ section.pg-in>*:nth-child(2){animation-delay:.03s}section.pg-in>*:nth-child(3){a
   .mquest small{color:var(--muted);font-size:.85rem}
   .mq-go{color:var(--muted);transform:rotate(90deg)}
 }
+.mquest.tkart{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);padding:12px 14px;margin-bottom:14px;cursor:pointer;border-color:var(--olive);touch-action:manipulation}
+.tkart .mq-i{color:var(--olive)}.tkart b{display:block;font-family:var(--display);font-size:1.05rem}.tkart small{color:var(--muted);font-size:.85rem}.tkart .mq-go{color:var(--muted);transform:rotate(90deg)}
+.tkart:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media (max-width:560px){
   .ftabs{gap:6px}
   .ftabs button{flex-direction:column;gap:4px;padding:8px 4px;text-align:center}
