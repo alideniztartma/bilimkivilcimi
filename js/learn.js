@@ -398,7 +398,7 @@ function startMode(mode,o={}){
   else if(mode==='speed')ex=shuffle(ALL_LESSONS.filter(l=>S.done[l.id]).flatMap(l=>l.ex).filter(e=>['mc','fill','line'].includes(e.t)));
   else if(mode==='exam')ex=kupaQuestions(o.ui);
   else if(mode==='place')ex=typeof placeStart==='function'?placeStart(o):null;
-  if(!ex||!ex.length){toast(o.safetyBlocked?'Önce güvenlik dersini bitir.':'Önce birkaç ders bitirmelisin.');return}
+  if(!ex||!ex.length){toast(o.safetyBlocked?'Önce güvenlik dersini bitir.':o.tekrar?'Bugün tekrar edecek ders kalmadı.':'Önce birkaç ders bitirmelisin.');if(o.tekrar&&typeof tkSpy==='function'){renderPath()}return}
   L=Object.assign({mode,queue:ex,total:mode==='speed'?0:mode==='place'?o.total:ex.length,done:0,misses:0,first:new Set(),combo:0,maxCombo:0,t0:Date.now(),robotOK:0,cur:null,state:'q',score:0,gradable:gradables(ex).length},o);
   $('#lesson').hidden=false;document.body.style.overflow='hidden';lessonBg(true);
   $('#lclose').innerHTML=ic('x',28);
