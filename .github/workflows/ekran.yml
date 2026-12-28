@@ -1,0 +1,36 @@
+# Gece işi için ekran görüntüsü turu: yalnız claude/bk-gece-* dallarında çalışır, görüntüleri taslak "bk-ekran" sürümüne koyar.
+# Kullanıcılara bir şey gitmez; main'de tetiklenmez.
+name: Ekran turu
+on:
+  push:
+    branches: ['claude/bk-gece-*']
+permissions:
+  contents: write
+concurrency:
+  group: ekran-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ekran:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - run: EKRAN=1 npx playwright test ekran-cek.spec.js --project=telefon
+      - name: Görüntüleri taslak sürüme koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd ekranlar && zip -q ../ekranlar.zip *.png && cd ..
+          gh release delete bk-ekran --yes --cleanup-tag 2>/dev/null || true
+          gh release create bk-ekran --draft --title "Ekran turu ${GITHUB_SHA::7}" --notes "Gece işi ekran görüntüleri" ekranlar.zip
