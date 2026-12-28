@@ -41,3 +41,8 @@ addEventListener('scroll',tkSpy,{passive:true});addEventListener('resize',tkSpy,
 function tkHafiza(){const t=S.tekrar||{};return ALL_LESSONS.filter(l=>S.done[l.id]&&t[l.id]&&t[l.id].a>=2&&tkUygun(l)).length}
 function hafizaKarti(){const n=tkHafiza(),v=tkVadesi().length,top=ALL_LESSONS.filter(l=>S.done[l.id]&&tkUygun(l)).length;if(!top)return '';
   return `<div class="card tile tile-hafiza"><span style="color:var(--olive)">${ic('loop',30)}</span><div><b>${n}/${top}</b><span>Hafızadaki ders · ${v?`${v} ders bugün tekrar bekliyor`:'Bugün tekrar yok'}</span></div></div>`}
+/* Uygulama açık kalırken gün değişirse (gece yarısı, ertesi sabah geri dönüş) kart ve düğme yenilenir */
+let tkSonSayi=-1;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;
+  setTimeout(()=>{const n=tkVadesi().length;if(n!==tkSonSayi&&!L&&page==='ogren'){renderPath()}else tkSpy()},150)});
+{const _rp2=renderPath;renderPath=function(){tkSonSayi=tkVadesi().length;return _rp2.apply(this,arguments)}}
