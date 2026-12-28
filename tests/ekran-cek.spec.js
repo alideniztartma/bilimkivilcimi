@@ -22,5 +22,7 @@ test('ekran turu', async ({ page }, info) => {
   /* istem: parça seç, gönder */
   try { await ders(page, 'yzk1', 0, 1); const k = page.locator('.ist-k'); const n = await k.count(); for (let j = 0; j < n; j++) { const t = await k.nth(j).textContent(); if (!/Elif|Okulum|Bir şeyler/.test(t)) await k.nth(j).click(); } await page.locator('#lbtn').click(); await page.waitForTimeout(1500); await ekran(page, p + '-11-istem-cevap'); } catch (e) {}
   await page.evaluate(() => { if (L) closeLesson(); });
+  /* aralıklı tekrar kartı ve oturum sonu */
+  try { await page.evaluate(() => { const b = tkGun(); S.field = 'yazilim'; S.tekrar = Object.assign(S.tekrar || {}, { u1l1: { g: b, a: 0 }, u1l2: { g: b - 1, a: 1 } }); save(); }); await page.reload(); await page.waitForFunction(() => typeof startMode === 'function'); await ekran(page, p + '-04-tekrar-karti'); } catch (e) {}
   for (const h of ['profil', 'atolye', 'lab', 'magaza', 'gorevler', 'yuva']) { try { await ac(page, h); await ekran(page, `${p}-20-${h}`); } catch (e) {} }
 });
