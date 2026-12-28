@@ -1563,3 +1563,15 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
   .qh h2{font-size:clamp(1.08rem,5.2vw,1.24rem);line-height:1.28}
   .opt{min-height:52px;padding:11px 14px;font-size:1.06rem}
 }
+/* Yatay telefon: ünite başlığı + alt çubuk yolu neredeyse tamamen kapatıyordu (360 px yükseklikte ~85 px yol kalıyordu).
+   Başlık tek satır, düğmeler yan yana; alt çubukta simge ile yazı yan yana ve ince. */
+@media (orientation:landscape) and (max-height:520px){
+  .uhead-pin .uin{padding:6px 12px;gap:10px}
+  .uhead-pin .uin .lbl{display:none}
+  .uhead-pin .uin h2{font-size:1.1rem;margin:0}
+  .uhead-pin .ubtns{flex-direction:row;align-items:center;gap:6px;flex-wrap:nowrap}
+  .uhead-pin .guide{min-height:38px;padding:4px 10px}
+  .mtab .nav{flex-direction:row;gap:6px;padding:4px 2px}
+  .mtab .nav svg{width:20px;height:20px}
+  .center{padding-bottom:84px}
+}
