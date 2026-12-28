@@ -10,14 +10,14 @@ test('biten ders tekrar planına girer, günü gelince kart çıkar ve oturum ar
     out.bugunYok = tkVadesi().length;
     S.tekrar.u1l1.g = b - 1; S.done.u1l2 = 1; S.tekrar.u1l2 = { g: b, a: 2 }; S.done.u2l1 = 1; S.tekrar.u2l1 = { g: b + 5, a: 0 };
     out.vadeli = tkVadesi().map(l => l.id);
-    renderPath(); out.kart = !!document.querySelector('[data-tekrar]');
+    renderPath(); out.kart = !!document.querySelector('#path [data-tekrar]');
     const t = tkSorular(); out.soru = t.ex.length; out.ids = t.ids;
     out.hepsi = t.ex.every(e => ['u1l1', 'u1l2'].includes(tkDersOf(e)));
     /* u1l2'den bir soru ilk denemede yanlış */
     const yanlis = new Set([t.ex.find(e => tkDersOf(e) === 'u1l2')].filter(Boolean));
     tkBitir(t.ids, yanlis);
     out.sonra = { u1l1: S.tekrar.u1l1, u1l2: S.tekrar.u1l2, b };
-    renderPath(); out.kartKalmadi = !document.querySelector('[data-tekrar]');
+    renderPath(); out.kartKalmadi = !document.querySelector('#path [data-tekrar]');
     return out;
   });
   expect(r.plan.a).toBe(0); expect(r.bugunYok).toBe(0);
@@ -32,7 +32,7 @@ test('biten ders tekrar planına girer, günü gelince kart çıkar ve oturum ar
 test('kartla başlayan tekrar oturumu baştan sona biter ve özet verir', async ({ page }) => {
   const hatalar = await hazirla(page, { name: 'Test', done: { u1l1: 1, u1l2: 1 } }); await ac(page);
   await page.evaluate(() => { const b = tkGun(); S.tekrar = { u1l1: { g: b, a: 0 }, u1l2: { g: b - 2, a: 1 } }; renderPath(); });
-  await page.locator('[data-tekrar]').click();
+  await page.locator('#path [data-tekrar]').click();
   const r = await page.evaluate(async () => {
     const bekle = ms => new Promise(r => setTimeout(r, ms)); let adim = 0;
     while (L && adim++ < 200) {
