@@ -71,9 +71,9 @@ EXT.sira={btn:'Kontrol et',hintFirst:true,
 EXT.gor={btn:'Dokun',hintFirst:true,
  hint(){return 'Her resme bir kez dokun.'},
  build(ex,c){const {el,o}=c,K=ex.kart,seen=new Set();
-  el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-kartlar ia-gor" data-n="${K.length}">${K.map((k,i)=>`<button class="ia-kart" type="button" data-i="${i}">${iaPic(k[0])}<span>${esc(k[1])}</span></button>`).join('')}</div>`;
+  el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-kartlar ia-gor" data-n="${K.length}">${K.map((k,i)=>`<button class="ia-kart" type="button" data-i="${i}">${iaPic(k[0])}<span>${esc(k[1])}</span>${k[2]?`<small class="ia-gs" hidden>${esc(k[2])}</small>`:''}</button>`).join('')}</div>`;
   el.addEventListener('click',e=>{const b=e.target.closest('.ia-kart');if(!b)return;const i=+b.dataset.i;seen.add(i);b.classList.remove('hop');void b.offsetWidth;b.classList.add('ok','hop');iaSnd('pick');
-   if(canSpeak&&iaSesli(ex)){stopSpeak();speak(K[i][2]||K[i][1])}if(seen.size===K.length&&!o.done){o.done=true;$('#lbtn').textContent='Devam'}c.ch()});
+   if(canSpeak&&iaSesli(ex)){stopSpeak();speak(K[i][2]||K[i][1])}else{const g=b.querySelector('.ia-gs');if(g)g.hidden=false}if(seen.size===K.length&&!o.done){o.done=true;$('#lbtn').textContent='Devam'}c.ch()});
   o.key=k=>{const b=$$('.ia-kart',el)[+k-1];if(b)b.click()};
   o.ready=()=>seen.size===K.length;o.check=()=>({ok:true,silent:true})}};
 
@@ -144,6 +144,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
 .ia-kartlar[data-n="3"] .ia-pic{max-width:min(170px,19vh)}
 .ia-kart{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:10px 8px 12px;border:3px solid var(--line);border-bottom-width:7px;border-radius:20px;background:var(--raised);color:var(--ink);font:800 clamp(.95rem,3.6vw,1.15rem)/1.15 Manrope,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .14s,border-color .14s}
 .ia-kart span{min-height:1.15em;overflow-wrap:anywhere}
+.ia-kart .ia-gs{display:block;font-size:.82em;font-weight:600;line-height:1.25;color:var(--muted);text-align:center}.ia-kart .ia-gs[hidden]{display:none}
 .ia-pic{display:block;width:100%;max-width:170px;aspect-ratio:1;background:#F6EDD6;border-radius:14px}
 .ia-kart:active{transform:translateY(3px)}
 .ia-kart[aria-pressed="true"]{border-color:var(--ember);background:color-mix(in srgb,var(--ember) 16%,var(--raised))}

@@ -66,3 +66,15 @@ test('yeni başlayan İlk Adım\'dan başlar, kalp kaybetmez; ilerlemiş çocuk 
   expect(s).toEqual({ ileri: 'mk02', dugum: 'acik', yeni: 'yi1,mi1,ei1', acildi: true, kalp: 5, yanlis: false });
   hataYok(hatalar);
 });
+
+test('sesli okuma kapalıyken "gör" kartına dokununca açıklaması yazıyla çıkar', async ({ page }) => {
+  const hatalar = await hazirla(page, { tts: false }); await ac(page);
+  const yer = await page.evaluate(() => { for (const l of ALL_LESSONS) if (l.ilk) { const i = l.ex.findIndex(e => e.t === 'gor' && e.kart.some(k => k[2])); if (i >= 0) return [l.id, i]; } return null; });
+  expect(yer).toBeTruthy();
+  await page.evaluate(ONIZLE, yer);
+  const kart = page.locator('#lesson .ia-gor .ia-kart').first();
+  await expect(kart.locator('.ia-gs')).toBeHidden();
+  await kart.click();
+  await expect(kart.locator('.ia-gs')).toBeVisible();
+  hataYok(hatalar);
+});
