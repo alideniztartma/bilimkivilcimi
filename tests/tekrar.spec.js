@@ -6,7 +6,7 @@ test('biten ders tekrar planına girer, günü gelince kart çıkar ve oturum ar
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
   const r = await page.evaluate(async () => {
     const out = {}; const b = tkGun();
-    S.done = { u1l1: 1 }; S.tekrar = {}; tkPlanla('u1l1'); out.plan = S.tekrar.u1l1;
+    S.done = { u1l1: 1 }; S.tekrar = {}; tkPlanla('u1l1'); out.plan = { ...S.tekrar.u1l1 };
     out.bugunYok = tkVadesi().length;
     S.tekrar.u1l1.g = b - 1; S.done.u1l2 = 1; S.tekrar.u1l2 = { g: b, a: 2 }; S.done.u2l1 = 1; S.tekrar.u2l1 = { g: b + 5, a: 0 };
     out.vadeli = tkVadesi().map(l => l.id);
