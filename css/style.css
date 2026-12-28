@@ -1554,3 +1554,12 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
 @media (max-width:780px){.tkpill{left:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 @media (max-width:380px){.tkpill span{display:none}}
 @media (prefers-reduced-motion:reduce){.tkpill{animation:none}}
+/* Küçük telefon (≈320-360 px genişlik, kısa ekran): soru balonu yarım ekranı kaplıyor, seçenekler aşağıda kalıyordu */
+@media (max-width:360px) and (orientation:portrait),(max-height:640px) and (orientation:portrait){
+  .qh{gap:8px}
+  .qh .mini .anka{width:52px}
+  .qbub{padding:9px 11px;gap:8px}
+  .qbub .spk{width:32px;height:32px}
+  .qh h2{font-size:clamp(1.08rem,5.2vw,1.24rem);line-height:1.28}
+  .opt{min-height:52px;padding:11px 14px;font-size:1.06rem}
+}
