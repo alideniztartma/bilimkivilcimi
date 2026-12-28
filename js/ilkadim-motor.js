@@ -33,7 +33,7 @@ EXT.sec={btn:'Kontrol et',hintFirst:true,
   el.addEventListener('click',e=>{const b=e.target.closest('.ia-kart');if(b)pick(+b.dataset.i)});
   o.key=k=>pick(ord[+k-1]);
   o.ready=()=>sel>=0;
-  o.check=()=>{o.done=true;$$('.ia-kart',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a);b.classList.toggle('sol',i!==ex.a&&i!==sel);if(K[i][2])$('.ia-pic',b).outerHTML=iaPic(K[i][2])});
+  o.check=()=>{o.done=true;$$('.ia-kart',el).forEach(b=>{const i=+b.dataset.i;const reveal=sel===ex.a||!coachFirstWrong(ex);b.classList.toggle('ok',reveal&&i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a);b.classList.toggle('sol',reveal&&i!==ex.a&&i!==sel);if(reveal&&K[i][2])$('.ia-pic',b).outerHTML=iaPic(K[i][2])});
    return{ok:sel===ex.a,ans:K[ex.a][1],tip:ex.tip}}}};
 
 /* ---------- ✓ mi ✗ mi? Kartlar tek tek gelir, sonuç hemen görülür ---------- */
@@ -79,7 +79,7 @@ EXT.gor={btn:'Dokun',hintFirst:true,
 
 /* ---------- SAHNEDE OYNA ----------
    Sahne: {H, bas(ex)→st, ciz(st,ex)→svg, dokun(st,k,A,ex), bitti(st,ex)→bool,
-           hareket(svg,st,dt,A,ex)?, cevir(st,k,açı,A)?, cek(st,k,dx,dy,A,ex)?, birak(st,k,A,ex)?, parmak(st,ex)→{x,y,x2,y2}|null, ip:'...', coz(ex)→[k,...] (testler için çözüm)}
+           hareket(svg,st,dt,A,ex)?, cevir(st,k,açı,A)?, cek(st,k,dx,dy,A,ex)?, birak(st,k,A,ex)?, cekBas(st,k,ex)?, iptal(st,k,A,ex,bas)?, parmak(st,ex)→{x,y,x2,y2}|null, ip:'...', coz(ex)→[k,...] (testler için çözüm)}
    Çizimde: data-k="ad" dokunulabilir · data-d sürüklenebilir (bırakınca dokunuş sayılır) · data-r döndürülebilir (merkez data-cx,data-cy)
            data-c yay gibi çekilir (cek/birak). Sürükleyip bırakınca dokun'un son parametresi bırakılan yerdir ({x,y}).
    İleri ünitelerde: A.yanlis(söz) denemeyi sayar ve nedenini söyler, A.de(söz) bilgi verir. Kalp gitmez. */
@@ -93,7 +93,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
    de(t,cls){if(!not||!t)return;not.textContent=t;not.className='ia-not'+(cls?' '+cls:'');void not.offsetWidth;not.classList.add('yeni')},
    yanlis(t){A.miss++;o.miss=A.miss;iaSnd('thud');A.de(t,'bad');last=performance.now()}};o.deney=true;
   const draw=()=>{const ae=document.activeElement,fk=ae&&svg.contains(ae)?ae.getAttribute('data-k'):null;
-   G.innerHTML=D.ciz(st,ex);
+   G.innerHTML=D.ciz(st,ex);svg.parentElement.classList.toggle('ia-dragstage',!!G.querySelector('[data-d],[data-r],[data-c]'));
    $$('[data-k]',G).forEach(n=>{n.setAttribute('role','button');n.setAttribute('tabindex','0');n.classList.add('ia-t')});
    if(D.hareket)D.hareket(svg,st,0,A,ex);
    if(fk){const n=$(`[data-k="${fk}"]`,G);if(n)try{n.focus({preventScroll:true})}catch(e){}}};
@@ -109,15 +109,22 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   const bak=()=>{if(!fin&&D.bitti(st,ex))son()};
   const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};
-  svg.addEventListener('pointerdown',e=>{quiet=false;if(fin||e.button>0)return;const t=e.target.closest('[data-d],[data-r],[data-c]');if(!t||!G.contains(t))return;const p=pt(e);
-   dg={t,k:t.getAttribute('data-k'),x:p.x,y:p.y,m:0,r:t.hasAttribute('data-r'),c:t.hasAttribute('data-c'),id:e.pointerId};if(dg.r){dg.cx=+t.getAttribute('data-cx');dg.cy=+t.getAttribute('data-cy');dg.a=Math.atan2(p.y-dg.cy,p.x-dg.cx)}
+  svg.addEventListener('pointerdown',e=>{if(dg||fin||e.button>0)return;quiet=false;const t=e.target.closest('[data-d],[data-r],[data-c]');if(!t||!G.contains(t))return;const p=pt(e);
+   dg={t,k:t.getAttribute('data-k'),x:p.x,y:p.y,m:0,r:t.hasAttribute('data-r'),c:t.hasAttribute('data-c'),id:e.pointerId};if(dg.c&&D.cekBas)dg.bas=D.cekBas(st,dg.k,ex);if(dg.r){dg.cx=+t.getAttribute('data-cx');dg.cy=+t.getAttribute('data-cy');dg.a=Math.atan2(p.y-dg.cy,p.x-dg.cx)}
    try{svg.setPointerCapture(e.pointerId)}catch(_){}elGizle()});
   svg.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const p=pt(e);
    if(dg.r){const a=Math.atan2(p.y-dg.cy,p.x-dg.cx);let d=a-dg.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;dg.a=a;dg.m+=Math.abs(d)*20;D.cevir(st,dg.k,d,A,ex);last=performance.now();bak();return}
-   const dx=p.x-dg.x,dy=p.y-dg.y;dg.m=Math.max(dg.m,Math.hypot(dx,dy));dg.px=p.x;dg.py=p.y;if(dg.c){if(dg.m>6){D.cek(st,dg.k,dx,dy,A,ex);last=performance.now()}return}if(dg.m>6)dg.t.setAttribute('transform',`translate(${dx.toFixed(1)} ${dy.toFixed(1)})`)});
-  const birak=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;if(d.m<=8){/* yakalama yüzünden click svg'ye gider: dokunuşu burada yap, ardından gelen click'i yut */quiet=true;dokun(d.k);return}
-   quiet=true;if(d.r)return;if(d.c){if(D.birak){D.birak(st,d.k,A,ex);draw();bak()}return}d.t.removeAttribute('transform');if(e.type!=='pointercancel'&&d.m>(ex.ilk?34:20))dokun(d.k,{x:d.px,y:d.py});else draw()};
-  svg.addEventListener('pointerup',birak);svg.addEventListener('pointercancel',birak);
+   const dx=p.x-dg.x,dy=p.y-dg.y;dg.m=Math.max(dg.m,Math.hypot(dx,dy));dg.px=p.x;dg.py=p.y;if(dg.c){if(dg.m>6){dg.cekildi=true;D.cek(st,dg.k,dx,dy,A,ex);last=performance.now()}return}if(dg.m>6)dg.t.setAttribute('transform',`translate(${dx.toFixed(1)} ${dy.toFixed(1)})`)});
+  const birak=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;quiet=true;
+   if(d.c&&d.cekildi){if(D.birak){D.birak(st,d.k,A,ex);draw();bak()}return}
+   if(d.m<=8){/* yakalama yüzünden click svg'ye gider: dokunuşu burada yap, ardından gelen click'i yut */dokun(d.k);return}
+   if(d.r)return;d.t.removeAttribute('transform');if(d.m>(ex.ilk?34:20))dokun(d.k,{x:d.px,y:d.py});else draw()};
+  /* İptal, parmağı bırakmak değildir: tıklama/bağlama/fırlatma tetiklemez.
+     Sürüklenirken yapılan sürekli hareket korunabilir; geçici konum sahnece temizlenir. */
+  const iptal=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;quiet=true;
+   if(d.c&&D.iptal)D.iptal(st,d.k,A,ex,d.bas);else if(!d.r)d.t.removeAttribute('transform');
+   draw();last=performance.now()};
+  svg.addEventListener('pointerup',birak);svg.addEventListener('pointercancel',iptal);svg.addEventListener('lostpointercapture',iptal);
   svg.addEventListener('click',e=>{if(quiet){quiet=false;return}const t=e.target.closest('[data-k]');if(t)dokun(t.getAttribute('data-k'))});
   svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('[data-k]');if(!t)return;e.preventDefault();e.stopPropagation();dokun(t.getAttribute('data-k'))});
   draw();
@@ -163,7 +170,8 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
 .ia-stage>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
 .ia-t{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 .ia-t:focus-visible{filter:drop-shadow(0 0 3px #D9822B) drop-shadow(0 0 3px #D9822B)}
-.ia-t[data-d],.ia-t[data-r],.ia-t[data-c]{touch-action:none}
+/* SVG g öğesi bazı mobil tarayıcılarda touch-action alanı oluşturmaz. */
+.ia-stage.ia-dragstage,.ia-stage.ia-dragstage>svg,.ia-t[data-d],.ia-t[data-r],.ia-t[data-c]{touch-action:none}
 .ia-not{margin:10px auto 0;max-width:46ch;min-height:2.7em;display:grid;place-items:center;text-align:center;font:700 .98rem/1.35 Manrope,system-ui,sans-serif;color:var(--muted);text-wrap:balance}
 .ia-not.bad{color:var(--garnet)}.ia-not.ok{color:var(--olive)}.ia-not.yeni{animation:iaHop .3s ease-out}
 .svr{display:flex;gap:3px;align-items:flex-end;position:absolute;right:12px;top:-7px;background:var(--raised);padding:0 5px}.svr i{width:6px;height:8px;border-radius:2px;background:var(--line)}.svr i:nth-child(2){height:11px}.svr i:nth-child(3){height:14px}.svr i.on{background:var(--ember)}

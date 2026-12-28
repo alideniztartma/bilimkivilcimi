@@ -189,3 +189,12 @@ body.xp-on .mtab{display:none!important}
 .xp-retry .xw-next{width:100%;justify-content:center}
 .xp-dots{gap:clamp(3px,1vw,6px);flex-wrap:wrap;justify-content:center}
 @media(max-width:400px){.xp-dots .xd{width:12px;height:12px}.xp-dots .xd.on{width:23px}}
+
+/* Salıncak: sürüklemeye gerek kalmadan ip uzunluğu ayarlanabilir. */
+.xpt-swing .xpt-info{padding:8px 10px;gap:3px}
+.xpt-swing output{font-size:.82rem;font-weight:800;white-space:normal}
+.xpt-swing .xpt-info p{margin:0;font-size:.75rem}
+.xpt-rope{display:flex;gap:6px}
+.xpt-rope button{flex:1;min-width:0;min-height:44px;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--ink);font:800 .78rem Manrope,system-ui,sans-serif;cursor:pointer}
+.xpt-rope button:disabled{opacity:.45;cursor:default}
+@media(max-width:350px){.xpt-swing{gap:7px}.xpt-swing .xpb.go{min-width:88px;padding:0 8px}.xpt-rope{gap:4px}.xpt-rope button{padding:3px;font-size:.72rem}}

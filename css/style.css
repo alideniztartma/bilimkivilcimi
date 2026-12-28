@@ -867,10 +867,10 @@ section.pg-in>*:nth-child(2){animation-delay:.03s}section.pg-in>*:nth-child(3){a
 @keyframes statDown{25%{translate:-3px 0}50%{translate:3px 0}75%{translate:-2px 0}}
 .modal:not([hidden]){animation:govIn .2s ease-out}
 .modal:not([hidden]) .mbox{animation:govPop .42s cubic-bezier(.2,1.4,.4,1)}
-.lesson:not([hidden]){animation:lesIn .38s cubic-bezier(.2,.9,.25,1)}
-@keyframes lesIn{from{opacity:0;translate:0 30px}}
-.lbody .ex{animation:exIn .38s cubic-bezier(.2,.9,.25,1) both}
-@keyframes exIn{from{opacity:0;translate:36px 0}}
+.lesson:not([hidden]){animation:lesIn .16s ease-out}
+@keyframes lesIn{from{opacity:.85}to{opacity:1}}
+.lbody .ex{animation:exIn .14s ease-out both}
+@keyframes exIn{from{opacity:.82}to{opacity:1}}
 .card.xcard,.card.hubc,.card.item,.nfc{animation:vtFadeIn .4s ease-out both}
 .xgrid>*:nth-child(2),.shop>*:nth-child(2){animation-delay:.04s}.xgrid>*:nth-child(3),.shop>*:nth-child(3){animation-delay:.08s}.xgrid>*:nth-child(4),.shop>*:nth-child(4){animation-delay:.12s}
 .xgrid>*:nth-child(5),.shop>*:nth-child(5){animation-delay:.16s}.xgrid>*:nth-child(6),.shop>*:nth-child(6){animation-delay:.2s}.xgrid>*:nth-child(7){animation-delay:.24s}.xgrid>*:nth-child(8){animation-delay:.28s}
@@ -881,7 +881,7 @@ section.pg-in>*:nth-child(2){animation-delay:.03s}section.pg-in>*:nth-child(3){a
 }
 
 /* ===== Ders görselleri ===== */
-.lfig{margin:0;padding:clamp(6px,1.2vh,12px) 10px;padding:clamp(6px,1.2dvh,12px) 10px;background:#FBF6EA;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;animation:vtFadeIn .45s .1s ease-out both}
+.lfig{margin:0;padding:clamp(6px,1.2vh,12px) 10px;padding:clamp(6px,1.2dvh,12px) 10px;background:#FBF6EA;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;animation:lesIn .14s ease-out both}
 .lfig svg{width:100%;max-width:520px;height:auto;max-height:clamp(130px,26vh,250px);max-height:clamp(130px,26dvh,250px);object-fit:contain;display:block;overflow:visible}
 /* Koyu tema: ders görselleri kâğıt rengini bırakıp koyu zemine geçer; açık renk yazı ve çizgiler aydınlanır */
 :root[data-theme="dark"] .lfig,:root[data-theme="dark"] .xk-tf,:root[data-theme="dark"] .xk-dv .xk-stage,:root[data-theme="dark"] .xk-ky .xk-stage{background:#23201A;border-color:#3D382B}

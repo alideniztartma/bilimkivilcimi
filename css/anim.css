@@ -10,13 +10,12 @@
 .opt,.chip{will-change:transform}
 
 /* ---------- Ders: seçenekler ---------- */
-.lbody .ex{animation:exIn2 .42s var(--out) both}
-@keyframes exIn2{from{opacity:0;translate:42px 0}60%{opacity:1}to{opacity:1;translate:0 0}}
-.ex .opts>.opt,.ex .chips>.chip{animation:optIn .42s var(--spring2) both}
-.ex .opts>.opt:nth-child(1){animation-delay:.06s}.ex .opts>.opt:nth-child(2){animation-delay:.11s}
-.ex .opts>.opt:nth-child(3){animation-delay:.16s}.ex .opts>.opt:nth-child(n+4){animation-delay:.21s}
-.ex .chips>.chip:nth-child(-n+8){animation-delay:calc(var(--k,0) * 1ms)}
-@keyframes optIn{from{opacity:0;translate:0 16px;scale:.96}}
+/* Yeni soru dokunulabilir olduğu anda hedef sabit kalsın.
+   Tepki hareketleri yalnızca öğrencinin seçimi ve sonuçta devam eder. */
+.lbody .ex{animation:exIn2 .14s ease-out both}
+@keyframes exIn2{from{opacity:.82}to{opacity:1}}
+.ex .opts>.opt,.ex .chips>.chip{animation:optIn .14s ease-out both}
+@keyframes optIn{from{opacity:.82}to{opacity:1}}
 .opt[aria-pressed="true"],.chip[aria-pressed="true"]{animation:optPick .38s var(--spring) both}
 @keyframes optPick{0%{scale:1}35%{scale:1.035;translate:0 -3px}100%{scale:1;translate:0 0}}
 .opt.hinted,.chip.hinted{transition:opacity .3s}

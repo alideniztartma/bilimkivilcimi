@@ -11,10 +11,10 @@ const PART_LBL={pil:'Pil',lamba:'Lamba',anahtar:'Anahtar',motor:'Motor',zil:'Zil
 function partSvg(k){
   const I=GK.ink;
   switch(k){
-    case 'pil':return `<rect x="-11" y="-17" width="22" height="36" rx="4" fill="${I}"/><rect x="-5" y="-22" width="10" height="6" rx="1.5" fill="${GK.red}"/>${gt(0,-3,'+',{s:13,c:GK.gold})}${gt(0,14,'−',{s:13,c:GK.cream})}`;
+    case 'pil':return `<rect x="-12" y="-17" width="24" height="37" rx="5" fill="#625742" stroke="#AA9774" stroke-width="1.5"/><rect x="-6" y="-22" width="12" height="6" rx="2" fill="${GK.red}"/><path d="M-10 -8H10" stroke="#B39E75" opacity=".65"/>${gt(0,-1,'+',{s:14,c:'#FFE2A5'})}${gt(0,14,'−',{s:14,c:'#FFF3D5'})}`;
     case 'lamba':return `<circle class="pt-glow" cx="0" cy="-4" r="22" fill="${GK.ember}"/><circle class="pt-bulb" cx="0" cy="-4" r="14" fill="${GK.sand}" stroke="${I}" stroke-width="2.5"/><path d="M-6 0L-3 -8L0 -2L3 -8L6 0" fill="none" stroke="${GK.steelD}" stroke-width="2"/><rect x="-7" y="10" width="14" height="9" rx="2" fill="${GK.steel}" stroke="${I}" stroke-width="2"/>`;
     case 'anahtar':return `<rect x="-20" y="4" width="40" height="12" rx="3" fill="${GK.steel}" stroke="${I}" stroke-width="2"/><circle cx="-13" cy="0" r="4" fill="${I}"/><circle cx="13" cy="0" r="4" fill="${I}"/><path class="pt-lever" d="M-13 0L13 -2" stroke="${GK.red}" stroke-width="4" stroke-linecap="round"/>`;
-    case 'motor':return `<circle cx="0" cy="0" r="17" fill="${GK.steel}" stroke="${I}" stroke-width="2.5"/><g class="pt-spin"><path d="M0 -13V13M-13 0H13" stroke="${I}" stroke-width="2" stroke-linecap="round" opacity=".35"/></g><circle cx="0" cy="0" r="10" fill="${GK.cream}" stroke="${I}" stroke-width="1.5"/>${gt(0,4,'M',{s:13,c:I})}`;
+    case 'motor':return `<circle cx="0" cy="0" r="22" fill="${GK.steel}" stroke="#536A73" stroke-width="2.5"/><circle r="18" fill="#40545B"/><g class="pt-spin">${[0,120,240].map(a=>`<path d="M-3 -7Q-11 -13 -6 -19Q6 -22 8 -14L5 -7Z" transform="rotate(${a})" fill="#B8DCE1" stroke="#607D83" stroke-width="1"/>`).join('')}</g><circle cx="0" cy="0" r="9.5" fill="#F5E5C9" stroke="#536A73" stroke-width="1.5"/>${gt(0,4,'M',{s:12,c:'#34474C'})}`;
     case 'zil':return `<g class="pt-ring"><path d="M-14 10C-14 -6 -10 -16 0 -16C10 -16 14 -6 14 10Z" fill="${GK.gold}" stroke="${I}" stroke-width="2.5" stroke-linejoin="round"/><rect x="-17" y="9" width="34" height="5" rx="2" fill="${GK.rust}" stroke="${I}" stroke-width="2"/><circle cx="0" cy="17" r="3.5" fill="${I}"/></g>`;
     case 'led':return `<circle class="pt-glow" cx="0" cy="-6" r="18" fill="${GK.red}"/><path d="M-9 4V-8A9 9 0 0 1 9 -8V4Z" fill="#E25A48" stroke="${I}" stroke-width="2"/><path d="M-4 4V20M5 4V14" stroke="${GK.steelD}" stroke-width="2.5" stroke-linecap="round"/>`;
     case 'direnc':return `<path d="M-24 0H24" stroke="${GK.steelD}" stroke-width="3"/><rect x="-14" y="-7" width="28" height="14" rx="6" fill="#E2C792" stroke="${I}" stroke-width="2"/>${[[-8,'#8E5A2B'],[-2,I],[4,GK.red]].map(([x,c])=>`<rect x="${x}" y="-6" width="3.5" height="12" fill="${c}"/>`).join('')}`;
@@ -28,13 +28,14 @@ function partSvg(k){
   return '';
 }
 const partBtn=(k,i,extra='')=>`<button class="pt" type="button" data-p="${i}" ${extra}><svg viewBox="-26 -26 52 52" aria-hidden="true">${partSvg(k)}</svg><span>${esc(PART_LBL[k]||k)}</span></button>`;
-const slotOk=(want,k)=>(Array.isArray(want)?want:[want]).includes(k);
 const SLOT_POS={1:[[50,110]],2:[[50,110],[310,110]],3:[[50,110],[180,40],[310,110]],4:[[50,110],[115,40],[245,40],[310,110]],5:[[50,110],[115,40],[245,40],[310,110],[180,180]]};
 
 const PLAY_T={
  /* ===== Devre kur ===== */
  circuit(ex,o,el,top,ch){
-  const n=ex.slots.length,pos=SLOT_POS[n]||SLOT_POS[3],fill=Array(n).fill(-1);
+  const n=ex.slots.length,pos=SLOT_POS[n]||SLOT_POS[3],key=L.queue[0],drafts=L.circuitDrafts||(L.circuitDrafts=new Map());
+  const sig=JSON.stringify([ex.slots,ex.parts,ex.ordered===true]),old=drafts.get(key);
+  const fill=old&&old.sig===sig?old.fill.slice():Array(n).fill(-1);
   const wire='M50 40H310V180H50Z';
   const draw=()=>{
     const used=new Set(fill.filter(x=>x>=0));
@@ -50,8 +51,13 @@ const PLAY_T={
     const s=e.target.closest('.cslot');if(s){const i=+s.dataset.s;if(fill[i]>=0){fill[i]=-1;sfx.tap();sel=i;draw()}else{sel=i;$$('.cslot',el).forEach(g=>g.classList.toggle('sel',+g.dataset.s===i))}}});
   draw();
   o.ready=()=>fill.every(x=>x>=0);
-  o.check=()=>{o.done=true;const ok=fill.every((p,i)=>slotOk(ex.slots[i],ex.parts[p]));
-    $$('.cslot',el).forEach(g=>{const i=+g.dataset.s;g.classList.add(slotOk(ex.slots[i],ex.parts[fill[i]])?'ok':'bad')});
+  o.check=()=>{o.done=true;
+    const matched=circuitMatched(ex.slots,fill.map(p=>ex.parts[p]),ex.ordered===true);
+    const ok=matched.length===ex.slots.length&&matched.every(Boolean);
+    // İlk yanlıştan sonra aynı devre gelirse doğru parçaları bırak; hatalıları yeniden seç.
+    if(ok||!coachFirstWrong(ex))drafts.delete(key);
+    else drafts.set(key,{sig,fill:fill.map((p,i)=>matched[i]?p:-1)});
+    $$('.cslot',el).forEach(g=>{const i=+g.dataset.s;g.classList.add(matched[i]?'ok':'bad')});
     if(ok)$('.cfig',el).classList.add('lit');
     return{ok,ans:ex.slots.map(w=>(Array.isArray(w)?w:[w]).map(k=>PART_LBL[k]).join(' ya da ')).join(', '),tip:ex.tip}};
   return o},
