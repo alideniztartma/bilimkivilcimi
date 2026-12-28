@@ -28,6 +28,7 @@ test('ekran turu', async ({ page }, info) => {
 });
 
 test('küçük telefon turu', async ({ page }, info) => {
+  test.skip(info.project.name !== 'telefon', 'Küçük telefon turu yalnız telefon projesinde');
   test.setTimeout(180000);
   const p = info.project.name + '-kucuk';
   await page.setViewportSize({ width: 320, height: 568 });
