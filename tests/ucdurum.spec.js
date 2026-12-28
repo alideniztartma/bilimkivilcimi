@@ -61,3 +61,22 @@ test('internet yokken açılış ve ders hatasız çalışır', async ({ page, c
   await context.setOffline(false);
   hataYok(hatalar);
 });
+
+test('eski sürümden güncelleme: yayındaki sürümün kaydıyla açılış bozulmaz, ilerleme korunur', async ({ page }) => {
+  /* Yayındaki (main) sürümün kaydına benzer: tekrar alanı yok, çok sayıda ders ve kupa bitmiş, eski alanlar dolu */
+  const eski = { v: 1, onb: true, name: 'Eski', xp: 900, gems: 340, hearts: 4, streak: 12, best: 20, lastDay: null, freeze: 1,
+    trophies: { 0: 1, 1: 1 }, badges: { ilk: 1 }, owned: { sapka: 1 }, wear: { head: 'sapka', face: null, neck: null }, field: 'mekanik',
+    lab: { tasks: { devre: { 1: 3 } }, notes: {}, found: {}, seen: {}, st: {}, ask: {} }, pet: { food: 40, joy: 60, t: Date.now() - 864e5, inv: { misir: 2 }, fed: 3, pets: 5 },
+    wrong: {}, draw: {}, dailyDone: {}, chests: {}, lessons: 40, tts: false, share: false };
+  await page.addInitScript(s => { if (!localStorage.getItem('bk-duo-v1')) { const ids = ['u1l1', 'u1l2', 'u1l3', 'u1l4', 'u2l1', 'u2l2', 'mk01', 'mk02', 'mk03', 'ek01', 'ek02', 'u9l1']; s.done = Object.fromEntries(ids.map(i => [i, 2])); localStorage.setItem('bk-duo-v1', JSON.stringify(s)); } }, eski);
+  const hatalar = await hazirla(page, null); await ac(page);
+  const r = await page.evaluate(() => { const b = tkGun(); const g = Object.values(S.tekrar).map(e => e.g - b);
+    return { done: Object.keys(S.done).length, xp: S.xp, gems: S.gems, field: S.field, tk: Object.keys(S.tekrar).length, min: Math.min(...g), max: Math.max(...g), bugun: tkVadesi().length, cur: !!document.querySelector('#path .node.cur'), kart: !!document.querySelector('#path [data-tekrar]') }; });
+  expect(r.done).toBe(12); expect(r.xp).toBe(900); expect(r.gems).toBe(340); expect(r.field).toBe('mekanik');
+  expect(r.tk).toBe(12); expect(r.min).toBe(1); expect(r.max).toBeLessThanOrEqual(6); expect(r.bugun).toBe(0);
+  expect(r.cur).toBe(true); expect(r.kart).toBe(false);
+  await ac(page, 'profil'); await expect(page.locator('.tile-hafiza')).toContainText('0/12');
+  /* yeniden açılış: plan aynı kalır, tekrar dağıtılmaz */
+  const once = await page.evaluate(() => JSON.stringify(S.tekrar)); await ac(page); expect(await page.evaluate(() => JSON.stringify(S.tekrar))).toBe(once);
+  hataYok(hatalar);
+});
