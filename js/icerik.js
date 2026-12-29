@@ -29,7 +29,7 @@ function icObj(v,d=0,alan=''){
   }
   if(typeof v==='number')return isFinite(v)?v:undefined;
   if(typeof v==='boolean')return v;
-  if(v===null)return alan==='cift'?null:undefined;
+  if(v===null)return alan==='cift'||alan==='prg'?null:undefined;/* prg: çocuğun dolduracağı boş adım */
   if(!v||typeof v!=='object'||d>=7)return undefined;
   if(Array.isArray(v))return v.slice(0,16).map(x=>icObj(x,d+1,alan)).filter(x=>x!==undefined);
   const pin=['yan','son','renk'].includes(alan),o={};Object.keys(v).filter(k=>(/^[a-zA-Z_]\w{0,23}$/.test(k)||pin&&/^\d{1,3}$/.test(k))&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype').slice(0,24).forEach(k=>{const x=icObj(v[k],d+1,k);if(x!==undefined)o[k]=x});return o}
@@ -140,6 +140,9 @@ function icEx0(e){
     case 'tahmin':{if(!Array.isArray(o.opts)||o.opts.length<2||o.opts.length>6||!o.opts.every(x=>typeof x==='string'&&x.trim()))return null;
       o.a=e.a|0;if(o.a<0||o.a>=o.opts.length)return null;
       if(!icFig(o.once))delete o.once;if(!icFig(o.sonra))delete o.sonra;return o.q?o:null}
+    case 'kelime':return typeof o.ad==='string'&&o.ad.trim()&&typeof o.p==='string'&&o.p.trim()?o:null;
+    case 'sor':{const y=Array.isArray(o.yer)?o.yer:o.opts;if(!Array.isArray(y)||y.length<2||y.length>4)return null;
+      o.a=e.a|0;return o.a>=0&&o.a<y.length&&o.q?o:null}
     case 'canli':{/* adımlar: kimlik ya da {id,t,hata,i}; metinler kısaltılır, < etkisizleşir (icObj) */
       const ID=/^[\w-]{1,24}$/,adm=x=>typeof x==='string'?(x.trim()?x.slice(0,120):null)
         :x&&typeof x==='object'&&!Array.isArray(x)&&(typeof x.t==='string'&&x.t.trim()||typeof x.id==='string'&&ID.test(x.id))?

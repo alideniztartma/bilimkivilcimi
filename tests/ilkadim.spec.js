@@ -9,14 +9,15 @@ const dokun = async (page, k) => {
 };
 const ONIZLE = ([id, i]) => { if (L) closeLesson(); const e = Object.assign({}, ALL_LESSONS.find(l => l.id === id).ex[i], { boss: false }); startMode('preview', { lesson: { id: 'x', title: 'x', ilk: true, ex: [e] } }); };
 
-test('bütün sahneler dokunarak çözülüyor', async ({ page }) => {
+const PARCA = 4;
+for (let p = 0; p < PARCA; p++) test(`bütün sahneler dokunarak çözülüyor (${p + 1}/${PARCA})`, async ({ page }) => {
   const hatalar = await hazirla(page); await ac(page);
   const liste = await page.evaluate(() => ALL_LESSONS.filter(l => l.ilk).flatMap(l => l.ex.map((e, i) => [l.id, i, e.t])).filter(x => x[2] === 'oyna'));
   expect(liste.length).toBeGreaterThan(20);
-  for (const [id, i] of liste) {
+  for (const [id, i] of liste.filter((x, n) => n % PARCA === p)) {
     await page.evaluate(ONIZLE, [id, i]);
     const { s, ks } = await page.evaluate(() => ({ s: L.cur.ex.sahne, ks: OYN[L.cur.ex.sahne].coz(L.cur.ex) }));
-    for (const k of ks) { await dokun(page, k); await page.waitForTimeout({ teker: 1750, dislitak: 1500, tahter: 900 }[s] || 120); }
+    for (const k of ks) { await dokun(page, k); await page.waitForTimeout({ teker: 1750, dislitak: 1500, tahter: 900 }[s] || 120); await page.waitForFunction(() => { const x = L && L.cur && IA_ST.get(L.cur.ex); return !x || L.state === 'fb' || !x.st.mesgul; }, null, { timeout: 12000 }); }
     await page.waitForFunction(() => L && L.state === 'fb' && L.lastOk, null, { timeout: 15000 }).catch(() => { throw new Error(`${id} #${i} (${s}) bitmedi`); });
   }
   hataYok(hatalar);
@@ -48,9 +49,11 @@ test('✓/✗ ve sıralama kartları: doğru cevaplar geçer, çok yanlış geç
     }
     return page.evaluate(() => L.lastOk);
   };
-  expect(await oyna('mi2', 1, true)).toBe(true);
-  expect(await oyna('mi2', 1, false)).toBe(false);
-  expect(await oyna('yi2', 2, true)).toBe(true);
+  const bul = t => page.evaluate(t => { for (const l of ALL_LESSONS) if (l.ilk) { const i = l.ex.findIndex(e => e.t === t); if (i >= 0) return [l.id, i]; } }, t);
+  const [ei, en] = await bul('evet'), [si, sn] = await bul('sira');
+  expect(await oyna(ei, en, true)).toBe(true);
+  expect(await oyna(ei, en, false)).toBe(false);
+  expect(await oyna(si, sn, true)).toBe(true);
   hataYok(hatalar);
 });
 
@@ -60,8 +63,8 @@ test('yeni başlayan İlk Adım\'dan başlar, kalp kaybetmez; ilerlemiş çocuk 
     const out = { ileri: curLesson('mekanik').id, dugum: nodeState({ k: 'lesson', id: 'mi1', ui: U.findIndex(u => u.id === 'mi0'), l: ALL_LESSONS.find(l => l.id === 'mi1') }) };
     S.done = {}; out.yeni = ['yazilim', 'mekanik', 'elektronik'].map(f => curLesson(f).id).join();
     S.hearts = 0; startMode('lesson', { lesson: ALL_LESSONS.find(l => l.id === 'mi2') }); out.acildi = !!L; S.hearts = 5;
-    L.queue = [ALL_LESSONS.find(l => l.id === 'mi2').ex[3]]; showEx();
-    L.cur.el.querySelector('.ia-kart[data-i="1"]').click(); await mainBtn(); out.kalp = S.hearts; out.yanlis = L.lastOk; closeLesson(); return out;
+    const e = ALL_LESSONS.filter(l => l.ilk).flatMap(l => l.ex).find(e => e.t === 'sec'); L.queue = [e]; showEx();
+    L.cur.el.querySelector(`.ia-kart[data-i="${+!e.a}"]`).click(); await mainBtn(); out.kalp = S.hearts; out.yanlis = L.lastOk; closeLesson(); return out;
   });
   expect(s).toEqual({ ileri: 'mk02', dugum: 'acik', yeni: 'yi1,mi1,ei1', acildi: true, kalp: 5, yanlis: false });
   hataYok(hatalar);

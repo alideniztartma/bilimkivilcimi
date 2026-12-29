@@ -60,7 +60,7 @@ test('İlk Adım resimli seçimi ve sıralama sonucu hızlı görüntülenir',as
  await page.evaluate(()=>{const e=ALL_LESSONS.find(l=>l.id==='yi1').ex.find(e=>e.t==='sec');startMode('preview',{lesson:{title:'Hız',ilk:true,ex:[e]}})});
  const arm=()=>page.evaluate(()=>{window.__clickedAt=null;window.__feedbackAt=null;document.querySelector('#lbody').addEventListener('click',()=>{window.__clickedAt=performance.now()},{capture:true,once:true});const observer=new MutationObserver(()=>{if(window.__clickedAt!==null&&document.querySelector('#lfoot').classList.contains('ok')){window.__feedbackAt=performance.now();observer.disconnect()}});observer.observe(document.querySelector('#lfoot'),{attributes:true,attributeFilter:['class']})});
  await arm();const a=await page.evaluate(()=>L.cur.ex.a);await page.locator('.ia-kart[data-i="'+a+'"]').click();await page.waitForFunction(()=>L.state==='fb',null,{timeout:500});expect(await page.evaluate(()=>window.__feedbackAt===null?9999:window.__feedbackAt-window.__clickedAt)).toBeLessThan(180);
- await page.evaluate(()=>{closeLesson();const e=ALL_LESSONS.find(l=>l.id==='yi2').ex[0];startMode('preview',{lesson:{title:'Hız',ilk:true,ex:[e]}})});
+ await page.evaluate(()=>{closeLesson();const e=ALL_LESSONS.filter(l=>l.ilk).flatMap(l=>l.ex).find(e=>e.t==='sira');startMode('preview',{lesson:{title:'Hız',ilk:true,ex:[e]}})});
  const n=await page.evaluate(()=>L.cur.ex.kart.length);for(let i=0;i<n-1;i++)await page.locator('.ia-kart[data-i="'+i+'"]').click();
  await arm();await page.locator('.ia-kart[data-i="'+(n-1)+'"]').click();await page.waitForFunction(()=>L.state==='fb',null,{timeout:500});expect(await page.evaluate(()=>window.__feedbackAt===null?9999:window.__feedbackAt-window.__clickedAt)).toBeLessThan(180);
  hataYok(errs)

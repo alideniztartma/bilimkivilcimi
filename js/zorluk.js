@@ -41,7 +41,7 @@ function pickify(ex){
    Bir türün seçenekleri tükenirse kalanları sıraya al; soru kimlikleri ve sayı korunur. */
 function variedPractice(pool,limit){const remaining=pool.slice(),out=[];while(remaining.length&&out.length<limit){const last=out[out.length-1];let i=last?remaining.findIndex(e=>e.t!==last.t):0;if(i<0)i=0;out.push(remaining.splice(i,1)[0])}return out}
 const ADAPT_MODES=new Set(['lesson','practice']);
-const ADAPT_NEUTRAL=new Set(['info','story','gor','oyna']);
+const ADAPT_NEUTRAL=new Set(['info','story','gor','oyna','kelime']);
 function adaptiveKey(lesson,ex){const u=ex&&U[ex.ui],f=lesson&&lesson.field||u&&u.field;return FIELDS.some(x=>x.id===f)?f+':'+((lesson&&lesson.ilk||ex&&ex.ilk||u&&u.ilk)?'ilk':'normal'):null}
 function adaptiveHistory(key){const a=key&&S.adaptive&&S.adaptive[key];return Array.isArray(a)?a.filter(v=>v===0||v===.5||v===1).slice(-8):[]}
 function adaptiveEligible(L,ex){return L&&ADAPT_MODES.has(L.mode)&&ex&&(!ADAPT_NEUTRAL.has(ex.t)||ex.t==='oyna'&&!ex.ilk)&&!ex.oyna&&!ex._adaptiveExtra&&!!adaptiveKey(L.lesson,ex)}
@@ -69,10 +69,10 @@ function adaptiveChallenge(L){
   const key=adaptiveKey(L.lesson,L.queue[0]),h=adaptiveHistory(key);
   if(h.length<5||!h.slice(-5).every(v=>v===1))return null;
   const queued=new Set(L.queue.map(e=>e.id)),answered=new Set([...(L.ans||[])].map(e=>e.id));
-  const pool=ALL_LESSONS.filter(l=>S.done[l.id]&&adaptiveKey(l)===key).flatMap(l=>l.ex).filter(e=>e.id&&!queued.has(e.id)&&!answered.has(e.id)&&!e.guvenlik&&!e.boss&&!ADAPT_NEUTRAL.has(e.t)&&['order','match','robot','tahmin','kaydir','line','fill','sira','evet','devre','kod','iz','tamir','bagla'].includes(e.t));
+  const pool=ALL_LESSONS.filter(l=>S.done[l.id]&&adaptiveKey(l)===key).flatMap(l=>l.ex).filter(e=>e.id&&!queued.has(e.id)&&!answered.has(e.id)&&!e.guvenlik&&!e.boss&&['oyna','sor','order','match','robot','tahmin','kaydir','line','fill','sira','evet','devre','kod','iz','tamir','bagla'].includes(e.t));
   if(!pool.length)return null;
   /* Bildiği bir alandan tek, gönüllü bir uygulama; mevcut dersi/ödülü değiştirmez. */
-  const active=pool.filter(e=>['order','robot','kod','devre','sira','kaydir','line','iz','tamir'].includes(e.t));const choices=active.length?active:pool;
+  const active=pool.filter(e=>['oyna','order','robot','kod','devre','sira','kaydir','line','iz','tamir'].includes(e.t));const choices=active.length?active:pool;
   return Object.assign({},choices[Math.random()*choices.length|0],{_adaptiveExtra:true,boss:false})
 }
 function flowAssist(o,L){try{
@@ -83,7 +83,7 @@ function flowAssist(o,L){try{
   if(!retry&&(!canAuto||(!(L.wrongRun>=2)&&!struggle)))return;
   /* Önizleme/günün bulmacası vb. için eski iki yanlış kuralı değişmez. */
   if(!adapt&&!['mc','fill','line'].includes(ex.t))return;
-  const sel={mc:'.opt',fill:'.chip',line:'.lr',sec:'.ia-kart'}[ex.t];
+  const sel={mc:'.opt',fill:'.chip',line:'.lr',sec:'.ia-kart',sor:'[data-i]'}[ex.t];
   let msg='';
   if(sel){const opts=[...o.el.querySelectorAll(sel)].filter(b=>!b.disabled);
     const bad=opts.filter(b=>ex.t==='line'?!ex.a.includes(+b.dataset.i):+b.dataset.i!==ex.a);

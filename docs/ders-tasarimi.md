@@ -34,7 +34,9 @@ Eski türler duruyor (docs/oyunlu-ders-rehberi.md). Yeniler:
 
 ## Sahne yazmak
 `OYN.ad={H,ip,coz(ex)→[tuşlar],bas(ex)→durum,ciz(s,ex)→svg,dokun(s,k,A,ex,B),bitti(s,ex),hareket(svg,s,dt,A,ex),parmak(s,ex,m)}`. Genişlik 360. Çizim yardımcıları `OC` (js/oyun-cizim.js), resimler `RES` (100×100, merkez 0,0). Arka plan `dunya(H,zemin,'bahce|atolye|saha|lab|gece')`: telefonda sahne boşluğa yayılınca üst ve alt renkler bundan alınır. `A.yanlis(söz)` yanlış denemeyi sayar, `A.de(söz)` bilgi verir. `ex.izle` ya da `A.izle` izletme modudur. Yeni sahne ünitenin kendi dosyasına yazılır, başka ünite de kullanabilir.
+**Ad çakışması:** sahne ayarlarına sorunun kendi alan adlarını verme (`t q a p ad tip neden opts yer kur oynat sure kes sabit boss sv res code id ui field sahne`). Boş adım için `null` yalnız `prg` ve `cift` içinde yayın kopyasında korunur. Canlandırma sürerken `s.mesgul=true` yap: testler ve oynatıcı buna bakar, dokunuş boşa gitmez.
 Aynı görünüş dili: 3 kalınlıkta koyu dış çizgi, GK renkleri, ışık sol üstten. Anka'nın çizimi değişmez.
 
 ## Deneme
+Kayıtlar: `v:2` dersin eski yanlışları ilk açılışta arşive geçer (js/core.js, `S.yeniDers`), ders kimliği, puan, seri ve kupalar değişmez.
 Her ders telefon boyutunda baştan sona oynanır, her adımın önce ve sonra resmine bakılır: taşma, üst üste binme, yanlış cevap gösterimi, sahnenin sorulan şeyi gerçekten gösterip göstermediği.

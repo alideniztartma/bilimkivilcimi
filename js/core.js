@@ -41,6 +41,18 @@ if(!S.oyunlu1){
   }
   S.wrong=Object.fromEntries(eski.filter(koru));S.oyunlu1=1;save()
 }
+/* Dersi baştan yazılınca (v:2) o derse ait eski yanlışlar da aynı arşive geçer. Her ders bir kez taşınır; sonra yapılan yanlışlar yerinde kalır. */
+(function(){
+  const once=new Set(Array.isArray(S.yeniDers)?S.yeniDers:[]),yeni=ALL_LESSONS.filter(l=>l.v===2&&!once.has(l.id)).map(l=>l.id);
+  if(!yeni.length)return;
+  const k=new Set(yeni),eski=Object.entries(S.wrong||{}),mi=([id])=>k.has(id.replace(/-\d+$/,'')),git=eski.filter(mi);
+  if(git.length){
+    const a=isObj(S.wrongArchive)?S.wrongArchive:{};
+    S.wrongArchive=Object.assign({},a,{oyunlu0:Object.assign({},isObj(a.oyunlu0)?a.oyunlu0:{},Object.fromEntries(git))});
+    S.wrong=Object.fromEntries(eski.filter(e=>!mi(e)));
+  }
+  S.yeniDers=[...once,...yeni];save()
+})();
 (function migrate(){if(S.lab.migrated)return;try{const o=JSON.parse(localStorage.getItem(OLDLAB));if(o&&o.done){
   const map={sarkac:'sarkac-1',kaldirac:'kaldirac-0',devre:'devre-0',kesir:'kesir-0'};Object.keys(map).forEach(k=>{if(o.done[k])S.lab.tasks[map[k]]=dkey()})}}catch(e){}
   S.lab.migrated=1;save()})();

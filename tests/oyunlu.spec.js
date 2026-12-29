@@ -57,11 +57,22 @@ test('sahnede yanlış deneme nedenini söyler, öğrenci aynı soruda yeniden d
   hataYok(hatalar);
 });
 
-test('eski yanlışlar arşivlenir, İlk Adım ve yeni yanlışlar kalır', async ({ page }) => {
-  const hatalar = await hazirla(page, { wrong: { 'mk01-3': 1, 'mi1-1': 1 }, done: { mk01: 1 } }); await ac(page);
+test('eski yanlışlar arşivlenir, ilerleme ve yeni yanlışlar kalır', async ({ page }) => {
+  const hatalar = await hazirla(page, { wrong: { 'mk01-3': 1 }, done: { mk01: 1 } }); await ac(page);
+  await page.evaluate(() => { S.wrong['mi1-1'] = 1; save(); });
   expect(await page.evaluate(() => [Object.keys(S.wrong), S.done.mk01, S.wrongArchive.oyunlu0])).toEqual([['mi1-1'], 1, { 'mk01-3': 1 }]);
   await page.evaluate(() => { S.wrong['mk01-2'] = 1; save(); }); await page.reload(); await page.waitForFunction(() => typeof S !== 'undefined' && typeof startMode === 'function');
   expect(await page.evaluate(() => [Object.keys(S.wrong).sort(), S.done.mk01, S.wrongArchive.oyunlu0, wrongLeft()])).toEqual([['mi1-1', 'mk01-2'], 1, { 'mk01-3': 1 }, 2]);
+  hataYok(hatalar);
+});
+
+test('baştan yazılan dersin eski yanlışları bir kez arşive geçer, puan ve seri durur', async ({ page }) => {
+  const hatalar = await hazirla(page, { oyunlu1: 1, xp: 340, streak: 6, wrong: { 'mi1-1': 1, 'mk01-3': 1 }, done: { mi1: 2, mk01: 1 } }); await ac(page);
+  const al = () => page.evaluate(() => [Object.keys(S.wrong).sort(), S.wrongArchive.oyunlu0, S.done.mi1, S.done.mk01, S.xp, ALL_LESSONS.filter(l => l.v === 2).every(l => S.yeniDers.includes(l.id))]);
+  const eski = { 'mi1-1': 1, 'mk01-3': 1 };
+  expect(await al()).toEqual([[], eski, 2, 1, 340, true]);
+  await page.evaluate(() => { S.wrong['mi1-2'] = 1; save(); }); await page.reload(); await page.waitForFunction(() => typeof S !== 'undefined' && typeof startMode === 'function');
+  expect(await al()).toEqual([['mi1-2'], eski, 2, 1, 340, true]);
   hataYok(hatalar);
 });
 

@@ -20,7 +20,7 @@ OYN.itcek={yuk:ex=>ex.sec?322:250,kes:()=>250,ip:'İt ya da çek.',
  bas:()=>({n:0,x:BAS,ax:56,f:null,t:0,y:0,son:0}),
  parmak(s,ex,m){if(s.f||s.n>=this.L(ex).length)return null;const h=this.L(ex)[s.n][1];if(ex.sec)return m>=2?{x:h==='uzak'?96:264,y:286}:null;return h==='uzak'?{x:s.x-6,y:176,x2:s.x+74,y2:176}:{x:s.x+6,y:176,x2:s.x-70,y2:176}},
  bitti(s,ex){return s.n>=this.L(ex).length&&s.son>.7},
- dokun(s,k,A,ex){if(s.f||s.n>=this.L(ex).length)return;if(k==='o')k=this.L(ex)[s.n][1]==='uzak'?'it':'cek';s.f=k;s.t=0;A.ses(k==='it'?'pick':'whoosh')},
+ dokun(s,k,A,ex){if(s.f||s.n>=this.L(ex).length)return;if(k==='o')k=this.L(ex)[s.n][1]==='uzak'?'it':'cek';s.f=k;s.t=0;s.mesgul=true;A.ses(k==='it'?'pick':'whoosh')},
  cek(s,k,dx){if(!s.f)s.dx=cl(dx*.35,-26,26)},
  birak(s,k,A,ex){const d=s.dx||0;s.dx=0;if(Math.abs(d)>9)this.dokun(s,d>0?'it':'cek',A,ex)},iptal(s){s.dx=0},
  ciz(s,ex){const L=this.L(ex),e=L[Math.min(s.n,L.length-1)],hal=(x,on)=>`<ellipse cx="${x}" cy="206" rx="40" ry="11" fill="${on?GK.yellow:'#CFE0B0'}" ${S2}/><ellipse cx="${x}" cy="206" rx="27" ry="6.500" fill="none" stroke="${on?'#fff':'#9DB875'}" stroke-width="3"/>`+(on&&!ex.iki&&s.n<L.length?`<g class="ia-nab"><path d="M${x} 118v-26M${x-13} 104l13 15 13 -15" transform="translate(0 14)" fill="none" stroke="${GK.ember}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>`:'');
@@ -34,7 +34,7 @@ OYN.itcek={yuk:ex=>ex.sec?322:250,kes:()=>250,ip:'İt ya da çek.',
   else if(s.f==='cek'){if(s.t>.25)s.x+=(YER.yakin-s.x)*Math.min(1,dt*4.5)}
   else if(!s.f&&s.n<L.length)s.ax+=(56-s.ax)*Math.min(1,dt*8);
   if(s.f&&s.t>1.25&&!s.d){const ok=(s.f==='it')===(e[1]==='uzak');if(ex.iki){s.d=1}else if(ok){s.d=1;A.ses('coin');s.n++;s.son=0;if(s.n<L.length)s.bek=.55}else{s.d=2;A.yanlis('');s.bek=.5}}
-  if(s.bek!=null&&(s.bek-=dt)<=0){const y=s.d===1;s.bek=null;s.f=null;s.d=0;s.v=0;s.t=0;s.x=BAS;s.y=y?190:0;A.yenile();return}
+  if(s.bek!=null&&(s.bek-=dt)<=0){const y=s.d===1;s.bek=null;s.f=null;s.mesgul=false;s.d=0;s.v=0;s.t=0;s.x=BAS;s.y=y?190:0;A.yenile();return}
   T(q(svg,'obj'),`translate(${(s.x+(s.dx||0)).toFixed(1)} ${(172-s.y).toFixed(1)}) scale(.72)${s.f==='it'&&s.v&&['top','karpuz','portakal'].includes(e[0])?` rotate(${((s.x-BAS)*1.9).toFixed(0)})`:''}`);
   const kos=s.f==='it'&&s.t<.9?Math.abs(Math.sin(s.t*22))*5:0;T(q(svg,'ank'),`translate(${s.ax.toFixed(1)} ${(202-kos).toFixed(1)}) rotate(${s.f==='cek'&&s.t<1?-9:s.f==='it'&&s.v&&s.t<1.1?9:0})`);
   const ip=q(svg,'ip');if(ip)ip.setAttribute('d',s.f==='cek'?`M${s.ax+22} 176Q${((s.ax+s.x)/2).toFixed(1)} ${s.t<.25?196:178} ${(s.x-26).toFixed(1)} 180`:'')}};
