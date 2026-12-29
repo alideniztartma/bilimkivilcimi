@@ -399,7 +399,7 @@
 @media (prefers-reduced-motion:reduce){.rb-new{animation:none}}
 
 /* ===== Hikâye sahnesi ===== */
-.story{text-align:center;padding:6px 4px}
+.story{text-align:center;padding:6px 4px;margin-block:auto}
 .story small{font:800 .72rem/1 var(--body);letter-spacing:.16em;color:var(--terra)}
 .story h2{font:700 1.7rem/1.15 var(--display);margin:6px 0 12px}
 .st-art{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:6px;padding:14px 8px 8px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--ember) 12%,var(--raised)),color-mix(in srgb,var(--bc) 20%,var(--raised)));border:2px solid var(--line)}
@@ -407,7 +407,7 @@
 .st-c .rbt{width:86px;margin:0 auto}
 .st-b .bossbot{width:84px;height:84px;margin:0 auto;display:block;animation:bbLaugh .8s ease-in-out infinite;transform-origin:50% 100%}
 .st-a{display:grid;place-items:center}
-.story p{font:500 1.05rem/1.55 var(--body);margin-top:14px;text-align:left}
+.story p{font:600 1.18rem/1.5 var(--body);margin-top:18px;text-align:center;text-wrap:balance}
 
 /* ===== Oyunlaştırma: önce dene bandı, Anka'nın büyümesi, yumurta ===== */
 .oynaband{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:clamp(5px,1vh,9px) 12px;padding:clamp(5px,1dvh,9px) 12px;margin-bottom:0;border-radius:8px;background:linear-gradient(90deg,var(--olive),#6E8B3D);color:#FFF6E6;box-shadow:0 4px 0 #3A4A2C;font:800 .9rem/1 var(--body);letter-spacing:.12em;animation:bossIn .6s cubic-bezier(.3,1.6,.5,1) both}

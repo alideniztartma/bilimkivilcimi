@@ -493,7 +493,7 @@ async function mainBtn(){
     if(L.mode==='exam'&&typeof bossHit==='function')bossHit(ok);
     const hb=$('#lhint');if(hb)hb.hidden=true;const foot=$('#lfoot');foot.className='lfoot '+(ok?'ok':free?'warn':'bad');
     /* Art arda ikinci yanlışta Anka 'Doğru cevap:' yerine cesaret verir, doğrusu altında yazar */
-    const enc=!ok&&(L.wrongRun||0)>=2,pk=v=>Array.isArray(v)?pickL(v):v,okLine=L.combo>=8?pk(ANKA.combo8):L.combo===5?pk(ANKA.combo5):L.combo===3?pk(ANKA.combo3):comeback&&ANKA.comeback?pickL(ANKA.comeback):pickL(ANKA.ok);
+    const enc=!ok&&(L.wrongRun||0)>=2,pk=v=>Array.isArray(v)?pickL(v):v,okLine=L.combo===8?pk(ANKA.combo8):L.combo===5?pk(ANKA.combo5):L.combo===3?pk(ANKA.combo3):comeback&&ANKA.comeback?pickL(ANKA.comeback):pickL(ANKA.ok);
     if(free){$('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>${extra?'Güzel deneme! Birlikte öğreniyoruz.':'Güzel tahmin! Şimdi nedenini öğrenelim.'}</h3>${r.ans?`<p>Doğrusu: ${esc(r.ans)}</p>`:''}${r.tip?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;btn.textContent='Devam';btn.className='b3 warn';btn.disabled=false;L.state='fb';btn.focus();return}
     if(coaching){
       $('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>Bir ipucu!</h3>${r.robot&&r.ans?`<p>${esc(r.ans)}</p>`:''}<p class="tp">${esc(learningHint(cur.ex,r))}</p></div>`;
@@ -503,7 +503,7 @@ async function mainBtn(){
       if(cur.ex.t==='robot')offerRobotReplay(lesson,cur,btn);
       return;
     }
-    $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot||enc?pickL(ANKA.bad):'Doğru cevap:'}</h3>${ok&&typeof funLine==='function'?funLine():''}${!ok&&r.ans?(r.mono?`${enc&&!r.robot?'<p>Doğrusu:</p>':''}<pre>${esc(r.ans)}</pre>`:`<p>${enc&&!r.robot?'Doğrusu: ':''}${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc'||r.goster)?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
+    $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot||enc?pickL(ANKA.bad):'Doğru cevap:'}</h3>${ok&&typeof funLine==='function'&&!(L.lesson&&L.lesson.v===2)?funLine():''}${!ok&&r.ans?(r.mono?`${enc&&!r.robot?'<p>Doğrusu:</p>':''}<pre>${esc(r.ans)}</pre>`:`<p>${enc&&!r.robot?'Doğrusu: ':''}${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc'||r.goster)?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
     btn.textContent=ok?'Devam':ex.guvenlik&&MODES[L.mode].requeue?'Tekrar dene':'Anladım';btn.className='b3 '+(ok?'olive':'garnet');btn.disabled=false;L.state='fb';btn.focus();
     if(ok&&!extra&&typeof adaptiveChallenge==='function'){const next=adaptiveChallenge(L);if(next){L.adaptiveOffered=true;$('#fb').classList.add('adapt-fb');$('#fb').insertAdjacentHTML('beforeend','<button type="button" id="adaptTry" class="b3 ghost sm">Ek alıştırma dene</button>');$('#adaptTry').onclick=()=>{if(L!==lesson||L.state!=='fb')return;L.queue.splice(1,0,next);L.total++;advance(true)}}}
     if(!ok&&kalpli()&&S.hearts<=0&&!ex.guvenlik)L.state='dead';
@@ -624,7 +624,8 @@ function finish(){
     const lb=$('#goLab');if(lb)lb.onclick=()=>toast('Öğrenciler bu düğmeyle laboratuvara geçer.');
     L.endStep=()=>closeLesson();return}
   if(m==='lesson'){const lid=L.lesson.id,store=S.done,first=!store[lid],gv=/^Görev/.test(L.lesson.title);xp=(first?10:5)+(perfect?5:0)+(gv&&first?10:0);store[lid]=(store[lid]||0)+1;if(typeof tkPlanla==='function')tkPlanla(lid);S.lessons++;S.day.lessons++;
-    title=gv?(perfect?'Kusursuz görev!':'Görev tamamlandı!'):perfect?'Kusursuz ders!':'Ders tamamlandı!';sub=first?(gv?esc(L.lesson.title.replace(/^Görev:\s*/,''))+' görevini başardın. Görev bonusu: +10 DP!':esc(L.lesson.title)+' dersini bitirdin.'):'Tekrar yapmak bilgiyi güçlendirir.';const g=L.lesson.gorev;if(g&&g.son&&!gv)sub=icSafe(g.son);sub+=' +1 kalp kazandın.';
+    title=gv?(perfect?'Kusursuz görev!':'Görev tamamlandı!'):perfect?'Kusursuz ders!':'Ders tamamlandı!';sub=first?(gv?esc(L.lesson.title.replace(/^Görev:\s*/,''))+' görevini başardın. Görev bonusu: +10 DP!':esc(L.lesson.title)+' dersini bitirdin.'):'Tekrar yapmak bilgiyi güçlendirir.';const g=L.lesson.gorev;if(g&&g.son&&!gv)sub=icSafe(g.son);
+    /* Yeni akışta ders sonu sade: kelimeleri resimler anlatıyor */if(L.lesson.v===2)sub=g&&g.son?icSafe(g.son):'';else sub+=' +1 kalp kazandın.';
     S.hearts=Math.min(5,S.hearts+1);if(S.hearts>=5)S.heartAt=null;
     gems=(first?5:2)+(perfect?2:0)+(gv&&first?10:0)+(L.bonus||0);
     if(gv&&first&&typeof robotNewPart==='function')extra=robotNewPart()+extra;extra+=labBtn()}

@@ -41,9 +41,21 @@ window.bkDogrula = function () {
     if (!ex || typeof ex !== 'object') return ekle(yer, 'alıştırma nesne değil');
     if (Array.isArray(ex.sv)) { if (ex.sv.length !== 3) ekle(yer, 'sv üç basamaklı olmalı');
       return ex.sv.forEach((y, n) => { const e = Object.assign({}, ex, y); delete e.sv; exDogrula(e, yer + ' (basamak ' + (n + 1) + ')'); }); }
-    if (ex.t !== 'info' && ex.t !== 'story' && ex.t !== 'robot' && bos(ex.q) && bos(ex.h)) ekle(yer, ex.t + ' sorusunun metni (q) yok');
+    if (ex.t !== 'info' && ex.t !== 'kelime' && ex.t !== 'story' && ex.t !== 'robot' && bos(ex.q) && bos(ex.h)) ekle(yer, ex.t + ' sorusunun metni (q) yok');
     switch (ex.t) {
       case 'info': if (bos(ex.h) && bos(ex.p)) ekle(yer, 'bilgi kartı boş'); break;
+      case 'kelime': if (bos(ex.ad)) ekle(yer, 'kelime: ad yok'); if (ex.sahne && !OYN[ex.sahne]) ekle(yer, 'kelime: sahne yok (' + ex.sahne + ')'); [].concat(ex.res || []).forEach(r => resimVar(r, yer)); break;
+      case 'sor': {
+        const K = ex.yer || ex.opts;
+        if (!Array.isArray(K) || K.length < 2 || K.length > 4) { ekle(yer, 'sor: 2-4 seçenek gerekli'); break; }
+        if (!idx(ex.a, K.length)) ekle(yer, 'sor: cevap (a) aralıkta değil');
+        const ad = K.map(k => ex.yer ? k[2] : Array.isArray(k) ? k[1] : k); if (ad.some(bos) || tekrar(ad)) ekle(yer, 'sor: seçenek adı boş ya da aynı');
+        if (!ex.yer) K.forEach(k => { if (Array.isArray(k)) { resimVar(k[0], yer); resimVar(k[2], yer); } });
+        if (ex.res) resimVar(ex.res, yer);
+        if (ex.sahne) { const D = OYN[ex.sahne]; if (!D) { ekle(yer, 'sor: sahne yok (' + ex.sahne + ')'); break; }
+          if (!(ex.oynat || []).length) ekle(yer, 'sor: cevaptan sonra oynayan bir şey yok (oynat)');
+          try { const st = D.bas(ex), A = { ses() {}, yenile() {}, de() {}, yanlis() {}, miss: 0 }; D.ciz(st, ex); (ex.kur || []).concat(ex.oynat || []).forEach(k => D.dokun(st, k, A, ex)); const c = D.ciz(st, ex); if (/undefined|NaN/.test(c)) ekle(yer, 'sor: çizimde tanımsız değer'); } catch (e) { ekle(yer, 'sor: sahne kurulamadı: ' + e.message); } }
+        break; }
       case 'mc':
         if (!Array.isArray(ex.opts) || ex.opts.length < 2) { ekle(yer, 'mc: en az 2 şık gerekli'); break; }
         if (!idx(ex.a, ex.opts.length)) ekle(yer, 'mc: cevap (a) şık aralığında değil');
@@ -143,18 +155,35 @@ window.bkDogrula = function () {
   /* İlk Adım: okuma bilmeyen çocuk için. Soru en çok 6 kelime; formül, birim, hesap yok */
   U.filter(u => u.ilk).forEach(u => u.lessons.flatMap(l => l.ex).concat(u.kupa).forEach(e => {
     if (String(e.q || '').split(/\s+/).length > 6) ekle(u.id, 'İlk Adım sorusu uzun: ' + e.q);
-    if (/\d|÷|×/.test([e.q, e.tip].join(' '))) ekle(u.id, 'İlk Adım sorusunda sayı/hesap var: ' + e.q);
-    if (!['sec', 'evet', 'sira', 'gor', 'oyna'].includes(e.t)) ekle(u.id, 'İlk Adım resimsiz tür: ' + e.t); }));
+    if (/\d|÷|×/.test([e.q, e.tip, e.p, e.neden].join(' '))) ekle(u.id, 'İlk Adım sorusunda sayı/hesap var: ' + e.q);
+    if (!['sec', 'evet', 'sira', 'gor', 'oyna', 'sor', 'kelime'].includes(e.t)) ekle(u.id, 'İlk Adım resimsiz tür: ' + e.t); }));
   /* Oyunlu dersler (docs/oyunlu-ders-rehberi.md): tablo eşleştirme ve sayı yazma yok, aynı tür art arda gelmez, uyarlanan sorular var */
   const kural = (E, yer) => E.forEach((e, i) => { const o = E[i - 1];
     if (['match', 'type', 'line'].includes(e.t)) ekle(yer + '#' + i, 'sıkıcı tür kullanılmış: ' + e.t);
     if (o && o.t === e.t && !(e.t === 'oyna' && o.sahne !== e.sahne)) ekle(yer + '#' + i, 'aynı tür art arda: ' + e.t);
     if (!['info', 'gor', 'sira', 'iz'].includes(e.t) && bos(e.tip)) ekle(yer + '#' + i, 'ipucu yok');
     [e].concat(e.sv || []).forEach(x => { if (x.q && x.q.length > 95) ekle(yer + '#' + i, 'soru uzun: ' + x.q); }); });
-  U.filter(u => !u.ilk).forEach(u => { u.lessons.forEach(l => { kural(l.ex, l.id);
+  U.filter(u => !u.ilk).forEach(u => { u.lessons.filter(l => l.v !== 2).forEach(l => { kural(l.ex, l.id);
       if (l.ex.filter(e => e.sv).length < 2) ekle(l.id, 'zorluğu uyarlanan en az 2 alıştırma gerekli');
       if (l.ex.filter(e => e.t === 'mc').length > 1) ekle(l.id, 'birden çok mc'); if (!l.ex.some(e => ['oyna', 'yerlestir', 'bagla', 'devre', 'kod', 'kaydir', 'canli', 'robot', 'ogret', 'istem', 'kopru', 'pwm', 'agirlik', 'cad', 'lehim', 'oyun'].includes(e.t))) ekle(l.id, 'elle oynanan alıştırma yok'); });
-    kural(u.kupa, 'kupa ' + u.id); });
+    if (!u.lessons.every(l => l.v === 2)) kural(u.kupa, 'kupa ' + u.id); });
+  /* Yeni ders akışı (docs/ders-tasarimi.md): tek fikir, 8-14 kısa adım, önce yap, az yazı */
+  const kel = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+  ALL_LESSONS.filter(l => l.v === 2).forEach(l => { const E = l.ex, n = E.length, yer = l.id;
+    if (n < 8 || n > 14) ekle(yer, 'yeni akış: 8-14 adım olmalı, var: ' + n);
+    if (['kelime', 'info', 'mc'].includes(E[0].t)) ekle(yer, 'yeni akış: ders yazıyla değil, bir şey yaparak başlamalı');
+    if (E.some(e => e.t === 'info')) ekle(yer, 'yeni akış: bilgi kartı yerine kelime kullan');
+    if (E.filter(e => e.t === 'kelime').length > 3) ekle(yer, 'yeni akış: en çok 3 kelime');
+    if (!l.gorev && !l.ilk && E.filter(e => e.t === 'sor').length < 2) ekle(yer, 'yeni akış: en az 2 tahmin (sor)');
+    if (!E[n - 1].boss) ekle(yer, 'yeni akış: son adım boss olmalı');
+    if (E.filter(e => e.t === 'mc').length > 2) ekle(yer, 'yeni akış: en çok 2 mc');
+    if (!l.is && !l.gorev) ekle(yer, 'yeni akış: is (bugünkü iş) yok');
+    if (!Array.isArray(l.ogren) || l.ogren.length < 2 || l.ogren.length > 3) ekle(yer, 'yeni akış: ogren 2-3 resimli kelime olmalı'); else l.ogren.forEach(o => { resimVar(o[0], yer); if (bos(o[1])) ekle(yer, 'ogren: yazı yok'); });
+    const oyn = new Set(E.filter(e => !['kelime', 'sec', 'evet', 'mc', 'sira'].includes(e.t)).map(e => e.sahne || e.t)); if (!l.gorev && !l.ilk && oyn.size > 5) ekle(yer, 'yeni akış: çok fazla ayrı oyun (' + [...oyn].join(', ') + ')');
+    E.forEach((e, i) => { const y = yer + '#' + i; [e].concat(e.sv || []).forEach(x => { if (kel(x.q) > 12) ekle(y, 'yeni akış: soru 12 kelimeyi geçiyor: ' + x.q); if (kel(x.neden) > 16) ekle(y, 'yeni akış: neden uzun: ' + x.neden); if (kel(x.tip) > 16) ekle(y, 'yeni akış: ipucu uzun: ' + x.tip); });
+      if (e.t === 'kelime' && kel(e.p) > 14) ekle(y, 'yeni akış: kelime açıklaması uzun: ' + e.p);
+      if (e.t !== 'kelime' && !l.ilk && bos(e.tip) && bos(e.neden)) ekle(y, 'yeni akış: ipucu ya da neden yok');
+      if (e.t === 'sor' && bos(e.neden)) ekle(y, 'yeni akış: tahminin nedeni yok'); }); });
   const lids = ALL_LESSONS.map(l => l.id);
   if (tekrar(lids)) ekle('dersler', 'ders kimliği tekrar ediyor');
   if (typeof kupaQuestions === 'function') U.forEach((u, ui) => { let q; try { q = kupaQuestions(ui); } catch (e) { return ekle('kupa ' + u.id, 'soru üretilemedi: ' + e.message); }

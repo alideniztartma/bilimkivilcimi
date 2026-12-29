@@ -16,13 +16,14 @@ const cizilen=ex=>{const D=OYN[ex.sahne],H=(typeof D.yuk==='function'?D.yuk(ex):
 function perde(ex,kutu,ek){const D=OYN[ex.sahne],H=cizilen(ex);
  kutu.innerHTML=`<div class="ia-stage kv-perde" style="--o:${(360/H).toFixed(4)}"><div class="kv-ic"><svg viewBox="0 0 360 ${H}" aria-hidden="true"><g class="ia-c"></g></svg>${ek||''}</div></div>`;
  const svg=$('svg',kutu),G=$('.ia-c',svg),P={D,svg,st:null,ex};
- const A={ses:k=>{if(P.sesli)iaSnd(k)},yenile:()=>P.ciz(),cocuk:kutu,miss:0,de(){},yanlis(){},izle:true};
+ const A={ses:k=>{if(P.sesli)iaSnd(k)},yenile:()=>{if(!P.dondu)P.ciz()},cocuk:kutu,miss:0,de(){},yanlis(){if(P.oynuyor)P.hata=true},izle:true};
  P.ciz=()=>{G.innerHTML=D.ciz(P.st,ex);G.querySelectorAll('[data-k]').forEach(n=>n.removeAttribute('data-k'));if(D.hareket)D.hareket(svg,P.st,0,A,ex)};
- P.kare=dt=>{if(D.hareket)D.hareket(svg,P.st,dt,A,ex)};
- P.bas=()=>{P.sesli=false;P.st=D.bas(ex);P.ciz();(ex.kur||[]).forEach(k=>{D.dokun(P.st,k,A,ex);for(let i=0;i<30;i++)P.kare(.05)});P.ciz();for(let i=0;i<40;i++)P.kare(.05)};
+ /* Sahne yanlış denemeden sonra başa döner; izletirken son görüntüde donsun ki çocuk ne olduğunu görsün */
+ P.kare=dt=>{if(P.dondu||!D.hareket)return;const son=P.oynuyor?G.innerHTML:null;D.hareket(svg,P.st,dt,A,ex);if(P.hata){G.innerHTML=son;P.dondu=true}};
+ P.bas=()=>{P.sesli=P.dondu=P.hata=P.oynuyor=false;P.st=D.bas(ex);P.ciz();(ex.kur||[]).forEach(k=>{D.dokun(P.st,k,A,ex);for(let i=0;i<30;i++)P.kare(.05)});P.ciz();for(let i=0;i<40;i++)P.kare(.05)};
  P.tus=k=>{D.dokun(P.st,k,A,ex);P.ciz()};
- P.oyna=async(sesli)=>{P.sesli=sesli;for(const k of ex.oynat||[]){for(let i=0;P.st.mesgul&&i<100;i++)await sleep(80);if(!kutu.isConnected)return;P.tus(k);await sleep(iaRM()?60:ex.ara||420)}
-  await sleep(iaRM()?300:ex.sure||1500);for(let i=0;P.st.mesgul&&i<100&&kutu.isConnected;i++)await sleep(80)};
+ P.oyna=async(sesli)=>{P.sesli=sesli;P.oynuyor=true;const K=ex.oynat||[];for(let n=0;n<K.length;n++){const k=K[n];for(let i=0;P.st.mesgul&&i<100;i++)await sleep(80);if(!kutu.isConnected)return;P.tus(k);if(n<K.length-1)await sleep(iaRM()?60:ex.ara||420)}
+  await sleep(iaRM()?Math.min(500,(ex.sure||1500)/4):ex.sure||1500);P.dondu=true};
  P.bas();iaZemin(kutu.firstElementChild,svg,H);let t1=performance.now(),gor=false;const t0=t1,don=now=>{if(!kutu.isConnected){if(gor||now-t0>8000)return}else gor=true;const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;if(gor&&!document.hidden)P.kare(iaRM()?dt*5:dt);requestAnimationFrame(don)};requestAnimationFrame(don);
  return P}
 
@@ -88,6 +89,8 @@ const st=document.createElement('style');st.id='kv-css';st.textContent=`
 .kv-op.yan .opt{grid-template-columns:1fr;text-align:center;justify-items:center;padding-inline:8px;min-height:64px}
 .kv-op.yan .opt kbd{display:none}
 .kv-res{gap:10px}
+.kv-op .opt.ok{border-color:#4F8A3A!important;background:color-mix(in srgb,#4F8A3A 24%,var(--raised))!important}
+.lesson:has(#lfoot.ok) .ia-not{visibility:hidden}
 .ia-kartlar.kv-res[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ia-kartlar.kv-res[data-n="3"]>:last-child{grid-column:auto;width:auto;justify-self:stretch}
 .kv-res .ia-pic{max-width:min(112px,14vh)!important}
