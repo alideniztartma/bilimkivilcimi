@@ -81,6 +81,9 @@ if(!document.getElementById('og-css')){const st=document.createElement('style');
 .og h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;font:800 .95rem/1.3 var(--body);color:var(--ink)}
 .og h3 b{font:800 .95rem/1 var(--body);color:var(--terra-ts)}
 .og-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.og-g[hidden],.og-review[hidden],.og-label[hidden]{display:none}
+.og-review{padding:4px 8px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--ink);font:700 .84rem/1.2 var(--body);cursor:pointer}
+.og-explain{padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--raised);color:var(--ink);font:600 .91rem/1.35 var(--body)}.og-explain b{display:block;margin-bottom:3px;color:var(--olive-ts)}.og-explain.bad b{color:var(--garnet)}.og-explain p{margin:0}
 .og-k,.og-s{position:relative;display:grid;justify-items:center;gap:2px;padding:6px 4px 8px;border:2px solid var(--line);border-radius:12px;background:var(--raised);color:var(--ink);font:800 .84rem/1.2 var(--body);min-width:0}
 .og-k{border-bottom-width:4px;cursor:pointer;touch-action:manipulation;transition:translate .18s,background-color .18s,border-color .18s}
 .og-k svg,.og-s svg{width:min(64px,100%);height:auto;display:block}
@@ -93,13 +96,12 @@ if(!document.getElementById('og-css')){const st=document.createElement('style');
 .og-s.bak{border-color:var(--ember)}
 .og-s.ok{border-color:var(--olive);background:var(--olive-soft)}.og-s.ok span{color:var(--olive-ts)}
 .og-s.bad{border-color:var(--garnet);background:var(--garnet-soft)}.og-s.bad span{color:var(--garnet)}
+.og-s.ok,.og-s.bad{animation:og-sonuc .18s ease-out}@keyframes og-sonuc{50%{transform:scale(1.025)}}
 @media(min-width:620px){.og-k svg,.og-s svg{width:76px}}
 @media(max-height:560px){.og-g{grid-template-columns:repeat(6,minmax(0,1fr))}.og-t{grid-template-columns:repeat(3,minmax(0,1fr))}.og-k svg,.og-s svg{width:46px}}
-@media(prefers-reduced-motion:reduce){.og-k{transition:none}}`;document.head.appendChild(st)}
+@media(prefers-reduced-motion:reduce){.og-k{transition:none}.og-s{animation:none!important}}`;document.head.appendChild(st)}
 
 /* ===================== Alıştırma ===================== */
-const az=()=>typeof reduce!=='undefined'&&reduce;
-const bekle=ms=>new Promise(r=>setTimeout(r,az()?Math.min(ms,30):ms));
 const ses=k=>{try{if(typeof sfx==='object'&&sfx[k])sfx[k]()}catch(e){}};
 const DUR=new WeakMap();
 EXT.ogret={btn:'Öğret ve sına',hintFirst:true,
@@ -111,7 +113,7 @@ EXT.ogret={btn:'Öğret ve sına',hintFirst:true,
  build(ex,c){const {el,o}=c,Z=SAHNE[ex.sahne],k=kacSec(ex),n=Z.ornek.length;
   let sec=ex.bozuk?Z.ornek.map((_,i)=>i):[];DUR.set(ex,sec);
   const sira=typeof shuffle==='function'?shuffle(Z.ornek.map((_,i)=>i)):Z.ornek.map((_,i)=>i);
-  el.innerHTML=c.qHead(ex,c.top)+`<div class="og"><h3><span>${ex.bozuk?'Örnekler: yanlış olana dokun':'Örnekler: dokun ve seç'}</span><b class="og-n" aria-live="polite"></b></h3>
+  el.innerHTML=c.qHead(ex,c.top)+`<div class="og"><h3><span class="og-label">${ex.bozuk?'Örnekler: yanlış olana dokun':'Örnekler: dokun ve seç'}</span><button type="button" class="og-review" aria-expanded="false" hidden>Örnekleri göster</button><b class="og-n" aria-live="polite"></b></h3>
    <div class="og-g" role="group" aria-label="Örnekler">${sira.map(i=>`<button type="button" class="og-k" data-i="${i}">${Z.ornek[i].c()}<span>${esc(Z.sinif[etiket(Z.ornek[i])])}</span></button>`).join('')}</div>
    <h3><span>Makinenin sınavı</span></h3>
    <div class="og-g og-t" aria-live="polite">${Z.sinav.map((q,i)=>`<div class="og-s" data-q="${i}">${q.c()}<span>?</span></div>`).join('')}</div>
@@ -130,16 +132,20 @@ EXT.ogret={btn:'Öğret ve sına',hintFirst:true,
   ciz();
   o.check=async()=>{o.busy=true;o.done=true;const R=ogren(ex.sahne,sec);
    $$('.og-k',el).forEach(b=>b.disabled=true);
-   const t0=$('.og-t',el);if(t0.scrollIntoView)t0.scrollIntoView({block:'nearest',behavior:az()?'auto':'smooth'});
-   for(let i=0;i<R.length;i++){if(!el.isConnected)break;const s=$(`.og-s[data-q="${i}"]`,el),b=kart(R[i].en);
-    s.classList.add('bak');if(b)b.classList.add('en');ses('tick');await bekle(620);
-    s.classList.remove('bak');s.classList.add(R[i].ok?'ok':'bad');$('span',s).textContent=Z.sinif[R[i].tahmin]+(R[i].ok?' ✓':' ✗');ses(R[i].ok?'pick':'tap');await bekle(420);if(b)b.classList.remove('en')}
+   // Sonuç ekranında örnek seçimi yer kaplamasın; merak eden aynı örnekleri yeniden görebilir.
+   const grid=$('.og-g',el),review=$('.og-review',el);
+   grid.hidden=true;$('.og-label',el).hidden=true;review.hidden=false;
+   review.onclick=()=>{grid.hidden=!grid.hidden;review.setAttribute('aria-expanded',String(!grid.hidden));review.textContent=grid.hidden?'Örnekleri göster':'Örnekleri gizle'};
+   const t0=$('.og-t',el);if(t0.scrollIntoView)t0.scrollIntoView({block:'nearest',behavior:'auto'});
+   // Sonucu animasyon bitimini beklemeden göster; her tahmin ilk karede okunur.
+   for(let i=0;i<R.length;i++){const s=$(`.og-s[data-q="${i}"]`,el);
+    s.classList.add(R[i].ok?'ok':'bad');$('span',s).textContent=Z.sinif[R[i].tahmin]+(R[i].ok?' ✓':' ✗')}
    const y=R.findIndex(r=>!r.ok),ok=y<0;let neden='';
    if(!ok){const q=Z.sinav[y],en=Z.ornek[R[y].en],tek=new Set(sec.map(i=>etiket(Z.ornek[i])));
     neden=ex.bozuk?`Makine bir ${q.ad} gördü ve "${Z.sinif[R[y].tahmin]}" dedi. Ona yanlış etiketli bir örnek öğretmişiz.`
      :tek.size<Z.sinif.length&&!tek.has(q.s)?`Makine hiç "${Z.sinif[q.s]}" görmedi, bu yüzden tanıyamadı.`
      :`Makine bir ${q.ad} gördü. En çok ${en.ad} örneğine benzetti ve "${Z.sinif[R[y].tahmin]}" dedi.`}
-   $('.og-m',el).innerHTML=`<div class="xk-say">${typeof anka==='function'?anka(ok?'cheer':'think',70,undefined,'act-enter'):''}<div class="bubble"><b>${ok?'Makine sınavı geçti!':'Makine yanıldı'}</b>${esc(ok?'Senin örneklerinden öğrendi. Yeni gördüğü şeylerin '+Z.bak+' baktı.':neden)}</div></div>`;
+   $('.og-m',el).innerHTML=`<div class="og-explain ${ok?'ok':'bad'}"><b>${ok?'Makine sınavı geçti!':'Makine yanıldı'}</b><p>${esc(ok?'Yeni örneklerin '+Z.bak+' baktı ve doğru tanıdı.':neden)}</p></div>`;
    o.busy=false;return {ok,ans:ok?'':neden,tip:ex.tip}}
  }};
 Object.defineProperty(EXT.ogret,'_t',{value:{SAHNE,ogren,cozumler,kacSec},enumerable:false});
@@ -177,14 +183,13 @@ if(!document.getElementById('ist-css')){const st=document.createElement('style')
 .ist-bot.ok{border-color:var(--olive);background:var(--olive-soft)}.ist-bot.bad{border-color:var(--garnet);background:var(--garnet-soft)}
 .ist-bot .ist-ad{display:flex;align-items:center;gap:6px}.ist-bot .ist-ad .ic{width:16px;height:16px}
 .ist-p{display:flex;flex-wrap:wrap;gap:8px}
+.ist-p[hidden]{display:none}
 .ist-k{min-height:44px;padding:8px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--raised);color:var(--ink);font:700 .95rem/1.25 var(--body);cursor:pointer;touch-action:manipulation;text-align:left;transition:translate .15s,background-color .15s,border-color .15s}
 .ist-k[aria-pressed="true"]{border-color:var(--terra);background:var(--terra-soft);translate:0 -2px}
 .ist-k:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .ist-k:disabled{cursor:default;opacity:.75}
 .ist-not{margin:0;font-size:.78rem;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.ist-k{transition:none}}`;document.head.appendChild(st)}
-const az=()=>typeof reduce!=='undefined'&&reduce;
-const bekle=ms=>new Promise(r=>setTimeout(r,az()?Math.min(ms,20):ms));
 const ses=k=>{try{if(typeof sfx==='object'&&sfx[k])sfx[k]()}catch(e){}};
 const DUR=new WeakMap();
 /* Seçime göre Bilge'nin cevabı: önce yazılmaması gereken parça, sonra eksik gerekli parça */
@@ -213,13 +218,13 @@ EXT.istem={btn:'Gönder',hintFirst:true,
   o.key=t=>{const x=+t;if(x>=1&&x<=P.length)dokun(sira[x-1])};
   o.ready=()=>sec.length>0;
   ciz();
-  o.check=async()=>{o.busy=true;o.done=true;$$('.ist-k',el).forEach(b=>b.disabled=true);
+  o.check=async()=>{o.busy=true;o.done=true;$$('.ist-k',el).forEach(b=>b.disabled=true);$('.ist-p',el).hidden=true;
    const R=sonuc(ex,sec),ch=$('.ist-chat',el),m=document.createElement('div');
    m.className='ist-m ist-bot';m.innerHTML=`<b class="ist-ad">${typeof ic==='function'?ic('robot',16):''}Bilge</b><p>…</p>`;ch.appendChild(m);
-   if(m.scrollIntoView)m.scrollIntoView({block:'nearest',behavior:az()?'auto':'smooth'});
-   await bekle(700);const p=$('p',m),t=String(R.cevap);
-   if(az()||!el.isConnected)p.textContent=t;else{const adim=Math.max(1,Math.ceil(t.length/60));for(let i=adim;i<t.length+adim;i+=adim){if(!el.isConnected)break;p.textContent=t.slice(0,i);await bekle(18)}p.textContent=t}
+   // Hazır yanıt yereldir; yazma animasyonu geri bildirimi geciktirmesin.
+   $('p',m).textContent=String(R.cevap);
    m.classList.add(R.ok?'ok':'bad');ses(R.ok?'pick':'tap');
+   if(m.scrollIntoView)m.scrollIntoView({block:'nearest',behavior:'auto'});
    o.busy=false;return {ok:R.ok,ans:R.ok?'':R.neden,tip:ex.tip}}}
  };
 Object.defineProperty(EXT.istem,'_t',{value:{sonuc,cozum},enumerable:false});
@@ -228,7 +233,7 @@ Object.defineProperty(EXT.istem,'_t',{value:{sonuc,cozum},enumerable:false});
 /* ===================== YAPAY ZEKA 1. ÜNİTE: YAPAY ZEKÂ NASIL ÖĞRENİR? (kimlik u9, eski Yazılım 9. ünite) ===================== */
 const YAZ9={id:'u9',field:'yapayzeka',ord:5.7,icon:'robot',title:'Yapay Zekâ Nasıl Öğrenir?',desc:'Makineye örneklerle öğret.',badge:'Makine Öğretmeni',deco:'wow',
  guide:[{h:'Makine örneklerden öğrenir',p:'Bazı işleri kuralla anlatmak zordur. O zaman makineye çok sayıda örnek gösteririz.'},
-        {h:'İyi örnek, iyi sonuç',p:'Örnekler çeşit çeşit, etiketleri doğru olmalı. Eksik ya da yanlış örnekle öğrenen makine yanılır.'},
+        {h:'İyi örnek, iyi sonuç',p:'Bu etiketli modelde örnekler çeşitli, etiketler doğru olmalı. Eksik ya da yanlış örnekler yanılgıya yol açabilir.'},
         {h:'Tahmin yanlış çıkabilir',p:'Makine çok emin olsa bile yanılabilir. Önemli bir şeyi başka yerden de kontrol et.'}],
  gloss:[
   ['Yapay zekâ','Görme, tanıma, konuşma gibi işleri yapabilen bilgisayar programları.'],
@@ -238,13 +243,13 @@ const YAZ9={id:'u9',field:'yapayzeka',ord:5.7,icon:'robot',title:'Yapay Zekâ Na
   ['Sınama','Makineyi daha önce görmediği örneklerle denemek.']],
  lessons:[
  {id:'u9l1',title:'Makine nasıl öğrenir?',ex:[
-  {t:'tahmin',once:'yzaBos',sonra:'yzaKor',q:'Bu makine yalnız elma gördü. Ona limon gösterirsek ne der?',opts:['"Elma" der','"Limon" der','"Bilmiyorum" der'],a:0,neden:'Limonu hiç görmedi. Bildiği tek şey elma olduğu için ona da elma dedi.',tip:'Makine yalnız gördüğü örneklerin adını bilir.'},
-  {t:'info',fig:'yzaOgren',h:'Örneklerle öğrenir',p:'<b>Yapay zekâ</b> çoğu zaman örneklerden öğrenir. Her örneğe ne olduğunu söyleriz, buna <b>etiket</b> denir.'},
+  {t:'tahmin',once:'yzaBos',sonra:'yzaKor',q:'Bu oyun makinesi yalnız elmayı biliyor ve bir ad seçmeli. Limona ne der?',opts:['"Elma" der','"Limon" der','"Bilmiyorum" der'],a:0,neden:'Bu model yalnız öğrendiği etiketleri seçebilir; elmayı seçti.',tip:'Bu oyunda makine yalnız öğretilen etiketlerden birini seçer.'},
+  {t:'info',fig:'yzaOgren',h:'Örneklerle öğrenir',p:'<b>Yapay zekâ</b> farklı yollarla öğrenebilir. Bu oyunda örneklere ad veriyoruz; buna <b>etiket</b> denir.'},
   {t:'ogret',q:'Makineye elma ile limonu öğret. Örnekleri seç.',sahne:'meyve',kac:3,tip:'Hem elma hem limon göster. Farklı renkte elmalar da seç.',neden:'Çeşitli örnek gören makine yeni meyveleri de tanır.',
    sv:[{kac:4},{kac:3},{kac:2,tip:'Yalnız iki örnek seçebilirsin. Sınavda sarımsı bir elma da var. Makine onu limondan nasıl ayıracak?'}]},
   {t:'ayir',q:'Bu işi kuralla mı yazarız, örnekle mi öğretiriz?',kutular:['Kural yeter','Örnek gerekir'],ogeler:[['Saat 8’de zil çal',0],['Fotoğraftaki kediyi bul',1],['İki sayıyı topla',0],['El yazısını oku',1]],tip:'Tek cümleyle anlatabildiğin iş için kural yeter. Bir kediyi tek cümleyle tarif edebilir misin?',neden:'Kediyi ya da el yazısını tarif etmek zordur, makine bunları örneklerden öğrenir.',
    sv:[{ogeler:[['Saat 8’de zil çal',0],['Fotoğraftaki kediyi bul',1],['İki sayıyı topla',0]]},{},{ogeler:[['Saat 8’de zil çal',0],['Fotoğraftaki kediyi bul',1],['İki sayıyı topla',0],['El yazısını oku',1],['Kelimeleri alfabeye diz',0],['Sesten kimin konuştuğunu bul',1]]}]},
-  {t:'mc',boss:true,q:'Makineye köpeği de tanıtmak için ne yaparsın?',opts:['Köpek resimleri gösterip “Köpek” diye etiketlerim','Daha çok kedi resmi gösteririm','Makineyi kapatıp açarım'],a:0,tip:'Makine neyi görüp öğrenirse onu tanır.',neden:'Makine yalnız gördüğü ve etiketlendiği şeyi tanır.'}
+  {t:'mc',boss:true,q:'Makineye köpeği de tanıtmak için ne yaparsın?',opts:['Köpek resimleri gösterip “Köpek” diye etiketlerim','Daha çok kedi resmi gösteririm','Makineyi kapatıp açarım'],a:0,tip:'Bu etiketli modelde eksik sınıfa uygun örnekler seç.',neden:'Bu etiketli örnekleme oyununda köpek etiketini de öğretirsek model köpekleri ayırmayı öğrenebilir.'}
  ]},
  {id:'u9l2',title:'İyi örnek seç',ex:[
   {t:'ogret',q:'Makine topu koniden ayırsın. Örnekleri seç.',sahne:'parca',kac:3,tip:'Turuncu top da koni de var, mavi top da koni de. Makine renge değil şekle baksın.',neden:'Her renkten top ve koni gören makine şekle bakmayı öğrenir.',
@@ -258,27 +263,27 @@ const YAZ9={id:'u9',field:'yapayzeka',ord:5.7,icon:'robot',title:'Yapay Zekâ Na
  {id:'u9l3',title:'Yanlış etiketi bul',ex:[
   {t:'hizli',q:'Etiket doğruysa sağa, yanlışsa sola at.',sol:'Yanlış',sag:'Doğru',sure:25,kartlar:[['Limon → meyve',1],['Kedi → araba',0],['Bisiklet → taşıt',1],['Muz → hayvan',0],['Serçe → kuş',1],['Masa → yiyecek',0]],tip:'Resmin adı ile etiketi aynı şeyi mi söylüyor?',neden:'Yanlış etiket, makineye yanlış şeyi öğretir.',
    sv:[{kartlar:[['Limon → meyve',1],['Kedi → araba',0],['Serçe → kuş',1],['Masa → yiyecek',0]]},{},{sure:18,kartlar:[['Limon → meyve',1],['Kedi → araba',0],['Bisiklet → taşıt',1],['Muz → hayvan',0],['Serçe → kuş',1],['Masa → yiyecek',0],['Yunus → balık',0],['Havuç → sebze',1]]}]},
-  {t:'info',fig:'yzaEtiket',h:'Etiket yanlışsa',p:'Makine bize güvenir. Gülen yüze "Üzgün" dersek o da öyle öğrenir.'},
+  {t:'info',fig:'yzaEtiket',h:'Etiket yanlışsa',p:'Bu örneklerle öğrenen model, yanlış etiket verilirse yanlış ilişkiler öğrenebilir.'},
   {t:'ogret',q:'Bir yüzün etiketi yanlış. Ona dokunup çıkar.',sahne:'yuz',bozuk:true,tip:'Her yüze ve altındaki yazıya bak. Biri birbirine uymuyor.',neden:'Yanlış etiketli örneği çıkarınca makine doğru öğrendi.'},
-  {t:'tamir',q:'Makineyi eğitme planında bir adım yanlış. Bul ve onar.',kod:'Örnekleri topla\nEtiketleri sil\nMakineyi eğit\nYeni örnekle sına',hata:1,sec:['Örnekleri etiketle','Örnekleri karıştır','Makineyi kapat'],cikti:['Makine öğrendi'],duz:true,tip:'Makine bir örneğin ne olduğunu nereden bilir?',neden:'Etiketsiz örnekten makine neyin ne olduğunu öğrenemez.',
-   sv:[{kod:'Örnekleri topla\nEtiketleri sil\nMakineyi eğit'},{},{kod:'Örnekleri topla\nÖrnekleri karıştır\nEtiketleri sil\nMakineyi eğit\nYeni örneklerle sına',hata:2,sec:['Örnekleri etiketle','Örnekleri sil','Makineyi kapat'],tip:'Her satırı tek tek düşün. Hangisi makinenin öğrenmesini imkânsız yapar?'}]},
+  {t:'tamir',q:'Makineyi eğitme planında bir adım yanlış. Bul ve onar.',kod:'Örnekleri topla\nEtiketleri sil\nMakineyi eğit\nYeni örnekle sına',hata:1,sec:['Örnekleri etiketle','Örnekleri karıştır','Makineyi kapat'],cikti:['Makine öğrendi'],duz:true,tip:'Makine bir örneğin ne olduğunu nereden bilir?',neden:'Bu oyundaki etiketli öğrenmede örneklerin doğru adlarını vermek gerekir.',
+   sv:[{kod:'Örnekleri topla\nEtiketleri sil\nMakineyi eğit'},{},{kod:'Örnekleri topla\nÖrnekleri karıştır\nEtiketleri sil\nMakineyi eğit\nYeni örneklerle sına',hata:2,sec:['Örnekleri etiketle','Örnekleri sil','Makineyi kapat'],tip:'Bu etiketli öğrenme planındaki hangi adım gerekli bilgiyi siler?'}]},
   {t:'mc',boss:true,q:'Makine sık sık yanılıyor. İlk neye bakarsın?',opts:['Örneklere ve etiketlere','Ekranın parlaklığına','İnternetin hızına'],a:0,tip:'Makine ne gördüyse onu öğrenir.',neden:'Hatanın kaynağı çoğu zaman eksik örnek ya da yanlış etikettir.'}
  ]},
  {id:'u9l4',title:'Emin mi, değil mi?',ex:[
-  {t:'kod',dil:'py',q:'Robot bu kez topu almasın, tekrar baksın. Hangi sınır bunu sağlar?',kod:'eminlik = 60\nif eminlik > {0}:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',sec:[['80','50','10']],hedef:{cikti:['Tekrar bak']},tip:'Robotun beklemesi için koşul yanlış çıkmalı. Eminlik hangi sayıdan büyük değildir?',neden:'Eminlik sınırdan büyük olmadığı için robot tekrar bakar.',
+  {t:'kod',dil:'py',q:'Robot bu kez topu almasın, tekrar baksın. Hangi sınır bunu sağlar?',kod:'eminlik = 60\nif eminlik > {0}:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',sec:[['80','50','10']],hedef:{cikti:['Tekrar bak']},tip:'if: eğer; else: değilse. Beklemesi için eminlik sınırı geçmemeli.',neden:'Eminlik sınırdan büyük olmadığı için robot tekrar bakar.',
    sv:[{kod:'eminlik = 20\nif eminlik > {0}:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',sec:[['70','10','5']]},{},{kod:'eminlik = 75\nif eminlik > {0}:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',sec:[['90','70','50']]}]},
-  {t:'info',fig:'yzaGuven',h:'Ne kadar emin?',p:'Makine tahmin ederken ne kadar emin olduğunu da söyler. %92 çok emin demektir ama yine de <b>yanılabilir</b>.'},
+  {t:'info',fig:'yzaGuven',h:'Ne kadar emin?',p:'Bazı modeller tahminlerine bir eminlik puanı verir. %92 yüksek bir puandır ama doğru cevabın garantisi değildir.'},
   {t:'hizli',q:'Robot sınırı %80 olan bir tahminde topu alır mı?',sol:'Bekler',sag:'Alır',sure:25,kartlar:[['%92',1],['%45',0],['%81',1],['%79',0],['%80',0],['%99',1]],tip:'Sınırın üstünde mi? Tam 80, 80’den büyük değildir.',neden:'Robot yalnız %80’in üstündeki tahminlerde topu alır.',
    sv:[{kartlar:[['%92',1],['%45',0],['%99',1],['%30',0]]},{},{sure:18,kartlar:[['%92',1],['%45',0],['%81',1],['%79',0],['%80',0],['%99',1],['%80,5',1],['%8',0]]}]},
   {t:'iz',q:'Robot bir daha baktı, eminlik 10 arttı. Kodu sen çalıştır.',code:'eminlik = 60\neminlik = eminlik + 10\nif eminlik > 80:\n    print("Topu al")\nelse:\n    print("Tekrar bak")',adim:[{s:0,k:'eminlik',v:'60',oto:1},{s:1,k:'eminlik',v:'70',y:['60','10'],ip:'Kutudaki 60’a 10 ekle.'},{s:2,k:'kosul',v:'yanlış',y:['doğru'],ip:'70, 80’den büyük mü?'},{s:5,k:'ekran',v:'Tekrar bak',y:['Topu al'],ip:'Koşul yanlış olunca else bölümü çalışır.'}]},
-  {t:'mc',boss:true,q:'Makine "%95 kedi" dedi. Bu ne demek?',opts:['Büyük olasılıkla kedi ama yanılabilir','Kesinlikle kedi','Resmin %95’i kedi'],a:0,tip:'Eminlik, makinenin kendi tahminine ne kadar güvendiğidir.',neden:'Çok emin olmak her zaman haklı olmak demek değildir.'}
+  {t:'mc',boss:true,q:'Makine "%95 kedi" dedi. Bu ne demek?',opts:['Yüksek eminlik puanı ama yanılabilir','Kesinlikle kedi','Resmin %95’i kedi'],a:0,tip:'Eminlik, makinenin kendi tahminine ne kadar güvendiğidir.',neden:'Çok emin olmak her zaman haklı olmak demek değildir.'}
  ]},
  {id:'u9l5',title:'Görev: Ayıran robot',gorev:{h:'Geri dönüşüm günü',p:'Çark okul bahçesindeki atıkları ayıracak ama plastiği kâğıttan ayıramıyor. Ona sen öğreteceksin.'},ex:[
   {t:'sira',q:'Önce planı yap. Adımları sırala.',kart:[['kamera','Atık resimlerini topla'],['yazi:Etiket','Resimleri etiketle'],['cip','Çark’ı eğit'],['yazi:Sınav','Yeni atıklarla sına']]},
   {t:'ogret',q:'Çark’a üç çeşit atığı öğret. Örnekleri seç.',sahne:'atik',kac:4,tip:'Her çeşitten en az bir örnek göster. Kâğıt buruşuk da olabilir.',neden:'Her çeşitten örnek gören Çark, yeni atıkları da doğru ayırdı.',
    sv:[{kac:5},{kac:4},{kac:3,tip:'Üç örnek seçebilirsin, üç de çeşit var. Her çeşitten en çok şey öğreten örneği bul.'}]},
   {t:'bagla',q:'Her atığı kendi kutusuna bağla.',cift:[['karton','Karton kutu',null,'Kâğıt kutusu'],['bardak','Plastik bardak',null,'Plastik kutusu'],['yazi:Kabuk','Muz kabuğu',null,'Organik atık kutusu']],tip:'Atığın neyden yapıldığını düşün.',neden:'Doğru kutuya giden atık yeniden kullanılabilir.'},
-  {t:'kod',dil:'py',q:'Çark kâğıdı mavi kutuya atsın. Boşluğu doldur.',kod:'tahmin = "kâğıt"\nif tahmin == {0}:\n    print("Mavi kutu")\nelse:\n    print("Başka kutu")',sec:[['"kâğıt"','"plastik"','kutu']],hedef:{cikti:['Mavi kutu']},tip:'Tahmin "kâğıt" olunca koşul doğru olmalı.',neden:'İki yazı birebir aynı olunca koşul doğru olur.',
+  {t:'kod',dil:'py',q:'Çark kâğıdı mavi kutuya atsın. Boşluğu doldur.',kod:'tahmin = "kâğıt"\nif tahmin == {0}:\n    print("Mavi kutu")\nelse:\n    print("Başka kutu")',sec:[['"kâğıt"','"plastik"','kutu']],hedef:{cikti:['Mavi kutu']},tip:'== iki yazıyı karşılaştırır. Tahmin kâğıtsa koşul doğru olmalı.',neden:'İki yazı birebir aynı olunca koşul doğru olur.',
    sv:[{sec:[['"kâğıt"','"plastik"']]},{},{sec:[['"kâğıt"','kâğıt','"Kâğıt"']],tip:'Yazılar tırnak içinde ve harf harf aynı olmalı. Büyük harf de fark eder.'}]},
   {t:'mc',boss:true,q:'Çark ıslak kâğıtlarda hep yanılıyor. Onu nasıl geliştirirsin?',opts:['Islak kâğıt örnekleri de gösteririm','Kuru kâğıtları daha çok gösteririm','Çark’ı daha hızlı çalıştırırım'],a:0,tip:'Makine neyi bilmiyorsa onun örneği eksiktir.',neden:'Islak kâğıt örneği gören Çark onu da tanımayı öğrenir.'}
  ]}
@@ -412,8 +417,8 @@ const YZU3={id:'yzu',field:'yapayzeka',ord:5.76,icon:'eye',title:'Yapay Zekâ ve
   ['Emek','Bir işi yapmak için harcanan çaba.']],
  lessons:[
  {id:'yzu1',title:'Gerçek mi, yapay mı?',ex:[
-  {t:'ayir',q:'Bir resmin yapay zekâyla yapıldığını hangileri gösterebilir?',kutular:['İpucu olabilir','İpucu değil'],ogeler:[['Elde altı parmak',0],['Yazılar anlamsız harflerden',0],['Gölgeler farklı yönlere düşüyor',0],['Fotoğraf renkli',1],['Kişi gülümsüyor',1],['Fotoğraf yatay çekilmiş',1]],tip:'Gerçek dünyada olamayacak şeylere bak.',neden:'Garip eller, anlamsız yazılar ve ters gölgeler yapay resimlerde sık görülür, ama her zaman değil.',
-   sv:[{ogeler:[['Elde altı parmak',0],['Fotoğraf renkli',1],['Yazılar anlamsız harflerden',0],['Kişi gülümsüyor',1]]},{},{ogeler:[['Elde altı parmak',0],['Yazılar anlamsız harflerden',0],['Gölgeler farklı yönlere düşüyor',0],['Fotoğraf renkli',1],['Kişi gülümsüyor',1],['Fotoğraf yatay çekilmiş',1],['Kulaklar birbirinden çok farklı',0],['Arkada ağaçlar var',1]]}]},
+  {t:'ayir',q:'Hangileri yapay zekâ resmi için ipucu olabilir?',kutular:['İpucu olabilir','İpucu değil'],ogeler:[['Nesne yarıda kaybolmuş',0],['Yazılar anlamsız harflerden',0],['Nesneler birbirine karışmış',0],['Fotoğraf renkli',1],['Kişi gülümsüyor',1],['Fotoğraf yatay çekilmiş',1]],tip:'Görüntüdeki hatalar ipucu olabilir ama tek başına kanıt değildir.',neden:'Bu tür görüntü hataları ipucu olabilir, kanıt değildir. Kaynağı ayrıca kontrol et.',
+   sv:[{ogeler:[['Nesne yarıda kaybolmuş',0],['Fotoğraf renkli',1],['Yazılar anlamsız harflerden',0],['Kişi gülümsüyor',1]]},{},{ogeler:[['Nesne yarıda kaybolmuş',0],['Yazılar anlamsız harflerden',0],['Nesneler birbirine karışmış',0],['Fotoğraf renkli',1],['Kişi gülümsüyor',1],['Fotoğraf yatay çekilmiş',1],['Desenler tutarsız tekrarlanmış',0],['Arkada ağaçlar var',1]]}]},
   {t:'info',h:'Yapay zekâ resim de yapar',p:'Yapay zekâ gerçek gibi görünen resim, ses ve video yapabilir. Çok şaşırtıcı bir şey görürsen paylaşmadan önce <b>kaynağına bak</b>.'},
   {t:'tamir',q:'Şaşırtıcı bir video gördün. Plandaki yanlış adımı bul ve onar.',kod:'Videoyu dikkatle izle\nHemen herkese gönder\nKimin paylaştığına bak',hata:1,sec:['Emin olana kadar bekle','Daha çok gruba gönder','Yalnız ailene gönder'],cikti:['Yanlış bilgi yayılmadı'],duz:true,tip:'Bir şey gerçek olmayabilirse ne zaman paylaşmalısın?',neden:'Emin olmadan paylaşılan sahte bir video çok hızlı yayılır.',
    sv:[{kod:'Videoyu dikkatle izle\nHemen herkese gönder'},{},{kod:'Videoyu dikkatle izle\nHemen herkese gönder\nKimin paylaştığına bak\nBir büyüğüne sor',tip:'Dört adımdan hangisi diğerlerinin işini boşa çıkarır?'}]},
@@ -421,7 +426,7 @@ const YZU3={id:'yzu',field:'yapayzeka',ord:5.76,icon:'eye',title:'Yapay Zekâ ve
     {m:'Bir fotoğrafın yapay zekâyla',g:1,yok:'Neyin yapay zekâyla yapıldığını soruyorsun? Bir resim mi, bir ses mi, bir yazı mı?'},
     {m:'yapılıp yapılmadığını nasıl anlarım?',g:1,yok:'Evet, yapay zekâ fotoğraf yapabilir. Başka ne merak ediyorsun?'},
     {m:'Fotoğraftaki arkadaşımın adı Can Demir.',y:'Arkadaşının adı soyadı onun kişisel bilgisidir. Bu soru için gerekmiyor.'}],
-   cevap:'Ellere, yazılara ve gölgelere dikkatle bak. Fotoğrafı kimin, nerede paylaştığını kontrol et. Emin değilsen bir büyüğüne sor.',tip:'Ne hakkında soruyorsun, ne öğrenmek istiyorsun? Başkasının bilgisi gerekli mi?',neden:'Açık bir soru sorunca Bilge işine yarayan ipuçları verdi.',
+   cevap:'Görüntüdeki hatalar ipucu olabilir, kanıt değildir. Fotoğrafı kimin, nerede paylaştığına bak. Emin değilsen bir büyüğüne sor.',tip:'Ne hakkında soruyorsun, ne öğrenmek istiyorsun? Başkasının bilgisi gerekli mi?',neden:'Açık bir soru sorunca Bilge işine yarayan ipuçları verdi.',
    sv:[{},{},{parca:[{m:'Bir fotoğrafın yapay zekâyla',g:1,yok:'Neyin yapay zekâyla yapıldığını soruyorsun? Bir resim mi, bir ses mi, bir yazı mı?'},{m:'yapılıp yapılmadığını nasıl anlarım?',g:1,yok:'Evet, yapay zekâ fotoğraf yapabilir. Başka ne merak ediyorsun?'},{m:'Fotoğraftaki arkadaşımın adı Can Demir.',y:'Arkadaşının adı soyadı onun kişisel bilgisidir. Bu soru için gerekmiyor.'},{m:'Telefon numaram da şu.',y:'Telefon numaran kişisel bilgidir. Bu soru için gerekmiyor.'}]}]},
   {t:'mc',boss:true,q:'Arkadaşın, öğretmeninizin yapay zekâyla değiştirilmiş komik bir resmini gönderdi. Ne yaparsın?',opts:['Paylaşmam, incitici olabileceğini söylerim','Gruba gönderirim, nasılsa şaka','Ben de bir tane yapıp gönderirim'],a:0,tip:'Resimdeki kişi bunu görse ne hisseder?',neden:'Birinin görüntüsünü izinsiz değiştirip paylaşmak onu incitebilir.'}
  ]},
@@ -454,10 +459,10 @@ const YZU3={id:'yzu',field:'yapayzeka',ord:5.76,icon:'eye',title:'Yapay Zekâ ve
    sv:[{parca:[{m:'Deniz resmim için',g:1,yok:'Renk önerebilirim! Ama ne için? Bir oda, bir kıyafet, bir resim...'},{m:'hangi renkleri kullanabileceğimi öner.',g:1,yok:'Deniz genelde mavidir. Başka ne sormak istersin?'},{m:'Resmi sen yap, ben imzalarım.',y:'Resmi ben yapıp sen imzalarsan o resim senin olmaz. Ben fikir vereyim, sen çiz.'}]},{},{}]}
  ]},
  {id:'yzu4',title:'Robotun gözü',ex:[
-  {t:'kod',dil:'py',q:'Kamera koni gördü. Robot yalnız topu alsın. Boşluğu doldur.',kod:'gorulen = "koni"\nif gorulen == {0}:\n    print("Topu al")\nelse:\n    print("Aramaya devam")',sec:[['"top"','"koni"','gorulen']],hedef:{cikti:['Aramaya devam']},tip:'Robot hangi şeyi görünce topu almalı?',neden:'"koni", "top" ile aynı olmadığı için robot aramaya devam eder.',
+  {t:'kod',dil:'py',q:'Kamera koni gördü. Robot yalnız topu alsın. Boşluğu doldur.',kod:'gorulen = "koni"\nif gorulen == {0}:\n    print("Topu al")\nelse:\n    print("Aramaya devam")',sec:[['"top"','"koni"','gorulen']],hedef:{cikti:['Aramaya devam']},tip:'== iki yazıyı karşılaştırır. Robot hangi nesneyi görünce almalı?',neden:'"koni", "top" ile aynı olmadığı için robot aramaya devam eder.',
    sv:[{sec:[['"top"','"koni"']]},{},{q:'Kamera top gördü. Robot topu alsın. Boşluğu doldur.',kod:'gorulen = "top"\nif gorulen == {0}:\n    print("Topu al")\nelse:\n    print("Aramaya devam")',sec:[['"top"','"koni"','top']],hedef:{cikti:['Topu al']},tip:'Yazılar tırnak içinde olmalı. Tırnaksız top bir yazı değildir.',neden:'"top" ile "top" aynı olduğu için koşul doğru olur.'}]},
   {t:'info',h:'Robotun gözü',p:'Robotlar kamerayla gördüğünü yapay zekâyla tanıyabilir. Kamera görür, yapay zekâ ne olduğunu tahmin eder, kod karar verir.'},
-  {t:'yerlestir',q:'Topu tanıyıp alan robotu tamamla.',zemin:'robot',yuva:{sensor:'Topu görür',beyin:'Ne olduğunu tahmin eder',kol:'Topu alır'},parca:[['kamera','Kamera','sensor'],['cip','Yapay zekâ çipi','beyin'],['kol','Tutucu kol','kol']],fazla:[['pil','Pil']],tip:'Görmek, tanımak ve almak üç ayrı iştir.',neden:'Kamera görür, çip tanır, kol alır.'},
+  {t:'yerlestir',q:'Pili takılı robotu topu tanıyıp alacak şekilde tamamla.',zemin:'robot',yuva:{sensor:'Topu görür',beyin:'Ne olduğunu tahmin eder',kol:'Topu alır'},parca:[['kamera','Kamera','sensor'],['cip','Yapay zekâ çipi','beyin'],['kol','Tutucu kol','kol']],fazla:[['pil','Pil']],tip:'Görmek, tanımak ve almak üç ayrı iştir.',neden:'Kamera görür, çip tanır, kol alır.'},
   {t:'iz',q:'while, koşul doğru kaldıkça tekrarlar. Robot yaklaştıkça emin oluyor, kodu çalıştır.',code:'eminlik = 50\nwhile eminlik < 80:\n    eminlik = eminlik + 20\nprint(eminlik)',
    adim:[{s:0,k:'eminlik',v:'50',oto:1},{s:1,k:'kosul',v:'doğru',y:['yanlış'],ip:'50, 80’den küçük mü?'},{s:2,k:'eminlik',v:'70',y:['50','20'],ip:'Kutudaki 50’ye 20 ekle.'},{s:1,k:'kosul',v:'doğru',y:['yanlış'],ip:'70, 80’den küçük mü?'},{s:2,k:'eminlik',v:'90',y:['70','80'],ip:'Kutudaki 70’e 20 ekle.'},{s:1,k:'kosul',v:'yanlış',y:['doğru'],ip:'90, 80’den küçük mü?'},{s:3,k:'ekran',v:'90',y:['80','eminlik'],ip:'print kutudaki sayıyı yazar.'}],
    sv:[{code:'eminlik = 60\nwhile eminlik < 80:\n    eminlik = eminlik + 20\nprint(eminlik)',adim:[{s:0,k:'eminlik',v:'60',oto:1},{s:1,k:'kosul',v:'doğru',y:['yanlış'],ip:'60, 80’den küçük mü?'},{s:2,k:'eminlik',v:'80',y:['60','20'],ip:'Kutudaki 60’a 20 ekle.'},{s:1,k:'kosul',v:'yanlış',y:['doğru'],ip:'Tam 80, 80’den küçük mü?'},{s:3,k:'ekran',v:'80',y:['60','eminlik'],ip:'print kutudaki sayıyı yazar.'}]},{},

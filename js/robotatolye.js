@@ -125,24 +125,24 @@ Object.assign(FIG,{
 const ELK7={id:'ek7',field:'elektronik',ord:11.6,icon:'bolt',title:'Motor Sürücüler',desc:'Robotun tekerleklerini kodla döndür.',badge:'Motor Kaptanı',
  guide:[{h:'Neden sürücü?',p:'Motor çok akım ister, Arduino pini ise az verir. Motor sürücü küçük komutu alır, pilin büyük akımını motora yollar.'},
         {h:'H köprüsü',p:'Dört anahtarla motorun iki ucunu yer değiştiririz. Böylece motor ileri de geri de döner.'},
-        {h:'PWM',p:'Elektriği çok hızlı açıp kapatırız. Açık kaldığı süre uzadıkça motor hızlanır.',code:'analogWrite(9, 128);  // yarım güç'}],
+        {h:'PWM',p:'Sürücünün PWM girişini hızla açıp kapatırız. Açık kalma artınca motor genellikle hızlanır; hız yüke de bağlıdır.',code:'analogWrite(9, 128);  // yaklaşık %50 açık'}],
  gloss:[
   ['Motor sürücü','Küçük komutla motorun büyük akımını yöneten devre.'],
   ['H köprüsü','Motoru iki yöne de döndürebilen dört anahtarlı devre.'],
-  ['PWM','Elektriği çok hızlı açıp kapatarak gücü ayarlama yöntemi.','analogWrite(9, 128)'],
-  ['analogWrite','PWM gücünü 0 ile 255 arasında ayarlar.','analogWrite(9, 255)']],
+  ['PWM','Sinyali çok hızlı açıp kapatarak açık kalma oranını ayarlama yöntemi.','analogWrite(9, 128)'],
+  ['analogWrite','PWM açık kalma oranını 0 ile 255 arasında ayarlar.','analogWrite(9, 255)']],
  lessons:[
  {id:'ekm1',title:'Motor neden sürücü ister?',ex:[
   {t:'tahmin',once:'raDogrudan',sonra:'raYandi',q:'Motoru doğrudan Arduino pinine bağlarsak ne olur?',opts:['Pin zorlanır, kart bozulabilir','Motor sorunsuz döner','Motor daha hızlı döner'],a:0,neden:'Motor, bir pinin verebileceğinden çok daha fazla akım ister.',tip:'Pin bir LED yakabilir. Robotu taşıyan motor ise çok daha güçlüdür.'},
   {t:'oyna',sahne:'transistor',q:'Motor dönsün. Kartın sinyal kablosunu nereye bağlarsın?',tip:'Kart az akım verir, motor ise çok ister. Araya ne girmeli?',neden:'Transistör küçük sinyali alır, pilin büyük akımını motora açar.'},
   {t:'info',fig:'raSurucu',h:'Araya sürücü koy',p:'<b>Motor sürücü</b> bir musluk gibidir. Arduino musluğu açar, akımı pil verir.'},
-  {t:'hizli',q:'Bu işe Arduino pini yeter mi, sürücü mü gerekir?',sol:'Pin yeter',sag:'Sürücü gerek',sure:30,kartlar:[['LED yakmak',0],['Motor döndürmek',1],['Sensör okumak',0],['Su pompası çalıştırmak',1],['Düğme okumak',0],['Fan döndürmek',1]],tip:'Bir şeyi döndüren ya da su pompalayan parça çok akım çeker.',neden:'LED ve sensör az akımla çalışır. Motorlu parçalar çok daha fazlasını ister.',
-   sv:[{sure:30,kartlar:[['LED yakmak',0],['Motor döndürmek',1],['Sensör okumak',0],['Fan döndürmek',1]]},{sure:30,kartlar:[['LED yakmak',0],['Motor döndürmek',1],['Sensör okumak',0],['Su pompası çalıştırmak',1],['Düğme okumak',0]]},{sure:24}]},
+  {t:'hizli',q:'Bu işe Arduino pini yeter mi, sürücü mü gerekir?',sol:'Pin yeter',sag:'Sürücü gerek',sure:30,kartlar:[['Dirençli LED yakmak',0],['Motor döndürmek',1],['Sensör okumak',0],['Su pompası çalıştırmak',1],['Düğme okumak',0],['Fan döndürmek',1]],tip:'Bir şeyi döndüren ya da su pompalayan parça çok akım çeker.',neden:'Dirençli LED ve bazı sensörler az akımla çalışabilir; motorlu parçalar genellikle daha çok akım ister.',
+   sv:[{sure:30,kartlar:[['Dirençli LED yakmak',0],['Motor döndürmek',1],['Sensör okumak',0],['Fan döndürmek',1]]},{sure:30,kartlar:[['Dirençli LED yakmak',0],['Motor döndürmek',1],['Sensör okumak',0],['Su pompası çalıştırmak',1],['Düğme okumak',0]]},{sure:24}]},
   {t:'sec',q:'Pin 20 mA verir, motor 200 mA ister. Kaç katı?',kart:[['yazi:10 kat','10 katı'],['yazi:180','180 katı'],['yazi:2 kat','2 katı']],a:0,tip:'Kaç katı olduğunu bulmak için büyük sayıyı küçüğe böl.',neden:'200 ÷ 20 = 10. Motor, pinin verdiğinin 10 katını ister.',
    sv:[{q:'Pin 20 mA verir, motor 100 mA ister. Kaç katı?',kart:[['yazi:5 kat','5 katı'],['yazi:80','80 katı'],['yazi:2 kat','2 katı']],a:0,neden:'100 ÷ 20 = 5. Motor, pinin verdiğinin 5 katını ister.'},
        {},
        {q:'Pin 20 mA verir, motor 500 mA ister. Kaç katı?',kart:[['yazi:25 kat','25 katı'],['yazi:480','480 katı'],['yazi:50 kat','50 katı']],a:0,neden:'500 ÷ 20 = 25. Motor, pinin verdiğinin 25 katını ister.'}]},
-  {t:'mc',boss:true,guvenlik:true,q:'Sürücü kartı çok ısındı, yanık kokusu var. İlk ne yaparsın?',opts:['Pili çıkarır, bir büyüğe söylerim','Kartı parmağımla yoklarım','Motoru yavaşlatıp devam ederim'],a:0,tip:'Koku bir şeyin yandığını gösterir. Önce ne durmalı?',neden:'Elektrik kesilince ısınma durur. Sıcak karta dokunmak eli yakar.'}
+  {t:'mc',boss:true,guvenlik:true,q:'Sürücü kartı çok ısındı, yanık kokusu var. İlk ne yaparsın?',opts:['Sıcak parçaya dokunmadan bir büyüğe söylerim','Kartı parmağımla yoklarım','Motoru yavaşlatıp devam ederim'],a:0,tip:'Koku bir şeyin yandığını gösterir. Önce ne durmalı?',neden:'Sıcak karta ve pile dokunma; bir yetişkin gücü güvenle kesebilir.'}
  ]},
  {id:'ekm2',title:'H köprüsü',ex:[
   {t:'kopru',q:'Anahtarlara dokunup dene. Motor ileri dönsün.',hedef:'ileri',tip:'Akım pilin artısından çıkıp motorun içinden geçmeli.',neden:'1 ve 4 kapanınca akım motordan soldan sağa geçer.'},
@@ -156,24 +156,24 @@ const ELK7={id:'ek7',field:'elektronik',ord:11.6,icon:'bolt',title:'Motor Sürü
    sv:[{q:'İki motor da ileri dönüyor. Robot ne yapar?',a:1,neden:'İki teker aynı hızda öne itince robot düz gider.'},{},{q:'Sol motor geri, sağ motor ileri dönüyor. Robot ne yapar?',a:2,neden:'Sağ yan öne, sol yan geri gidince robot yerinde sola döner.'}]}
  ]},
  {id:'ekm3',title:'Hızı ayarla: PWM',ex:[
-  {t:'pwm',q:'Kaydırıcıyı oynat. Motor yarım güçle dönsün.',bas:10,hedef:[45,55],tip:'Elektrik zamanın ne kadarında açık kalırsa yarım güç olur?',neden:'Yarı süre açık, yarı süre kapalı: %50.',
+  {t:'pwm',q:'Kaydırıcıyı oynat. PWM sinyali yarı süre açık kalsın.',bas:10,hedef:[45,55],tip:'Bir turun ne kadarında sinyal açık kalmalı?',neden:'Yarı süre açık, yarı süre kapalı: %50.',
    sv:[{hedef:[40,60]},{},{hedef:[50,50]}]},
-  {t:'info',fig:'raPwm',h:'Çok hızlı aç kapa',p:'Elektriği saniyede yüzlerce kez açıp kapatırız. Buna <b>PWM</b> denir.',adim:['Açık kalma süresi uzarsa motor hızlanır.','<code>analogWrite</code> 0 ile 255 arası bir sayı alır.'],code:'analogWrite(9, 128);  // yarım güç'},
-  {t:'bagla',q:'analogWrite sayısını motorun hızıyla bağla.',cift:[[null,'0',null,'Duruyor'],[null,'128',null,'Yarım güç'],[null,'255',null,'Tam güç']],tip:'En küçük sayı hiç güç yok, en büyük sayı tam güç demek.',neden:'255 tam güçtür. Onun yarısı yaklaşık 128 eder.',
-   sv:[{},{cift:[[null,'64',null,'Çeyrek güç'],[null,'128',null,'Yarım güç'],[null,'255',null,'Tam güç']],neden:'255 tam güç. 128 onun yarısı, 64 ise dörtte biri.'},
-       {cift:[[null,'64',null,'%25 güç'],[null,'128',null,'%50 güç'],[null,'191',null,'%75 güç'],[null,'255',null,'%100 güç']],neden:'255’i dörde bölersen her parça yaklaşık 64 eder.'}]},
-  {t:'tamir',q:'Motor tam güçle dönmeli ama duruyor. Satırı bul, onar.',kod:'pinMode(9, OUTPUT);\nanalogWrite(9, 0);',hata:1,sec:['analogWrite(9, 255);','analogWrite(9, 100);','analogWrite(9, 1023);'],cikti:['Motor tam güçle dönüyor'],tip:'analogWrite’ın alabildiği en büyük sayıyı hatırla.',neden:'255 en büyük değerdir. Pin hep açık kalır, motor tam güçle döner.'},
-  {t:'pwm',q:'Dar yoldasın. Robot yavaş ama durmadan gitsin.',bas:90,hedef:[15,35],tip:'Çok az güçte motor dönmeye başlayamaz. Çok güçte de hızlanır.',neden:'Motorlar çok az güçte kıpırdamaz. %15 ile %35 arası yavaş ama yeterlidir.'},
-  {t:'kod',dil:'ino',q:'Motor 1 saniye dönüp dursun. Boşluğa hangi sayı gelir?',kod:'void setup() {\n  pinMode(9, OUTPUT);\n  analogWrite(9, 200);\n  delay(1000);\n  analogWrite(9, {0});\n}\n\nvoid loop() {\n}',sec:[['0','255','9']],hedef:{yan:{9:1},son:{9:0}},tip:'Durmak, motora hiç güç vermemek demek.',neden:'0 değeri pini hep kapalı tutar, motor durur.'},
+  {t:'info',fig:'raPwm',h:'Çok hızlı aç kapa',p:'Bu modelde pin 9 sürücü girişine bağlıdır, motora değil. <b>PWM</b> sinyali hızla açıp kapatır.',adim:['Açık kalma artınca motor genellikle hızlanır; hız yüke de bağlıdır.','<code>analogWrite</code> sürücünün PWM girişini 0–255 arasında ayarlar.'],code:'analogWrite(9, 128);  // yaklaşık %50 açık'},
+  {t:'bagla',q:'analogWrite sayısını açık kalma oranıyla bağla.',cift:[[null,'0',null,'%0 açık'],[null,'128',null,'%50 açık'],[null,'255',null,'%100 açık']],tip:'0 hep kapalı, 255 hep açık sinyal demek.',neden:'255, %100 açık demektir. %50 için yaklaşık 128 yazılır.',
+   sv:[{},{cift:[[null,'64',null,'%25 açık'],[null,'128',null,'%50 açık'],[null,'255',null,'%100 açık']],neden:'255, %100 açık; 128 yaklaşık %50; 64 yaklaşık %25.'},
+       {cift:[[null,'64',null,'%25 açık'],[null,'128',null,'%50 açık'],[null,'191',null,'%75 açık'],[null,'255',null,'%100 açık']],neden:'255’i dörde bölersen her parça yaklaşık 64 eder.'}]},
+  {t:'tamir',q:'PWM hep açık olmalı ama kapalı. Satırı bul, onar.',kod:'pinMode(9, OUTPUT);\nanalogWrite(9, 0);',hata:1,sec:['analogWrite(9, 255);','analogWrite(9, 100);','analogWrite(9, 1023);'],cikti:['PWM %100 açık'],tip:'analogWrite’ın alabildiği en büyük sayıyı hatırla.',neden:'255 en büyük değerdir. Sürücüye giden PWM sinyali hep açık kalır.'},
+  {t:'pwm',q:'Bu modelde robot yavaş ama durmadan gitsin.',bas:90,hedef:[15,35],tip:'Bu modelde %15 altı yetmez. Açık kalma oranını biraz artır.',neden:'Bu modelde %15–35 açık kalma yeterli; gerçek motorda yük sonucu değiştirir.'},
+  {t:'kod',dil:'ino',q:'Sürücü motoru 1 saniye döndürüp durdursun. Boşluğa ne gelir?',kod:'void setup() {\n  pinMode(9, OUTPUT);\n  analogWrite(9, 200);\n  delay(1000);\n  analogWrite(9, {0});\n}\n\nvoid loop() {\n}',sec:[['0','255','9']],hedef:{yan:{9:1},son:{9:0}},tip:'Sürücüye %0 açık PWM vermek için hangi sayı gerekir?',neden:'0 değeri PWM sinyalini hep kapalı tutar; bu sürücü motoru durdurur.'},
   {t:'mc',boss:true,q:'Robot düz gitmesi gerekirken sağa kayıyor. Hangi motoru yavaşlatırsın?',opts:['Sol motoru','Sağ motoru','İkisini de aynı oranda'],a:0,tip:'Sağa kayan robotta hangi yan öne geçiyor?',neden:'Sağa kayıyorsa sol teker daha hızlıdır. Onu biraz yavaşlatınca robot düzelir.'}
  ]},
  {id:'ekmg',title:'Görev: Çark yola çıkıyor',gorev:{h:'İlk sürüş',p:'Çark’ın yeni motorları takıldı. Bahçedeki yarıştan önce sürücüsünü birlikte hazırlayalım.'},ex:[
   {t:'sira',q:'Kabloları güvenli sırayla bağla.',kart:[['arduino','Kabloları bağla'],['goz','Kabloları kontrol et'],['pil','Pili tak'],['teker','Yavaşça dene']],tip:'Elektrik ne zaman verilmeli?',neden:'Pil en son takılır. Yanlış bir kablo varken elektrik akmaz.'},
   {t:'kopru',q:'Çark kutuya çarptı. Motoru geri döndür.',hedef:'geri',tip:'Geri gitmek için akım motordan ters yönde geçmeli.',neden:'2 ve 3 kapalıyken akım motordan sağdan sola geçer.'},
-  {t:'pwm',q:'Düz yol geldi. Çark neredeyse tam güçle gitsin.',bas:20,hedef:[85,95],tip:'Tam güç %100. Neredeyse tam, ona çok yakın demek.',neden:'%90 civarı neredeyse tam güçtür.',
-   sv:[{hedef:[80,100]},{},{q:'Düz yol geldi. Çark’a tam %90 güç ver.',hedef:[90,90]}]},
-  {t:'tamir',q:'Çark hiç durmuyor. Hatalı satırı bul, onar.',kod:'analogWrite(9, 200);\ndelay(2000);\nanalogWrite(9, 255);',hata:2,sec:['analogWrite(9, 0);','analogWrite(9, 128);','delay(0);'],cikti:['Motor 2 saniye dönüp duruyor'],tip:'Son satır motora ne kadar güç veriyor?',neden:'0 değeri motoru durdurur.'},
-  {t:'hizli',q:'analogWrite sayısına bak. Motor döner mi?',sol:'Durur',sag:'Döner',sure:30,kartlar:[['0',0],['200',1],['5',0],['255',1],['150',1],['10',0]],tip:'Çok küçük güç motoru kıpırdatmaya yetmez.',neden:'0 ve çok küçük sayılarda motor durur. Büyük sayılarda döner.',
+  {t:'pwm',q:'Düz yolda PWM neredeyse hep açık kalsın.',bas:20,hedef:[85,95],tip:'Hep açık %100. Buna yakın bir oran seç.',neden:'%90 civarı açık kalma, neredeyse hep açık demektir.',
+   sv:[{hedef:[80,100]},{},{q:'PWM açık kalma oranını tam %90 yap.',hedef:[90,90]}]},
+  {t:'tamir',q:'Çark hiç durmuyor. Hatalı satırı bul, onar.',kod:'analogWrite(9, 200);\ndelay(2000);\nanalogWrite(9, 255);',hata:2,sec:['analogWrite(9, 0);','analogWrite(9, 128);','delay(0);'],cikti:['Motor 2 saniye dönüp duruyor'],tip:'Son satır PWM girişini hep kapalı tutuyor mu?',neden:'0 değeri bu sürücünün PWM girişini kapatır, motor durur.'},
+  {t:'hizli',q:'Bu modelde analogWrite sayısına bak. Motor döner mi?',sol:'Durur',sag:'Döner',sure:30,kartlar:[['0',0],['200',1],['5',0],['255',1],['150',1],['10',0]],tip:'Bu modelde çok küçük açık kalma motoru döndürmez.',neden:'Bu modelde 0 ve çok küçük oranlar motoru döndürmez; gerçek sınır yüke bağlıdır.',
    sv:[{kartlar:[['0',0],['200',1],['5',0],['255',1]]},{kartlar:[['0',0],['200',1],['5',0],['255',1],['150',1]]},{sure:24}]},
   {t:'mc',boss:true,q:'Çark kalkarken Bluetooth bağlantısı kopuyor. En olası neden ne?',opts:['Motorlar çok akım çekip pilin gerilimini düşürüyor','Bluetooth kodu çok uzun','Tekerlekler zeminde kayıyor'],a:0,tip:'Kalkış anında en çok akımı kim çeker? Pile ne olur?',neden:'Kalkışta motor çok akım çeker, pilin gerilimi bir an düşer. Dolu pil ve yavaş kalkış yardım eder.'}
  ]}
@@ -181,8 +181,8 @@ const ELK7={id:'ek7',field:'elektronik',ord:11.6,icon:'bolt',title:'Motor Sürü
  kupa:[
   {t:'mc',q:'Motor sürücü ne işe yarar?',opts:['Küçük komutla motorun büyük akımını yönetir','Pili şarj eder','Motorun hep aynı yöne dönmesini sağlar','Arduino’ya enerji verir'],a:0,tip:'Arduino ile motorun arasında duran parçayı düşün.'},
   {t:'kopru',q:'Motoru ileri döndür.',hedef:'ileri',tip:'Akım motorun içinden soldan sağa geçmeli.'},
-  {t:'tamir',q:'Motor yarım güçle dönmeli. Hatalı satırı onar.',kod:'pinMode(9, OUTPUT);\nanalogWrite(9, 50);',hata:1,sec:['analogWrite(9, 128);','analogWrite(9, 500);','analogWrite(9, 255);'],cikti:['Motor yarım güçle dönüyor'],tip:'Buradaki sayılar yüzde değil, 0 ile 255 arası.'},
-  {t:'pwm',q:'Motorun gücünü %75 yap.',bas:20,hedef:[70,80],tip:'%75, dört parçadan üçü açık demek.'},
+  {t:'tamir',q:'PWM yaklaşık %50 açık olmalı. Hatalı satırı onar.',kod:'pinMode(9, OUTPUT);\nanalogWrite(9, 50);',hata:1,sec:['analogWrite(9, 128);','analogWrite(9, 500);','analogWrite(9, 255);'],cikti:['PWM yaklaşık %50 açık'],tip:'Buradaki sayılar yüzde değil, 0 ile 255 arası.'},
+  {t:'pwm',q:'PWM açık kalma oranını %75 yap.',bas:20,hedef:[70,80],tip:'%75, dört parçadan üçü açık demek.'},
   {t:'mc',guvenlik:true,q:'Devreyi kurarken pil ne zaman takılır?',opts:['En son, kontrolden sonra','En başta','Motoru bağlarken','Arduino’yu bağlamadan önce'],a:0,tip:'Kablo takarken elektrik varsa ne olabilir?'},
   {t:'sec',q:'İki motor da geri dönüyor. Robot ne yapar?',kart:[['ok:asagi','Dümdüz geri gider'],['ok:sol','Yerinde sola döner'],['ok:sag','Yerinde sağa döner']],a:0,tip:'Her tekerin robotun o yanını hangi yöne ittiğini düşün.'}
  ]};
