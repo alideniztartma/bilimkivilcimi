@@ -223,7 +223,7 @@ function learningHint(ex,r){if(ex.t==='robot'&&r&&r.tip)return r.tip;
 function addHint(ex,keyEx){
   const hk=keyEx||ex,hb=$('#lhint');
   if(hb){hb.hidden=true;hb.onclick=null}
-  if(!L||!L.cur||ex.t==='info'||ex.t==='story'||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;
+  if(!L||!L.cur||ex.t==='info'||ex.t==='story'||ex.t==='kelime'||L.mode==='exam'||L.mode==='speed'||L.mode==='place')return;
   const el=L.cur.el;L.hinted=L.hinted||new Set();
   el.insertAdjacentHTML('beforeend',`<p class="hintt" role="status"></p>`);
   const p=$('.hintt',el);
@@ -379,7 +379,13 @@ let L=null,timerI=null;
 const MODES={
  lesson:{hearts:true,requeue:true},preview:{requeue:true},practice:{requeue:true},mistakes:{requeue:true},daily:{requeue:true},speed:{},exam:{},place:{}
 };
-function gradables(ex){return ex.filter(e=>e.t!=='info'&&e.t!=='story')}
+function gradables(ex){return ex.filter(e=>e.t!=='info'&&e.t!=='story'&&e.t!=='kelime')}
+/* Eski bilgiyi hatırlat: yeni akıştaki derse, aynı alanda daha önce bitirilen derslerden bir soru karışır */
+function hatirlaKat(ders,ex){
+  if(ders.v!==2||ex.length<6)return ex;const T=new Set(['sor','sec','evet','mc']),i0=ALL_LESSONS.indexOf(ders);
+  const pool=ALL_LESSONS.slice(0,i0).filter(l=>l.field===ders.field&&l.v===2&&!!l.ilk===!!ders.ilk&&S.done[l.id]).slice(-6).flatMap(l=>l.ex.filter(e=>T.has(e.t)&&!e.boss&&!e.guvenlik&&!e.oyna));
+  if(!pool.length)return ex;const e=Object.assign({},pool[Math.random()*pool.length|0],{hatirla:true}),k=Math.round(ex.length*.6);
+  return ex.slice(0,k).concat(e,ex.slice(k))}
 function startMode(mode,o={}){
   if(mode==='exam'&&o.skip&&skipSafetyPending(o.ui)){toast('Önce güvenlik dersini bitir.');return}
   dayCheck();
@@ -390,6 +396,7 @@ function startMode(mode,o={}){
      Öndeki alıştırmada yanlış cevap kalp götürmez (ex.oyna); açıklama hemen arkasından gelir. */
   if(mode==='lesson'&&ex[0]&&ex[0].t==='info'){const j=ex.findIndex((e,i)=>i>0&&i<=3&&!e.guvenlik&&!e.boss&&(e.t==='tahmin'||e.t==='kaydir'));
     if(j>0){const p=Object.assign({},ex[j],{oyna:true});ex.splice(j,1);ex.unshift(p)}}
+  if(mode==='lesson')ex=hatirlaKat(o.lesson,ex);
   if(mode==='lesson'&&typeof storyEx==='function'&&!S.done[o.lesson.id]){const ui=U.findIndex(u=>u.lessons[0]&&u.lessons[0].id===o.lesson.id);const st=ui>=0&&storyEx(ui);if(st)ex.unshift(st)}
   else if(mode==='practice'&&o.tekrar){const t=typeof tkSorular==='function'&&tkSorular();ex=t&&t.ex;if(t)o.tekrarIds=t.ids}
   else if(mode==='practice')ex=variedPractice(shuffle(gradables((o.archive?archivedWrongLessons():ALL_LESSONS.filter(l=>S.done[l.id])).flatMap(l=>l.ex))),6);
@@ -403,7 +410,7 @@ function startMode(mode,o={}){
   $('#lesson').hidden=false;document.body.style.overflow='hidden';lessonBg(true);
   $('#lclose').innerHTML=ic('x',28);
   if(mode==='speed'){L.end=Date.now()+60000;clearInterval(timerI);timerI=setInterval(tickTimer,250)}
-  renderHead();if(L.lesson&&L.lesson.gorev&&(mode==='lesson'||mode==='preview'))showGorev();else showEx();
+  renderHead();if(L.lesson&&L.lesson.gorev&&(mode==='lesson'||mode==='preview'))showGorev();else if(L.lesson&&L.lesson.is&&mode==='lesson'&&ex[0].t!=='story')showMoment('acilis');else showEx();
 }
 /* Görev kartı: dersin başında kısa hikâye (ilerleme çubuğunu etkilemez) */
 function showGorev(){const g=L.lesson.gorev,say=(g.h||'')+'. '+(g.p||'');L.state='gorev';renderHead();$('#lfoot').className='lfoot';$('#fb').classList.remove('adapt-fb');$('#fb').innerHTML='';
@@ -444,9 +451,15 @@ function showEx(){
   if(bossOn(ex)){L.cur.el.classList.add('boss');L.cur.el.insertAdjacentHTML('afterbegin',`<div class="bossband" role="note">${fi('flame',20)}<b>BÜYÜK MEYDAN OKUMA</b>${bossGem()&&!L.first.has(ex)?`<span>${fi('gem',16)}+3</span>`:''}</div>`)}
   if(ex._adaptiveExtra)L.cur.el.insertAdjacentHTML('afterbegin','<div class="oynaband" role="note"><b>EK ALIŞTIRMA · KALP GİTMEZ</b></div>');
   if(ex.oyna)L.cur.el.insertAdjacentHTML('afterbegin',`<div class="oynaband" role="note">${fi('flame',18)}<b>ÖNCE DENE!</b></div>`);
-  const body=$('#lbody');body.innerHTML='';body.appendChild(L.cur.el);body.scrollTop=0;
+  const body=$('#lbody');/* Aynı sahnede kalınca yalnızca soru değişir, sahne yerinden oynamaz */
+  if(ex.sahne&&L.sonSahne===ex.sahne)L.cur.el.classList.add('ayni');L.sonSahne=ex.sahne||null;
+  if(L.yeniden&&L.yeniden.has(ex))L.cur.el.insertAdjacentHTML('afterbegin',`<div class="kv-band" role="note">${ic('loop',18)} Bir daha bakalım</div>`);
+  else if(ex.hatirla)L.cur.el.insertAdjacentHTML('afterbegin',`<div class="kv-band" role="note">${ic('bulb',18)} Hatırlıyor musun?</div>`);
+  body.innerHTML='';body.appendChild(L.cur.el);body.scrollTop=0;
   btn.textContent=L.cur.btnText?L.cur.btnText:ex.t==='story'?'Maceraya başla':ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':(typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].btn)||'Kontrol et';
   btn.disabled=!L.cur.ready();
+  /* Kendiliğinden biten oyunlarda alttaki düğme basılmaz: düğme gibi görünmesin */
+  if(btn.disabled&&['oyna','yerlestir','bagla','evet','sira','gor','iz','tamir'].includes(ex.t)){btn.classList.add('pasif');btn.textContent={evet:'Çarpıya ya da tike dokun',sira:'Sırayla dokun',gor:'Resimlere dokun',iz:'Doğru olana dokun',tamir:'Hatayı bul'}[ex.t]||'Sıra sende'}
   if(canSpeak)stopSpeak();
   if(S.tts&&L.cur.speech)setTimeout(()=>{if(S.tts&&L===lesson&&L.cur===cur&&L.state==='q'&&!L.checking)speak(cur.speech)},250);
   addHint(L.cur.ex,ex);
@@ -514,7 +527,7 @@ function offerRobotReplay(lesson,cur,btn){
 function advance(ok){
   const ex=L.queue.shift();
   if(ok||!MODES[L.mode].requeue){if(L.mode!=='speed'&&(ok||L.mode==='exam'||L.mode==='place'))L.done++;}
-  if(!ok&&MODES[L.mode].requeue){if(ex.guvenlik)L.queue.unshift(ex);else L.queue.push(ex)}
+  if(!ok&&MODES[L.mode].requeue){(L.yeniden=L.yeniden||new Set()).add(ex);if(ex.guvenlik)L.queue.unshift(ex);else L.queue.push(ex)}
   if(L.mode==='exam'&&L.safetyMiss)return finish();
   if(L.mode==='exam'&&typeof ANKA_HP==='number'&&L.misses>=ANKA_HP)return finish();
   if(L.mode==='exam'&&typeof BOSS_HP==='number'&&L.done-L.misses>=BOSS_HP)return finish(); /* Robot yenildi */ /* Anka'nın canı bitti: sınav erken biter */
@@ -536,12 +549,16 @@ function bossHtml(){const sp=Array.from({length:10},(_,i)=>`<i style="--a:${i*36
   return `<div class="moment mo-boss" role="status"><div class="mo-stage"><div class="mo-sun"></div><div class="mo-spark">${sp}</div><div class="mo-ank">${anka('wow',190,undefined,'act-jump')}</div><div class="mo-fl">${fi('flame',62)}</div></div>
     <span class="lbl bosstag">${L.queue.length===1?'SON SORU':'ZORLU SORU'}</span><h2 class="mo-h">BÜYÜK MEYDAN OKUMA</h2><p class="mo-p">${bossGem()?'İlk denemede bilirsen <b>+3 mozaik taşı</b> senin!':'Bütün öğrendiklerini topla. Hazır mısın?'}</p></div>`}
 function showMoment(k){
-  L.state='moment';const hb=$('#lhint');if(hb)hb.hidden=true;$('#lbody').innerHTML=k==='boss'?bossHtml():momentHtml(k,L);$('#lfoot').className='lfoot';$('#fb').classList.remove('adapt-fb');$('#fb').innerHTML='';
+  L.state='moment';const hb=$('#lhint');if(hb)hb.hidden=true;$('#lbody').innerHTML=k==='boss'?bossHtml():k==='acilis'?acilisHtml(L.lesson):momentHtml(k,L);$('#lfoot').className='lfoot';$('#fb').classList.remove('adapt-fb');$('#fb').innerHTML='';
   /* Duolingo'daki gibi: buton yok, kısa kutlama kendiliğinden geçer; ekrana dokununca hemen geçer */
   const b=$('#lbtn');b.disabled=true;b.style.visibility='hidden';
   const go=()=>{clearTimeout(L.momT);if(L&&L.state==='moment'){b.style.visibility='';showEx()}};
   const mo=$('#lbody .moment');if(mo)mo.addEventListener('click',go,{once:true});
-  if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else sfx.win();haptic('heavy');clearTimeout(L.momT);L.momT=setTimeout(go,k==='boss'?(reduce?700:1000):reduce?600:850)}
+  if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else if(k==='acilis')sfx.chirp();else sfx.win();if(k!=='acilis')haptic('heavy');clearTimeout(L.momT);
+  if(k==='acilis'&&S.tts&&canSpeak)speak(L.lesson.title+'. '+L.lesson.is);
+  L.momT=setTimeout(go,k==='acilis'?(S.tts?3200:1900):k==='boss'?(reduce?700:1000):reduce?600:850)}
+/* Dersin açılışı: adı ve bugünkü tek iş. Dokununca hemen geçer. */
+function acilisHtml(l){return `<div class="moment kv-acilis" role="status"><div class="mo-stage"><div class="mo-sun"></div><div class="mo-ank">${anka('wave',180,undefined,'act-enter')}</div></div><h2>${esc(l.title.replace(/^Görev:\s*/,''))}</h2><p>${esc(l.is)}</p></div>`}
 $('#lbtn').addEventListener('click',mainBtn);
 document.addEventListener('keydown',e=>{
   if(!$('#modal').hidden){if(e.key==='Escape'&&!$('#mbox').dataset.lockbg)closeModal();return}
@@ -577,6 +594,8 @@ function heartsOut(inLesson){
 }
 
 /* ---------- Tur sonu ---------- */
+/* Bugün ne öğrendin: dersin iki üç kelimesi resmiyle */
+function ogrenHtml(m){const g=m==='lesson'&&L&&L.lesson&&L.lesson.ogren;return g&&g.length?`<div class="kv-ogr" aria-label="Bugün öğrendiklerin">${g.map(x=>`<span>${iaPic(x[0])}${esc(x[1])}</span>`).join('')}</div>`:''}
 /* Ders sonunda ilgili laboratuvar oyunu (lesson.lab = EXPS kimliği); geçersizse düğme yok */
 function labBtn(){const id=L&&L.lesson&&L.lesson.lab,x=typeof id==='string'&&typeof EXPS!=='undefined'&&EXPS.find(e=>e.id===id);
   return x?`<button class="b3 ghost labgo" type="button" id="goLab" data-lab="${esc(x.id)}">${ic(x.icon||'flask',20)} Laboratuvarda oyna: ${esc(x.title)}</button>`:''}
@@ -649,7 +668,7 @@ function finish(){
   if(m==='lesson'&&typeof growUp==='function'){const g=growUp();if(g)chips.push(`<span class="dsxk grow">${ic('egg',20)} ${g}</span>`)}
   const dah=chips.length>4?'20vh':chips.length>2?'23vh':'27vh';
   const steps=[()=>`<div class="done-screen dsx" style="--dah:${dah}"><div class="ds-ank ${mood==='sad'?'':'sun'}">${mood==='sad'?'':'<div class="mo-sun"></div>'}${anka(mood,190,undefined,mood==='sad'?'act-shake':'act-dance')}</div>
-    <h1 class="ds-h dsx-h">${title}</h1>${sub?`<p class="dsx-sub">${sub}</p>`:''}
+    <h1 class="ds-h dsx-h">${title}</h1>${sub?`<p class="dsx-sub">${sub}</p>`:''}${ogrenHtml(m)}
     <div class="dsc3">${card('xp','TOPLAM DP',fi('bolt',26),xp,0)}${m==='place'&&L.pl?card('acc','ATLANAN',ic('target',26),L.pl.passed.length+' ünite',1):card('acc',accL,ic('target',26),'%'+acc,1)}${m==='speed'?card('tm',spdL,ic('timer',26),L.score,2):card('tm',spdL,ic('clock',26),mm,2)}</div>
     ${chips.length?`<div class="dsks">${chips.map((c,i)=>c.replace('class="dsxk','style="--i:'+i+'" class="dsxk')).join('')}</div>`:''}${extra?`<div class="dsx-extra">${extra}</div>`:''}</div>`];
 

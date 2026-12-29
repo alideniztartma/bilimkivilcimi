@@ -120,7 +120,7 @@ EXT.bagla=sahneli('_bagla','Emin olduğun eşle başla.');
 
 /* ---------- Dersleri yaz: kimlik, sıra ve ünite değişmez; yalnızca başlık ve alıştırmalar yenilenir ---------- */
 const DERS_REV=10;/* icerik.js: eski yayınlanan alıştırmalar yeni derslerin üzerine yazılmasın */
-function dersYaz(id,d){for(const u of U){const l=u.lessons.find(l=>l.id===id);if(!l)continue;if(d.title)l.title=d.title;if(d.gorev)l.gorev=d.gorev;l.ex=d.ex;l.rev=DERS_REV;return}throw new Error('Ders yok: '+id)}
+function dersYaz(id,d){for(const u of U){const l=u.lessons.find(l=>l.id===id);if(!l)continue;if(d.title)l.title=d.title;['gorev','is','ogren','v'].forEach(k=>{if(d[k])l[k]=d[k]});l.ex=d.ex;l.rev=d.v===2?DERS_REV+1:DERS_REV;return}throw new Error('Ders yok: '+id)}
 function kupaYaz(uid,list){const u=U.find(u=>u.id===uid);if(!u)throw new Error('Ünite yok: '+uid);u.kupa=list}
 
 (function(){const st=document.createElement('style');st.id='iz-css';st.textContent=`

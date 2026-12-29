@@ -127,7 +127,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   svg.addEventListener('pointerup',birak);svg.addEventListener('pointercancel',iptal);svg.addEventListener('lostpointercapture',iptal);
   svg.addEventListener('click',e=>{if(quiet){quiet=false;return}const t=e.target.closest('[data-k]');if(t)dokun(t.getAttribute('data-k'))});
   svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('[data-k]');if(!t)return;e.preventDefault();e.stopPropagation();dokun(t.getAttribute('data-k'))});
-  draw();
+  draw();iaZemin(svg.parentElement,svg,H);
   /* Çizim döngüsü: sahne ekrandan kalkınca kendiliğinden durur */
   {let t1=performance.now(),seen=false;const t0=t1;let ilkEl=false;const loop=now=>{if(!el.isConnected){if(seen||now-t0>8000)return}else seen=true;
     const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;
@@ -135,6 +135,10 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
      const bos=now-last;if(!F.firstChild&&!dg&&!fin&&(ilkEl?bos>5000:bos>900)){ilkEl=true;elGoster()}}
     requestAnimationFrame(loop)};requestAnimationFrame(loop)}
   o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.neden||ex.tip,goster:!ex.ilk})}};
+
+/* Sahnenin en üst ve en alt rengi: sahne ekrandaki boşluğa yayılınca kenarlar bu renklerle dolar */
+function iaZemin(stage,svg,H){try{let u=null,a=null;svg.querySelectorAll('.ia-c>rect').forEach(r=>{const g=k=>+(r.getAttribute(k)||0),f=r.getAttribute('fill');if(!/^#/.test(f||'')||g('width')<360||g('x')>0||g('y')>=H)return;if(g('y')<=0&&!u)u=f;if(g('y')+g('height')>=H-1)a=f});
+ if(u)stage.style.setProperty('--ust',u);if(a||u)stage.style.setProperty('--alt',a||u)}catch(e){}}
 
 /* ---------- Stil ---------- */
 (function(){const st=document.createElement('style');st.id='ia-css';st.textContent=`
