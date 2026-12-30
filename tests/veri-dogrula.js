@@ -167,10 +167,11 @@ window.bkDogrula = function () {
       if (l.ex.filter(e => e.sv).length < 2) ekle(l.id, 'zorluğu uyarlanan en az 2 alıştırma gerekli');
       if (l.ex.filter(e => e.t === 'mc').length > 1) ekle(l.id, 'birden çok mc'); if (!l.ex.some(e => ['oyna', 'yerlestir', 'bagla', 'devre', 'kod', 'kaydir', 'canli', 'robot', 'ogret', 'istem', 'kopru', 'pwm', 'agirlik', 'cad', 'lehim', 'oyun'].includes(e.t))) ekle(l.id, 'elle oynanan alıştırma yok'); });
     if (!u.lessons.every(l => l.v === 2)) kural(u.kupa, 'kupa ' + u.id); });
-  /* Yeni ders akışı (docs/ders-tasarimi.md): tek fikir, 8-14 kısa adım, önce yap, az yazı */
+  /* Yeni ders akışı (docs/ders-tasarimi.md): tek fikir, konunun zorluğuna göre 5-14 kısa adım, önce yap, az yazı */
   const kel = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
   ALL_LESSONS.filter(l => l.v === 2).forEach(l => { const E = l.ex, n = E.length, yer = l.id;
-    if (n < 8 || n > 14) ekle(yer, 'yeni akış: 8-14 adım olmalı, var: ' + n);
+    if (n < 5 || n > 14) ekle(yer, 'yeni akış: 5-14 adım olmalı, var: ' + n);
+    if (l.ilk && n > 12) ekle(yer, 'yeni akış: İlk Adım dersi çok uzun, var: ' + n);
     if (['kelime', 'info', 'mc'].includes(E[0].t)) ekle(yer, 'yeni akış: ders yazıyla değil, bir şey yaparak başlamalı');
     if (E.some(e => e.t === 'info')) ekle(yer, 'yeni akış: bilgi kartı yerine kelime kullan');
     if (E.filter(e => e.t === 'kelime').length > 3) ekle(yer, 'yeni akış: en çok 3 kelime');

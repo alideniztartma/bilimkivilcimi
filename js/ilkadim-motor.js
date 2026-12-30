@@ -91,7 +91,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   const svg=$('.ia-stage>svg',el),G=$('.ia-c',svg),F=$('.ia-f',svg);let last=performance.now(),dg=null,quiet=false,fin=false;
   const not=$('.ia-not',el),A={ses:iaSnd,yenile:()=>draw(),cocuk:el,miss:0,
    de(t,cls){if(!not||!t)return;not.textContent=t;not.className='ia-not'+(cls?' '+cls:'');void not.offsetWidth;not.classList.add('yeni')},
-   yanlis(t){A.miss++;o.miss=A.miss;iaSnd('yanlis');A.de(t,'bad');last=performance.now()}};o.deney=true;
+   yanlis(t){if(fin)return;A.miss++;o.miss=A.miss;iaSnd('yanlis');A.de(t,'bad');last=performance.now()}};o.deney=true;
   const draw=()=>{const ae=document.activeElement,fk=ae&&svg.contains(ae)?ae.getAttribute('data-k'):null;
    G.innerHTML=D.ciz(st,ex);svg.parentElement.classList.toggle('ia-dragstage',!!G.querySelector('[data-d],[data-r],[data-c]'));
    $$('[data-k]',G).forEach(n=>{n.setAttribute('role','button');n.setAttribute('tabindex','0');n.classList.add('ia-t')});
@@ -103,11 +103,16 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
    const sur=p.x2!=null;F.innerHTML=`<g class="ia-el ${sur?'sur':'tik'}" style="--x:${p.x}px;--y:${p.y}px;--x2:${sur?p.x2:p.x}px;--y2:${sur?p.y2:p.y}px"><circle r="15" class="ia-dal"/><g transform="translate(3 20) scale(1.05)">${IA_EL}</g></g>`};
   const elGizle=()=>{F.innerHTML='';last=performance.now()};
   IA_ST.set(ex._k||ex,{st,goster:acik=>{if(acik)yardim=3;elGoster()}});
-  const son=()=>{if(fin)return;fin=true;F.innerHTML='';iaSnd('yay');
+  /* Sonuç kesinleşince çocuk bekletilmez: sahnenin bir kopyası (çizilmeden, sessizce) ileri sarılır, başka dokunuş olmadan
+     bitiyorsa 'doğru' paneli hemen çıkar. Asıl sahne canlandırmasını arkada sürdürür. */
+  const kesin=()=>{if(!D.hareket)return false;let s,kotu=false;try{s=structuredClone(st)}catch(e){return false}
+   const V=svg.cloneNode(false),B={ses(){},de(){},cocuk:el,miss:A.miss,yanlis(){kotu=true},yenile(){V.innerHTML='<g class="ia-c">'+D.ciz(s,ex)+'</g>'}};
+   try{B.yenile();for(let i=0;i<170&&!kotu;i++){if(D.bitti(s,ex))return true;D.hareket(V,s,.05,B,ex)}}catch(e){}return false};
+  const son=()=>{if(fin)return;fin=true;F.innerHTML='';if(!CIZGI.acik)iaSnd('yay');
    $('.ia-yld',svg).innerHTML=Array.from({length:9},(_,i)=>{const a=i*40*Math.PI/180,r=70+(i%3)*26;return `<path class="ia-y" style="--dx:${(Math.cos(a)*r*1.5).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--d:${(i%3)*.05}s" transform="translate(180 ${H/2-20})" d="M0 -11L3.3 -3.3L11 0L3.3 3.3L0 11L-3.3 3.3L-11 0L-3.3 -3.3Z" fill="${['#EBC27A','#D9822B','#FFF3C4'][i%3]}" stroke="#2F2E24" stroke-width="1.5"/>`}).join('');
    if(!ex.ilk)A.de(ex.neden||'Oldu!','ok');o.done=true;c.ch(true)};
-  const bak=()=>{if(!fin&&D.bitti(st,ex))son()};
-  const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak()};
+  const bak=()=>{if(!fin&&D.bitti(st,ex))son()},bak2=()=>{bak();if(!fin&&kesin())son()};
+  const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak2()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};
   svg.addEventListener('pointerdown',e=>{if(dg||fin||e.button>0)return;quiet=false;const t=e.target.closest('[data-d],[data-r],[data-c]');if(!t||!G.contains(t))return;const p=pt(e);
    dg={t,k:t.getAttribute('data-k'),x:p.x,y:p.y,m:0,r:t.hasAttribute('data-r'),c:t.hasAttribute('data-c'),id:e.pointerId};if(dg.c&&D.cekBas)dg.bas=D.cekBas(st,dg.k,ex);if(dg.r){dg.cx=+t.getAttribute('data-cx');dg.cy=+t.getAttribute('data-cy');dg.a=Math.atan2(p.y-dg.cy,p.x-dg.cx)}
@@ -116,7 +121,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
    if(dg.r){const a=Math.atan2(p.y-dg.cy,p.x-dg.cx);let d=a-dg.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;dg.a=a;dg.m+=Math.abs(d)*20;D.cevir(st,dg.k,d,A,ex);last=performance.now();bak();return}
    const dx=p.x-dg.x,dy=p.y-dg.y;dg.m=Math.max(dg.m,Math.hypot(dx,dy));dg.px=p.x;dg.py=p.y;if(dg.c){if(dg.m>6){dg.cekildi=true;D.cek(st,dg.k,dx,dy,A,ex);last=performance.now()}return}if(dg.m>6)dg.t.setAttribute('transform',`translate(${dx.toFixed(1)} ${dy.toFixed(1)})`)});
   const birak=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;quiet=true;
-   if(d.c&&d.cekildi){if(D.birak){D.birak(st,d.k,A,ex);draw();bak()}return}
+   if(d.c&&d.cekildi){if(D.birak){D.birak(st,d.k,A,ex);draw();bak2()}return}
    if(d.m<=8){/* yakalama yüzünden click svg'ye gider: dokunuşu burada yap, ardından gelen click'i yut */dokun(d.k);return}
    if(d.r)return;d.t.removeAttribute('transform');if(d.m>(ex.ilk?34:20))dokun(d.k,{x:d.px,y:d.py});else draw()};
   /* İptal, parmağı bırakmak değildir: tıklama/bağlama/fırlatma tetiklemez.

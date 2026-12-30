@@ -26,3 +26,11 @@ test('ders bitince ilerleme eskisi gibi yazılır; öteki üniteler eski görün
  const h=await hazirla(page,{sound:false,done:{mi1:2}});await ac(page);await baslat(page,'mi1');await page.evaluate(()=>{L.queue=L.queue.slice(-1);showEx();advance(true)});
  await page.waitForFunction(()=>L.state==='end');expect(await page.evaluate(()=>S.done.mi1)).toBe(3);
  await page.evaluate(()=>closeLesson());await baslat(page,'mk01');expect(await page.evaluate(()=>CIZGI.acik||document.querySelector('#lesson').classList.contains('cr'))).toBe(false);hataYok(h)});
+
+test('doğru paneli sahne canlandırması bitmeden, dokunuşla birlikte gelir',async({page})=>{
+ const h=await hazirla(page,{sound:false});await ac(page);
+ const sure=await page.evaluate(async()=>{const o={};const bek=f=>new Promise(r=>{const t0=performance.now(),k=()=>f()||performance.now()-t0>6000?r(performance.now()-t0):setTimeout(k,5);k()});
+  for(const [id,i,k] of [['mi1',0,'top'],['mi3',0,'t1'],['mi3',1,null],['mk02',3,null]]){if(L)closeLesson();const l=ALL_LESSONS.find(l=>l.id===id);startMode('preview',{lesson:{...l,is:null,ex:[{...l.ex[i],boss:false}]}});await new Promise(r=>setTimeout(r,250));
+   if(k)document.querySelector(`#lesson .ia-c [data-k="${k}"]`).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));else{document.querySelector(`#lbody [data-i="${l.ex[i].a}"]`).click();document.querySelector('#lbtn').click()}
+   o[id+i]=await bek(()=>L.state==='fb'&&document.querySelector('#lfoot').classList.contains('ok')&&!document.querySelector('#lbtn').disabled)}return o});
+ for(const [k,v] of Object.entries(sure))expect(v,k).toBeLessThan(500);hataYok(h)});

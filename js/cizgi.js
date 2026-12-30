@@ -7,7 +7,7 @@
 'use strict';
 const CIZGI=(function(){
 const D={},RM=()=>typeof reduce!=='undefined'&&reduce,I=GK.ink;
-let acik=false,sah=null,albüm=[],sonT={};
+let acik=false,sah=null,albüm=[],sonT={},sonOk=null,sus=0;
 
 /* ---------- Ses efektleri ---------- */
 const cal=f=>{try{if(seReady())f(AC.currentTime+.005)}catch(e){}};
@@ -61,7 +61,7 @@ function ses(k){
  if(!E){if(k==='yanlis'||k==='thud'){SES.tuh();return true}return false}
  const [t,s,x,y,b]=E;if(s&&SES[s])SES[s]();
  const st=sah.st(),v=z=>typeof z==='function'?z(st,sah.ex):z,g=performance.now();
- if(t&&g-(sonT[t]||0)>(k==='tick'?620:180)){sonT[t]=g;const r=sah.svg.getBoundingClientRect(),q=sah.kutu.getBoundingClientRect(),o=r.width/360;yaz(sah.kutu,t,(r.left-q.left)+v(x)*o,(r.top-q.top)+v(y)*o,b)}
+ if(t&&g>sus&&g-(sonT[t]||0)>(k==='tick'?620:180)){sonT[t]=g;const r=sah.svg.getBoundingClientRect(),q=sah.kutu.getBoundingClientRect(),o=r.width/360;yaz(sah.kutu,t,(r.left-q.left)+v(x)*o,(r.top-q.top)+v(y)*o,b)}
  if(b==='c'&&k==='whoosh')yenile(sah.kutu,'cz-hizli',420);if(k==='thud'){yenile(sah.kutu,'cz-sars',320);if(typeof haptic==='function')haptic('heavy')}
  return !!s}
 /* Motorlar kurdukları sahneyi bildirir */
@@ -72,17 +72,21 @@ function sahne(svg,ex,st){sah={svg,ex,st,kutu:svg.closest('.ia-stage')};
   if(/^#(9DB875|93AC6C)$/i.test(cs.getPropertyValue('--alt'))&&a>34)K.insertAdjacentHTML('afterbegin',`<div class="cz-cim" style="height:${a.toFixed(0)}px">${[[8,.3,0],[30,.62,1],[56,.25,1],[74,.66,0],[90,.36,1]].map(([x,y,c])=>`<svg viewBox="-20 -30 40 34" style="left:${x}%;top:${(y*a-10).toFixed(0)}px"><path d="M-10 2Q-9 -8 -15 -14M0 2Q0 -10 1 -18M9 2Q9 -8 15 -13" fill="none" stroke="#5F7A3E" stroke-width="3.500" stroke-linecap="round"/>${c?`<circle cx="1" cy="-20" r="6" fill="${GK.gold}" stroke="${I}" stroke-width="2"/><circle cx="1" cy="-20" r="2" fill="${GK.terra}"/>`:''}</svg>`).join('')}</div>`)})}
 
 /* ---------- Ders akışı ---------- */
-function basla(L){acik=!!(L&&((L.lesson&&D[L.lesson.id]&&(L.mode==='lesson'||L.mode==='preview'))||(L.mode==='exam'&&U[L.ui]&&U[L.ui].lessons.some(l=>D[l.id]))));sah=null;albüm=[];sonT={};$('#lesson').classList.toggle('cr',acik)}
+function basla(L){acik=!!(L&&((L.lesson&&D[L.lesson.id]&&(L.mode==='lesson'||L.mode==='preview'))||(L.mode==='exam'&&U[L.ui]&&U[L.ui].lessons.some(l=>D[l.id]))));sah=null;sonOk=null;albüm=[];sonT={};$('#lesson').classList.toggle('cr',acik)}
 function bitir(){acik=false;sah=null;albüm=[];$('#lesson').classList.remove('cr')}
-function kare(el,ex,geri,ayni){if(!acik)return;el.classList.add(geri?'cz-geri':ayni?'cz-ayni':'cz-gir');if(geri){SES.geri();if(!RM())el.insertAdjacentHTML('beforeend','<i class="cz-serit" aria-hidden="true"></i>')}else if(ayni)SES.kare();else SES.sayfa()}
+function kare(el,ex,geri,ayni){if(!acik)return;cek();el.classList.add(geri?'cz-geri':ayni?'cz-ayni':'cz-gir');if(geri){SES.geri();if(!RM())el.insertAdjacentHTML('beforeend','<i class="cz-serit" aria-hidden="true"></i>')}else if(ayni)SES.kare();else SES.sayfa()}
 /* Cevaptan sonra: karenin üstüne tek söz, kendi sesi ve ışın ya da sarsıntı */
 const IYI=['OLDU!','YAŞA!','SÜPER!','TAMAM!'];
 function sonuc(ok,ex){if(!acik)return;const canli=sah&&sah.svg.isConnected,K=canli?sah.kutu:$(ok?'#lbody .ia-kart.ok,#lbody .ia-evc':'#lbody .ia-kart.bad,#lbody .ia-evc'),host=canli?K:$('#lbody .ex');
  if(host){const r=(K||host).getBoundingClientRect(),q=host.getBoundingClientRect();if(!canli)host.style.position='relative';
-  setTimeout(()=>{if(host.isConnected)yaz(host,ok?IYI[Math.random()*IYI.length|0]:'TÜH!',r.left-q.left+r.width*(canli?.5:.62),r.top-q.top+(canli?Math.min(66,r.height*.18):6),'y',ok?null:'#F6C9B4',canli&&r.height<250?.66:canli?.9:.8)},ok?60:0)}
+  /* Sahne kendi sesini söylüyorsa üstüne ikinci yazı binmez; yanlışta tek söz TÜH! olur */
+  if(!ok)sus=performance.now()+1000;
+  setTimeout(()=>{if(host.isConnected&&!(ok&&canli&&host.querySelector('.cz-soz')))yaz(host,ok?IYI[Math.random()*IYI.length|0]:'TÜH!',r.left-q.left+r.width*(canli?.5:.62),r.top-q.top+(canli?Math.min(66,r.height*.18):6),'y',ok?null:'#F6C9B4',canli&&r.height<250?.66:canli?.9:.8)},ok?canli?240:60:0)}
  if(canli){if(ok)yenile(sah.kutu,'cz-isin',900);else yenile(sah.kutu,'cz-sars',320);
-  if(ok){const g=sah.svg.querySelector('.ia-c'),H=(window.KV&&KV.cizilen(sah.ex))||250,vb=+sah.svg.getAttribute('viewBox').split(' ')[3];/* teker: araba sahneden çıkıp gidiyor, geriye boş kare kalır */if(g&&sah.ex.sahne!=='teker'&&!albüm.some(a=>a.ex===ex))albüm.push({ex,ad:sah.ex.sahne,H:Math.min(H,vb,250),ic:g.innerHTML.replace(/ (data-k|data-d|data-r|data-c|role|tabindex|aria-label)="[^"]*"/g,'').replace(/ia-nab|ia-t/g,'')})}}
+  if(ok)sonOk={ex,svg:sah.svg,se:sah.ex}}
  ok?SES.oldu():SES.tuh()}
+/* Doğru yapılan sahnenin son hali, çocuk bir sonraki adıma geçerken albüme girer */
+function cek(){const o=sonOk;sonOk=null;if(!o||!o.svg.isConnected)return;const {ex,svg,se}=o,g=svg.querySelector('.ia-c'),H=(window.KV&&KV.cizilen(se))||250,vb=+svg.getAttribute('viewBox').split(' ')[3];/* teker: araba sahneden çıkıp gidiyor, geriye boş kare kalır */if(g&&se.sahne!=='teker'&&!albüm.some(a=>a.ex===ex))albüm.push({ex,ad:se.sahne,H:Math.min(H,vb,250),ic:g.innerHTML.replace(/ (data-k|data-d|data-r|data-c|role|tabindex|aria-label)="[^"]*"/g,'').replace(/ia-nab|ia-t/g,'')})}
 
 /* ---------- Açılış: iki kare ---------- */
 let zaman=[];
@@ -94,7 +98,7 @@ function acilisSes(l){const d=D[l.id],kok=$('#lbody .cz-acilis');zaman.forEach(c
  SES.sayfa();d.kare.forEach((k,i)=>{ek(260+i*850,SES.kare);if(k.ses)ek(520+i*850,SES[k.ses]||sfx[k.ses])});ek(260+d.kare.length*850,()=>sfx.chirp());
  if(S.tts&&canSpeak)speak([l.title].concat(d.kare.map(k=>k.soz),l.is).join('. '))}
 /* ---------- Bitiş: çocuğun oynadığı karelerden bir sayfa ---------- */
-function son(m){if(m!=='lesson'||!acik||albüm.length<3)return'';const s=[],gor=new Set();
+function son(m){if(!acik)return'';cek();if(m!=='lesson'||albüm.length<3)return'';const s=[],gor=new Set();
  const A=albüm,b=A[A.length-1];for(const a of A.slice(0,-1)){if(!gor.has(a.ad)&&s.length<2){gor.add(a.ad);s.push(a)}}for(const a of A.slice(0,-1)){if(s.length<2&&!s.includes(a))s.push(a)}s.unshift(b);
  [0,1,2].forEach(i=>setTimeout(()=>{if($('.cz-sayfa'))SES.kare()},300+i*260));
  return `<div class="cz-sayfa" aria-label="Bu dersin çizgi romanı">${s.map((a,i)=>`<div class="cz-kare" style="--i:${(i+2)%3}"><svg viewBox="0 0 360 ${a.H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${a.ic}</svg>${!i?`<span class="cz-son">${sozSvg('SON!','y')}</span>`:''}</div>`).join('')}</div>`}

@@ -39,9 +39,10 @@ EXT.sor={btn:'Bakalım',hintFirst:true,
   const B=$$('[data-i]',el),sec=i=>{const b=B.find(b=>+b.dataset.i===i);if(o.done||!b||b.disabled)return;sel=i;B.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));iaSnd('pick');if(K[i].t)iaOku(ex,K[i].t);c.ch();c.autoCheck()};
   el.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sec(+b.dataset.i)});
   o.key=k=>sec(ord[+k-1]);o.ready=()=>sel>=0;
-  o.check=async()=>{o.done=true;el.classList.add('lock-ui','kv-izle');
-   if(P){const lb=$('#lbtn');if(lb&&(ex.oynat||[]).length)lb.textContent='İzle…';if((ex.oynat||[]).length)await P.oyna(true)}
-   el.classList.remove('kv-izle');B.forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a);b.classList.toggle('sol',i!==ex.a&&i!==sel)});
+  o.check=async()=>{o.done=true;el.classList.add('lock-ui');
+   /* Doğru ya da yanlış hemen görünür; sahne arkada oynar ve nedenini gösterir, çocuk isterse beklemeden geçer */
+   if(P&&(ex.oynat||[]).length)P.oyna(true);
+   B.forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a);b.classList.toggle('sol',i!==ex.a&&i!==sel)});
    if(resli&&Array.isArray(ex.opts[ex.a])&&ex.opts[ex.a][2]){const p=B.find(b=>+b.dataset.i===ex.a);$('.ia-pic',p).outerHTML=iaPic(ex.opts[ex.a][2])}
    return{ok:sel===ex.a,ans:K[ex.a].t,mono:ex.mono,tip:ex.neden||ex.tip,goster:!!ex.neden}}}};
 

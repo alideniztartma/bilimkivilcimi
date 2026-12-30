@@ -92,65 +92,38 @@ OYN.disliler={yuk:ex=>ex.bos!=null&&!ex.izle?290:206,kes:()=>206,ip:'Turuncu di�
 const SS=[['donsag','Sağa'],['donsol','Sola']],EH=[['evet','Evet'],['hayir','Hayır']],EG=[['egik:sol','Sol iner'],['egik:duz','Düz durur'],['egik:sag','Sağ iner']];
 dersYaz('mi1',{v:2,is:'Oyuncakları yerine götürelim!',ogren:[['itmek','İtmek'],['cekmek','Çekmek']],ex:[
  {t:'oyna',q:'Topu it!',sahne:'it'},
- {t:'oyna',q:'Kutuyu ileri it!',sahne:'itcek',ne:'kutu',hedef:'uzak'},
  {t:'oyna',q:'Arabayı çek!',sahne:'cek'},
- {t:'oyna',q:'Topu kendine çek!',sahne:'itcek',ne:'top',hedef:'yakin'},
- {t:'kelime',ad:'İtmek',p:'İtince uzağa gider.',sahne:'itcek',ne:'kutu',hedef:'uzak',oynat:['it']},
- {t:'kelime',ad:'Çekmek',p:'Çekince sana gelir.',sahne:'itcek',ne:'kutu',hedef:'yakin',oynat:['cek']},
+ {t:'kelime',ad:'İtmek, çekmek',p:'İtince gider, çekince gelir.',sahne:'itcek',ne:'kutu',hedef:'yakin',oynat:['cek']},
  {t:'sor',q:'Anka itecek. Nereye gider?',sahne:'itcek',ne:'karpuz',hedef:'uzak',iki:1,yer:[[134,192,'Yakına'],[306,192,'Uzağa']],a:1,oynat:['it'],neden:'İtince uzağa gider.'},
- {t:'sor',q:'Anka çekecek. Nereye gelir?',sahne:'itcek',ne:'canta',hedef:'yakin',iki:1,yer:[[134,192,'Yakına'],[306,192,'Uzağa']],a:0,oynat:['cek'],neden:'Çekince yanına gelir.'},
- {t:'sec',q:'Hangisi itiyor?',kart:[['itmek','Mavi çocuk'],['cekmek','Yeşil çocuk']],a:0,tip:'İten, kutuyu önünde götürür.'},
- {t:'oyna',q:'Robotu sarı yere götür!',sahne:'itcek',sec:1,ne:'robot',hedef:'yakin'},
- {t:'evet',q:'İtiyor mu?',kart:[['iterobot','Kutulu robot',true],['cekrobot','Arabalı robot',false],['cekmek','Yeşil çocuk',false],['itmek','Mavi çocuk',true]],tip:'İten, eşyayı önünde götürür.'},
- {t:'oyna',boss:true,q:'Dört oyuncağı yerine götür!',sahne:'itcek',sec:1,liste:[['top','uzak'],['kutu','yakin'],['karpuz','yakin'],['robot','uzak']]}]});
+ {t:'oyna',boss:true,q:'Oyuncakları yerine götür!',sahne:'itcek',sec:1,liste:[['top','uzak'],['kutu','yakin'],['robot','uzak']]}]});
 
 dersYaz('mi2',{v:2,is:'Neler yuvarlanır, bulalım!',ogren:[['top','Yuvarlanır'],['kutu','Yuvarlanmaz'],['araba:y','Yuvarlak teker']],ex:[
  {t:'oyna',q:'İkisine de dokun!',sahne:'yuvar',ust:'top',alt:'kutu'},
- {t:'sor',q:'Hangisi zile gider?',sahne:'yuvar',ust:'portakal',alt:'kitap',yer:[[56,34,'Portakal',40],[56,164,'Kitap',40]],a:0,oynat:['a','b'],sure:2600,neden:'Portakal yuvarlak, döner gider.'},
  {t:'sor',q:'Hangisi zile gider?',sahne:'yuvar',ust:'canta',alt:'karpuz',yer:[[56,34,'Çanta',40],[56,164,'Karpuz',40]],a:1,oynat:['a','b'],sure:2600,neden:'Karpuz yuvarlak, döner gider.'},
- {t:'kelime',ad:'Yuvarlak',p:'Yuvarlak olan döner, gider.',sahne:'yuvar',ust:'teker',alt:'kutu',oynat:['a','b'],sure:2600},
- {t:'oyna',q:'Yuvarlakları bul!',sahne:'topla',liste:[['portakal','Portakal',1],['kitap','Kitap',0],['karpuz','Karpuz',1],['kutu','Kutu',0],['para','Para',1],['telefon','Telefon',0]]},
  {t:'oyna',q:'Arabaya teker tak!',sahne:'teker'},
  {t:'sor',q:'Bu tekerle gider mi?',sahne:'teker',oynat:['k'],opts:EH,sabit:1,a:1,sure:1150,neden:'Köşeli teker dönmez.',renk:'#3E6E8E',kes:182},
- {t:'sec',q:'Hangi araba kolay gider?',kart:[['araba:y','Yuvarlak teker'],['araba:k','Kare teker'],['araba:u','Üçgen teker']],a:0,tip:'Yuvarlak teker döner.'},
- {t:'sor',q:'Hangisi yerinde kalır?',sahne:'yuvar',ust:'nar',alt:'tahta',yer:[[56,34,'Nar',40],[56,164,'Tahta',40]],a:1,oynat:['a','b'],sure:2600,neden:'Tahta köşeli, yuvarlanmaz.'},
- {t:'evet',q:'Yuvarlanır mı?',kart:[['elma','Elma',true],['kitap','Kitap',false],['teker','Teker',true],['canta','Çanta',false],['top','Top',true]],tip:'Yuvarlak olan yuvarlanır.'},
  {t:'oyna',boss:true,q:'Yuvarlanan her şeyi bul!',sahne:'topla',liste:[['nar','Nar',1],['ayakkabi','Ayakkabı',0],['teker','Teker',1],['tahta','Tahta',0],['top','Top',1],['tv','Televizyon',0]]}]});
 
 dersYaz('mi3',{v:2,is:'Kim ağır, kim hafif?',ogren:[['fil','Ağır'],['tuy','Hafif'],['egik:duz','Denge']],ex:[
  {t:'oyna',q:'Kediyi yukarı kaldır!',sahne:'tahta',sol:['kedi'],sag:[],tepsi:['fare','fil'],hedef:'kaldir',tip:'Ağır olan aşağı iner.'},
- {t:'sor',q:'Hangisi aşağı iner?',sahne:'tahta',sol:['fil'],sag:['fare'],yer:[[78,88,'Fil',46],[282,98,'Fare',46]],a:0,oynat:['birak'],neden:'Fil ağır, aşağı indi.'},
- {t:'sor',q:'Hangisi aşağı iner?',sahne:'tahta',sol:['tuy'],sag:['karpuz'],yer:[[78,98,'Tüy',46],[282,92,'Karpuz',46]],a:1,oynat:['birak'],neden:'Karpuz ağır, aşağı indi.'},
- {t:'kelime',ad:'Ağır',p:'Ağır olan aşağı iner.',sahne:'tahta',sol:['tuy'],sag:['tas'],oynat:['birak']},
  {t:'sor',q:'Hangisi yukarı çıkar?',sahne:'tahta',sol:['robot'],sag:['elma'],yer:[[78,88,'Robot',46],[282,98,'Elma',46]],a:1,oynat:['birak'],neden:'Elma hafif, yukarı çıktı.'},
- {t:'sec',q:'Hangisi en ağır?',kart:[['kedi','Kedi'],['fil','Fil'],['tuy','Tüy']],a:1,tip:'Hangisini kucağına alamazsın?'},
  {t:'oyna',q:'Sağa da iki elma koy!',sahne:'denge',sol:2,tip:'İki yanda aynı sayıda elma olsun.'},
  {t:'kelime',ad:'Denge',p:'İki yan eşitse düz durur.',sahne:'tahta',sol:['elma','elma'],sag:['elma','elma'],oynat:['birak']},
  {t:'sor',q:'Bırakınca ne olur?',sahne:'tahta',sol:['elma','elma','elma'],sag:['elma'],opts:EG,sabit:1,a:0,oynat:['birak'],neden:'Üç elma, bir elmadan ağır.'},
- {t:'sor',q:'Bırakınca ne olur?',sahne:'tahta',sol:['portakal','portakal'],sag:['portakal','portakal'],opts:EG,sabit:1,a:1,oynat:['birak'],neden:'İki yan eşit, düz durdu.'},
- {t:'oyna',q:'İki yan eşit olsun!',sahne:'denge',sol:4,tip:'Soldaki elmaları say.'},
  {t:'oyna',boss:true,q:'Büyük kayayı yukarı kaldır!',sahne:'tahta',sol:['tas'],sag:[],tepsi:['karpuz','fil','kedi'],hedef:'kaldir',tip:'Kayadan daha ağır olanı bul.'}]});
 
 dersYaz('mi4',{v:2,is:'Pervaneleri döndürelim!',ogren:[['disli','Dişli'],['disliDegen','Değince döner']],ex:[
- {t:'oyna',q:'Dişliyi çevir!',sahne:'cevir'},
  {t:'oyna',q:'Çevir, pervane dönsün!',sahne:'disliler',n:2},
- {t:'sor',q:'Pervane ne yana döner?',sahne:'disliler',n:2,izle:1,yon:1,opts:SS,sabit:1,a:1,oynat:['don'],sure:2400,neden:'Yandaki dişli ters yana döner.'},
  {t:'kelime',ad:'Dişli',p:'Dişler birbirini iter. Yandaki ters döner.',sahne:'disliler',n:2,izle:1,yon:1,oynat:['don'],sure:2400},
- {t:'sor',q:'Şimdi ne yana döner?',sahne:'disliler',n:2,izle:1,yon:-1,opts:SS,sabit:1,a:0,oynat:['don'],sure:2400,neden:'Biri sola, yandaki sağa döner.'},
+ {t:'sor',q:'Pervane ne yana döner?',sahne:'disliler',n:2,izle:1,yon:-1,opts:SS,sabit:1,a:0,oynat:['don'],sure:2400,neden:'Biri sola, yandaki sağa döner.'},
  {t:'sor',q:'Pervane döner mi?',sahne:'disliler',n:3,bos:1,izle:1,yon:1,opts:EH,sabit:1,a:1,oynat:['don'],sure:2400,neden:'Arada boşluk var, dişler değmiyor.'},
- {t:'oyna',q:'Dişliyi tak ve çevir!',sahne:'disliler',n:3,bos:1},
- {t:'sec',q:'Hangisi arkadaşını döndürür?',kart:[['disliAyri','Uzak dişliler'],['disliDegen','Değen dişliler']],a:1,tip:'Dişler birbirine değmeli.'},
  {t:'oyna',q:'Boşluğa sığan dişliyi bul!',sahne:'dislitak'},
- {t:'sor',q:'Pervane döner mi?',sahne:'disliler',n:4,izle:1,yon:1,opts:EH,sabit:1,a:0,oynat:['don'],sure:2400,neden:'Hepsi değiyor, hepsi döner.'},
  {t:'oyna',boss:true,q:'Dört dişliyi birden döndür!',sahne:'disliler',n:4,bos:2}]});
 
 dersYaz('mig',{v:2,is:'Bozulan oyuncakları tamir edelim!',ogren:[['araba:y','Tekeri taktın'],['disliDegen','Dişliyi taktın'],['tahterevalli','Dengeyi kurdun']],ex:[
- {t:'oyna',q:'Oyuncakları yerine götür!',sahne:'itcek',sec:1,liste:[['robot','uzak'],['top','yakin'],['araba:y','uzak']]},
- {t:'sira',q:'Arabayı sırayla tamir et.',kart:[['araba:yok','Tekersiz'],['teker','Teker tak'],['araba:y','Hazır!']]},
  {t:'oyna',q:'Yeşil arabaya teker tak!',sahne:'teker',renk:'#4B5A3A'},
  {t:'sor',q:'Hangisi yokuştan kaçar?',sahne:'yuvar',ust:'robot',alt:'top',yer:[[56,34,'Robot',40],[56,164,'Top',40]],oynat:['a','b'],sure:2600,neden:'Top yuvarlak, kaçtı!',a:1},
  {t:'oyna',q:'Pervaneyi tamir et!',sahne:'disliler',n:3,bos:1},
- {t:'sor',q:'Hangisi aşağı iner?',sahne:'tahta',sol:['elma'],sag:['robot'],yer:[[78,98,'Elma',46],[282,88,'Robot',46]],a:1,oynat:['birak'],neden:'Robot ağır, aşağı indi.'},
  {t:'oyna',q:'İki yan eşit olsun!',sahne:'denge',sol:3},
  {t:'oyna',q:'Atlıkarıncayı tamir et!',sahne:'dislitak',r:36},
  {t:'oyna',boss:true,q:'Topla hepsini devir!',sahne:'it',sayi:6}]});

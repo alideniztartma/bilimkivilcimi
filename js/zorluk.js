@@ -65,7 +65,7 @@ function adaptiveRecord(L,ex,o,ok){
   S.adaptive[key]=history.slice(-8);L.adaptiveAttempts=(L.adaptiveAttempts||0)+1;save()
 }
 function adaptiveChallenge(L){
-  if(!L||L.mode!=='lesson'||L.adaptiveOffered||!L.lesson||L.combo<3)return null;
+  if(!L||L.mode!=='lesson'||L.adaptiveOffered||!L.lesson||L.lesson.v===2||L.combo<3)return null;/* yeni akışta ders zaten ölçülü, fazladan soru önerilmez */
   const key=adaptiveKey(L.lesson,L.queue[0]),h=adaptiveHistory(key);
   if(h.length<5||!h.slice(-5).every(v=>v===1))return null;
   const queued=new Set(L.queue.map(e=>e.id)),answered=new Set([...(L.ans||[])].map(e=>e.id));
