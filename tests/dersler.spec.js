@@ -70,7 +70,7 @@ for (const parca of ['yazilim', 'mekanik', 'elektronik', 'yapayzeka', 'sınavlar
     async function oyna(mod, o) {
       startMode(mod, o); let adim = 0;
       while (L && adim++ < 250) {
-        if (L.state === 'q' && L.cur) { const c = L.cur.check; L.cur.ready = () => true; L.cur.check = async () => { try { await c(); } catch (e) {} return { ok: true }; }; }
+        if (L.state === 'q' && L.cur) { const c = L.cur.check, sor = L.cur.ex.t === 'sor'; L.cur.ready = () => true; L.cur.check = async () => { try { const p = c(); if (sor) p.catch(() => {}); else await p; } catch (e) {} return { ok: true }; }; /* sor: sahnenin sonunu bekleme, saniyeler tutuyor */ }
         if (L.state === 'end') { if (L.endStep) L.endStep(); await bekle(20); if (L) closeLesson(); break; }
         $('#lbtn').disabled = false; await mainBtn(); await bekle(2);
       }
