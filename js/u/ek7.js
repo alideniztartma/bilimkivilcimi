@@ -89,6 +89,6 @@ kupaYaz('ek7',[
 CIZGI.ekle({
 ekm1:['atolye',['Karta motor bağladım, dönmüyor!','virr','sad','s',['arduino 190 .85','motor 312 .9 tit']],['Araya sürücü girsin!','tik','cheer','s',['surucu 200 .95 zip','motor 312 .95 zip']]],
 ekm2:['atolye',['Robot köşeye sıkıştı!','gum','wow','s',['robot 206 .9 tit','tas 310 1']],['Geri vites lazım!','vij','think','s',['donsol 196 .8 zip','motor 306 .95']]],
-ekm3:['saha',['Çok hızlı gidiyor!','vij','wow','s',['robot 280 1 zip','!VIIN 180 26 tit']],['Hızını ayarlayalım!','tik','think','s',['pwm:50 196 .95 zip','robot 312 .85']]],
+ekm3:['saha',['Çok hızlı gidiyor!','vij','wow','s',['robot 280 1 zip','!VIIN 196 24 tit 96']],['Hızını ayarlayalım!','tik','think','s',['pwm:50 196 .95 zip','robot 312 .85']]],
 ekmg:['saha',['Beni kim sürecek?','hop','think','s',['cark 250 1.1']],['Direksiyon sende!','vij','cheer','s',['cark 200 1 zip','bayrak 314 .9 sal']],'Çark\'a sürmeyi öğret!']});
 })();

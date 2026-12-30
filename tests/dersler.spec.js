@@ -1,6 +1,6 @@
 /* Ders verisi ve ders akışı testleri */
 const { test, expect } = require('@playwright/test');
-const { hazirla, ac, dogrulayiciEkle, hataYok } = require('./yardimci');
+const { hazirla, ac, dogrulayiciEkle, hataYok, eskiTurler } = require('./yardimci');
 
 test('ders verisi tutarlı: cevap anahtarları, şıklar, eşleştirmeler, robot bulmacaları', async ({ page }) => {
   const hatalar = await hazirla(page); await ac(page); await dogrulayiciEkle(page);
@@ -133,9 +133,9 @@ test('seviye sınavı: güvenlik dersini bitirmiş öğrenci hep doğruysa büt�
 test('"satırı onar" alıştırmalarında kod satırları ekrana sığıyor', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
-  const { n, bolunen } = await page.evaluate(() => {
+  const { n, bolunen } = await page.evaluate(L0 => {
     const bolunen = []; let n = 0;
-    for (const l of ALL_LESSONS) for (const e of l.ex) if (e.t === 'tamir' || e.t === 'iz') {
+    for (const e of L0) {
       if (L) closeLesson(); startMode('preview', { lesson: { id: 'x', title: 'x', ex: [e] } }); n++;
       document.querySelectorAll('#lesson .izs').forEach((r, i) => {
         const c = r.querySelector('code'), tek = parseFloat(getComputedStyle(c).lineHeight) || 22;
@@ -145,7 +145,7 @@ test('"satırı onar" alıştırmalarında kod satırları ekrana sığıyor', a
     }
     if (L) closeLesson();
     return { n, bolunen };
-  });
+  }, eskiTurler(['tamir', 'iz']).map(x => x.e));
   expect(n).toBeGreaterThan(40);
   expect(bolunen).toEqual([]);
   hataYok(hatalar);
@@ -153,7 +153,7 @@ test('"satırı onar" alıştırmalarında kod satırları ekrana sığıyor', a
 
 test('ileri sahneler klavyeyle (Enter) çözülüyor', async ({ page }) => {
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
-  for (const sahne of ['vagon', 'fonk', 'kaldirac', 'yolcu', 'balonpompa']) {
+  for (const sahne of ['tren', 'fonk', 'film', 'yolcu', 'balonpompa']) {
     const ks = await page.evaluate(s => {
       if (L) closeLesson(); const e = Object.assign({}, ALL_LESSONS.filter(l => !l.ilk).flatMap(l => l.ex).find(e => e.t === 'oyna' && e.sahne === s), { boss: false }); if (e.sv) { Object.assign(e, e.sv[1]); delete e.sv; } window._e = e;
       startMode('preview', { lesson: { id: 'x', title: 'x', ex: [e] } }); return OYN[s].coz(e);

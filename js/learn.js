@@ -402,7 +402,7 @@ function startMode(mode,o={}){
   else if(mode==='practice')ex=variedPractice(shuffle(gradables((o.archive?archivedWrongLessons():ALL_LESSONS.filter(l=>S.done[l.id])).flatMap(l=>l.ex))),6);
   else if(mode==='mistakes')ex=variedPractice(shuffle(Object.keys(S.wrong).map(id=>EXBYID[id]).filter(Boolean)),8);
   else if(mode==='daily')ex=[Object.assign({t:'robot',id:'daily'},dailyPuzzle())];
-  else if(mode==='speed')ex=shuffle(ALL_LESSONS.filter(l=>S.done[l.id]).flatMap(l=>l.ex).filter(e=>['mc','fill','line'].includes(e.t)));
+  else if(mode==='speed')ex=shuffle(ALL_LESSONS.filter(l=>S.done[l.id]).flatMap(l=>l.ex).filter(e=>['mc','fill','line','sor'].includes(e.t)));
   else if(mode==='exam')ex=kupaQuestions(o.ui);
   else if(mode==='place')ex=typeof placeStart==='function'?placeStart(o):null;
   if(!ex||!ex.length){toast(o.safetyBlocked?'Önce güvenlik dersini bitir.':o.tekrar?'Bugün tekrar edecek ders kalmadı.':'Önce birkaç ders bitirmelisin.');if(o.tekrar&&typeof tkSpy==='function'){renderPath()}return}

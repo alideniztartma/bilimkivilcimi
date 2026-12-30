@@ -1,6 +1,6 @@
 /* İlk Adım üniteleri: okuma gerektirmeyen dersler gerçek dokunuşla baştan sona oynanır */
 const { test, expect } = require('@playwright/test');
-const { hazirla, ac, hataYok } = require('./yardimci');
+const { hazirla, ac, hataYok, eskiTurler } = require('./yardimci');
 
 const dokun = async (page, k) => {
   const bb = await page.locator(`#lesson .ia-c [data-k="${k}"]`).boundingBox();
@@ -38,8 +38,8 @@ test('sürükleyerek ve klavyeyle de oynanıyor', async ({ page }) => {
 
 test('✓/✗ ve sıralama kartları: doğru cevaplar geçer, çok yanlış geçmez', async ({ page }) => {
   const hatalar = await hazirla(page); await ac(page);
-  const oyna = async (id, i, dogru) => {
-    await page.evaluate(ONIZLE, [id, i]);
+  const oyna = async (ex, dogru) => {
+    await page.evaluate(e => { if (L) closeLesson(); startMode('preview', { lesson: { id: 'x', title: 'x', ilk: true, ex: [e] } }); }, ex);
     for (let n = 0; n < 12; n++) {
       if (await page.evaluate(() => L.state === 'fb')) break;
       await page.evaluate(d => { const ex = L.cur.ex, el = L.cur.el;
@@ -49,11 +49,10 @@ test('✓/✗ ve sıralama kartları: doğru cevaplar geçer, çok yanlış geç
     }
     return page.evaluate(() => L.lastOk);
   };
-  const bul = t => page.evaluate(t => { for (const l of ALL_LESSONS) { const i = l.ex.findIndex(e => e.t === t); if (i >= 0) return [l.id, i]; } }, t);
-  const [ei, en] = await bul('evet'), [si, sn] = await bul('sira');
-  expect(await oyna(ei, en, true)).toBe(true);
-  expect(await oyna(ei, en, false)).toBe(false);
-  expect(await oyna(si, sn, true)).toBe(true);
+  const evet = eskiTurler('evet')[0].e, sira = eskiTurler('sira')[0].e;
+  expect(await oyna(evet, true)).toBe(true);
+  expect(await oyna(evet, false)).toBe(false);
+  expect(await oyna(sira, true)).toBe(true);
   hataYok(hatalar);
 });
 

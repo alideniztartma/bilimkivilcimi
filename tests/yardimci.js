@@ -17,5 +17,7 @@ async function ac(page, hash = '') {
   await page.waitForFunction(() => typeof ALL_LESSONS !== 'undefined' && typeof startMode === 'function');
 }
 async function dogrulayiciEkle(page) { await page.addScriptTag({ path: path.join(__dirname, 'veri-dogrula.js') }); }
+/* Derslerden çıkan ama uygulamada (içerik düzenleyicide) duran soru türleri: gerçek örnekleri eski-turler.json'da */
+const eskiTurler = t => require('./eski-turler.json').filter(e => [].concat(t).includes(e.t)).map(e => ({ id: e.id, e }));
 const hataYok = hatalar => expect(hatalar, hatalar.join('\n')).toEqual([]);
-module.exports = { hazirla, ac, dogrulayiciEkle, hataYok };
+module.exports = { hazirla, ac, dogrulayiciEkle, hataYok, eskiTurler };

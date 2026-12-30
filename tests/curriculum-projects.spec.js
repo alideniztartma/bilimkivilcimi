@@ -22,7 +22,7 @@ test('Saat kulesi ve yıldız panosu projeleri her seviyede oynanıp bitirilebil
     const steps = await page.evaluate(([id, s]) => {
       if (L) closeLesson();
       const base = ALL_LESSONS.find(l => l.id === id).ex.find(e => e.boss);
-      const e = Object.assign({}, base, base.sv[s], { boss: false });
+      const e = Object.assign({}, base, (base.sv || [])[s], { boss: false });
       delete e.sv; window._project = e;
       startMode('preview', { lesson: { id: 'x', title: 'Mini proje', ex: [e] } });
       return OYN[e.sahne].coz(e);
