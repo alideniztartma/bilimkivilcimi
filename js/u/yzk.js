@@ -192,10 +192,10 @@ OYN.dursoyle={yuk:ex=>ex.t==='oyna'?286:206,kes:()=>206,ip:'Ne yapmalı? Düğme
 
 /* ================= ÖDEV VE SINAV ================= [ad, öğretir mi, kişisel mi] */
 const IS={anlat:['Basitçe anlat',1],soru:['Bana soru sor',1],hata:['Hatamı göster',1],ornek:['Örnek ver',1],yaz:['Ödevimi sen yaz',0],cevap:['Cevapları ver',0],kopya:['Uzun uzun yaz',0]};
-const OY=(i)=>({x:77+(i%2)*124,y:216+Math.floor(i/2)*37});
+const OY=(i)=>({x:77+(i%2)*124,y:212+Math.floor(i/2)*33});
 const kagitS=(x,y,d)=>`<g transform="translate(${x} ${y})"><rect x="-17" y="-20" width="34" height="42" rx="4" fill="#fff" ${S2}/>${d==null?gt(0,9,'?',{s:26,c:GK.blue}):d?`<path d="M-9 1l6 8 12 -16" fill="none" stroke="${GK.green}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M-9 -9H9M-9 0H9M-9 9H4" stroke="#D8CDB4" stroke-width="3"/><path d="M-9 -8L9 10M9 -8L-9 10" stroke="${GK.red}" stroke-width="5" stroke-linecap="round"/>`}</g>`;
 const lamba=(x,y,on)=>`<g transform="translate(${x} ${y})">${on?`<circle r="17" fill="#FFE58A" opacity=".6"/>`:''}<circle cy="-3" r="11" fill="${on?'#FFD34D':'#EFE9DA'}" ${S2}/><rect x="-5" y="7" width="10" height="8" rx="2" fill="${GK.steel}" ${S2}/></g>`;
-OYN.odev={yuk:ex=>ex.t==='oyna'?192+18+Math.ceil(ex.istekler.length/2)*37:192,kes:()=>192,ip:'Üç yardım seç, sonra Sınav düğmesine dokun.',
+OYN.odev={yuk:ex=>ex.t==='oyna'?204+Math.ceil(ex.istekler.length/2)*33:192,kes:()=>192,ip:'Üç yardım seç, sonra Sınav.',
  coz(ex){return ex.istekler.map((x,i)=>IS[x][1]&&!(ex.secili||[]).includes(x)?'y'+i:null).filter(Boolean).slice(0,ex.hak||3).concat('git')},
  bas:ex=>({al:(ex.secili||[]).map(x=>ex.istekler.indexOf(x)),g:0,r:null,not:[]}),bitti:s=>!!s.tm,
  parmak(s,ex,m){if(s.mesgul||s.den&&m<2)return null;const f=s.al.find(i=>!IS[ex.istekler[i]][1]),k=this.coz(ex).find(k=>k!=='git'&&!s.al.includes(+k.slice(1)));if(s.al.length>=(ex.hak||3))return f!=null?OY(f):{x:310,y:240};return k?OY(+k.slice(1)):null},
@@ -205,7 +205,7 @@ OYN.odev={yuk:ex=>ex.t==='oyna'?192+18+Math.ceil(ex.istekler.length/2)*37:192,ke
   if(!sv)z+=yazi(284,18,'Robot yaptı',{s:14})+Array.from({length:h},(_,i)=>lamba(284+(i-(h-1)/2)*34,42,i<b)).join('')+golge(284,152,34)+yzBot(284,120,1.250)+(s.al.length?soz(140,72,96,40,256,104)+yazi(188,97,IS[ex.istekler[s.al[s.al.length-1]]][1]?'Sen yap!':'Ben yaptım.',{s:14.500}):'');
   else z+=etiket(256,24,'Sınav: robot yok',{s:15,f:'#FFE58A'})+Array.from({length:h},(_,i)=>kagitS(256+(i-(h-1)/2)*50,86,s.not[i])).join('');
   z+=`<rect x="14" y="150" width="332" height="14" rx="4" fill="#8E6233" ${S3}/>`;if(!oy)return z+yazi(180,184,s.al.map(i=>IS[ex.istekler[i]][0]).join(' · '),{s:13,c:'#fff'});
-  z+=tepsi(194,H-202);ex.istekler.forEach((x,i)=>{const p=OY(i);z+=tus('y'+i,p.x,p.y,118,30,IS[x][0],{on:s.al.includes(i),s:14})});
+  z+=tepsi(194,H-202);ex.istekler.forEach((x,i)=>{const p=OY(i);z+=tus('y'+i,p.x,p.y,118,27,IS[x][0],{on:s.al.includes(i),s:14})});
   return z+git(306,(194+H-8)/2,'Sınav',{w:74,h:56,kapali:!!s.mesgul,nab:s.al.length===h&&!s.mesgul&&!s.not.length})},
  hareket(svg,s,dt,A,ex){s.g+=dt;const R=s.r;if(!R)return;R.t+=dt;const h=ex.hak||3,o=s.al.filter(i=>IS[ex.istekler[i]][1]).length;if(R.i===0&&!R.b){R.b=1;A.yenile()}
   if(R.i<h){if(R.t>.5){R.t=0;s.not.push(R.i<o?1:0);A.ses(R.i<o?'coin':'thud');R.i++;A.yenile()}}else if(R.t>.4){s.r=null;s.mesgul=0;if(o===h)s.tm=1;else{const f=s.al.find(i=>!IS[ex.istekler[i]][1]);A.yanlis(`"${IS[ex.istekler[f]][0]}" deyince işi robot yaptı. Anka öğrenmedi.`)}A.yenile()}}};
@@ -258,9 +258,9 @@ dersYaz('yzk3',{v:2,title:'Cevabı kontrol et',is:'Robotu yakala: Doğru mu söy
  oy('Her söz için doğru kitabı bul.','kontrol',{iddia:['yarasa','dunya'],kitaplar:['hayvan','uzay'],tip:'Söz ne hakkında? O kitabı aç.',neden:'Doğru kaynağa bakan, doğruyu bulur.'}),
  {t:'evet',q:'Bunu mutlaka kontrol eder misin?',kart:[['ilac_','Hangi ilaç içilir?',true],['kedi','Kedime komik isimler',false],['kitap','Ödevimdeki bir bilgi',true],['soruK_','Bir bilmece',false]],tip:'Yanlış çıkarsa ne olur?',neden:'Sağlık ve ders bilgisi kontrol edilir. İlacı büyüğün verir.'},
  {t:'sor',q:'Robot 6 dedi, kitap ve öğretmen 8. Hangisine güvenirsin?',opts:[['robot','Robota'],['kitap','Kitaba ve öğretmene']],a:1,neden:'İki iyi kaynak aynı şeyi söylüyor.',tip:'Kaç kaynak aynı şeyi diyor?'},
- oy('Robotun sözlerini kontrol et, hepsini damgala.','kontrol',{boss:true,iddia:['mantar','peynir','penguen'],kitaplar:['hayvan','bitki','yemek'],tip:'Sözün konusuna uyan kitabı aç.',neden:'Her sözü kitapta aradın. Harika dedektif!',sv:[{iddia:['orumcek','peynir'],kitaplar:['hayvan','yemek']},{},{iddia:['balina','gunes','kok','ari'],kitaplar:['hayvan','bitki','uzay']}]})]});
+ oy('Her sözü kontrol et, damgala.','kontrol',{boss:true,iddia:['mantar','peynir','penguen'],kitaplar:['hayvan','bitki','yemek'],tip:'Sözün konusuna uyan kitabı aç.',neden:'Her sözü kitapta aradın. Harika dedektif!',sv:[{iddia:['orumcek','peynir'],kitaplar:['hayvan','yemek']},{},{iddia:['balina','gunes','kok','ari'],kitaplar:['hayvan','bitki','uzay']}]})]});
 
-const yerK=(mesaj)=>mesaj.map((m,i)=>{const p=KY({mesaj},i);return[p.x+82,p.y+19.500,PR[m][1],25]});
+const yerK=(mesaj)=>mesaj.map((m,i)=>{const p=KY({mesaj},i);return[p.x+20,p.y+19.500,PR[m][1],23]});
 dersYaz('yzk4',{v:2,title:'Güvende kal',is:'Gizli bilgilerini koru!',ogren:[['kilit_','Kişisel bilgi gizli'],['dur','Rahatsız olursan dur'],['yetiskin','Büyüğe söyle']],ex:[
  oy('Ev adresini karala, sonra gönder.','karala',{mesaj:['bilmece','adres'],cevap:'Bilmecen hazır!',tip:'Ev resmine dokun.',neden:'Bilmece için ev adresin gerekmiyor.'}),
  so('Telefonun mesajda kaldı. Gönderince ne olur?','karala',{mesaj:['dino','telefon']},['Yayılabilir','Hemen silinir'],0,['git'],'Yazdığın bilgi kopyalanabilir. Geri almak çok zordur.','Ekranlara bak.',1700),
@@ -272,7 +272,7 @@ dersYaz('yzk4',{v:2,title:'Güvende kal',is:'Gizli bilgilerini koru!',ogren:[['k
  {t:'kelime',ad:'Dur ve söyle',p:'Rahatsız olursan ekranı kapat, bir büyüğüne söyle. Suç sende değil.',sahne:'dursoyle',oynat:['kapat','soyle'],ara:1000,sure:1500},
  {t:'sor',q:'Robot "Arkadaşınım, şifreni söyle" dedi. Ne yaparsın?',opts:[['kilit_','Söylemem'],['mesaj_','Söylerim']],a:0,neden:'Robot arkadaş gibi yazsa da programdır. Şifre kimseye yazılmaz.',tip:'Şifreni bilen ne yapabilir?'},
  {t:'sor',q:'Uygulamanın yaş sınırı var, senin yaşın küçük. Ne yaparsın?',opts:['Kullanmam, büyüğüme söylerim','Yaşımı büyük yazarım'],a:0,neden:'Yaş sınırı seni korur. Sana uygun olanı büyüğünle seçersin.',tip:'Sınır neden konmuş olabilir?'},
- oy('Mesajı temizle. Arkadaşının bilgisi de gizli!','karala',{boss:true,mesaj:['resmim','arka','renk','yuz','okul','kisa'],cevap:'Turuncu ve lacivert dene!',tip:'Başkasının telefonu da onun kişisel bilgisi.',neden:'Hem kendini hem arkadaşını korudun.',sv:[{mesaj:['resmim','arka','renk','okul']},{},{mesaj:['ad','resmim','arka','yuz','renk','sifre']}]})]});
+ oy('Mesajı temizle, arkadaşını da koru.','karala',{boss:true,mesaj:['resmim','arka','renk','yuz','okul','kisa'],cevap:'Turuncu ve lacivert dene!',tip:'Başkasının telefonu da onun kişisel bilgisi.',neden:'Hem kendini hem arkadaşını korudun.',sv:[{mesaj:['resmim','arka','renk','okul']},{},{mesaj:['ad','resmim','arka','yuz','renk','sifre']}]})]});
 
 dersYaz('yzk5',{v:2,title:'Görev: Ödev arkadaşı',gorev:{h:'Ödev arkadaşı',p:'Anka\'nın fen ödevi var: Bitkiler nasıl beslenir? Robot yardım edecek ama öğrenen Anka olacak.',son:'Anka sınavda her soruyu bildi. Çünkü işi kendisi yaptı.'},is:'Anka\'ya öğrenmeyi göster!',ogren:[['mesaj_','Anlamadığını sor'],['kalem_','Kendin yaz'],['kitap','Kontrol et']],ex:[
  oy('Robottan üç yardım iste. Anka öğrensin.','odev',{istekler:['anlat','yaz','soru','hata','cevap'],hak:3,tip:'Anka\'nın lambasını yakan yardımları seç.',neden:'Anka çalıştı, sınavda kendi bildi.'}),
