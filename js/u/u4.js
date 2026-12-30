@@ -26,7 +26,7 @@ const kutuC=(x,y,ad,ic,o)=>{o=o||{};const w=o.w||60,h=34,c=krn(ad),d=9;return go
 RES.dkutu=v=>{const [a,b]=String(v||'göz,3').split(',');return `<g transform="scale(1.22) translate(0 6)">${kutuC(0,24,a,b==null||b===''?'':levha(0,-21,b))}</g>`};
 
 /* Satırın sağ tarafı: hangi kutulara bakılıyor, sayılar yerine konunca ne yazar */
-const sagT=l=>l.replace(/^[^=]*=\s*/,'').trim(),solT=l=>{const m=String(l).match(/([\wÀ-ɏ]+)\s*=(?!=)/);return m&&m[1]};
+const sagT=l=>l.replace(/^\s*return\s+/,'').replace(/^[^=]*=\s*/,'').trim(),solT=l=>{const m=String(l).match(/([\wÀ-ɏ]+)\s*=(?!=)/);return m&&m[1]};
 const KEL=/[A-Za-z_À-ɏ][\wÀ-ɏ]*/g;
 /* Kutular ve değerin yolculuğu. X: ad → x, y: taban, bas: değerin çıktığı nokta. f: o anki adım */
 function kutular(AD,X,y,s,o){o=o||{};const f=s.fr,u=s.u,d=f&&f.deg,TY=y-45;let h='',on='';
@@ -77,8 +77,10 @@ function panel(s,ex,d,py){const f=s.fr,ak=f?f.ln:s.hl;let o=`<rect x="6" y="10" 
 
 /* ================= ÇALIŞTIRMA ================= */
 /* Programı yorumlayıcıda çalıştır, adımlara böl: {ln, metin, v0, v1, deg, o0, o1, hata} */
-function calistir(L,o){const K=EXT.kod._t,/* yorumlayıcının gerçek Python'dan ayrıldığı üç yer */yz=L.findIndex(l=>/\([^()]*\b(else|for|if|in)\b/.test(l.replace(/"[^"]*"/g,'""'))),R=yz>=0?{tr:[],err:{m:'',ln:yz}}:K.run(L.map(l=>cevir(l).replace(/(\w+) \* ("[^"]*")/g,'$2 * $1').replace('print(print)','print("<built-in function print>")')).join('\n'),'py'),F=[];let v=Object.assign({},o&&o.v0),out=[],f=null,oz={};
+function calistir(L,o){const K=EXT.kod._t,/* yorumlayıcının gerçek Python'dan ayrıldığı üç yer */yz=L.findIndex(l=>/\([^()]*\b(else|for|if)\b|\(\s*in\b|\bin\s*\)/.test(l.replace(/"[^"]*"/g,'""'))),R=yz>=0?{tr:[],err:{m:'',ln:yz}}:K.run(L.map(l=>cevir(l).replace(/(\w+) \* ("[^"]*")/g,'$2 * $1').replace('print(print)','print("<built-in function print>")')).join('\n'),'py',{yerel:1}),F=[];let v=Object.assign({},o&&o.v0),out=[],f=null,oz={};
  R.tr.forEach(t=>{if(t.ln!=null){f={ln:t.ln,metin:L[t.ln],v0:v,v1:v,o0:out,o1:out,deg:null};const a=solT(L[t.ln]||'');if(a&&!/^\s*(if|for|else|print)\b/.test(L[t.ln]))f.deg=a;F.push(f)}else if(t.vars&&f){v=Object.assign({},t.vars);delete v._t;f.v1=v}else if(t.out&&f){out=t.out;f.o1=out}});
+ /* a = f(4): değer, fonksiyonun son satırı bitince gelir; kutuya iniş o satırda gösterilir */
+ F.forEach((a,i)=>{if(!a.deg||a.v1[a.deg]!==a.v0[a.deg])return;const k=a.deg,b=F.slice(i+1).find(b=>b.v1[k]!==b.v0[k]);if(b&&!b.deg&&/^\s/.test(b.metin)){a.deg=null;b.deg=k}});
  F.forEach((a,i)=>{const m=a.metin||'';if(/^\s*if\b/.test(m)){const n=F[i+1],gi=s=>s.match(/^\s*/)[0].length,ev=!!n&&n.ln===a.ln+1&&gi(n.metin)>gi(m);a.rz={t:ev?'evet':'hayır',f:ev?'#CDE8A8':'#F2B5A5'}}
   const g=m.match(/^\s*for\s+(\w+)/)||/kez tekrarla/.test(m)&&['','_t'];if(g){oz[a.ln]=(oz[a.ln]||0)+1;a.rz=g[1]==='_t'?{t:oz[a.ln]+'. tur',f:'#FFE58A'}:{t:g[1]+' = '+a.v1[g[1]],f:'#FFE58A'};a.dongu=1}});
  if(R.err){const h=hataSoz(R.err,L,v),son=F[F.length-1];if(son&&son.ln===R.err.ln&&!son.rz)son.hata=h;else F.push({ln:Math.max(0,Math.min(L.length-1,R.err.ln||0)),metin:L[R.err.ln]||'',v0:v,v1:v,o0:out,o1:out,deg:null,hata:h})}
@@ -89,7 +91,7 @@ function hataSoz(e,L,v){const m=e.m,l=(L[e.ln]||'').trim();let k=m.match(/«(.+?
  if(/Tırnak kapan/.test(m))return'Tırnağın biri eksik.';
  if(/girintili\) olmalı/.test(m))return'Bu satır içeriden başlamalı.';if(/Girinti/.test(m))return'Satırın başındaki boşluk yanlış.';if(/içeride en az/.test(m))return'İki noktadan sonra içeride bir satır olmalı.';
  if(/^(if|for|else)\b/.test(l)&&!/:$/.test(l))return'Satırın sonunda iki nokta (:) olmalı.';
- if(/toplanamaz/.test(m))return'Yazı ile sayı toplanmaz.';return'Bu satırı anlayamadım.'}
+ if(/toplanamaz/.test(m))return'Yazı ile sayı toplanmaz.';const bk=m.match(/^(\S+) (\d+) bilgi bekliyor, (\d+)/);if(bk)return`${bk[1]} ${bk[2]} bilgi istiyor, sen ${bk[3]} verdin.`;const ny=m.match(/^\[(-?\d+)\] yok/);if(ny)return`Listede ${ny[1]} numara yok. Saymaya 0’dan başlanır.`;return'Bu satırı anlayamadım.'}
 
 /* ================= ORTAK SAHNE =================
    o: {py?, arka(ex,g,s), ciz(ex,g,s), hiz(f,j,ex), neden(ex,R,H), cerceve?(L,ex), bek?, kutla?, ses?(f), canli?:{…}} */
@@ -98,7 +100,7 @@ function yap(ad,o){
  /* tepsi: parçalar satırlara dizilir */
  const tepsi=ex=>{const M=ex.mod==='canli'?ex.tus:ex.sec||[],en=ex.mod==='canli'?344:284,rh=KISA?40:44,R=[[]];let x=0;M.forEach((t,i)=>{const w=ku(t);if(x+w>en&&R[R.length-1].length){R.push([]);x=0}R[R.length-1].push({i,t,w});x+=w+8});const P=[];R.forEach((r,j)=>{const W=r.reduce((a,b)=>a+b.w+8,-8);let x=(ex.mod==='canli'?180:146)-W/2;r.forEach(k=>{P[k.i]={t:k.t,x:x+k.w/2,w:k.w,r:j};x+=k.w+8})});return{P,n:R.length,rh,h:Math.max(ex.mod==='canli'?0:KISA?64:70,R.length*rh+12)}};
  const bosS=ex=>({sl:ex.dolu||Array(yuvaN(ex)).fill(null),gi:ex.gir?ex.prg.map(l=>/^\s/.test(l)):null});
- const GM=new Map(),olc=(ex,s)=>{const d=!ex.prg?{h:0,D:[],L:[],RH:0,yc:()=>0}:duzen(s||bosS(ex),ex,o.py),T=ex.mod?KISA?284:300:KISA?212:226,tp=ex.mod&&ex.mod!=='oyun'?tepsi(ex):{P:[],n:0,h:0,rh:0},A=Math.min(ex.en||999,T-d.h-tp.h);return{d,tp,Y0:d.h,A,y1:d.h+A,H:d.h+A+tp.h,ty:r=>d.h+A+8+tp.rh*(r+.5)}};
+ const GM=new Map(),olc=(ex,s)=>{const d=!ex.prg?{h:0,D:[],L:[],RH:0,yc:()=>0}:duzen(s||bosS(ex),ex,o.py),T=ex.mod?KISA?284:300:KISA?212:226,tp=ex.mod&&ex.mod!=='oyun'?tepsi(ex):{P:[],n:0,h:0,rh:0},A=Math.max(o.azA||0,Math.min(ex.en||999,T-d.h-tp.h));return{d,tp,Y0:d.h,A,y1:d.h+A,H:d.h+A+tp.h,ty:r=>d.h+A+8+tp.rh*(r+.5)}};
  const metin=(ex,sl,gi)=>ex.prg.map((l,i)=>doldur(gi?(gi[i]?'    ':'')+l.trim():l,sl));
  const kos=(ex,L)=>o.cerceve?o.cerceve(L,ex):calistir(L);
  const hedef=ex=>{if(ex.hedefler)return null;let h=GM.get(ex);if(!h){h=kos(ex,metin(ex,ex.dogru||ex.dolu||[],ex.dgir?ex.prg.map((_,i)=>ex.dgir.includes(i)):ex.gir?bosS(ex).gi:null));if(GM.size>60)GM.clear();GM.set(ex,h)}return h};

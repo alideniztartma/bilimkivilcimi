@@ -146,7 +146,8 @@ function run(src,lang,opt){
   const G=new Map();let fns={},servos=new Set();
   const step=ln=>{if(++steps>MAXSTEP)throw kerr('Program hiç bitmiyor! Sonsuz döngü olabilir.',ln);tr.push({ln})};
   const emit=o=>{tr.push(o)};
-  const snap=()=>{if(lang!=='py')return;const o={};G.forEach((v,k)=>{if(typeof v!=='function'&&!(v&&v.k==='def'))o[k]=pyStr(v,true)});emit({vars:o})};
+  /* opt.yerel: fonksiyonun içindeyken parametre kutuları da gösterilir */
+  let ic=null;const snap=()=>{if(lang!=='py')return;const o={},ek=(v,k)=>{if(typeof v!=='function'&&!(v&&v.k==='def'))o[k]=pyStr(v,true)};G.forEach(ek);if(opt.yerel&&ic)ic.forEach(ek);emit({vars:o})};
   const print=s=>{out[out.length-1]+=s;out.push('');emit({out:out.slice(0,-1).slice()})};
   const look=(name,S,ln)=>{if(S&&S.has(name))return S.get(name);if(G.has(name))return G.get(name);
     if(lang==='ino'){const K={HIGH:1,LOW:0,OUTPUT:'OUTPUT',INPUT:'INPUT',INPUT_PULLUP:'INPUT',LED_BUILTIN:13,A0:14,A1:15,A2:16,A3:17,A4:18,A5:19};if(name in K)return K[name]}
@@ -170,8 +171,8 @@ function run(src,lang,opt){
     const j=i<0&&lang==='py'?o.length+i:i;if(!isInt(j)||j<0||j>=o.length)throw kerr(`[${i}] yok! Bu listede ${o.length} eleman var, sıra numarası en fazla ${o.length-1} olabilir.`,ln);return j};
   const call=(fn,args,ln)=>{if(++depth>40)throw kerr('Fonksiyon kendini çok fazla çağırdı.',ln);
     if(args.length!==fn.ps.length)throw kerr(`${fn.name} ${fn.ps.length} bilgi bekliyor, ${args.length} verildi.`,ln);
-    const S=new Map();fn.ps.forEach((p,i)=>S.set(p,args[i]));let r=null;
-    try{block(fn.body,S)}catch(e){if(e instanceof Ret)r=e.v;else{depth--;throw e}}depth--;return r};
+    const S=new Map();fn.ps.forEach((p,i)=>S.set(p,args[i]));let r=null;const once=ic;ic=S;if(opt.yerel&&fn.ps.length)snap();
+    try{block(fn.body,S)}catch(e){if(e instanceof Ret)r=e.v;else{depth--;throw e}}depth--;ic=once;return r};
   const builtin=(name,a,ln)=>{
     if(lang==='py'){switch(name){
       case 'print':print(a.map(x=>pyStr(x)).join(' '));return null;
