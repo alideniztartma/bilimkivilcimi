@@ -556,7 +556,7 @@ function showMoment(k){
   const go=()=>{if(!L||L.kilit)return;clearTimeout(L.momT);if(L.state==='moment'){b.style.visibility='';showEx()}};
   const mo=$('#lbody .moment');if(mo)mo.addEventListener('click',go);
   /* Çizgi roman açılışı kendiliğinden geçmez: çocuk kareleri kendi hızında okur */
-  if(k==='acilis'&&CIZGI.acik){b.className='b3';b.textContent='Başla';b.style.visibility='';/* hikâye bitmeden başlanmaz */const ders=L;ders.kilit=true;b.disabled=true;CIZGI.acilisSes(L.lesson,()=>{if(L!==ders)return;ders.kilit=false;if(L.state==='moment')b.disabled=false});return}
+  if(k==='acilis'&&CIZGI.acik){b.className='b3';b.textContent='Başla';b.style.visibility='';/* hikâye bitmeden başlanmaz */const ders=L;ders.kilit=true;b.disabled=true;CIZGI.acilisSes(L.lesson,()=>{if(L!==ders)return;ders.kilit=false;if(L.state==='moment'){b.disabled=false;b.classList.add('cz-hazir')}});return}
   if(k==='boss'&&CIZGI.acik)CIZGI.SES.davul();else if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else if(k==='acilis')sfx.chirp();else sfx.win();if(k!=='acilis')haptic('heavy');clearTimeout(L.momT);
   if(k==='acilis'&&S.tts&&canSpeak)speak(L.lesson.title+'. '+L.lesson.is);
   L.momT=setTimeout(go,k==='acilis'?(S.tts?3200:1900):k==='boss'?(reduce?700:CIZGI.acik?1500:1000):reduce?600:850)}

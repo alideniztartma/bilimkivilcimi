@@ -50,7 +50,7 @@ function yildiz(rx,ry){let d='';for(let i=0;i<22;i++){const a=i/22*Math.PI*2-.2,
 function sozSvg(t,b,renk){const w=[...t].length*21+(b==='y'?64:18),h=b==='y'?96:52;
  return `<svg viewBox="${-w/2} ${-h/2} ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${b==='y'?`<path d="${yildiz(w/2-5,h/2-6)}" transform="translate(3 4)" fill="${I}" opacity=".35"/><path d="${yildiz(w/2-5,h/2-6)}" fill="${GK.gold}" stroke="${I}" stroke-width="3" stroke-linejoin="round"/>`:''}<text y="11" text-anchor="middle" fill="${renk||(b==='y'?'#FFF8EC':GK.ember)}" stroke="${I}" stroke-width="6" stroke-linejoin="round" paint-order="stroke">${esc(t)}</text></svg>`}
 function yaz(kutu,t,x,y,b,renk,ol){if(!kutu||!t)return;const R=kutu.getBoundingClientRect();if(R.width<40)return;
- const n=document.createElement('div');n.className='cz-soz '+(b||'y');n.setAttribute('aria-hidden','true');n.innerHTML=sozSvg(t,b,renk);if(ol)['width','height'].forEach(k=>n.firstChild.setAttribute(k,n.firstChild.getAttribute(k)*ol));const eski=kutu.querySelectorAll('.cz-soz');if(eski.length>2)eski[0].remove();
+ const n=document.createElement('div');n.className='cz-soz '+(b||'y');n.setAttribute('aria-hidden','true');n.innerHTML=sozSvg(t,b,renk);if(ol)['width','height'].forEach(k=>n.firstChild.setAttribute(k,n.firstChild.getAttribute(k)*ol));if((b||'y')==='y')kutu.querySelectorAll('.cz-soz.y').forEach(e=>e.remove());const eski=kutu.querySelectorAll('.cz-soz');if(eski.length>2)eski[0].remove();
  const w=+n.firstChild.getAttribute('width'),h=+n.firstChild.getAttribute('height');n.style.left=Math.max(w/2+2,Math.min(R.width-w/2-8,x))+'px';n.style.top=Math.max(h/2+2,Math.min(R.height-h/2-4,y))+'px';n.style.setProperty('--r',(-10+Math.random()*16).toFixed(1)+'deg');
  kutu.appendChild(n);setTimeout(()=>n.remove(),RM()?900:1050)}
 const yenile=(n,c,ms)=>{if(RM()||!n)return;n.classList.remove(c);void n.getBoundingClientRect();n.classList.add(c);setTimeout(()=>n.classList.remove(c),ms)};
@@ -62,6 +62,7 @@ function ses(k){
  let [t,s,x,y,b]=E;const gen=E===EVRENSEL[k]&&k!=='yanlis';if(s&&SES[s])SES[s]();if(gen&&sah.kutu.querySelector('.cz-soz'))t='';/* genel söz köşede, küçük ve tek durur; sahneyi kapatmaz */
  const st=sah.st(),v=z=>typeof z==='function'?z(st,sah.ex):z,g=performance.now();
  if(t&&g>sus&&g-(sonT[t]||0)>(k==='tick'?620:180)){sonT[t]=g;const r=sah.svg.getBoundingClientRect(),q=sah.kutu.getBoundingClientRect(),o=r.width/360;yaz(sah.kutu,t,(r.left-q.left)+v(x)*o,(r.top-q.top)+v(y)*o,b,null,gen?.62:0)}
+ const r0=sah.svg.getBoundingClientRect(),q0=sah.kutu.getBoundingClientRect(),o0=r0.width/360,X=(r0.left-q0.left)+v(x)*o0,Y=(r0.top-q0.top)+v(y)*o0;if(g>sus&&g-(sonT['*'+k]||0)>160){sonT['*'+k]=g;if(k==='thud')CANLI.toz(sah.kutu,X,gen?q0.height*.72:Y+26*o0,E[1]==='gum'?1.3:1);else if((k==='coin'||k==='on')&&!gen)CANLI.kivilcim(sah.kutu,X,Y)}
  if(b==='c'&&k==='whoosh')yenile(sah.kutu,'cz-hizli',420);if(k==='thud'){yenile(sah.kutu,'cz-sars',320);if(typeof haptic==='function')haptic('heavy')}
  return !!s}
 /* Motorlar kurdukları sahneyi bildirir */
@@ -82,6 +83,7 @@ function sonuc(ok,ex){if(!acik)return;const canli=sah&&sah.svg.isConnected,K=can
   /* Sahne kendi sesini söylüyorsa üstüne ikinci yazı binmez; yanlışta tek söz TÜH! olur */
   if(!ok)sus=performance.now()+1000;
   setTimeout(()=>{if(host.isConnected&&!(ok&&canli&&host.querySelector('.cz-soz')))yaz(host,ok?IYI[Math.random()*IYI.length|0]:'TÜH!',r.left-q.left+r.width*(canli?.5:.62),r.top-q.top+(canli?Math.min(66,r.height*.18):6),'y',ok?null:'#F6C9B4',canli&&r.height<250?.66:canli?.9:.8)},ok?canli?240:60:0)}
+ CANLI.tepki($('#lbody .qh .anka'),ok?'jump':'shake');if(canli){sah.kutu.querySelectorAll('svg.anka').forEach(a=>CANLI.tepki(a,ok?'jump':'shake'));if(ok)CANLI.kagit(sah.kutu,ex.boss?24:12)}
  if(canli){if(ok)yenile(sah.kutu,'cz-isin',900);else yenile(sah.kutu,'cz-sars',320);
   if(ok)sonOk={ex,svg:sah.svg,se:sah.ex}}
  ok?SES.oldu():SES.tuh()}
@@ -94,10 +96,11 @@ const kareSvg=(ic)=>`<svg viewBox="0 -36 360 226" preserveAspectRatio="xMidYMax 
 function acilis(l){const d=D[l.id];if(!acik||!d)return'';
  return `<div class="moment cz-acilis" role="status"><h2>${esc(l.title.replace(/^Görev:\s*/,''))}</h2>${d.kare.map((k,i)=>`<div class="cz-kare" style="--i:${i}">${kareSvg(k.ic())}<b class="cz-balon ${k.kuy||'sol'}" style="${k.yer}">${esc(k.soz)}</b></div>`).join('')}<p class="cz-serh">${esc(d.is||l.is)}</p></div>`}
 /* Kareler sırayla düşerken sesleri de düşer; hikâye (açıksa sesli okuma da) bitince bitti() çağrılır, Başla o zaman açılır */
-function acilisSes(l,bitti){const d=D[l.id],kok=$('#lbody .cz-acilis');zaman.forEach(clearTimeout);zaman=[];if(!d||!kok){bitti&&bitti();return}let okundu=!(S.tts&&canSpeak);const t0=performance.now(),EN=950+d.kare.length*850;
+function acilisSes(l,bitti){const d=D[l.id],kok=$('#lbody .cz-acilis');zaman.forEach(clearTimeout);zaman=[];if(!d||!kok){bitti&&bitti();return}let okundu=!(S.tts&&canSpeak);if(!RM()){kok.querySelectorAll('.cz-kare').forEach((k,i)=>{CANLI.sirala(k.firstElementChild,.34+i*.85)});CANLI.olc()}
+ const t0=performance.now(),EN=950+d.kare.length*850;
  const bak=()=>{const g=performance.now()-t0;if(g>=EN&&(okundu||g>12000))bitti&&bitti();else zaman.push(setTimeout(bak,okundu?Math.max(20,EN-g):200))};bak();
  const ek=(ms,f)=>zaman.push(setTimeout(()=>{if(kok.isConnected)f()},ms));
- SES.sayfa();d.kare.forEach((k,i)=>{ek(260+i*850,SES.kare);if(k.ses)ek(520+i*850,SES[k.ses]||sfx[k.ses])});ek(260+d.kare.length*850,()=>sfx.chirp());
+ SES.sayfa();d.kare.forEach((k,i)=>{ek(260+i*850,SES.kare);if(k.ses)ek(520+i*850,SES[k.ses]||sfx[k.ses]);ek(620+i*850,()=>CANLI.konus(kok.querySelectorAll('.cz-kare')[i]))});ek(260+d.kare.length*850,()=>sfx.chirp());
  if(!okundu)speak([l.title].concat(d.kare.map(k=>k.soz),d.is||l.is).join('. ')).then(()=>{const son=()=>{if(!nativeTTS()&&window.speechSynthesis&&speechSynthesis.speaking)setTimeout(son,150);else okundu=true};setTimeout(son,300)},()=>{okundu=true})}
 /* ---------- Bitiş: çocuğun oynadığı karelerden bir sayfa ---------- */
 function son(m){if(!acik)return'';cek();if(m!=='lesson'||albüm.length<3)return'';const s=[],gor=new Set();

@@ -7,7 +7,7 @@
 (function(){
 const {S2,S3,Anka,golge,dunya,yazi}=OC,GOK={atolye:'#F1E2BF',lab:'#E6EFE9',gece:'#2C3452',saha:'#DCE6EC',bahce:'#D6E9EA'};
 const parca=p=>{if(p[0]==='<')return p;const [k,x,s,c,y,r]=p.split(' '),z=+s;if(k[0]==='!')return `<g transform="translate(${x} ${y||60})"><g class="${c&&c!=='-'?'cz-'+c:''}">${yazi(0,0,k.slice(1),{s:z,c:GK.ember})}</g></g>`;
- const yy=y&&y!=='-'?+y:162-37*z;return (y&&y!=='-'?'':golge(+x,162,40*z))+`<g transform="translate(${x} ${yy.toFixed(1)})${r?` rotate(${r})`:''} scale(${z})"><g class="${c&&c!=='-'?'cz-'+c:''}">${iaRes(k)}</g></g>`};
+ const yy=y&&y!=='-'?+y:162-37*z;return (y&&y!=='-'?'':golge(+x,162,40*z))+`<g transform="translate(${x} ${yy.toFixed(1)})${r?` rotate(${r})`:''} scale(${z})" data-r="${k}"${y&&y!=='-'?' data-h':''}><g class="${c&&c!=='-'?'cz-'+c:''}">${iaRes(k)}</g></g>`};
 const HAL={wow:'cz-tit',cheer:'cz-zip',sad:'cz-sal',think:'',happy:'',sleep:'',love:'cz-zip'};
 const kare=(ort,[soz,ses,m,yan,ic])=>{const x=yan==='g'?296:64,h=m==='cheer'?108:98;return{soz,ses,kuy:yan==='g'?'sag':'sol',yer:(yan==='g'?'right':'left')+':25%;top:6%',
  ic:()=>`<rect y="-40" width="360" height="44" fill="${GOK[ort]}"/>${dunya(190,150,ort)}${ic.filter(Boolean).map(parca).join('')}${golge(x,169,h*.36)}<g class="${HAL[m]||''}">${Anka(x,170,h,m)}</g>`}};

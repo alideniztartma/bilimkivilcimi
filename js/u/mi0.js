@@ -13,7 +13,7 @@ RES.egik=v=>`<path d="M0 6L-16 38H16Z" fill="${GK.rust}" ${S3}/><g transform="ro
 
 /* ===== İt ya da çek =====
    {ne:'kutu',hedef:'uzak'|'yakin',sec?:1 (iki düğme), liste?:[[ne,hedef],...], iki?:1 (iki yer de görünür, tahmin için)} */
-const YER={uzak:306,yakin:134},BAS=216;
+const YER={uzak:306,yakin:134},BAS=216,HIZ={top:6.6,portakal:6.6,karpuz:4.8,kutu:3.9,robot:3.5};/* ağır nesne yavaş gider */
 OYN.itcek={yuk:ex=>ex.sec?322:250,kes:()=>250,ip:'İt ya da çek.',
  L:ex=>ex.liste||[[ex.ne,ex.hedef]],
  coz(ex){return this.L(ex).map(x=>!ex.sec?'o':x[1]==='uzak'?'it':'cek')},
@@ -30,8 +30,8 @@ OYN.itcek={yuk:ex=>ex.sec?322:250,kes:()=>250,ip:'İt ya da çek.',
   `<g data-k="o" ${ex.sec?'':'data-c'} aria-label="Oyuncak"><rect x="${BAS-44}" y="120" width="88" height="88" fill="transparent"/><g data-a="obj">${iaRes(e[0])}</g></g>`+
   (ex.sec?`<rect y="242" width="360" height="80" fill="#EFE3C8"/><path d="M0 242H360" stroke="${I}" stroke-width="3"/>`+tus('it',96,284,152,56,'İt',{c:GK.ember,s:20,ic:''})+tus('cek',264,284,152,56,'Çek',{c:GK.blue,s:20}):'')},
  hareket(svg,s,dt,A,ex){const L=this.L(ex),e=L[Math.min(s.n,L.length-1)];s.t+=dt;if(s.n>=L.length)s.son+=dt;s.y=Math.max(0,s.y-dt*420);
-  if(s.f==='it'){if(s.t<.32)s.ax+=(s.x-58-s.ax)*Math.min(1,dt*14);else{if(!s.v){s.v=1;A.ses('thud')}s.x+=(YER.uzak-s.x)*Math.min(1,dt*5);s.ax=Math.min(s.x-54,YER.uzak-70)}}
-  else if(s.f==='cek'){if(s.t>.25)s.x+=(YER.yakin-s.x)*Math.min(1,dt*4.5)}
+  if(s.f==='it'){if(s.t<.32)s.ax+=(s.x-58-s.ax)*Math.min(1,dt*14);else{if(!s.v){s.v=1;A.ses('thud')}s.x+=(YER.uzak-s.x)*Math.min(1,dt*(HIZ[e[0]]||4));s.ax=Math.min(s.x-54,YER.uzak-70)}}
+  else if(s.f==='cek'){if(s.t>.25)s.x+=(YER.yakin-s.x)*Math.min(1,dt*((HIZ[e[0]]||4)-.3))}
   else if(!s.f&&s.n<L.length)s.ax+=(56-s.ax)*Math.min(1,dt*8);
   if(s.f&&s.t>1.25&&!s.d){const ok=(s.f==='it')===(e[1]==='uzak');if(ex.iki){s.d=1}else if(ok){s.d=1;A.ses('coin');s.n++;s.son=0;if(s.n<L.length)s.bek=.55}else{s.d=2;A.yanlis('');s.bek=.5}}
   if(s.bek!=null&&(s.bek-=dt)<=0){const y=s.d===1;s.bek=null;s.f=null;s.mesgul=false;s.d=0;s.v=0;s.t=0;s.x=BAS;s.y=y?190:0;A.yenile();return}
@@ -130,7 +130,7 @@ dersYaz('mig',{v:2,is:'Bozulan oyuncakları tamir edelim!',ogren:[['araba:y','Te
 
 /* ================= ÇİZGİ ROMAN AÇILIŞLARI (js/cizgi.js) =================
    Her derste iki kare: önce sorun, sonra bugünkü iş. Söz en çok 4 kelime. 360×190, zemin 150'de. */
-const R=(k,x,y,s,c,r)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''} scale(${s})"><g class="${c||''}">${iaRes(k)}</g></g>`,gok=t=>`<rect y="-40" width="360" height="44" fill="${t==='atolye'?'#F1E2BF':'#D6E9EA'}"/>`+dunya(190,150,t),An=(x,y,s,m,c)=>`${golge(x,y,s*.36)}<g class="${c||''}">${Anka(x,y,s,m)}</g>`;
+const R=(k,x,y,s,c,r)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''} scale(${s})" data-r="${k}"><g class="${c||''}">${iaRes(k)}</g></g>`,gok=t=>`<rect y="-40" width="360" height="44" fill="${t==='atolye'?'#F1E2BF':'#D6E9EA'}"/>`+dunya(190,150,t),An=(x,y,s,m,c)=>`${golge(x,y,s*.36)}<g class="${c||''}">${Anka(x,y,s,m)}</g>`;
 CIZGI.yaz('mi1',{kare:[
  {ic:()=>gok('bahce')+R('kutu',150,134,.62)+R('robot',322,128,.7)+An(62,168,88,'wow','cz-tit')+R('karpuz',262,146,.62)+R('top',204,160,.55,'cz-sal'),soz:'Oyuncaklar dağılmış!',yer:'left:18%;top:7%',ses:'patir'},
  {ic:()=>gok('bahce')+`<ellipse cx="302" cy="160" rx="46" ry="12" fill="${GK.yellow}" ${S2}/>`+R('kutu',212,140,.8,'cz-tit')+An(130,168,112,'cheer')+`<g class="cz-sal"><path d="M262 130h34M284 116l16 14-16 14" fill="none" stroke="${GK.ember}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`,soz:'Haydi, toplayalım!',yer:'left:40%;top:7%',ses:'gum'}]});
