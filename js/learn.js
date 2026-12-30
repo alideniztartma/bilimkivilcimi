@@ -466,11 +466,17 @@ function showEx(){
   addHint(L.cur.ex,ex);
   if(typeof flowAssist==='function')flowAssist(L.cur,L);
 }
+/* Cevaptan sonra doğru/yanlış panelinin gelme süresi (milisaniye). Oyunun bütün ritmi buradan ayarlanır: küçült, daha çabuk gelir.
+   Çocuk önce dokunduğu şeyin sonucunu görür, panel hemen arkasından gelir. Resimli ve yazılı sorular ile kendi kendine biten
+   sahneler bu sürenin bir kısmını bekler (check'in döndürdüğü bekle: 0-1). Hız turunda beklenmez. */
+const PANEL_SURE=700;
+const panelBekle=k=>new Promise(r=>setTimeout(r,L&&L.mode==='speed'?0:PANEL_SURE*k));
 async function mainBtn(){
   const btn=$('#lbtn');if(btn.disabled||!L||L.checking)return;
   if(L.state==='q'){
     btn.disabled=true;const ex=L.queue[0],lesson=L,cur=L.cur;lesson.checking=true;
     let r;try{r=await cur.check()}catch(err){console.error('Alıştırma kontrolü',err);if(L===lesson&&L.cur===cur){lesson.checking=false;showEx();toast('Bir kez daha dene.')}return}
+    if(L===lesson&&!r.more&&!r.silent&&r.bekle!==0)await panelBekle(r.bekle||.6);
     if(L!==lesson||L.cur!==cur||L.state!=='q')return;lesson.checking=false;
     if(r.more){btn.textContent=r.btn||'Devam';btn.disabled=false;return}
     L.cur.el.classList.add('lock-ui');

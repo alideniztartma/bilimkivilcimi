@@ -20,8 +20,9 @@
 @keyframes optPick{0%{scale:1}35%{scale:1.035;translate:0 -3px}100%{scale:1;translate:0 0}}
 .opt.hinted,.chip.hinted{transition:opacity .3s}
 
-/* ---------- Ders: sonuç ilk karede görünür, Anka ve şık animasyonları sürer ---------- */
-.lfoot.ok,.lfoot.bad,.lfoot.warn{animation:none;transition:none}
+/* ---------- Ders: sonuç paneli aşağıdan yumuşakça gelir (ne zaman geleceği: js/learn.js PANEL_SURE) ---------- */
+.lfoot.ok,.lfoot.bad,.lfoot.warn{animation:panelGel .28s cubic-bezier(.22,.9,.3,1) both;transition:none}
+@keyframes panelGel{from{translate:0 46px;opacity:0}to{translate:0 0;opacity:1}}
 .lfoot.ok .fb>div:not(.fa),.lfoot.bad .fb>div:not(.fa),.lfoot.warn .fb>div:not(.fa){animation:none}
 .lfoot.ok #lbtn,.lfoot.bad #lbtn,.lfoot.warn #lbtn{animation:none}
 #lesson button{touch-action:manipulation}

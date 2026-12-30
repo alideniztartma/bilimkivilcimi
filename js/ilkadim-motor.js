@@ -107,11 +107,11 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
      bitiyorsa 'doğru' paneli hemen çıkar. Asıl sahne canlandırmasını arkada sürdürür. */
   const kesin=()=>{if(!D.hareket||D.elle)return false;/* elle: sonucu çocuğun eli belirler (js/u/u10.js kosu) */let s,kotu=false;try{s=structuredClone(st)}catch(e){return false}
    const V=svg.cloneNode(false),B={ses(){},de(){},cocuk:el,miss:A.miss,yanlis(){kotu=true},yenile(){V.innerHTML='<g class="ia-c">'+D.ciz(s,ex)+'</g>'}};
-   try{B.yenile();for(let i=0;i<170&&!kotu;i++){if(D.bitti(s,ex))return true;D.hareket(V,s,.05,B,ex)}}catch(e){}return false};
-  const son=()=>{if(fin)return;fin=true;F.innerHTML='';if(!CIZGI.acik)iaSnd('yay');
+   try{B.yenile();for(let i=0;i<400&&!kotu;i++){if(D.bitti(s,ex))return true;D.hareket(V,s,.05,B,ex)}}catch(e){}return false};
+  let sonDok=0,bekle=.4;/* son dokunuştan panele PANEL_SURE geçsin; sahne zaten sürdüyse az beklenir */const son=()=>{if(fin)return;fin=true;bekle=Math.max(.4,1-(performance.now()-sonDok)/PANEL_SURE);F.innerHTML='';if(!CIZGI.acik)iaSnd('yay');
    $('.ia-yld',svg).innerHTML=Array.from({length:9},(_,i)=>{const a=i*40*Math.PI/180,r=70+(i%3)*26;return `<path class="ia-y" style="--dx:${(Math.cos(a)*r*1.5).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--d:${(i%3)*.05}s" transform="translate(180 ${H/2-20})" d="M0 -11L3.3 -3.3L11 0L3.3 3.3L0 11L-3.3 3.3L-11 0L-3.3 -3.3Z" fill="${['#EBC27A','#D9822B','#FFF3C4'][i%3]}" stroke="#2F2E24" stroke-width="1.5"/>`}).join('');
-   if(!ex.ilk)A.de(ex.neden||'Doğru!','ok');o.done=true;c.ch(true)};
-  const bak=()=>{if(!fin&&D.bitti(st,ex))son()},bak2=()=>{bak();if(!fin&&kesin())son()};
+   if(!ex.ilk)panelBekle(bekle).then(()=>A.de(ex.neden||'Doğru!','ok'));o.done=true;c.ch(true)};
+  const bak=()=>{if(!fin&&D.bitti(st,ex))son()},bak2=()=>{sonDok=performance.now();bak();if(!fin&&kesin())son()};
   const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak2()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};
   svg.addEventListener('pointerdown',e=>{if(dg||fin||e.button>0)return;quiet=false;const t=e.target.closest('[data-d],[data-r],[data-c],[data-an]');if(!t||!G.contains(t))return;if(t.hasAttribute('data-an')){e.preventDefault();dokun(t.getAttribute('data-k'));return}/* an: basar basmaz */const p=pt(e);
@@ -139,7 +139,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
     if(el.isConnected&&!document.hidden){if(D.hareket&&!(dg&&!dg.r&&!dg.c))D.hareket(svg,st,iaRM()&&!D.elle?dt*5:dt,A,ex);bak();
      const bos=now-last;if(!F.firstChild&&!dg&&!fin&&(ilkEl?bos>5000:bos>900)){ilkEl=true;elGoster()}}
     requestAnimationFrame(loop)};requestAnimationFrame(loop)}
-  o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.neden||ex.tip,goster:!ex.ilk})}};
+  o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.neden||ex.tip,goster:!ex.ilk,bekle})}};
 
 /* Sahnenin en üst ve en alt rengi: sahne ekrandaki boşluğa yayılınca kenarlar bu renklerle dolar */
 function iaZemin(stage,svg,H){try{let u=null,a=null;svg.querySelectorAll('.ia-c>rect').forEach(r=>{const g=k=>+(r.getAttribute(k)||0),f=r.getAttribute('fill');if(!/^#/.test(f||'')||g('width')<360||g('x')>0||g('y')>=H)return;if(g('y')<=0&&!u)u=f;if(g('y')+g('height')>=H-1)a=f});

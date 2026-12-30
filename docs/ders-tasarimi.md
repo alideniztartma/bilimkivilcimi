@@ -14,7 +14,7 @@ Duolingo, Brilliant ve Khan Academy Kids'in herkese açık yazılarından yalnı
 
 ## Dersin iskeleti (uzunluk konunun zorluğuna göre, 5-14 adım)
 **Uzunluk ölçüsü (30 Aralık 2026):** Aynı şeyi ikinci kez soran adım yazılmaz. Çocuğun günlük hayattan bildiği kolay fikir (itmek, yuvarlanmak, aç-kapa) 5-6 adım. Bir yeni kural getiren ders 6-8. Birkaç kuralı ya da hesabı birleştiren zor ders 8-11. İlk Adım dersi en çok 8. Bir adımı silince çocuğun öğrendiği bir şey eksilmiyorsa o adım fazladır. Yanlış yapan çocuk için tekrar zaten sonda geri gelir.
-Cevap paneli hemen çıkar: `sor`da sahne arkada oynar, `oyna`da sonuç kesinleşince (sahnenin kopyası ileri sarılır) beklenmez. Yeni sahnede `bitti` süre beklese de sorun değil, ama başarı başka dokunuş gerektirmeden gelmeli.
+Cevap paneli `PANEL_SURE` (js/learn.js, 700 ms) sonra yumuşakça gelir; çocuk önce sonucu görür, uzun canlandırmanın bitmesini beklemez: `sor`da sahne arkada oynar, `oyna`da sonuç kesinleşince (sahnenin kopyası ileri sarılır) beklenmez. Yeni sahnede `bitti` süre beklese de sorun değil, ama başarı başka dokunuş gerektirmeden gelmeli.
 1. `oyna` kolay: hemen bir şey yap. 2. `sor` ya da ikinci `oyna`: aynı sahnede bir değişiklik. 3. `kelime`: yaptığının adı. 4-5. `sor`, `sor`: iki farklı durum, cevapları farklı. 6. Hızlı resimli adım (`evet`, `sec`, `topla`). 7. `oyna` biraz zor (`sv`). 8. Gerekirse ikinci `kelime` ve hemen ardından onu kullanan `sor`. 9-10. `sor`/`oyna`: işin ince noktası, sık yapılan yanılgı. 11. `boss:true` `oyna`: hepsi birlikte.
 Görev dersleri (`...g`) ünitedeki fikirleri karıştırır, `gorev:{h,p,son}` hikâyesi vardır, 8-10 adımdır, yeni kelime öğretmez.
 

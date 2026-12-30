@@ -40,11 +40,11 @@ EXT.sor={btn:'Bakalım',hintFirst:true,
   el.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)sec(+b.dataset.i)});
   o.key=k=>sec(ord[+k-1]);o.ready=()=>sel>=0;
   o.check=async()=>{o.done=true;el.classList.add('lock-ui');
-   /* Doğru ya da yanlış hemen görünür; sahne arkada oynar ve nedenini gösterir, çocuk isterse beklemeden geçer */
-   if(P&&(ex.oynat||[]).length)P.oyna(true);
+   /* Önce sahne kıpırdar, sonra şıkların rengi ve panel birlikte gelir (PANEL_SURE); sahne arkada oynamayı sürdürür */
+   const oy=P&&(ex.oynat||[]).length;if(oy){P.oyna(true);await panelBekle(1)}
    B.forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a);b.classList.toggle('sol',i!==ex.a&&i!==sel)});
    if(resli&&Array.isArray(ex.opts[ex.a])&&ex.opts[ex.a][2]){const p=B.find(b=>+b.dataset.i===ex.a);$('.ia-pic',p).outerHTML=iaPic(ex.opts[ex.a][2])}
-   return{ok:sel===ex.a,ans:K[ex.a].t,mono:ex.mono,tip:ex.neden||ex.tip,goster:!!ex.neden}}}};
+   return{ok:sel===ex.a,ans:K[ex.a].t,mono:ex.mono,tip:ex.neden||ex.tip,goster:!!ex.neden,bekle:oy?0:.6}}}};
 
 EXT.kelime={btn:'Devam',
  build(ex,c){const {el,o}=c;
