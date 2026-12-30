@@ -407,7 +407,7 @@ function startMode(mode,o={}){
   else if(mode==='place')ex=typeof placeStart==='function'?placeStart(o):null;
   if(!ex||!ex.length){toast(o.safetyBlocked?'Önce güvenlik dersini bitir.':o.tekrar?'Bugün tekrar edecek ders kalmadı.':'Önce birkaç ders bitirmelisin.');if(o.tekrar&&typeof tkSpy==='function'){renderPath()}return}
   L=Object.assign({mode,queue:ex,total:mode==='speed'?0:mode==='place'?o.total:ex.length,done:0,misses:0,first:new Set(),combo:0,maxCombo:0,t0:Date.now(),robotOK:0,cur:null,state:'q',score:0,gradable:gradables(ex).length},o);
-  $('#lesson').hidden=false;document.body.style.overflow='hidden';lessonBg(true);
+  $('#lesson').hidden=false;document.body.style.overflow='hidden';lessonBg(true);CIZGI.basla(L);
   $('#lclose').innerHTML=ic('x',28);
   if(mode==='speed'){L.end=Date.now()+60000;clearInterval(timerI);timerI=setInterval(tickTimer,250)}
   renderHead();if(L.lesson&&L.lesson.gorev&&(mode==='lesson'||mode==='preview'))showGorev();else if(L.lesson&&L.lesson.is&&mode==='lesson'&&ex[0].t!=='story')showMoment('acilis');else showEx();
@@ -455,6 +455,7 @@ function showEx(){
   if(ex.sahne&&L.sonSahne===ex.sahne)L.cur.el.classList.add('ayni');L.sonSahne=ex.sahne||null;
   if(L.yeniden&&L.yeniden.has(ex))L.cur.el.insertAdjacentHTML('afterbegin',`<div class="kv-band" role="note">${ic('loop',18)} Bir daha bakalım</div>`);
   else if(ex.hatirla)L.cur.el.insertAdjacentHTML('afterbegin',`<div class="kv-band" role="note">${ic('bulb',18)} Hatırlıyor musun?</div>`);
+  CIZGI.kare(L.cur.el,ex,!!(L.yeniden&&L.yeniden.has(ex)),L.cur.el.classList.contains('ayni'));
   body.innerHTML='';body.appendChild(L.cur.el);body.scrollTop=0;
   btn.textContent=L.cur.btnText?L.cur.btnText:ex.t==='story'?'Maceraya başla':ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':(typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].btn)||'Kontrol et';
   btn.disabled=!L.cur.ready();
@@ -485,13 +486,13 @@ async function mainBtn(){
       if(L.mode==='speed')L.score++;
       if(L.mode==='mistakes'&&ex.id)delete S.wrong[ex.id]}
     else if(free){if(!extra)L.combo=0;sfx.tap()}
-    else{const firstMiss=!L.first.has(ex);L.combo=0;L.wrongRun=(L.wrongRun||0)+1;L.misses++;L.first.add(ex);sfx.bad();
+    else{const firstMiss=!L.first.has(ex);L.combo=0;L.wrongRun=(L.wrongRun||0)+1;L.misses++;L.first.add(ex);if(!CIZGI.acik)sfx.bad();
       if(ex.id&&EXBYID[ex.id]&&L.mode!=='place'&&L.mode!=='preview')S.wrong[ex.id]=1;
       if(kalpli()&&firstMiss&&!ex.guvenlik){S.hearts=Math.max(0,S.hearts-1);if(!S.heartAt)S.heartAt=Date.now();renderStats()}
       save();renderHead()}
     if(L.mode==='speed'){advance(ok);return}
     if(L.mode==='exam'&&typeof bossHit==='function')bossHit(ok);
-    const hb=$('#lhint');if(hb)hb.hidden=true;const foot=$('#lfoot');foot.className='lfoot '+(ok?'ok':free?'warn':'bad');
+    const hb=$('#lhint');if(hb)hb.hidden=true;const foot=$('#lfoot');foot.className='lfoot '+(ok?'ok':free?'warn':'bad');if(ok||!free)CIZGI.sonuc(ok,ex);
     /* Art arda ikinci yanlışta Anka 'Doğru cevap:' yerine cesaret verir, doğrusu altında yazar */
     const enc=!ok&&(L.wrongRun||0)>=2,pk=v=>Array.isArray(v)?pickL(v):v,okLine=L.combo===8?pk(ANKA.combo8):L.combo===5?pk(ANKA.combo5):L.combo===3?pk(ANKA.combo3):comeback&&ANKA.comeback?pickL(ANKA.comeback):pickL(ANKA.ok);
     if(free){$('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>${extra?'Güzel deneme! Birlikte öğreniyoruz.':'Güzel tahmin! Şimdi nedenini öğrenelim.'}</h3>${r.ans?`<p>Doğrusu: ${esc(r.ans)}</p>`:''}${r.tip?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;btn.textContent='Devam';btn.className='b3 warn';btn.disabled=false;L.state='fb';btn.focus();return}
@@ -549,14 +550,16 @@ function bossHtml(){const sp=Array.from({length:10},(_,i)=>`<i style="--a:${i*36
   return `<div class="moment mo-boss" role="status"><div class="mo-stage"><div class="mo-sun"></div><div class="mo-spark">${sp}</div><div class="mo-ank">${anka('wow',190,undefined,'act-jump')}</div><div class="mo-fl">${fi('flame',62)}</div></div>
     <span class="lbl bosstag">${L.queue.length===1?'SON SORU':'ZORLU SORU'}</span><h2 class="mo-h">BÜYÜK MEYDAN OKUMA</h2><p class="mo-p">${bossGem()?'İlk denemede bilirsen <b>+3 mozaik taşı</b> senin!':'Bütün öğrendiklerini topla. Hazır mısın?'}</p></div>`}
 function showMoment(k){
-  L.state='moment';const hb=$('#lhint');if(hb)hb.hidden=true;$('#lbody').innerHTML=k==='boss'?bossHtml():k==='acilis'?acilisHtml(L.lesson):momentHtml(k,L);$('#lfoot').className='lfoot';$('#fb').classList.remove('adapt-fb');$('#fb').innerHTML='';
+  L.state='moment';const hb=$('#lhint');if(hb)hb.hidden=true;$('#lbody').innerHTML=k==='boss'?bossHtml():k==='acilis'?CIZGI.acilis(L.lesson)||acilisHtml(L.lesson):momentHtml(k,L);$('#lfoot').className='lfoot';$('#fb').classList.remove('adapt-fb');$('#fb').innerHTML='';
   /* Duolingo'daki gibi: buton yok, kısa kutlama kendiliğinden geçer; ekrana dokununca hemen geçer */
   const b=$('#lbtn');b.disabled=true;b.style.visibility='hidden';
   const go=()=>{clearTimeout(L.momT);if(L&&L.state==='moment'){b.style.visibility='';showEx()}};
   const mo=$('#lbody .moment');if(mo)mo.addEventListener('click',go,{once:true});
-  if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else if(k==='acilis')sfx.chirp();else sfx.win();if(k!=='acilis')haptic('heavy');clearTimeout(L.momT);
+  /* Çizgi roman açılışı kendiliğinden geçmez: çocuk kareleri kendi hızında okur */
+  if(k==='acilis'&&CIZGI.acik){b.className='b3';b.textContent='Başla';b.disabled=false;b.style.visibility='';CIZGI.acilisSes(L.lesson);return}
+  if(k==='boss'&&CIZGI.acik)CIZGI.SES.davul();else if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else if(k==='acilis')sfx.chirp();else sfx.win();if(k!=='acilis')haptic('heavy');clearTimeout(L.momT);
   if(k==='acilis'&&S.tts&&canSpeak)speak(L.lesson.title+'. '+L.lesson.is);
-  L.momT=setTimeout(go,k==='acilis'?(S.tts?3200:1900):k==='boss'?(reduce?700:1000):reduce?600:850)}
+  L.momT=setTimeout(go,k==='acilis'?(S.tts?3200:1900):k==='boss'?(reduce?700:CIZGI.acik?1500:1000):reduce?600:850)}
 /* Dersin açılışı: adı ve bugünkü tek iş. Dokununca hemen geçer. */
 function acilisHtml(l){return `<div class="moment kv-acilis" role="status"><div class="mo-stage"><div class="mo-sun"></div><div class="mo-ank">${anka('wave',180,undefined,'act-enter')}</div></div><h2>${esc(l.title.replace(/^Görev:\s*/,''))}</h2><p>${esc(l.is)}</p></div>`}
 $('#lbtn').addEventListener('click',mainBtn);
@@ -576,7 +579,7 @@ function askQuit(){
 /* Ders açıkken arkadaki sayfa klavyeden ve ekran okuyucudan gizlenir, odak derse geçer */
 function lessonBg(on){document.body.classList.toggle('ders-acik',!!on);if(!on&&$('#xp'))return;/* laboratuvar hâlâ açıksa arka sayfa kapalı kalsın */['.app','#tabNav'].forEach(q=>{const e=$(q);if(e)e.inert=on});
   if(on){const ls=$('#lesson');if(!ls.contains(document.activeElement))try{ls.focus({preventScroll:true})}catch(e){}}}
-function closeLesson(){clearInterval(timerI);clearTimeout(L&&L.momT);clearTimeout(L&&L.endUnlockT);if(typeof dsxStop==='function')dsxStop();$('#lbtn').style.visibility='';if(canSpeak)stopSpeak();$('#lesson').hidden=true;$('#lbody').replaceChildren();$('#fb').classList.remove('adapt-fb');$('#fb').replaceChildren();document.body.style.overflow='';lessonBg(false);L=null;renderAll();scrollCur()}
+function closeLesson(){CIZGI.bitir();clearInterval(timerI);clearTimeout(L&&L.momT);clearTimeout(L&&L.endUnlockT);if(typeof dsxStop==='function')dsxStop();$('#lbtn').style.visibility='';if(canSpeak)stopSpeak();$('#lesson').hidden=true;$('#lbody').replaceChildren();$('#fb').classList.remove('adapt-fb');$('#fb').replaceChildren();document.body.style.overflow='';lessonBg(false);L=null;renderAll();scrollCur()}
 function heartsOut(inLesson){
   const can=ALL_LESSONS.some(l=>S.done[l.id]),mins=S.heartAt?Math.max(1,Math.ceil((S.heartAt+HEART_MS-Date.now())/60000)):5;
   openModal(`${anka('sad',100)}<h2>Kalbin kalmadı</h2><p>Üzülme! Kalp kazanmanın ücretsiz yolu var. Ya da ${mins} dakika sonra yeni bir kalp gelir.</p>
@@ -669,7 +672,7 @@ function finish(){
   if(m==='lesson'&&typeof growUp==='function'){const g=growUp();if(g)chips.push(`<span class="dsxk grow">${ic('egg',20)} ${g}</span>`)}
   const dah=chips.length>4?'20vh':chips.length>2?'23vh':'27vh';
   const steps=[()=>`<div class="done-screen dsx" style="--dah:${dah}"><div class="ds-ank ${mood==='sad'?'':'sun'}">${mood==='sad'?'':'<div class="mo-sun"></div>'}${anka(mood,190,undefined,mood==='sad'?'act-shake':'act-dance')}</div>
-    <h1 class="ds-h dsx-h">${title}</h1>${sub?`<p class="dsx-sub">${sub}</p>`:''}${ogrenHtml(m)}
+    <h1 class="ds-h dsx-h">${title}</h1>${sub?`<p class="dsx-sub">${sub}</p>`:''}${CIZGI.son(m)}${ogrenHtml(m)}
     <div class="dsc3">${card('xp','TOPLAM DP',fi('bolt',26),xp,0)}${m==='place'&&L.pl?card('acc','ATLANAN',ic('target',26),L.pl.passed.length+' ünite',1):card('acc',accL,ic('target',26),'%'+acc,1)}${m==='speed'?card('tm',spdL,ic('timer',26),L.score,2):card('tm',spdL,ic('clock',26),mm,2)}</div>
     ${chips.length?`<div class="dsks">${chips.map((c,i)=>c.replace('class="dsxk','style="--i:'+i+'" class="dsxk')).join('')}</div>`:''}${extra?`<div class="dsx-extra">${extra}</div>`:''}</div>`];
 

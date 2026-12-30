@@ -9,7 +9,7 @@
    etkilesim.js'ten SONRA yüklenir. Resimler RES nesnesinde: 100×100'lük kutu, merkez (0,0). */
 'use strict';
 const RES={},OYN={};
-const iaSnd=k=>{try{const X=EXT._t&&EXT._t.SND;if(X&&X[k]){X[k]();return}if(typeof sfx==='object'&&sfx[k])sfx[k]()}catch(e){}};
+const iaSnd=k=>{try{if(CIZGI.acik&&CIZGI.ses(k))return;if(k==='yanlis')k='thud';const X=EXT._t&&EXT._t.SND;if(X&&X[k]){X[k]();return}if(typeof sfx==='object'&&sfx[k])sfx[k]()}catch(e){}};
 const iaRM=()=>typeof reduce!=='undefined'&&reduce;
 /* 'lamba:on' → RES.lamba('on') */
 const iaRes=k=>{const [n,v]=String(k).split(':');return RES[n]?RES[n](v):''};
@@ -91,7 +91,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   const svg=$('.ia-stage>svg',el),G=$('.ia-c',svg),F=$('.ia-f',svg);let last=performance.now(),dg=null,quiet=false,fin=false;
   const not=$('.ia-not',el),A={ses:iaSnd,yenile:()=>draw(),cocuk:el,miss:0,
    de(t,cls){if(!not||!t)return;not.textContent=t;not.className='ia-not'+(cls?' '+cls:'');void not.offsetWidth;not.classList.add('yeni')},
-   yanlis(t){A.miss++;o.miss=A.miss;iaSnd('thud');A.de(t,'bad');last=performance.now()}};o.deney=true;
+   yanlis(t){A.miss++;o.miss=A.miss;iaSnd('yanlis');A.de(t,'bad');last=performance.now()}};o.deney=true;
   const draw=()=>{const ae=document.activeElement,fk=ae&&svg.contains(ae)?ae.getAttribute('data-k'):null;
    G.innerHTML=D.ciz(st,ex);svg.parentElement.classList.toggle('ia-dragstage',!!G.querySelector('[data-d],[data-r],[data-c]'));
    $$('[data-k]',G).forEach(n=>{n.setAttribute('role','button');n.setAttribute('tabindex','0');n.classList.add('ia-t')});
@@ -127,7 +127,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   svg.addEventListener('pointerup',birak);svg.addEventListener('pointercancel',iptal);svg.addEventListener('lostpointercapture',iptal);
   svg.addEventListener('click',e=>{if(quiet){quiet=false;return}const t=e.target.closest('[data-k]');if(t)dokun(t.getAttribute('data-k'))});
   svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('[data-k]');if(!t)return;e.preventDefault();e.stopPropagation();dokun(t.getAttribute('data-k'))});
-  draw();iaZemin(svg.parentElement,svg,H);
+  draw();iaZemin(svg.parentElement,svg,H);if(CIZGI.acik)CIZGI.sahne(svg,ex,()=>st);
   /* Çizim döngüsü: sahne ekrandan kalkınca kendiliğinden durur */
   {let t1=performance.now(),seen=false;const t0=t1;let ilkEl=false;const loop=now=>{if(!el.isConnected){if(seen||now-t0>8000)return}else seen=true;
     const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;

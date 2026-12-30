@@ -154,4 +154,23 @@ dersYaz('mig',{v:2,is:'Bozulan oyuncakları tamir edelim!',ogren:[['araba:y','Te
  {t:'oyna',q:'İki yan eşit olsun!',sahne:'denge',sol:3},
  {t:'oyna',q:'Atlıkarıncayı tamir et!',sahne:'dislitak',r:36},
  {t:'oyna',boss:true,q:'Topla hepsini devir!',sahne:'it',sayi:6}]});
+
+/* ================= ÇİZGİ ROMAN AÇILIŞLARI (js/cizgi.js) =================
+   Her derste iki kare: önce sorun, sonra bugünkü iş. Söz en çok 4 kelime. 360×190, zemin 150'de. */
+const R=(k,x,y,s,c,r)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''} scale(${s})"><g class="${c||''}">${iaRes(k)}</g></g>`,gok=t=>`<rect y="-40" width="360" height="44" fill="${t==='atolye'?'#F1E2BF':'#D6E9EA'}"/>`+dunya(190,150,t),An=(x,y,s,m,c)=>`${golge(x,y,s*.36)}<g class="${c||''}">${Anka(x,y,s,m)}</g>`;
+CIZGI.yaz('mi1',{kare:[
+ {ic:()=>gok('bahce')+R('kutu',150,134,.62)+R('robot',322,128,.7)+An(62,168,88,'wow','cz-tit')+R('karpuz',262,146,.62)+R('top',204,160,.55,'cz-sal'),soz:'Oyuncaklar dağılmış!',yer:'left:18%;top:7%',ses:'patir'},
+ {ic:()=>gok('bahce')+`<ellipse cx="302" cy="160" rx="46" ry="12" fill="${GK.yellow}" ${S2}/>`+R('kutu',212,140,.8,'cz-tit')+An(130,168,112,'cheer')+`<g class="cz-sal"><path d="M262 130h34M284 116l16 14-16 14" fill="none" stroke="${GK.ember}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`,soz:'Haydi, toplayalım!',yer:'left:40%;top:7%',ses:'gum'}]});
+CIZGI.yaz('mi2',{kare:[
+ {ic:()=>`<rect y="-40" width="360" height="230" fill="#D6E9EA"/><circle cx="322" cy="34" r="20" fill="#FBE3A0"/><path d="M0 72H96L330 168H360V190H0Z" fill="#9DB875" ${S3}/>`+An(52,74,66,'wow','cz-tit')+R('top',128,64,.5,'cz-kac'),soz:'Topum kaçıyor!',yer:'left:36%;top:8%',kuy:'sol',ses:'yuvar'},
+ {ic:()=>`<rect y="-40" width="360" height="230" fill="#D6E9EA"/><path d="M0 72H96L330 168H360V190H0Z" fill="#9DB875" ${S3}/>`+R('kutu',186,88,.62,'',22)+An(52,74,66,'think')+`<g class="cz-zip">${OC.yazi(262,108,'?',{s:54,c:GK.ember})}</g>`,soz:'Kutu neden durdu?',yer:'left:30%;top:5%',kuy:'sol',ses:'tik'}]});
+CIZGI.yaz('mi3',{kare:[
+ {ic:()=>gok('bahce')+`<path d="M180 116L156 150H204Z" fill="${GK.rust}" ${S3}/><g transform="rotate(-13 180 116)"><rect x="44" y="109" width="272" height="13" rx="6" fill="${GK.gold}" ${S3}/>${R('fil',84,70,.86)}</g><g class="cz-tit">${Anka(300,84,56,'wow')}</g>`,soz:'İmdat, çok yüksek!',yer:'right:22%;top:5%',kuy:'sag',ses:'hop'},
+ {ic:()=>gok('bahce')+An(70,168,100,'think')+R('tas',206,132,.8)+R('tuy',304,118,.62,'cz-sal'),soz:'Hangisi daha ağır?',yer:'left:27%;top:6%',ses:'gum'}]});
+CIZGI.yaz('mi4',{kare:[
+ {ic:()=>gok('atolye')+An(82,170,104,'sad','cz-sal')+R('vantilator',272,108,1.1)+[[128,76],[34,90]].map(([x,y])=>`<path d="M${x} ${y}q8 11 0 15q-8 -4 0 -15Z" fill="#7FB4CF" ${S2}/>`).join(''),soz:'Of, çok sıcak!',yer:'left:30%;top:7%',ses:'tuh'},
+ {ic:()=>gok('atolye')+An(66,170,96,'cheer')+`<g transform="translate(196 120)"><g class="cz-don">${gGear(0,0,42,12,GK.ember)}</g></g><g transform="translate(272 120)"><g class="cz-nod">${gGear(0,0,38,11,GK.blue)}</g></g>`,soz:'Dişlileri çevirelim!',yer:'left:27%;top:5%',ses:'virr'}]});
+CIZGI.yaz('mig',{kare:[
+ {ic:()=>gok('atolye')+An(180,168,92,'sad','cz-tit')+R('araba:yok',74,136,.78,'',-6)+R('disliAyri',294,130,.8),soz:'Hepsi bozulmuş!',yer:'left:47%;top:8%',ses:'tuh'},
+ {ic:()=>gok('atolye')+An(180,168,104,'cheer','cz-zip')+R('teker',70,126,.66,'cz-don')+`<g transform="translate(294 126)"><g class="cz-nod">${gGear(0,0,32,10,GK.oliveL)}</g></g>`,soz:'Birlikte tamir edelim!',yer:'left:32%;top:4%',ses:'hop'}]});
 })();

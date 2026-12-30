@@ -24,7 +24,7 @@ function perde(ex,kutu,ek){const D=OYN[ex.sahne],H=cizilen(ex);
  P.tus=k=>{D.dokun(P.st,k,A,ex);P.ciz()};
  P.oyna=async(sesli)=>{P.sesli=sesli;P.oynuyor=true;const K=ex.oynat||[];for(let n=0;n<K.length;n++){const k=K[n];for(let i=0;P.st.mesgul&&i<100;i++)await sleep(80);if(!kutu.isConnected)return;P.tus(k);if(n<K.length-1)await sleep(iaRM()?60:ex.ara||420)}
   await sleep(iaRM()?Math.min(500,(ex.sure||1500)/4):ex.sure||1500);P.dondu=true};
- P.bas();iaZemin(kutu.firstElementChild,svg,H);let t1=performance.now(),gor=false;const t0=t1,don=now=>{if(!kutu.isConnected){if(gor||now-t0>8000)return}else gor=true;const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;if(gor&&!document.hidden)P.kare(iaRM()?dt*5:dt);requestAnimationFrame(don)};requestAnimationFrame(don);
+ P.bas();iaZemin(kutu.firstElementChild,svg,H);if(CIZGI.acik)CIZGI.sahne(svg,ex,()=>P.st);let t1=performance.now(),gor=false;const t0=t1,don=now=>{if(!kutu.isConnected){if(gor||now-t0>8000)return}else gor=true;const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;if(gor&&!document.hidden)P.kare(iaRM()?dt*5:dt);requestAnimationFrame(don)};requestAnimationFrame(don);
  return P}
 
 EXT.sor={btn:'Bakalım',hintFirst:true,
