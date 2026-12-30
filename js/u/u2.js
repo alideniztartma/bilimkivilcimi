@@ -1,6 +1,6 @@
 /* #BilimKıvılcımı · Yazılım 2. ünite (u2, Döngüler): yeni ders akışı. Kurallar: docs/ders-tasarimi.md
    Dört sahne aynı program şeridini kullanır. Döngü, kartları saran çerçevedir, rozetinde tekrar sayısı yazar.
-   balon      pompala kartı balonu şişirir. Az gelirse yerde kalır, fazla gelirse patlar. {cizgi:7}
+   balonpompa pompala kartı balonu şişirir. Az gelirse yerde kalır, fazla gelirse patlar. {cizgi:7}
    dongu      robot bahçesi: f ileri, l sola dön, r sağa dön, s sula. {harita, yon, ev?:1 (turun sonunda eve dönmeli), sayac?:1}
               R robot, * hedef, # taş, o göl, c susuz çiçek (kareye gelince sulanır)
    dondurma   k külah, t top, v vişne. Külahtan önce gelen top masaya düşer. Sipariş, dogru programının sonucudur.
@@ -35,7 +35,7 @@ const K={f:['İleri',cz('M0 12V-10M-8 -3L0 -12L8 -3')],l:['Sola dön',cz('M9 12V
 Object.keys(DANS).forEach(k=>K[k]=[DANS[k][0],DANS[k][2],DANS[k][1]]);
 const rozet=(x,y,r,t,o)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${o&&o.f||'#FFF8EC'}" stroke="${o&&o.st||I}" stroke-width="${o&&o.st?4:2}"/><path d="M${f1(x-r*.62)} ${f1(y-r*1.02)}A${f1(r*1.2)} ${f1(r*1.2)} 0 0 1 ${f1(x+r*.86)} ${f1(y-r*.84)}" fill="none" stroke="${GK.yellow}" stroke-width="3.500" stroke-linecap="round"/><path d="M${f1(x+r*.92)} ${f1(y-r*1.32)}l1.500 9l-9 -1.500Z" fill="${GK.yellow}" stroke="${GK.yellow}" stroke-width="2" stroke-linejoin="round"/>${yazi(f1(x),f1(y+(String(t).length>2?4.7:6)),t,{s:String(t).length>2?13:17})}`;
 RES.dng=v=>{const [n,...L]=String(v||'3,f').split(','),w=Math.min(24,56/L.length),W=34+L.length*w+6,x=-W/2;return `<rect x="${f1(x)}" y="-22" width="${f1(W)}" height="44" rx="11" fill="${MAVI}" ${S3}/>${rozet(x+18,2,12.5,n)}`+L.map((k,i)=>`<rect x="${f1(x+34+i*w)}" y="-15" width="${f1(w-2)}" height="30" rx="5" fill="${K[k][2]||'#F3E6C6'}"/><g transform="translate(${f1(x+33+(i+.5)*w)} 0) scale(${(w/32).toFixed(2)})">${K[k][1]}</g>`).join('')};
-RES.iz=v=>{const d={duz:'M-38 0H36',kare:'M-26 26V-26H26V26H-20',merdiven:'M-38 34V12H-14V-10H10V-32H34'}[v||'duz'];return `<path d="${d}" fill="none" stroke="${I}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${GK.red}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`};
+RES.yoliz=v=>{const d={duz:'M-38 0H36',kare:'M-26 26V-26H26V26H-20',merdiven:'M-38 34V12H-14V-10H10V-32H34'}[v||'duz'];return `<path d="${d}" fill="none" stroke="${I}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${GK.red}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`};
 
 /* ================= PROGRAM ŞERİDİ ================= */
 const LP=Array.isArray,kop=p=>JSON.parse(JSON.stringify(p)),al=(p,y)=>y.split('_').reduce((a,i)=>a[+i],p),koy=(p,y,v)=>{const a=y.split('_'),i=+a.pop();(a.length?al(p,a.join('_')):p)[i]=v};
@@ -104,7 +104,7 @@ function yap(ad,o){
 
 /* ================= BALON ================= */
 const BR=g=>Math.min(56,(g.A-56)/2-4);
-yap('balon',{hiz:.6,bek:2,kutla:1.5,ses:()=>'whoosh',ilk:()=>({h:0}),
+yap('balonpompa',{hiz:.6,bek:2,kutla:1.5,ses:()=>'whoosh',ilk:()=>({h:0}),
  adim:(w,k,ex)=>w.h+1>ex.cizgi?{h:w.h+1,hata:'Bir pompa fazla geldi, balon patladı!'}:{h:w.h+1},
  son:(w,ex)=>w.h===ex.cizgi?null:'Hava yetmedi, balon yerde kaldı.',
  arka:(ex,g)=>dunya(g.H,g.y1-16,'bahce'),
@@ -199,11 +199,11 @@ window.DNG={yap,serit,ac,K,rozet,TG,so,ke,yer,o1,kul,topc,visne};
 /* ================= DERSLER ================= */
 const SR=[[2,0,'Üçüncü kare'],[3,0,'Dördüncü kare'],[4,0,'Beşinci kare']];
 dersYaz('u2l1',{v:2,title:'Tekrar eden adımlar',is:'Dokuz kez basmak yerine tek kart!',ogren:[['dng:4,f','Döngü: tekrarlatır'],['balon','Tekrar sayısı: tam yetmeli']],ex:[
- o1('balon','Fare uçmak istiyor. Balonu pompala!',{mod:'canli',cizgi:7,tus:['p'],dogru:[[7,'p']],neden:'Aynı düğmeye yedi kez bastın.'}),
- o1('balon','Bu balon 9 pompa istiyor. Döngüye söyle.',{cizgi:9,prg:[[2,'p']],dogru:[[9,'p']],ay:1,tip:'Artı düğmesiyle sayıyı büyüt, sonra çalıştır.',neden:'Tek kart dokuz kez çalıştı. Parmağın yorulmadı!'}),
- ke('balon','Döngü','Aynı komutu senin yerine tekrarlar.',{cizgi:5,prg:[[5,'p']]}),
- so('balon','5 pompa gerek. Döngü 4 kez çalışırsa ne olur?',{cizgi:5,prg:[[4,'p']]},['Uçar','Yerde kalır','Patlar'],1,'Bir tekrar eksik kaldı, hava yetmedi.',{sabit:1,tip:'Dört pompa beş çizgiye yeter mi?'}),
- so('balon','Şimdi döngü 6 kez çalışacak. Ne olur?',{cizgi:5,prg:[[6,'p']]},['Uçar','Yerde kalır','Patlar'],2,'Bir tekrar fazla geldi. Döngü kendiliğinden durmaz.',{sabit:1,tip:'Döngü balona bakmaz, yalnız sayar.'}),
+ o1('balonpompa','Fare uçmak istiyor. Balonu pompala!',{mod:'canli',cizgi:7,tus:['p'],dogru:[[7,'p']],neden:'Aynı düğmeye yedi kez bastın.'}),
+ o1('balonpompa','Bu balon 9 pompa istiyor. Döngüye söyle.',{cizgi:9,prg:[[2,'p']],dogru:[[9,'p']],ay:1,tip:'Artı düğmesiyle sayıyı büyüt, sonra çalıştır.',neden:'Tek kart dokuz kez çalıştı. Parmağın yorulmadı!'}),
+ ke('balonpompa','Döngü','Aynı komutu senin yerine tekrarlar.',{cizgi:5,prg:[[5,'p']]}),
+ so('balonpompa','5 pompa gerek. Döngü 4 kez çalışırsa ne olur?',{cizgi:5,prg:[[4,'p']]},['Uçar','Yerde kalır','Patlar'],1,'Bir tekrar eksik kaldı, hava yetmedi.',{sabit:1,tip:'Dört pompa beş çizgiye yeter mi?'}),
+ so('balonpompa','Şimdi döngü 6 kez çalışacak. Ne olur?',{cizgi:5,prg:[[6,'p']]},['Uçar','Yerde kalır','Patlar'],2,'Bir tekrar fazla geldi. Döngü kendiliğinden durmaz.',{sabit:1,tip:'Döngü balona bakmaz, yalnız sayar.'}),
  yer('“İleri” 3 kez tekrar edecek. Robot nerede durur?',{harita:['R.....'],yon:1,prg:[[3,'f']]},SR,1,'Üç tekrar, üç adım. Durduğu kare sayılmaz.',{tip:'Robotun yanındaki kareden saymaya başla.'}),
  so('dongu','Hangi döngü bu programla aynı işi yapar?',{harita:['R....'],yon:1,prg:['f','f','f','f']},[['dng:3,f','3 kez ileri'],['dng:4,f','4 kez ileri'],['dng:5,f','5 kez ileri']],1,'Dört kartın işini tek kart yaptı.',{tip:'Şeritte kaç “ileri” var?'}),
  o1('dongu','Yıldıza kaç adım var? Döngüyü ayarla.',{harita:['R....*'],yon:1,prg:[[1,'f']],dogru:[[5,'f']],ay:1,sus:1,tip:'Robotun durduğu kareyi sayma.',neden:'Kaç adım varsa o kadar tekrar.',sv:[{harita:['R..*'],dogru:[[3,'f']]},{harita:['R....*'],dogru:[[5,'f']]},{harita:['R......*'],dogru:[[7,'f']]}]}),
@@ -212,14 +212,14 @@ dersYaz('u2l1',{v:2,title:'Tekrar eden adımlar',is:'Dokuz kez basmak yerine tek
  o1('dongu','İki döngü, bir köşe. İki sayıyı da ayarla.',{boss:true,sus:1,harita:['R....','###..','###.*'],yon:1,prg:[[1,'f'],'r',[1,'f']],dogru:[[4,'f'],'r',[2,'f']],ay:1,tip:'Önce köşeye, sonra yıldıza kaç adım? Sayı rozetine dokunup seç.',neden:'Üç kartla koca yolu yazdın!',sv:[{harita:['R...','##.*'],dogru:[[3,'f'],'r',[1,'f']]},{harita:['R....','###..','###.*'],dogru:[[4,'f'],'r',[2,'f']]},{harita:['R......','####.#.','#.#.#.*'],dogru:[[6,'f'],'r',[2,'f']]}]})]});
 
 const MER=n=>Array.from({length:n+1},(_,y)=>Array.from({length:n+1},(_,x)=>x===n&&!y?'*':!x&&y===n?'R':x===n-y||x===n-y-1?'.':'#').join(''));
-dersYaz('u2l2',{v:2,title:'Döngülü robot',is:'Bir turu kur, gerisini döngü yapsın.',ogren:[['dng:3,f,s','Tur: çerçevenin içi'],['iz:merdiven','Tur tekrar ettikçe yol uzar']],ex:[
+dersYaz('u2l2',{v:2,title:'Döngülü robot',is:'Bir turu kur, gerisini döngü yapsın.',ogren:[['dng:3,f,s','Tur: çerçevenin içi'],['yoliz:merdiven','Tur tekrar ettikçe yol uzar']],ex:[
  o1('dongu','Çiçekler susamış. Yürü, sula, yürü, sula!',{mod:'canli',harita:['Rcccc'],yon:1,tus:['f','s'],dogru:[[4,'f','s']],tip:'Önce çiçeğin altına git, sonra sula.',neden:'Hep aynı ikili: ileri, sula.'}),
  o1('dongu','Aynı ikili şimdi döngüde. Kaç tur lazım?',{harita:['Rccccc'],yon:1,prg:[[1,'f','s']],dogru:[[5,'f','s']],ay:1,tip:'Her tur bir çiçek sular.',neden:'Beş tur, beş çiçek. On komut yaptı!'}),
  ke('dongu','Tur','Çerçevedeki bütün kartlar bir kez çalışınca bir tur biter.',{harita:['Rccc'],yon:1,prg:[[3,'f','s']]}),
  yer('Her turda iki “ileri” var. 3 turda nereye varır?',{harita:['R......'],yon:1,prg:[[3,'f','f']]},[[3,0,'Üç kare ileride'],[5,0,'Beş kare ileride'],[6,0,'Altı kare ileride']],2,'Üç turun her birinde iki adım: altı.',{tip:'Bir turda kaç adım atıyor? Üç kez say.'}),
  yer('Şimdi önce suluyor, sonra yürüyor. Hangi çiçek susuz kalır?',{harita:['Rccc'],yon:1,prg:[[3,'s','f']]},[[1,0,'Birinci çiçek'],[2,0,'İkinci çiçek'],[3,0,'Üçüncü çiçek']],2,'İlk sulama boşa gitti, son çiçeğe sıra gelmedi.',{tip:'Robot ilk suyu nereye döküyor?'}),
  o1('dongu','Bu kez kartları sen diz. Hepsi sulansın.',{harita:['Rcccc'],yon:1,prg:[[4,null,null]],dogru:[[4,'f','s']],sec:['s','f'],sus:1,tip:'Robotun altında çiçek yokken sulasın mı?',neden:'Sıra tamam, bütün çiçekler açtı.'}),
- so('dongu','Tur: ileri, sağa dön. Dört turda ne çizer?',{harita:['...','R..','...'],yon:0,prg:[[4,'f','r']]},[['iz:duz','Düz çizgi'],['iz:kare','Kare'],['iz:merdiven','Merdiven']],1,'Dört kenar, dört köşe. Başladığı yere döndü.',{tip:'Bir turda bir kenar çizer, köşede döner.'}),
+ so('dongu','Tur: ileri, sağa dön. Dört turda ne çizer?',{harita:['...','R..','...'],yon:0,prg:[[4,'f','r']]},[['yoliz:duz','Düz çizgi'],['yoliz:kare','Kare'],['yoliz:merdiven','Merdiven']],1,'Dört kenar, dört köşe. Başladığı yere döndü.',{tip:'Bir turda bir kenar çizer, köşede döner.'}),
  o1('dongu','Merdiven çıkıyor. Turun son kartı hangisi?',{harita:MER(3),yon:0,prg:[[3,'f','r','f',null]],dogru:[[3,'f','r','f','l']],sec:['r','l','f'],sus:1,tip:'Yeni basamakta yüzü yine yukarı bakmalı.',neden:'Her tur başladığı yöne bakarak bitti.'}),
  so('dongu','Turda 3 kart var, 2 tur dönecek. Kaç komut çalışır?',{harita:['..','..','R.'],yon:0,prg:[[2,'f','r','l']],sayac:1},['3','5','6'],2,'İki turun her birinde üç kart: altı komut.',{sabit:1,tip:'Döngü her turda bütün kartları çalıştırır.'}),
  o1('dongu','Gölün çevresini dolaş, eve dön. Bir turu kur.',{harita:['*.*','.o.','R.*'],yon:0,ev:1,prg:[[4,null,null,null]],dogru:[[4,'f','f','r']],sec:['f','l','r'],sus:1,tip:'Bir tur: kenarı yürü, köşede dön.',neden:'Üç kartla bütün gölü dolaştı.'}),
@@ -250,7 +250,7 @@ dersYaz('u2l4',{v:2,title:'Görev: Halay zamanı',gorev:{h:'Halayı kurtar',p:'D
  o1('halay','Büyük final! Halayı baştan sona sen programla.',{boss:true,sus:1,prg:[[1,null,null,null],null],dogru:[[3,'sag','vur','sol'],'mendil'],sec:['sag','sol','vur','mendil'],ay:1,tip:'Önce tekrar eden parçayı bul. Sonda kalan adım dışarıya.',neden:'Birkaç kartla koca halay!',sv:[{prg:[[1,null,null],null],dogru:[[3,'sag','vur'],'mendil']},{dogru:[[3,'sag','vur','sol'],'mendil']},{dogru:[[4,'sol','sol','vur'],'mendil']}]})]});
 
 kupaYaz('u2',[
- so('balon','6 pompa gerek. Bu döngü balonu uçurur mu?',{cizgi:6,prg:[[7,'p']]},['Uçurur','Patlatır','Yerde bırakır'],1,'Yedi tekrar, bir fazla.',{sabit:1,tip:'Döngünün sayısını çizgiyle karşılaştır.'}),
+ so('balonpompa','6 pompa gerek. Bu döngü balonu uçurur mu?',{cizgi:6,prg:[[7,'p']]},['Uçurur','Patlatır','Yerde bırakır'],1,'Yedi tekrar, bir fazla.',{sabit:1,tip:'Döngünün sayısını çizgiyle karşılaştır.'}),
  yer('Bu döngü bitince robot nerede durur?',{harita:['R......'],yon:1,prg:[[2,'f','f']]},[[2,0,'İki kare ileride'],[4,0,'Dört kare ileride'],[5,0,'Beş kare ileride']],1,'İki turda ikişer adım: dört.',{tip:'Bir turda kaç adım var?'}),
  so('dondurma','Bu program masaya ne koyar?',{prg:[[2,'k','t','v']]},[['dond:ttv','Bir büyük dondurma'],['dond:tv,tv','İki vişneli dondurma']],1,'Külah içeride, her turda yenisi gelir.',{tip:'Külah kartı kaç kez çalışır?'}),
  o1('dongu','Bütün çiçekler sulansın. Turu ve sayıyı ayarla.',{harita:['Rcccc'],yon:1,prg:[[1,null,null]],dogru:[[4,'f','s']],sec:['s','f'],ay:1,sus:1,tip:'Önce çiçeğe git, sonra sula.',neden:'Dört tur, dört çiçek.'}),

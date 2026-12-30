@@ -44,6 +44,7 @@ test('doğru cevap ekranda seçilince doğru sayılıyor', async ({ page }) => {
           else if (ex.t === 'tamir') { el.querySelector(`.izs[data-s="${ex.hata}"]`).click(); el.querySelector('.izo[data-j="0"]').click(); }
           else if (ex.t === 'type') { const inp = el.querySelector('input'); inp.value = ex.a[0]; inp.dispatchEvent(new Event('input')); }
           else if (ex.t === 'order') for (let i = 0; i < ex.items.length; i++) { const b = [...el.querySelectorAll('.bank [data-w="b"]')].find(b => +b.dataset.i === i && !b.classList.contains('gone')); if (!b) throw new Error((i + 1) + '. parça bulunamadı'); b.click(); }
+          else if (ex.t === 'sor') { el.querySelector(`[data-i="${ex.a}"]`).click(); n++; if (!o.ready()) yanlis.push(l.id + ' sor: cevap seçildi ama düğme açılmadı'); continue; } /* sonucu sahne oynatır; oynayışı aşağıdaki test dener */
           else continue;
           n++;
           if (!o.ready()) { yanlis.push(l.id + ' ' + ex.t + ': cevap seçildi ama "Kontrol et" açılmadı'); continue; }
@@ -152,9 +153,9 @@ test('"satırı onar" alıştırmalarında kod satırları ekrana sığıyor', a
 
 test('ileri sahneler klavyeyle (Enter) çözülüyor', async ({ page }) => {
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
-  for (const sahne of ['bant', 'vagon', 'fonk', 'turla']) {
+  for (const sahne of ['vagon', 'fonk', 'kaldirac', 'yolcu', 'balonpompa']) {
     const ks = await page.evaluate(s => {
-      if (L) closeLesson(); const e = Object.assign({}, ALL_LESSONS.filter(l => !l.ilk).flatMap(l => l.ex).find(e => e.sahne === s), { boss: false }); if (e.sv) { Object.assign(e, e.sv[1]); delete e.sv; } window._e = e;
+      if (L) closeLesson(); const e = Object.assign({}, ALL_LESSONS.filter(l => !l.ilk).flatMap(l => l.ex).find(e => e.t === 'oyna' && e.sahne === s), { boss: false }); if (e.sv) { Object.assign(e, e.sv[1]); delete e.sv; } window._e = e;
       startMode('preview', { lesson: { id: 'x', title: 'x', ex: [e] } }); return OYN[s].coz(e);
     }, sahne);
     for (const k of ks) {
