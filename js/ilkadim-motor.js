@@ -85,9 +85,9 @@ EXT.gor={btn:'Dokun',hintFirst:true,
    İleri ünitelerde: A.yanlis(söz) denemeyi sayar ve nedenini söyler, A.de(söz) bilgi verir. Kalp gitmez. */
 const IA_ST=new WeakMap();
 EXT.oyna={btn:'Oyna',hintFirst:true,
- hint(ex){const s=IA_ST.get(ex._k||ex),D=OYN[ex.sahne];if(s)s.goster(true);if(!ex.ilk&&ex.tip)return ex.tip;return D&&D.ip||'Parmağı izle, sen de yap.'},
+ hint(ex){const s=IA_ST.get(ex._k||ex),D=OYN[ex.sahne];if(s)s.goster(true);if(!ex.ilk&&ex.tip)return ex.tip;return D&&(ex.ipu||D.ip)||'Parmağı izle, sen de yap.'},
  build(ex,c){const {el,o}=c,D=OYN[ex.sahne],H=(typeof D.yuk==='function'?D.yuk(ex):D.H)||270,st=D.bas(ex);
-  el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-w"><div class="ia-stage" style="--o:${(360/H).toFixed(4)}"><svg viewBox="0 0 360 ${H}" role="group" aria-label="${esc(qTxt(ex))}"><g class="ia-c"></g><g class="ia-yld"></g><g class="ia-f" aria-hidden="true"></g></svg></div>${ex.ilk?'':`<p class="ia-not" role="status" aria-live="polite">${esc(D.ip||'')}</p>`}</div>`;
+  el.innerHTML=c.qHead(ex,c.top)+`<div class="ia-w"><div class="ia-stage" style="--o:${(360/H).toFixed(4)}"><svg viewBox="0 0 360 ${H}" role="group" aria-label="${esc(qTxt(ex))}"><g class="ia-c"></g><g class="ia-yld"></g><g class="ia-f" aria-hidden="true"></g></svg></div>${ex.ilk?'':`<p class="ia-not" role="status" aria-live="polite">${esc((ex.ipu||D.ip)||'')}</p>`}</div>`;
   const svg=$('.ia-stage>svg',el),G=$('.ia-c',svg),F=$('.ia-f',svg);let last=performance.now(),dg=null,quiet=false,fin=false;
   const not=$('.ia-not',el),A={ses:iaSnd,yenile:()=>draw(),cocuk:el,miss:0,
    de(t,cls){if(!not||!t)return;not.textContent=t;not.className='ia-not'+(cls?' '+cls:'');void not.offsetWidth;not.classList.add('yeni')},

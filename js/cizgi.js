@@ -78,7 +78,7 @@ function bitir(){acik=false;sah=null;albüm=[];$('#lesson').classList.remove('cr
 function kare(el,ex,geri,ayni){if(!acik)return;cek();el.classList.add(geri?'cz-geri':ayni?'cz-ayni':'cz-gir');if(geri){SES.geri();if(!RM())el.insertAdjacentHTML('beforeend','<i class="cz-serit" aria-hidden="true"></i>')}else if(ayni)SES.kare();else SES.sayfa()}
 /* Cevaptan sonra: karenin üstüne tek söz, kendi sesi ve ışın ya da sarsıntı */
 const IYI=['OLDU!','YAŞA!','SÜPER!','TAMAM!'];
-function sonuc(ok,ex){if(!acik)return;const canli=sah&&sah.svg.isConnected,K=canli?sah.kutu:$(ok?'#lbody .ia-kart.ok,#lbody .ia-evc':'#lbody .ia-kart.bad,#lbody .ia-evc')||$('#lbody .kv-res .ia-pic,#lbody .kv-res'),host=canli?K:$('#lbody .ex');
+function sonuc(ok,ex){if(!acik)return;const canli=sah&&sah.svg.isConnected,K=canli?sah.kutu:$(ok?'#lbody .ia-kart.ok,#lbody .ia-evc':'#lbody .ia-kart.bad,#lbody .ia-evc')||$('#lbody .kv-tek,#lbody .kv-op'),host=canli?K:$('#lbody .ex');
  if(host){const r=(K||host).getBoundingClientRect(),q=host.getBoundingClientRect();if(!canli)host.style.position='relative';
   /* Sahne kendi sesini söylüyorsa üstüne ikinci yazı binmez; yanlışta tek söz TÜH! olur */
   if(!ok)sus=performance.now()+1000;
