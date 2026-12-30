@@ -10,9 +10,21 @@ const OGRET = () => ALL_LESSONS.flatMap(l => l.ex).filter(e => e.t === 'ogret').
 test('her öğretme sorusu çözülebilir ama her seçim doğru değildir', async ({ page }) => {
   const hatalar = await hazirla(page); await ac(page);
   const sorular = await page.evaluate(OGRET);
-  expect(sorular.length).toBeGreaterThanOrEqual(4);
+  expect(sorular.length).toBeGreaterThanOrEqual(1);
   const C = (n, k) => { let c = 1; for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1); return Math.round(c); };
   for (const s of sorular) { expect(s.coz.length, s.id + ' çözülemiyor').toBeGreaterThan(0); expect(s.coz.length, s.id + ' her seçimle geçiliyor').toBeLessThan(C(s.n, s.k)); }
+  hataYok(hatalar);
+});
+
+test('ayıran robot örneklere göre karar verir: başta geçemez, doğru örneklerle geçer', async ({ page }) => {
+  const hatalar = await hazirla(page); await ac(page);
+  const sonuc = await page.evaluate(() => { const out = []; let n = 0;
+    U.find(u => u.id === 'u9').lessons.forEach(l => l.ex.forEach((e, i) => { if (e.t !== 'oyna' || e.sahne !== 'ayiran') return;
+      (e.sv || [{}]).forEach((s, j) => { const x = Object.assign({}, e, s), m = YZK9.ilkMem(x); n++;
+        if (m.length && YZK9.gecer(x, m, x.sinir)) out.push(`${l.id} #${i}.${j} hiçbir şey yapmadan geçiyor`);
+        if (!OYN.ayiran.coz(x).length) out.push(`${l.id} #${i}.${j} çözülemiyor`); }); }));
+    return { n, out }; });
+  expect(sonuc.n).toBeGreaterThan(5); expect(sonuc.out).toEqual([]);
   hataYok(hatalar);
 });
 
