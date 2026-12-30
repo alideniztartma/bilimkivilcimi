@@ -2,20 +2,17 @@
 const { test, expect } = require('@playwright/test');
 const { hazirla, ac, hataYok } = require('./yardimci');
 
-test('Harçlık projesinin üç seviyesinde tek doğru kod bulunur', async ({ page }) => {
+test('Kasa projesinin üç seviyesinde yalnız doğru program doğru sonucu verir', async ({ page }) => {
   const hatalar = await hazirla(page); await ac(page);
-  const accepted = await page.evaluate(() => {
-    const ex = ALL_LESSONS.find(l => l.id === 'u5l5').ex.find(e => e.boss);
+  const sonuc = await page.evaluate(() => {
+    const ex = ALL_LESSONS.find(l => l.id === 'u5l5').ex.find(e => e.boss), D = OYN[ex.sahne];
     return ex.sv.map(v => {
-      const e = Object.assign({}, ex, v);
-      const combinations = e.sec.reduce((a, sec) => a.flatMap(x => sec.map(y => x.concat(y))), [[]]);
-      return combinations.filter(options => {
-        const code = e.kod.replace(/\{(\d)\}/g, (_, i) => options[+i]);
-        return EXT.kod._t.judge(EXT.kod._t.run(code, e.dil, {}), e.hedef).ok;
-      });
+      const e = Object.assign({}, ex, v), h = JSON.stringify(D.kos(e, e.dogru).out);
+      const dizi = e.dogru.reduce(a => a.flatMap(x => e.sec.map(y => x.concat(y))), [[]]);
+      return dizi.filter(x => { const r = D.kos(e, x); return !r.hata && JSON.stringify(r.out) === h; }).map(x => x.join('|')).concat('hedef ' + e.dogru.join('|'));
     });
   });
-  expect(accepted).toEqual([[['-']], [['>=']], [['+', '-']]]);
+  for (const [bir, ...geri] of sonuc) { expect(geri).toEqual(['hedef ' + bir]); }
   hataYok(hatalar);
 });
 
