@@ -55,18 +55,18 @@ test('güvenlik kartı bir yanlıştan sonra bile geçmez ve kalp harcamadan yen
  expect(out).toEqual({skip:false,place:false});hataYok(errs)
 });
 
-test('İlk Adım resimli seçimi ve sıralama sonucu hızlı görüntülenir',async({page})=>{
+test('İlk Adım resimli seçimi ve sıralama sonucu bir saniyeden kısa sürede görüntülenir',async({page})=>{
  const errs=await hazirla(page,{sound:false,share:false,anlik:true});await ac(page);
  await page.evaluate(()=>{const e=ALL_LESSONS.flatMap(l=>l.ex).find(e=>e.t==='sec');startMode('preview',{lesson:{title:'Hız',ilk:true,ex:[e]}})});
  const arm=()=>page.evaluate(()=>{window.__clickedAt=null;window.__feedbackAt=null;document.querySelector('#lbody').addEventListener('click',()=>{window.__clickedAt=performance.now()},{capture:true,once:true});const observer=new MutationObserver(()=>{if(window.__clickedAt!==null&&document.querySelector('#lfoot').classList.contains('ok')){window.__feedbackAt=performance.now();observer.disconnect()}});observer.observe(document.querySelector('#lfoot'),{attributes:true,attributeFilter:['class']})});
- await arm();const a=await page.evaluate(()=>L.cur.ex.a);await page.locator('.ia-kart[data-i="'+a+'"]').click();await page.waitForFunction(()=>L.state==='fb',null,{timeout:500});expect(await page.evaluate(()=>window.__feedbackAt===null?9999:window.__feedbackAt-window.__clickedAt)).toBeLessThan(180);
+ await arm();const a=await page.evaluate(()=>L.cur.ex.a);await page.locator('.ia-kart[data-i="'+a+'"]').click();await page.waitForFunction(()=>L.state==='fb',null,{timeout:2000});expect(await page.evaluate(()=>window.__feedbackAt===null?9999:window.__feedbackAt-window.__clickedAt)).toBeLessThan(900);
  await page.evaluate(()=>{closeLesson();const e={t:'sira',q:'Çiçek nasıl büyür?',kart:[['tohum','Tohum'],['filiz','Filiz'],['cicek','Çiçek']]};startMode('preview',{lesson:{title:'Hız',ilk:true,ex:[e]}})});
  const n=await page.evaluate(()=>L.cur.ex.kart.length);for(let i=0;i<n-1;i++)await page.locator('.ia-kart[data-i="'+i+'"]').click();
- await arm();await page.locator('.ia-kart[data-i="'+(n-1)+'"]').click();await page.waitForFunction(()=>L.state==='fb',null,{timeout:500});expect(await page.evaluate(()=>window.__feedbackAt===null?9999:window.__feedbackAt-window.__clickedAt)).toBeLessThan(180);
+ await arm();await page.locator('.ia-kart[data-i="'+(n-1)+'"]').click();await page.waitForFunction(()=>L.state==='fb',null,{timeout:2000});expect(await page.evaluate(()=>window.__feedbackAt===null?9999:window.__feedbackAt-window.__clickedAt)).toBeLessThan(900);
  hataYok(errs)
 });
 
-test('doğru ve yanlış sonucu ilk çizilen karede okunur, animasyon bekletmez', async({page})=>{
+test('doğru ve yanlış paneli PANEL_SURE ölçüsünde gelir, yumuşakça açılır', async({page})=>{
  const errors=await hazirla(page,{sound:false,share:false,anlik:true});await page.emulateMedia({reducedMotion:'no-preference'});await ac(page);
  for(const correct of [true,false]){
   await page.evaluate(()=>{if(L)closeLesson();startMode('preview',{lesson:{title:'Hız',ex:[{t:'mc',q:'Hangisi doğru?',opts:['A','B','C'],a:0}]}})});
@@ -75,18 +75,18 @@ test('doğru ve yanlış sonucu ilk çizilen karede okunur, animasyon bekletmez'
    document.querySelector('#lbody').addEventListener('click',()=>{started=performance.now()},{capture:true,once:true});
    const foot=document.querySelector('#lfoot'),obs=new MutationObserver(()=>{
     if(started===undefined||!foot.matches('.ok,.bad'))return;
-    obs.disconnect();requestAnimationFrame(()=>{
+    const geldi=performance.now()-started;obs.disconnect();setTimeout(()=>{
      const h=foot.querySelector('h3'),c=h.parentElement,r=h.getBoundingClientRect(),s=getComputedStyle(c),f=getComputedStyle(foot);
-     window.__resultFrame={elapsed:performance.now()-started,opacity:s.opacity,translate:f.translate,visible:r.top>=0&&r.bottom<=innerHeight+1,animation:f.animationName};
-    });
+     window.__resultFrame={elapsed:geldi,opacity:s.opacity,translate:f.translate,visible:r.top>=0&&r.bottom<=innerHeight+1,animation:f.animationName};
+    },450);
    });obs.observe(foot,{attributes:true,attributeFilter:['class']});
   });
   await page.locator('.opt[data-i="'+(correct?0:1)+'"]').tap();
   await expect(page.locator('#lfoot')).toHaveClass(correct?'lfoot ok':'lfoot bad');
   await expect.poll(()=>page.evaluate(()=>window.__resultFrame)).not.toBeNull();
   const result=await page.evaluate(()=>window.__resultFrame);
-  expect(result).toMatchObject({opacity:'1',translate:'none',visible:true,animation:'none'});
-  expect(result.elapsed).toBeLessThan(150);
+  expect(result).toMatchObject({opacity:'1',translate:'0px',visible:true,animation:'panelGel'});
+  expect(result.elapsed).toBeGreaterThan(300);expect(result.elapsed).toBeLessThan(900);
  }
  hataYok(errors);
 });
