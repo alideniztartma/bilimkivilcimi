@@ -129,8 +129,13 @@ const st=document.createElement('style');st.id='kv-css';st.textContent=`
 @keyframes kvAd{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
 @keyframes kvGir{0%{transform:translateX(34px);opacity:0}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:no-preference){.lbody .ex{animation:kvGir .24s cubic-bezier(.2,.8,.3,1) both}.lbody .ex.ayni{animation:none}.lbody .ex.ayni>.qh{animation:kvGir .22s cubic-bezier(.2,.8,.3,1) both}}
-@media (orientation:landscape) and (max-height:620px){.kv-perde,.kv-perde:has(.kv-yer),.kv-kel .kv-perde{--mh:calc(100vh - 200px)}.lbody .ex{min-height:0}}
 @media (max-height:640px){.kv-perde,.kv-kel .kv-perde{--mh:calc(100vh - 330px)}.kv-ad .anka{width:52px}}
+@media (orientation:landscape) and (max-height:620px){.kv-perde,.kv-perde:has(.kv-yer),.kv-kel .kv-perde{--mh:calc(100vh - 200px)}.lbody .ex{min-height:0}
+ .lbody .ex:has(>.kv-w):has(>.kv-op,>.kv-res){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 18px;align-items:center}
+ .lbody .ex:has(>.kv-w):has(>.kv-op,>.kv-res)>:not(.kv-w,.kv-op,.kv-res){grid-column:1/-1}
+ .lbody .ex>.kv-w,.lbody .ex>.kv-op,.lbody .ex>.kv-res{margin:0}
+ .kv-kel:has(>.kv-w){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+}
 @media (prefers-reduced-motion:reduce){.kv-yer,.kv-ad h2{animation:none!important}}
 `;document.head.appendChild(st);
 })();

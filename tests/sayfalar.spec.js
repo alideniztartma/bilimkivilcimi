@@ -158,7 +158,7 @@ test.describe('yatay telefon (844×390)', () => {
     const hatalar = await hazirla(page);
     await ac(page, 'ogren');
     /* Robot alıştırması: sahne ve Çalıştır düğmesi görünür alanda */
-    await page.evaluate(() => { const l = ALL_LESSONS.find(l => l.id === 'u1l1'); const i = l.ex.findIndex(x => x.sahne === 'iso'); startMode('preview', { lesson: { ...l, ex: [{ ...l.ex[i], boss: false }] } }); });
+    await page.evaluate(() => { const l = ALL_LESSONS.find(l => l.id === 'u1l1'); const i = l.ex.findIndex(x => x.t === 'oyna'); startMode('preview', { lesson: { ...l, ex: [{ ...l.ex[i], boss: false }] } }); });
     await page.waitForTimeout(600);
     const d = await page.evaluate(() => { const g = document.querySelector('#lesson .ia-stage>svg').getBoundingClientRect(), f = document.querySelector('#lfoot').getBoundingClientRect(), b = document.querySelector('#lbtn').getBoundingClientRect(); return { gridBottom: g.bottom, footTop: f.top, btn: b.bottom <= innerHeight }; });
     expect(d.btn).toBe(true);

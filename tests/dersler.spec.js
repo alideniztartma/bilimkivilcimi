@@ -60,10 +60,11 @@ test('doğru cevap ekranda seçilince doğru sayılıyor', async ({ page }) => {
   hataYok(hatalar);
 });
 
-test('bütün dersler, kupa sınavları ve tekrar modları baştan sona bitirilebiliyor', async ({ page }) => {
-  test.setTimeout(420000); /* 29 ünite, 122 ders: yavaş bilgisayarda birkaç dakika */
+/* Alanlar ayrı ayrı ve yan yana oynanır: dersler uzadı, tek testte dakikalar sürüyordu */
+for (const parca of ['yazilim', 'mekanik', 'elektronik', 'yapayzeka', 'sınavlar ve tekrar']) test(`bütün dersler baştan sona bitirilebiliyor: ${parca}`, async ({ page }) => {
+  test.setTimeout(420000);
   const hatalar = await hazirla(page, { name: 'Test' }); await ac(page);
-  const sonuc = await page.evaluate(async () => {
+  const sonuc = await page.evaluate(async parca => {
     const sorun = []; const bekle = ms => new Promise(r => setTimeout(r, ms));
     async function oyna(mod, o) {
       startMode(mod, o); let adim = 0;
@@ -75,12 +76,13 @@ test('bütün dersler, kupa sınavları ve tekrar modları baştan sona bitirile
       if (L) { sorun.push(mod + ' bitmedi (durum: ' + L.state + ')'); closeLesson(); }
       if (!$('#modal').hidden) closeModal();
     }
-    for (const f of FIELDS) { S.field = f.id;
-      for (const l of ALL_LESSONS.filter(l => l.field === f.id)) { S.hearts = 5; await oyna('lesson', { lesson: l }); if (!S.done[l.id]) sorun.push('ders bitmedi: ' + l.id); } }
-    for (let ui = 0; ui < U.length; ui++) await oyna('exam', { ui });
-    await oyna('practice', {}); await oyna('mistakes', {}); await oyna('daily', {});
-    return { sorun, ders: Object.keys(S.done).length, toplam: ALL_LESSONS.length };
-  });
+    const alan = FIELDS.some(f => f.id === parca), dersler = alan ? ALL_LESSONS.filter(l => l.field === parca) : [];
+    if (alan) { S.field = parca; if (!dersler.length) sorun.push('ders yok');
+      for (const l of dersler) { S.hearts = 5; await oyna('lesson', { lesson: l }); if (!S.done[l.id]) sorun.push('ders bitmedi: ' + l.id); } }
+    else { ALL_LESSONS.forEach(l => { S.done[l.id] = 1; }); for (let ui = 0; ui < U.length; ui++) await oyna('exam', { ui });
+      await oyna('practice', {}); await oyna('mistakes', {}); await oyna('daily', {}); return { sorun, ders: 0, toplam: 0 }; }
+    return { sorun, ders: Object.keys(S.done).length, toplam: dersler.length };
+  }, parca);
   expect(sonuc.sorun, sonuc.sorun.join('\n')).toEqual([]);
   expect(sonuc.ders).toBe(sonuc.toplam);
   hataYok(hatalar);
