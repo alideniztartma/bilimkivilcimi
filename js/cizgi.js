@@ -44,7 +44,7 @@ const xx=s=>s.x,SOZ={
  disliler:{tick:['TIK','tik',(s,ex)=>90+Math.random()*180,()=>40+Math.random()*24,'c'],on:['ÇIT!','tik',180,50,'y'],motor:['VIRRR!','virr',180,44,'c']},
  dislitak:{motor:['VIRRR!','virr',180,44,'y'],thud:['KÜT!','gum',180,60,'y']}
 };
-const EVRENSEL={thud:['GÜM!','gum',180,90,'y'],yanlis:['TÜH!','tuh',180,84,'y'],coin:['HOP!','hop',180,90,'y'],on:['ÇIT!','tik',180,90,'y']};
+const EVRENSEL={thud:['GÜM!','gum',296,72,'y'],yanlis:['TÜH!','tuh',180,84,'y'],coin:['HOP!','hop',296,72,'y'],on:['ÇIT!','tik',296,72,'y'],whoosh:['VIJJ!','vij',290,70,'c'],motor:['VIRR!','virr',290,70,'c'],bell:['DIN!','',296,72,'y'],tick:['TIK','tik',()=>60+Math.random()*30,()=>62+Math.random()*20,'c']};
 /* Patlama yıldızı ve yazı: uygulamanın başlık yazı tipi, GK renkleri */
 function yildiz(rx,ry){let d='';for(let i=0;i<22;i++){const a=i/22*Math.PI*2-.2,k=i%2?.76:1+((i*7)%5)*.035;d+=(i?'L':'M')+(Math.cos(a)*rx*k).toFixed(1)+' '+(Math.sin(a)*ry*k).toFixed(1)}return d+'Z'}
 function sozSvg(t,b,renk){const w=[...t].length*21+(b==='y'?64:18),h=b==='y'?96:52;
@@ -59,9 +59,9 @@ const yenile=(n,c,ms)=>{if(RM()||!n)return;n.classList.remove(c);void n.getBound
 function ses(k){
  const canli=sah&&sah.svg.isConnected,E=canli&&SOZ[sah.ex.sahne]&&SOZ[sah.ex.sahne][k]||(canli?EVRENSEL[k]:null);
  if(!E){if(k==='yanlis'||k==='thud'){SES.tuh();return true}return false}
- const [t,s,x,y,b]=E;if(s&&SES[s])SES[s]();
+ let [t,s,x,y,b]=E;const gen=E===EVRENSEL[k]&&k!=='yanlis';if(s&&SES[s])SES[s]();if(gen&&sah.kutu.querySelector('.cz-soz'))t='';/* genel söz köşede, küçük ve tek durur; sahneyi kapatmaz */
  const st=sah.st(),v=z=>typeof z==='function'?z(st,sah.ex):z,g=performance.now();
- if(t&&g>sus&&g-(sonT[t]||0)>(k==='tick'?620:180)){sonT[t]=g;const r=sah.svg.getBoundingClientRect(),q=sah.kutu.getBoundingClientRect(),o=r.width/360;yaz(sah.kutu,t,(r.left-q.left)+v(x)*o,(r.top-q.top)+v(y)*o,b)}
+ if(t&&g>sus&&g-(sonT[t]||0)>(k==='tick'?620:180)){sonT[t]=g;const r=sah.svg.getBoundingClientRect(),q=sah.kutu.getBoundingClientRect(),o=r.width/360;yaz(sah.kutu,t,(r.left-q.left)+v(x)*o,(r.top-q.top)+v(y)*o,b,null,gen?.62:0)}
  if(b==='c'&&k==='whoosh')yenile(sah.kutu,'cz-hizli',420);if(k==='thud'){yenile(sah.kutu,'cz-sars',320);if(typeof haptic==='function')haptic('heavy')}
  return !!s}
 /* Motorlar kurdukları sahneyi bildirir */
@@ -77,7 +77,7 @@ function bitir(){acik=false;sah=null;albüm=[];$('#lesson').classList.remove('cr
 function kare(el,ex,geri,ayni){if(!acik)return;cek();el.classList.add(geri?'cz-geri':ayni?'cz-ayni':'cz-gir');if(geri){SES.geri();if(!RM())el.insertAdjacentHTML('beforeend','<i class="cz-serit" aria-hidden="true"></i>')}else if(ayni)SES.kare();else SES.sayfa()}
 /* Cevaptan sonra: karenin üstüne tek söz, kendi sesi ve ışın ya da sarsıntı */
 const IYI=['OLDU!','YAŞA!','SÜPER!','TAMAM!'];
-function sonuc(ok,ex){if(!acik)return;const canli=sah&&sah.svg.isConnected,K=canli?sah.kutu:$(ok?'#lbody .ia-kart.ok,#lbody .ia-evc':'#lbody .ia-kart.bad,#lbody .ia-evc'),host=canli?K:$('#lbody .ex');
+function sonuc(ok,ex){if(!acik)return;const canli=sah&&sah.svg.isConnected,K=canli?sah.kutu:$(ok?'#lbody .ia-kart.ok,#lbody .ia-evc':'#lbody .ia-kart.bad,#lbody .ia-evc')||$('#lbody .kv-res .ia-pic,#lbody .kv-res'),host=canli?K:$('#lbody .ex');
  if(host){const r=(K||host).getBoundingClientRect(),q=host.getBoundingClientRect();if(!canli)host.style.position='relative';
   /* Sahne kendi sesini söylüyorsa üstüne ikinci yazı binmez; yanlışta tek söz TÜH! olur */
   if(!ok)sus=performance.now()+1000;
@@ -92,11 +92,13 @@ function cek(){const o=sonOk;sonOk=null;if(!o||!o.svg.isConnected)return;const {
 let zaman=[];
 const kareSvg=(ic)=>`<svg viewBox="0 -36 360 226" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ic}</svg>`;
 function acilis(l){const d=D[l.id];if(!acik||!d)return'';
- return `<div class="moment cz-acilis" role="status"><h2>${esc(l.title.replace(/^Görev:\s*/,''))}</h2>${d.kare.map((k,i)=>`<div class="cz-kare" style="--i:${i}">${kareSvg(k.ic())}<b class="cz-balon ${k.kuy||'sol'}" style="${k.yer}">${esc(k.soz)}</b></div>`).join('')}<p class="cz-serh">${esc(l.is)}</p></div>`}
-/* Kareler sırayla düşerken sesleri de düşer; çocuk Başla'ya (ya da kareye) dokununca ders başlar */
-function acilisSes(l){const d=D[l.id],kok=$('#lbody .cz-acilis');zaman.forEach(clearTimeout);zaman=[];if(!d||!kok)return;const ek=(ms,f)=>zaman.push(setTimeout(()=>{if(kok.isConnected)f()},ms));
+ return `<div class="moment cz-acilis" role="status"><h2>${esc(l.title.replace(/^Görev:\s*/,''))}</h2>${d.kare.map((k,i)=>`<div class="cz-kare" style="--i:${i}">${kareSvg(k.ic())}<b class="cz-balon ${k.kuy||'sol'}" style="${k.yer}">${esc(k.soz)}</b></div>`).join('')}<p class="cz-serh">${esc(d.is||l.is)}</p></div>`}
+/* Kareler sırayla düşerken sesleri de düşer; hikâye (açıksa sesli okuma da) bitince bitti() çağrılır, Başla o zaman açılır */
+function acilisSes(l,bitti){const d=D[l.id],kok=$('#lbody .cz-acilis');zaman.forEach(clearTimeout);zaman=[];if(!d||!kok){bitti&&bitti();return}let okundu=!(S.tts&&canSpeak);const t0=performance.now(),EN=950+d.kare.length*850;
+ const bak=()=>{const g=performance.now()-t0;if(g>=EN&&(okundu||g>12000))bitti&&bitti();else zaman.push(setTimeout(bak,okundu?Math.max(20,EN-g):200))};bak();
+ const ek=(ms,f)=>zaman.push(setTimeout(()=>{if(kok.isConnected)f()},ms));
  SES.sayfa();d.kare.forEach((k,i)=>{ek(260+i*850,SES.kare);if(k.ses)ek(520+i*850,SES[k.ses]||sfx[k.ses])});ek(260+d.kare.length*850,()=>sfx.chirp());
- if(S.tts&&canSpeak)speak([l.title].concat(d.kare.map(k=>k.soz),l.is).join('. '))}
+ if(!okundu)speak([l.title].concat(d.kare.map(k=>k.soz),d.is||l.is).join('. ')).then(()=>{const son=()=>{if(!nativeTTS()&&window.speechSynthesis&&speechSynthesis.speaking)setTimeout(son,150);else okundu=true};setTimeout(son,300)},()=>{okundu=true})}
 /* ---------- Bitiş: çocuğun oynadığı karelerden bir sayfa ---------- */
 function son(m){if(!acik)return'';cek();if(m!=='lesson'||albüm.length<3)return'';const s=[],gor=new Set();
  const A=albüm,b=A[A.length-1];for(const a of A.slice(0,-1)){if(!gor.has(a.ad)&&s.length<2){gor.add(a.ad);s.push(a)}}for(const a of A.slice(0,-1)){if(s.length<2&&!s.includes(a))s.push(a)}s.unshift(b);

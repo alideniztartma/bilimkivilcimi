@@ -42,7 +42,7 @@ test('bağımsız başarıdan sonra ek alıştırma gönüllü, bilinen konudan 
 
 test('güvenlik kartı bir yanlıştan sonra bile geçmez ve kalp harcamadan yeniden sorulur',async({page})=>{
  const errs=await hazirla(page,{sound:false,share:false,field:'elektronik'});await ac(page);
- await page.evaluate(()=>{const e=ALL_LESSONS.find(l=>l.id==='ei2').ex.find(e=>e.t==='evet');startMode('lesson',{lesson:{id:'adapt-safety-test',title:'Güvenlik',field:'elektronik',ilk:true,ex:[e]}})});
+ await page.evaluate(()=>{const e=Object.assign({t:'evet',q:'Güvenli mi?',guvenlik:true,kart:[['kopuk','Kopuk kablo',false],['top','Top',true],['islak','Islak el',false]]});startMode('lesson',{lesson:{id:'adapt-safety-test',title:'Güvenlik',field:'elektronik',ilk:true,ex:[e]}})});
  async function answerAll(oneWrong){const n=await page.evaluate(()=>L.cur.ex.kart.length);for(let i=0;i<n;i++){
   const label=await page.locator('.ia-evc b').innerText(),v=await page.evaluate(({label,wrong})=>{const k=L.cur.ex.kart.find(x=>x[1]===label);return +(wrong?!k[2]:k[2])},{label,wrong:oneWrong&&i===0});
   await page.locator('.ia-evb [data-v="'+v+'"]').click();
@@ -57,10 +57,10 @@ test('güvenlik kartı bir yanlıştan sonra bile geçmez ve kalp harcamadan yen
 
 test('İlk Adım resimli seçimi ve sıralama sonucu hızlı görüntülenir',async({page})=>{
  const errs=await hazirla(page,{sound:false,share:false,anlik:true});await ac(page);
- await page.evaluate(()=>{const e=ALL_LESSONS.find(l=>l.id==='yi1').ex.find(e=>e.t==='sec');startMode('preview',{lesson:{title:'Hız',ilk:true,ex:[e]}})});
+ await page.evaluate(()=>{const e=ALL_LESSONS.flatMap(l=>l.ex).find(e=>e.t==='sec');startMode('preview',{lesson:{title:'Hız',ilk:true,ex:[e]}})});
  const arm=()=>page.evaluate(()=>{window.__clickedAt=null;window.__feedbackAt=null;document.querySelector('#lbody').addEventListener('click',()=>{window.__clickedAt=performance.now()},{capture:true,once:true});const observer=new MutationObserver(()=>{if(window.__clickedAt!==null&&document.querySelector('#lfoot').classList.contains('ok')){window.__feedbackAt=performance.now();observer.disconnect()}});observer.observe(document.querySelector('#lfoot'),{attributes:true,attributeFilter:['class']})});
  await arm();const a=await page.evaluate(()=>L.cur.ex.a);await page.locator('.ia-kart[data-i="'+a+'"]').click();await page.waitForFunction(()=>L.state==='fb',null,{timeout:500});expect(await page.evaluate(()=>window.__feedbackAt===null?9999:window.__feedbackAt-window.__clickedAt)).toBeLessThan(180);
- await page.evaluate(()=>{closeLesson();const e=ALL_LESSONS.filter(l=>l.ilk).flatMap(l=>l.ex).find(e=>e.t==='sira');startMode('preview',{lesson:{title:'Hız',ilk:true,ex:[e]}})});
+ await page.evaluate(()=>{closeLesson();const e={t:'sira',q:'Çiçek nasıl büyür?',kart:[['tohum','Tohum'],['filiz','Filiz'],['cicek','Çiçek']]};startMode('preview',{lesson:{title:'Hız',ilk:true,ex:[e]}})});
  const n=await page.evaluate(()=>L.cur.ex.kart.length);for(let i=0;i<n-1;i++)await page.locator('.ia-kart[data-i="'+i+'"]').click();
  await arm();await page.locator('.ia-kart[data-i="'+(n-1)+'"]').click();await page.waitForFunction(()=>L.state==='fb',null,{timeout:500});expect(await page.evaluate(()=>window.__feedbackAt===null?9999:window.__feedbackAt-window.__clickedAt)).toBeLessThan(180);
  hataYok(errs)

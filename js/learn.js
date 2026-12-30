@@ -397,7 +397,7 @@ function startMode(mode,o={}){
   if(mode==='lesson'&&ex[0]&&ex[0].t==='info'){const j=ex.findIndex((e,i)=>i>0&&i<=3&&!e.guvenlik&&!e.boss&&(e.t==='tahmin'||e.t==='kaydir'));
     if(j>0){const p=Object.assign({},ex[j],{oyna:true});ex.splice(j,1);ex.unshift(p)}}
   if(mode==='lesson')ex=hatirlaKat(o.lesson,ex);
-  if(mode==='lesson'&&typeof storyEx==='function'&&!S.done[o.lesson.id]){const ui=U.findIndex(u=>u.lessons[0]&&u.lessons[0].id===o.lesson.id);const st=ui>=0&&storyEx(ui);if(st)ex.unshift(st)}
+  if(mode==='lesson'&&!CIZGI.var(o.lesson.id)/* çizgi roman açılışı hikâyeyi anlatır */&&typeof storyEx==='function'&&!S.done[o.lesson.id]){const ui=U.findIndex(u=>u.lessons[0]&&u.lessons[0].id===o.lesson.id);const st=ui>=0&&storyEx(ui);if(st)ex.unshift(st)}
   else if(mode==='practice'&&o.tekrar){const t=typeof tkSorular==='function'&&tkSorular();ex=t&&t.ex;if(t)o.tekrarIds=t.ids}
   else if(mode==='practice')ex=variedPractice(shuffle(gradables((o.archive?archivedWrongLessons():ALL_LESSONS.filter(l=>S.done[l.id])).flatMap(l=>l.ex))),6);
   else if(mode==='mistakes')ex=variedPractice(shuffle(Object.keys(S.wrong).map(id=>EXBYID[id]).filter(Boolean)),8);
@@ -410,7 +410,7 @@ function startMode(mode,o={}){
   $('#lesson').hidden=false;document.body.style.overflow='hidden';lessonBg(true);CIZGI.basla(L);
   $('#lclose').innerHTML=ic('x',28);
   if(mode==='speed'){L.end=Date.now()+60000;clearInterval(timerI);timerI=setInterval(tickTimer,250)}
-  renderHead();if(L.lesson&&L.lesson.gorev&&(mode==='lesson'||mode==='preview'))showGorev();else if(L.lesson&&L.lesson.is&&mode==='lesson'&&ex[0].t!=='story')showMoment('acilis');else showEx();
+  renderHead();if(mode==='lesson'&&L.lesson&&CIZGI.acik&&CIZGI.var(L.lesson.id))showMoment('acilis');else if(L.lesson&&L.lesson.gorev&&(mode==='lesson'||mode==='preview'))showGorev();else if(L.lesson&&L.lesson.is&&mode==='lesson'&&ex[0].t!=='story')showMoment('acilis');else showEx();
 }
 /* Görev kartı: dersin başında kısa hikâye (ilerleme çubuğunu etkilemez) */
 function showGorev(){const g=L.lesson.gorev,say=(g.h||'')+'. '+(g.p||'');L.state='gorev';renderHead();$('#lfoot').className='lfoot';$('#fb').classList.remove('adapt-fb');$('#fb').innerHTML='';
@@ -513,7 +513,7 @@ async function mainBtn(){
     if(L.robotReplay){L.robotReplay=false;showEx();return}
     advance(L.lastOk)
   }
-  else if(L.state==='moment'){clearTimeout(L.momT);$('#lbtn').style.visibility='';showEx()}
+  else if(L.state==='moment'){if(L.kilit)return;clearTimeout(L.momT);$('#lbtn').style.visibility='';showEx()}
   else if(L.state==='gorev'){sfx.tap();showEx()}
   else if(L.state==='dead'){if(S.hearts>0){L.state='fb';advance(L.lastOk);return}heartsOut(true)}
   else if(L.state==='end')L.endStep&&L.endStep();
@@ -553,10 +553,10 @@ function showMoment(k){
   L.state='moment';const hb=$('#lhint');if(hb)hb.hidden=true;$('#lbody').innerHTML=k==='boss'?bossHtml():k==='acilis'?CIZGI.acilis(L.lesson)||acilisHtml(L.lesson):momentHtml(k,L);$('#lfoot').className='lfoot';$('#fb').classList.remove('adapt-fb');$('#fb').innerHTML='';
   /* Duolingo'daki gibi: buton yok, kısa kutlama kendiliğinden geçer; ekrana dokununca hemen geçer */
   const b=$('#lbtn');b.disabled=true;b.style.visibility='hidden';
-  const go=()=>{clearTimeout(L.momT);if(L&&L.state==='moment'){b.style.visibility='';showEx()}};
-  const mo=$('#lbody .moment');if(mo)mo.addEventListener('click',go,{once:true});
+  const go=()=>{if(!L||L.kilit)return;clearTimeout(L.momT);if(L.state==='moment'){b.style.visibility='';showEx()}};
+  const mo=$('#lbody .moment');if(mo)mo.addEventListener('click',go);
   /* Çizgi roman açılışı kendiliğinden geçmez: çocuk kareleri kendi hızında okur */
-  if(k==='acilis'&&CIZGI.acik){b.className='b3';b.textContent='Başla';b.disabled=false;b.style.visibility='';CIZGI.acilisSes(L.lesson);return}
+  if(k==='acilis'&&CIZGI.acik){b.className='b3';b.textContent='Başla';b.style.visibility='';/* hikâye bitmeden başlanmaz */const ders=L;ders.kilit=true;b.disabled=true;CIZGI.acilisSes(L.lesson,()=>{if(L!==ders)return;ders.kilit=false;if(L.state==='moment')b.disabled=false});return}
   if(k==='boss'&&CIZGI.acik)CIZGI.SES.davul();else if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else if(k==='acilis')sfx.chirp();else sfx.win();if(k!=='acilis')haptic('heavy');clearTimeout(L.momT);
   if(k==='acilis'&&S.tts&&canSpeak)speak(L.lesson.title+'. '+L.lesson.is);
   L.momT=setTimeout(go,k==='acilis'?(S.tts?3200:1900):k==='boss'?(reduce?700:CIZGI.acik?1500:1000):reduce?600:850)}

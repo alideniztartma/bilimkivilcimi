@@ -72,7 +72,7 @@ for (const parca of ['yazilim', 'mekanik', 'elektronik', 'yapayzeka', 'sınavlar
       while (L && adim++ < 250) {
         if (L.state === 'q' && L.cur) { const c = L.cur.check, sor = L.cur.ex.t === 'sor'; L.cur.ready = () => true; L.cur.check = async () => { try { const p = c(); if (sor) p.catch(() => {}); else await p; } catch (e) {} return { ok: true }; }; /* sor: sahnenin sonunu bekleme, saniyeler tutuyor */ }
         if (L.state === 'end') { if (L.endStep) L.endStep(); await bekle(20); if (L) closeLesson(); break; }
-        $('#lbtn').disabled = false; await mainBtn(); await bekle(2);
+        L.kilit = false; $('#lbtn').disabled = false; await mainBtn(); await bekle(2);
       }
       if (L) { sorun.push(mod + ' bitmedi (durum: ' + L.state + ')'); closeLesson(); }
       if (!$('#modal').hidden) closeModal();
@@ -95,7 +95,7 @@ test('kalpler bitince ders durur ve uyarı açılır', async ({ page }) => {
     S.hearts = 1; startMode('lesson', { lesson: ALL_LESSONS.filter(l => !l.ilk)[3] });
     for (let g = 0; L && g < 40 && $('#modal').hidden; g++) {
       if (L.state === 'q') { L.cur.ready = () => true; L.cur.check = async () => ({ ok: false, ans: 'x' }); }
-      $('#lbtn').disabled = false; await mainBtn(); await new Promise(r => setTimeout(r, 2));
+      L.kilit = false; $('#lbtn').disabled = false; await mainBtn(); await new Promise(r => setTimeout(r, 2));
     }
     return !$('#modal').hidden && S.hearts === 0;
   });
@@ -113,7 +113,7 @@ test('seviye sınavı: güvenlik dersini bitirmiş öğrenci hep doğruysa büt�
       while (L && adim++ < 300) {
         if (L.state === 'q' && L.cur) { const c = L.cur.check; L.cur.ready = () => true; L.cur.check = async () => { try { await c(); } catch (e) {} return { ok }; }; }
         if (L.state === 'end') { baslik = ($('.dsx-h') || {}).textContent; if (L.endStep) L.endStep(); await bekle(20); if (L) closeLesson(); break; }
-        $('#lbtn').disabled = false; await mainBtn(); await bekle(2);
+        L.kilit = false; $('#lbtn').disabled = false; await mainBtn(); await bekle(2);
       }
       if (L) { closeLesson(); return field + ': bitmedi'; }
       if (!$('#modal').hidden) closeModal();

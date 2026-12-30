@@ -28,7 +28,7 @@ test('ilk yanlış cevabı söylemeden ipucu verir; ikinci yanlışta açıklar,
 
 test('İlk Adım resim seçimi doğru kartı ilk yanlışta işaretlemez',async({page})=>{
   const errors=await hazirla(page,{anlik:true,sound:false,share:false});await ac(page);
-  await page.evaluate(()=>{const e=ALL_LESSONS.find(l=>l.id==='yi1').ex.find(e=>e.t==='sec');startMode('preview',{lesson:{title:'Resim',ilk:true,ex:[e]}})});
+  await page.evaluate(()=>{const e=ALL_LESSONS.flatMap(l=>l.ex).find(e=>e.t==='sec');startMode('preview',{lesson:{title:'Resim',ilk:true,ex:[e]}})});
   const a=await page.evaluate(()=>L.cur.ex.a);await page.locator('.ia-kart:not([data-i="'+a+'"])').first().tap();
   await expect(page.locator('#fb')).toContainText('Bir ipucu!');
   await expect(page.locator('.ia-kart.ok')).toHaveCount(0);await expect(page.locator('.ia-kart.bad')).toHaveCount(1);

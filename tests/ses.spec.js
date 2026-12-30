@@ -80,7 +80,7 @@ for(const enabled of [false,true])test('İlk açılışta sesli okuma '+(enabled
  expect(await page.evaluate(()=>({tts:S.tts,first:iaSesli({ilk:true}),saved:JSON.parse(localStorage.getItem('bk-duo-v1')).tts}))).toEqual({tts:enabled,first:enabled,saved:enabled});
  await page.waitForTimeout(600);
  if(!enabled)expect(await page.evaluate(()=>speechCalls)).toEqual([]);
- await page.evaluate(()=>{closeLesson();const e=ALL_LESSONS.find(l=>l.id==='yi1').ex.find(e=>e.t==='sec');startMode('preview',{lesson:{title:'Ses',ilk:true,ex:[e]}})});
+ await page.evaluate(()=>{closeLesson();const e=ALL_LESSONS.flatMap(l=>l.ex).find(e=>e.t==='sec');startMode('preview',{lesson:{title:'Ses',ilk:true,ex:[e]}})});
  await page.waitForTimeout(450);
  if(enabled)await expect.poll(()=>page.evaluate(()=>speechCalls.length)).toBeGreaterThan(0);
  else{

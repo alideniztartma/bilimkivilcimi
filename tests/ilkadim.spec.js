@@ -49,7 +49,7 @@ test('✓/✗ ve sıralama kartları: doğru cevaplar geçer, çok yanlış geç
     }
     return page.evaluate(() => L.lastOk);
   };
-  const bul = t => page.evaluate(t => { for (const l of ALL_LESSONS) if (l.ilk) { const i = l.ex.findIndex(e => e.t === t); if (i >= 0) return [l.id, i]; } }, t);
+  const bul = t => page.evaluate(t => { for (const l of ALL_LESSONS) { const i = l.ex.findIndex(e => e.t === t); if (i >= 0) return [l.id, i]; } }, t);
   const [ei, en] = await bul('evet'), [si, sn] = await bul('sira');
   expect(await oyna(ei, en, true)).toBe(true);
   expect(await oyna(ei, en, false)).toBe(false);
