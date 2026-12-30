@@ -44,9 +44,12 @@ Kayıtlar: `v:2` dersin eski yanlışları ilk açılışta arşive geçer (js/c
 Her ders telefon boyutunda baştan sona oynanır, her adımın önce ve sonra resmine bakılır: taşma, üst üste binme, yanlış cevap gösterimi, sahnenin sorulan şeyi gerçekten gösterip göstermediği.
 
 ## Çizgi roman görünüşü (js/cizgi.js)
-Ders akışı aynı kalır (tahmin et, gör; yanlış sonda döner), yalnız ders ekranı çizgi roman gibi giyinir. Şimdilik yalnız Mekanik İlk Adım (`mi0`) açık.
+Ders akışı aynı kalır (tahmin et, gör; yanlış sonda döner), yalnız ders ekranı çizgi roman gibi giyinir. `v:2` derslerin hepsi böyledir.
 - **Tasarım dili bozulmaz:** renkler GK ve css değişkenlerinden, yazılar Zilla Slab ve Manrope, düğmeler, ilerleme çubuğu, geri bildirim paneli ve Anka uygulamanınki. Yeni renk ya da yazı tipi eklenmez.
 - **Açmak:** ünite dosyasının sonunda `CIZGI.yaz('mi1',{kare:[{ic:()=>svg,soz,yer,kuy,ses},{...}]})`. İki kare: önce sorun, sonra bugünkü iş. `ic` 360×190 (üstte 36 birim gökyüzü payı), zemin 150'de. Söz en çok 4 kelime. `kuy` balon kuyruğu `sol|sag`, `ses` CIZGI.SES adı.
+- **Kolay yol:** `CIZGI.ekle({ek07:['lab',['Söz!','tuh','sad','s',['lamba 200 .9 tit','pil 300 .7']],['Söz!','oldu','cheer','s',[...]],'Görev altyazısı'?]})`. Biçimin anlatımı ve 66 örnek js/cizgi-acilis.js içinde. Görev derslerinde (`gorev`) son alan tek cümlelik altyazıdır.
+- **Hareketler (js/cizgi-canli.js):** parçalar ağırlığına göre sırayla gelir, Anka tepki verir, toz, kıvılcım ve kâğıt saçılır. Hiçbiri dokunmayı ya da paneli bekletmez.
+- **Başla** açılış bitmeden açılmaz.
 - **Ses yazıları:** sahne `A.ses('thud')` deyince `SOZ[sahne].thud` kareye yazıyı düşürür ve kendi sesini çalar. Yeni sahne için bir satır ekle; yoksa genel karşılığı kullanılır. Yazı, sorulan şeyi bir saniyeden uzun kapatmaz.
 - **Bitiş sayfası** çocuğun oynadığı üç sahnenin son halinden kurulur.
 - Bütün sesler `seReady()` üzerinden geçer: "Ses efektleri" kapalıysa çalmaz. "Hareketi azalt" açıksa sarsıntı, ışın ve hız çizgisi olmaz.

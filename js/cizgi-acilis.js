@@ -88,5 +88,7 @@ ek05:['gece',['Işık zinciri söndü!','patir','wow','s',['<path d="M130 60Q240
 ek06:['gece',['Biri söndü, öteki yanıyor!','tik','wow','s',['lamba 206 .95','lamba:on 306 .95']],['Yolları ayrıymış!','oldu','cheer','s',['baglama 256 1.35 - 100']]],
 ekg2:['gece',['Ağaç evim karanlık!','tuh','sad','s',['agac 206 1.35','evcik 306 .9']],['Işıkları kuralım!','oldu','cheer','s',['agac 206 1.35','lamba:on 312 .8 -','kablo 262 .45 - 140']],'Ağaç evin ışıklarını kur!']
 };
+/* Ünite dosyaları kendi açılışını aynı biçimde CIZGI.ekle({kimlik:[...]}) ile verir */
+Object.assign(A,CIZGI.EK);
 for(const id in A){const [ort,a,b,is]=A[id];CIZGI.yaz(id,{is,kare:[kare(ort,a),kare(ort,b)]})}
 })();

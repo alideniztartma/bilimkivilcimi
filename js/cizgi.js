@@ -201,5 +201,6 @@ const st=document.createElement('style');st.id='cizgi-css';st.textContent=`
 @media (orientation:landscape) and (max-height:620px){.cr .mo-boss .mo-stage{width:230px;height:128px}.cr .mo-boss .mo-ank .anka{width:118px;height:auto}.cr .mo-boss{gap:4px;padding:0}.cz-acilis{gap:8px!important}.cz-acilis h2{font-size:1.3rem}.cz-serh{padding:5px 14px;font-size:1rem!important}.cz-balon{font-size:.95rem;padding:5px 11px;white-space:nowrap}.moment.cz-acilis{width:min(100%,760px);display:grid;justify-items:stretch;align-items:stretch;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.cz-acilis h2,.cz-serh{grid-column:1/-1}.cz-acilis .cz-kare{max-height:none}}
 @media (prefers-reduced-motion:reduce){.cz-soz,.cz-kare,.cz-balon,.cz-serh,.cz-son,.cz-gok svg,.cz-cim svg,.cz-kare svg *{animation:none!important}}
 `;document.head.appendChild(st);
-return{yaz:(id,d)=>{D[id]=d},var:id=>!!D[id],get acik(){return acik},basla,bitir,kare,sonuc,sahne,ses,acilis,acilisSes,son,SES,SOZ}})();
+const EK={};
+return{EK,ekle:o=>Object.assign(EK,o),yaz:(id,d)=>{D[id]=d},var:id=>!!D[id],get acik(){return acik},basla,bitir,kare,sonuc,sahne,ses,acilis,acilisSes,son,SES,SOZ}})();
 window.CIZGI=CIZGI;
