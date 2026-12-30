@@ -24,7 +24,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-amsg]');if
 /* ================= DERS YOLU ================= */
 /* Sandık kimliği ünite kimliği + 'c'. Bir dersin kimliğiyle çakışırsa (ör. ünite tm1, ders tm1c) farklı bir kimlik kullan. */
 const chestId=u=>u.lessons.some(l=>l.id===u.id+'c'||l.id===u.id+'t')?u.id+'-sandik':u.id+'c';
-function allNodes(){const out=[];U.forEach((u,ui)=>{u.lessons.forEach((l,li)=>{out.push({k:'lesson',ui,li,id:l.id,l});if(li===1)out.push({k:'chest',ui,id:chestId(u),after:l.id})});out.push({k:'trophy',ui,id:u.id+'t'})});return out}
+function allNodes(){const out=[];U.forEach((u,ui)=>{u.lessons.forEach((l,li)=>{out.push({k:'lesson',ui,li,id:l.id,l});if(li===1)out.push({k:'chest',ui,id:chestId(u),after:l.id,cikan:u.cikan})});out.push({k:'trophy',ui,id:u.id+'t'})});return out}
 const curField=()=>FIELDS.some(f=>f.id===S.field)?S.field:'yazilim';
 /* Sıradaki ders. İlk Adım dersleri (ilk) yeni başlayanlar içindir: alanda daha ileri bir ders bitirmiş çocuk geri çekilmez, isterse açıp oynar */
 const curLesson=(fid=curField())=>{const a=ALL_LESSONS.filter(l=>l.field===fid),ileri=a.some(l=>!l.ilk&&S.done[l.id]);
@@ -35,7 +35,7 @@ const safetyPending=ui=>U[ui].lessons.some(l=>!S.done[l.id]&&l.ex.some(e=>e.guve
 const skipSafetyPending=ui=>U.some((u,i)=>u.field===U[ui].field&&unitOrd(i)<=unitOrd(ui)&&safetyPending(i));
 function nodeState(n){
   if(n.k==='lesson'){if(S.done[n.id])return'done';const c=curLesson(U[n.ui].field);return c&&c.id===n.id?'cur':n.l.ilk&&c&&!c.ilk?'acik':'lock'}
-  if(n.k==='chest')return S.chests[n.id]?'open':S.done[n.after]?'ready':'lock';
+  if(n.k==='chest')return S.chests[n.id]?'open':S.done[n.after]||(n.cikan||[]).some(id=>S.done[id])?'ready':'lock';
   return S.trophies[n.ui]?'done':unitDone(n.ui)?'ready':'lock';
 }
 const OFF=[0,54,80,54,0,-54,-80,-54];

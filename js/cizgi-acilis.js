@@ -19,7 +19,6 @@ const ok='<g class="cz-sal"><path d="M150 112h52M188 94l20 18-20 18" fill="none"
 const A={
 /* Yazılım */
 yi1:['bahce',['Yıldız çok uzakta!','hop','wow','s',['cark 150 .8','yildiz 304 .62 sal 78']],['Oklar yol göstersin!','vij','cheer','s',['ok:sag 158 .5 zip','ok:sag 218 .5 zip','ok:yukari 278 .5 zip','yildiz 322 .4 sal 78']]],
-yi2:['bahce',['Çorabım dışarıda kaldı!','tuh','wow','s',['ayakkabi 206 .9','corap 292 .78 tit']],['Önce çorap, sonra ayakkabı!','oldu','cheer','s',['!1 172 34 - 92','corap 206 .72','!2 262 34 - 92','ayakkabi 306 .72']]],
 yi3:['bahce',['Tek tek yoruldum!','tuh','sad','s',[ter,'ok:sag 176 .5 - - 9','ok:yukari 238 .5 - - -12','ok:sol 300 .5 - - 7']],['Hepsini birden dizelim!','virr','cheer','s',[`<rect x="138" y="100" width="206" height="62" rx="12" fill="#FFF8EC" ${S3}/>`,'ok:sag 172 .5 zip 131','ok:sag 241 .5 zip 131','ok:yukari 310 .5 zip 131']]],
 yig:['gece',['Yıldızlar yere düşmüş!','patir','wow','s',['yildiz 170 .5 tit','yildiz 246 .6 tit','yildiz 318 .45 tit']],['Robotla hepsini toplayalım!','vij','cheer','s',['cark 180 .85 zip','yildiz 262 .5 sal 78','yildiz 320 .4 sal 48']],'Yıldızları gökyüzüne geri verelim!'],
 u1l1:['atolye',['Kutu boş gitmiş!','tuh','wow','s',['kutu 220 .85 tit','kitap 312 .66']],['Demek sıra önemliymiş!','sayfa','think','s',['tarif 180 .8','ok:sag 246 .36 - 122','kutu 312 .72']]],

@@ -200,14 +200,6 @@ dersYaz('yi1',{v:2,is:'Oklarla robotu yürütelim!',ogren:[['ok:sag','Ok yolu g�
  y('Taşın yanından geç!',{mod:'canli',harita:['R#*','...'],sus:1}),
  y('Taşlara çarpma, yıldızı al!',{boss:true,mod:'canli',sus:1,harita:['R.#*','#...','....']})]});
 
-dersYaz('yi2',{v:2,is:'Önce ne, sonra ne?',ogren:[['corap','Önce'],['ayakkabi','Sonra'],['dizi:yukari,sag','Sıra']],ex:[
- isl('Ayağı giydir!',{mod:'canli',is:'ayak',tip:'Çorap içeride kalır.'}),
- son('Sırayı karıştırdık. Ne olur?','ayak',['ayakkabi','corap'],[['sonuc:ayak/corap,ayakkabi','Çorap içeride'],['sonuc:ayak/ayakkabi,corap','Çorap dışarıda']],1,'Çorap ayakkabının üstünde kaldı!'),
- {t:'kelime',ad:'Sıra',p:'Önce biri, sonra öteki.',sahne:'sirayap',is:'ayak',prg:['corap','ayakkabi'],oynat:['git'],sure:3100},
- isl('Anka süt istiyor. Hazırla!',{mod:'canli',is:'bardak',tip:'Süt neyin içine dökülür?'}),
- y('Önce hangi ok, sonra hangisi?',{mod:'bos',harita:['R#','.*'],prg:[null,null],sec:['sag','asagi']}),
- isl('Hediyeyi hazırla!',{boss:true,mod:'yaz',is:'kutu',dogru:['koy','kapak','kurdele'],esya:'araba:y',tip:'Kurdele en sona kalır.'})]});
-
 dersYaz('yi3',{v:2,is:'Okları diz, robot kendi yürüsün!',ogren:[['dizi:sag,sag,yukari','Program'],['robot','Robot sırayla yapar']],ex:[
  y('Okları diz, sonra çalıştır!',{mod:'yaz',en:2,harita:['R.*'],tus:['yukari','sag']}),
  yk('Program','Robotun sırayla yaptığı komutlar.',{harita:['..*','R..'],prg:['sag','sag','yukari']},3),
@@ -217,19 +209,19 @@ dersYaz('yi3',{v:2,is:'Okları diz, robot kendi yürüsün!',ogren:[['dizi:sag,s
  y('Yanlış oku bul, değiştir!',{mod:'yaz',harita:['.#.','R.*','...'],prg:['sag','yukari'],sus:1,en:2,tip:'Çalıştır, nerede şaştığına bak.'}),
  y('Uzun yolu programla!',{boss:true,mod:'yaz',en:6,sus:1,harita:['..#*','.#..','R...']})]});
 
-dersYaz('yig',{v:2,gorev:{h:'Yıldızları topla',p:'Yıldızlar yere düştü. Robotla hepsini bul, gökyüzüne geri ver.',son:'Yıldızlar yerine döndü. Gökyüzü yine parlıyor!'},is:'Düşen yıldızları toplayalım!',ogren:[['ok:sag','Oklar'],['corap','Sıra'],['dizi:sag,sag,yukari','Program']],ex:[
+dersYaz('yig',{v:2,gorev:{h:'Yıldızları topla',p:'Yıldızlar yere düştü. Robotla hepsini bul, gökyüzüne geri ver.',son:'Yıldızlar yerine döndü. Gökyüzü yine parlıyor!'},is:'Düşen yıldızları toplayalım!',ogren:[['ok:sag','Oklar'],['dizi:sag,sag,yukari','Program'],['yildiz','Yıldızı al']],ex:[
  y('İlk yıldızı al!',{mod:'canli',gece:1,sus:1,harita:['#..*','R.#.']}),
  nerede('Hangi yıldızı alır?',{gece:1,harita:['a..','.R.','..b'],esya:{a:'yildiz',b:'yildiz'},prg:['sag','asagi']},[[0,0,'Üstteki yıldız'],[2,2,'Alttaki yıldız']],'Önce sağa, sonra aşağı gitti.'),
  y('Eksik oku bul!',{mod:'bos',gece:1,harita:['*..','#.R'],prg:['yukari','sol',null],sec:['asagi','sol','sag']}),
- isl('Yıldızı kutuya sakla!',{mod:'canli',is:'kutu',esya:'yildiz',tip:'Kapak kapalıysa yıldız girmez.'}),
+ y('Kayanın çevresinden dolaş!',{mod:'yaz',gece:1,sus:1,en:4,harita:['.R.','.#.','.*.'],tip:'Önce yana çık, sonra aşağı in.'}),
  y('Yanlış oku bul, değiştir!',{mod:'yaz',gece:1,sus:1,harita:['...','.#*','R..'],prg:['sag','sag','asagi'],en:3,tip:'Çalıştır, nerede şaştığına bak.'}),
  y('Son iki yıldızı da topla!',{boss:true,mod:'yaz',gece:1,sus:1,en:5,harita:['..#*','.#..','R.*.'],tip:'Önce yakındakini al.'})]});
 
 kupaYaz('yi0',[
  {t:'sec',q:'Hangisi sağa gösteriyor?',kart:[['ok:sag','Sağa'],['ok:sol','Sola'],['ok:yukari','Yukarı']],a:0},
  nerede('Robot hangisine varır?',{harita:['..a','R..','.b.'],esya:{a:'elma',b:'top'},prg:['asagi','sag']},[[2,0,'Elma'],[1,2,'Top']],'Önce aşağı, sonra sağa gitti.'),
- {t:'sec',q:'Önce hangisi giyilir?',kart:[['corap','Çorap'],['ayakkabi','Ayakkabı']],a:0},
+ y('Eksik oku bul!',{mod:'bos',harita:['..*','R#.'],prg:[null,'sag','sag'],sec:['asagi','yukari','sag']}),
  bak('Yıldıza varır mı?',{harita:['.*','R#'],prg:['sag','yukari']},EH,1,'Taşa çarptı. Önce yukarı gitmeli.',{sabit:1}),
- son('Önce kapağı kapattık. Ne olur?','kutu',['kapak','koy'],[['sonuc:kutu/koy,kapak/elma','Elma içeride'],['sonuc:kutu/kapak,koy/elma','Elma dışarıda']],1,'Kapak kapalı, elma giremedi.',{esya:'elma'}),
+ bak('Bu program yıldıza varır mı?',{harita:['..*','R..'],prg:['sag','sag','yukari']},EH,0,'Sağa, sağa, yukarı. Tam yıldızda.',{sabit:1}),
  nerede('Robot nerede durur?',{harita:['Rabc'],esya:{a:'elma',b:'top',c:'cicek'},prg:['sag','sag','sag']},[[1,0,'Elma'],[2,0,'Top'],[3,0,'Çiçek']],'Her ok bir adım.')]);
 })();

@@ -3,16 +3,10 @@
    Türler js/ilkadim-motor.js, sahneler js/ilkadim-sahne.js, resimler js/ilkadim-resim.js içindedir.
    ilk:true → bu ünitede kalp gitmez, yönerge sesli okunur. Alanda ilerlemiş çocuk geri çekilmez (learn.js: curLesson). */
 'use strict';
-const ILK_MEK={id:'mi0',field:'mekanik',icon:'gear',ord:5.05,ilk:true,title:'İlk Adım: Oyuncaklar',desc:'Dokun, it, çek, çevir!',badge:'Oyuncak Kaşifi',
- guide:[{h:'Oyna ve gör',p:'Az okuma var. Dokun, dene, ne olduğuna bak. Hoparlöre dokunursan soruyu okurum.'},{h:'Neler var?',p:'İtme, çekme, yuvarlanma, tahterevalli ve dişliler.'}],
- gloss:[['İtmek','Bir şeyi kendinden uzağa götürmek.','Kapıyı itmek'],['Çekmek','Bir şeyi kendine getirmek.','İpi çekmek'],['Dişli','Kenarı dişli tekerlek. Yanındaki dişliyi de döndürür.']],
+const ILK_MEK={id:'mi0',field:'mekanik',icon:'gear',ord:5.05,ilk:true,title:'İlk Adım: Oyuncaklar',desc:'Dokun, tak, çevir!',cikan:['mi1']/* yoldan çıkarılan ders: bitirmiş çocuğun kaydı durur (tests/cikan-ders.spec.js) */,badge:'Oyuncak Kaşifi',
+ guide:[{h:'Oyna ve gör',p:'Az okuma var. Dokun, dene, ne olduğuna bak. Hoparlöre dokunursan soruyu okurum.'},{h:'Neler var?',p:'Yuvarlanma, tahterevalli ve dişliler.'}],
+ gloss:[['Denge','İki yanın eşit olması.','İki yanda ikişer elma'],['Dişli','Kenarı dişli tekerlek. Yanındaki dişliyi de döndürür.']],
  lessons:[
- {id:'mi1',title:'İt ve çek',ex:[
-  {t:'oyna',q:'Topu it!',sahne:'it'},
-  {t:'oyna',q:'Arabayı çek!',sahne:'cek'},
-  {t:'gor',q:'İki kelime öğren.',kart:[['itmek','İtmek','İtersen senden uzağa gider.'],['cekmek','Çekmek','Çekersen sana gelir.']]},
-  {t:'sec',q:'Hangisi itiyor?',kart:[['iterobot','Kutulu robot'],['cekrobot','Arabalı robot']],a:0,tip:'İtince uzağa gider.'},
-  {t:'sec',q:'Hangisi çekiyor?',kart:[['cekmek','Yeşil çocuk'],['itmek','Mavi çocuk']],a:0,tip:'Çekince sana gelir.'}]},
  {id:'mi2',title:'Yuvarlan!',ex:[
   {t:'oyna',q:'Topa ve kutuya dokun!',sahne:'yokus',tip:'Yuvarlak olan yuvarlanır.'},
   {t:'evet',q:'Yuvarlanır mı?',kart:[['portakal','Portakal',true],['kitap','Kitap',false],['teker','Teker',true],['kutu','Kutu',false]],tip:'Yuvarlak olan yuvarlanır.'},
@@ -82,20 +76,15 @@ const ILK_ELK={id:'ei0',field:'elektronik',icon:'bulb',ord:8.05,ilk:true,title:'
   {t:'sec',q:'Elektrik hangisinden geçmez?',kart:[['silgi','Silgi'],['civi','Çivi'],['para','Metal para']],a:0},
   {t:'evet',q:'Pille çalışır mı?',kart:[['kumanda','Kumanda',true],['kitap','Kitap',false],['robot','Oyuncak robot',true]]}]};
 
-const ILK_YAZ={id:'yi0',field:'yazilim',icon:'robot',ord:-.5,ilk:true,title:'İlk Adım: Robotu yürüt',desc:'Oklara dokun, robotu yıldıza götür!',badge:'Robot Arkadaşı',
- guide:[{h:'Oyna ve gör',p:'Az okuma var. Oklara dokun, robot yürüsün. Hoparlöre dokunursan soruyu okurum.'},{h:'Neler var?',p:'Yön okları, sıraya koyma ve ilk programın.'}],
- gloss:[['Sıra','Önce ne, sonra ne yapılacağı.','Önce çorap, sonra ayakkabı']],
+const ILK_YAZ={id:'yi0',field:'yazilim',icon:'robot',ord:-.5,ilk:true,title:'İlk Adım: Robotu yürüt',desc:'Oklara dokun, robotu yıldıza götür!',cikan:['yi2'],badge:'Robot Arkadaşı',
+ guide:[{h:'Oyna ve gör',p:'Az okuma var. Oklara dokun, robot yürüsün. Hoparlöre dokunursan soruyu okurum.'},{h:'Neler var?',p:'Yön okları ve ilk programın.'}],
+ gloss:[['Program','Robotun sırayla yaptığı komutlar.','Sağa, sağa, yukarı']],
  lessons:[
  {id:'yi1',title:'Robotu yürüt',ex:[
   {t:'oyna',q:'Robotu yıldıza götür!',sahne:'yol',harita:['R..*'],cozum:['sag','sag','sag']},
   {t:'oyna',q:'Robotu yukarıdaki yıldıza götür!',sahne:'yol',harita:['...*','....','R...'],cozum:['yukari','yukari','sag','sag','sag']},
   {t:'sec',q:'Hangisi yukarı gösteriyor?',kart:[['ok:yukari','Yukarı'],['ok:asagi','Aşağı'],['ok:sag','Sağa']],a:0},
   {t:'oyna',q:'Taşların yanından geç!',sahne:'yol',harita:['R#.*','.#..','....'],cozum:['asagi','asagi','sag','sag','yukari','yukari','sag']}]},
- {id:'yi2',title:'Önce, sonra',ex:[
-  {t:'sira',q:'Önce hangisi? Sırayla dokun.',kart:[['corap','Çorap'],['ayakkabi','Ayakkabı']],tip:'Çorap ayakkabının içinde kalır.'},
-  {t:'sec',q:'Tohum ekildi. Sonra ne çıkar?',kart:[['filiz','Filiz'],['cicek','Çiçek'],['tohum','Tohum']],a:0,tip:'Çiçekten önce küçük bir filiz çıkar.'},
-  {t:'sira',q:'Fener nasıl yanar?',kart:[['fener','Sönük fener'],['pil','Pil tak'],['fener:on','Yandı!']],tip:'Pil takılmadan yanmaz.'},
-  {t:'oyna',q:'Önce sağa, sonra yukarı git!',sahne:'yol',harita:['.*','R.'],cozum:['sag','yukari']}]},
  {id:'yi3',title:'İlk programın',ex:[
   {t:'oyna',q:'Okları diz, sonra çalıştır!',sahne:'yol',prog:true,en:4,harita:['R.*'],cozum:['sag','sag']},
   {t:'oyna',q:'Programı yap, çalıştır!',sahne:'yol',prog:true,en:5,harita:['..*','R..'],cozum:['sag','sag','yukari']},

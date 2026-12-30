@@ -90,13 +90,6 @@ OYN.disliler={yuk:ex=>ex.bos!=null&&!ex.izle?290:206,kes:()=>206,ip:'Turuncu di�
 
 /* ================= DERSLER ================= */
 const SS=[['donsag','Sağa'],['donsol','Sola']],EH=[['evet','Evet'],['hayir','Hayır']],EG=[['egik:sol','Sol iner'],['egik:duz','Düz durur'],['egik:sag','Sağ iner']];
-dersYaz('mi1',{v:2,is:'Oyuncakları yerine götürelim!',ogren:[['itmek','İtmek'],['cekmek','Çekmek']],ex:[
- {t:'oyna',q:'Topu it!',sahne:'it'},
- {t:'oyna',q:'Arabayı çek!',sahne:'cek'},
- {t:'kelime',ad:'İtmek, çekmek',p:'İtince gider, çekince gelir.',sahne:'itcek',ne:'kutu',hedef:'yakin',oynat:['cek']},
- {t:'sor',q:'Anka itecek. Nereye gider?',sahne:'itcek',ne:'karpuz',hedef:'uzak',iki:1,yer:[[134,192,'Yakına'],[306,192,'Uzağa']],a:1,oynat:['it'],neden:'İtince uzağa gider.'},
- {t:'oyna',boss:true,q:'Oyuncakları yerine götür!',sahne:'itcek',sec:1,liste:[['top','uzak'],['kutu','yakin'],['robot','uzak']]}]});
-
 dersYaz('mi2',{v:2,is:'Neler yuvarlanır, bulalım!',ogren:[['top','Yuvarlanır'],['kutu','Yuvarlanmaz'],['araba:y','Yuvarlak teker']],ex:[
  {t:'oyna',q:'İkisine de dokun!',sahne:'yuvar',ust:'top',alt:'kutu'},
  {t:'sor',q:'Hangisi zile gider?',sahne:'yuvar',ust:'canta',alt:'karpuz',yer:[[56,34,'Çanta',40],[56,164,'Karpuz',40]],a:1,oynat:['a','b'],sure:2600,neden:'Karpuz yuvarlak, döner gider.'},
@@ -128,12 +121,17 @@ dersYaz('mig',{v:2,is:'Bozulan oyuncakları tamir edelim!',ogren:[['araba:y','Te
  {t:'oyna',q:'Atlıkarıncayı tamir et!',sahne:'dislitak',r:36},
  {t:'oyna',boss:true,q:'Topla hepsini devir!',sahne:'it',sayi:6}]});
 
+kupaYaz('mi0',[
+ {t:'sec',q:'Hangisi yuvarlanır?',kart:[['karpuz','Karpuz'],['kutu','Kutu'],['kitap','Kitap']],a:0},
+ {t:'sor',q:'Hangisi yukarı çıkar?',sahne:'tahta',sol:['fil'],sag:['kedi'],yer:[[78,88,'Fil',46],[282,88,'Kedi',46]],a:1,oynat:['birak'],neden:'Hafif olan yukarı çıktı.'},
+ {t:'sor',q:'Pervane ne yana döner?',sahne:'disliler',n:2,izle:1,yon:1,opts:SS,sabit:1,a:1,oynat:['don'],sure:2400,neden:'Biri sağa, yandaki sola döner.'},
+ {t:'sec',q:'Hangi araba daha zor gider?',kart:[['araba:k','Kare teker'],['araba:y','Yuvarlak teker']],a:0},
+ {t:'oyna',q:'İki yan eşit olsun!',sahne:'denge',sol:2},
+ {t:'oyna',boss:true,q:'Dişliyi tak, pervaneyi döndür!',sahne:'disliler',n:3,bos:1}]);
+
 /* ================= ÇİZGİ ROMAN AÇILIŞLARI (js/cizgi.js) =================
    Her derste iki kare: önce sorun, sonra bugünkü iş. Söz en çok 4 kelime. 360×190, zemin 150'de. */
 const R=(k,x,y,s,c,r)=>`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''} scale(${s})" data-r="${k}"><g class="${c||''}">${iaRes(k)}</g></g>`,gok=t=>`<rect y="-40" width="360" height="44" fill="${t==='atolye'?'#F1E2BF':'#D6E9EA'}"/>`+dunya(190,150,t),An=(x,y,s,m,c)=>`${golge(x,y,s*.36)}<g class="${c||''}">${Anka(x,y,s,m)}</g>`;
-CIZGI.yaz('mi1',{kare:[
- {ic:()=>gok('bahce')+R('kutu',150,134,.62)+R('robot',322,128,.7)+An(62,168,88,'wow','cz-tit')+R('karpuz',262,146,.62)+R('top',204,160,.55,'cz-sal'),soz:'Oyuncaklar dağılmış!',yer:'left:18%;top:7%',ses:'patir'},
- {ic:()=>gok('bahce')+`<ellipse cx="302" cy="160" rx="46" ry="12" fill="${GK.yellow}" ${S2}/>`+R('kutu',212,140,.8,'cz-tit')+An(130,168,112,'cheer')+`<g class="cz-sal"><path d="M262 130h34M284 116l16 14-16 14" fill="none" stroke="${GK.ember}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`,soz:'Haydi, toplayalım!',yer:'left:40%;top:7%',ses:'gum'}]});
 CIZGI.yaz('mi2',{kare:[
  {ic:()=>`<rect y="-40" width="360" height="230" fill="#D6E9EA"/><circle cx="322" cy="34" r="20" fill="#FBE3A0"/><path d="M0 72H96L330 168H360V190H0Z" fill="#9DB875" ${S3}/>`+An(52,74,66,'wow','cz-tit')+R('top',128,64,.5,'cz-kac'),soz:'Topum kaçıyor!',yer:'left:36%;top:8%',kuy:'sol',ses:'yuvar'},
  {ic:()=>`<rect y="-40" width="360" height="230" fill="#D6E9EA"/><path d="M0 72H96L330 168H360V190H0Z" fill="#9DB875" ${S3}/>`+R('kutu',186,88,.62,'',22)+An(52,74,66,'think')+`<g class="cz-zip">${OC.yazi(262,108,'?',{s:54,c:GK.ember})}</g>`,soz:'Kutu neden durdu?',yer:'left:30%;top:5%',kuy:'sol',ses:'tik'}]});

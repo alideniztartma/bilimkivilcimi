@@ -1,5 +1,5 @@
 /* #BilimKıvılcımı · Çizgi roman görünüşü (CIZGI). Anlatım: docs/ders-tasarimi.md, "Çizgi roman" bölümü.
-   Dersin içeriğine, sırasına ve kayıtlarına dokunmaz; yalnız ders ekranını giydirir. Açık olduğu dersler CIZGI.yaz('mi1',{kare:[...]}) ile belirlenir.
+   Dersin içeriğine, sırasına ve kayıtlarına dokunmaz; yalnız ders ekranını giydirir. Açık olduğu dersler CIZGI.yaz('mi2',{kare:[...]}) ile belirlenir.
    Uygulamanın renkleri (GK ve css değişkenleri), yazı tipleri, düğmeleri, ilerleme çubuğu ve Anka aynı kalır.
    Açılış: iki karelik küçük hikâye. Ders: sahne bir kare olur, sesler kareye yazı olarak düşer. Bitiş: çocuğun kendi oynadığı karelerden bir sayfa.
    Sesler ses.js ile o an üretilir: "Ses efektleri" kapalıysa hiçbiri çalmaz. "Hareketi azalt" açıksa sarsıntı ve hız çizgisi yoktur, yazılar durarak görünür.
