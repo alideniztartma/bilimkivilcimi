@@ -53,3 +53,9 @@ Ders akışı aynı kalır (tahmin et, gör; yanlış sonda döner), yalnız der
 - **Ses yazıları:** sahne `A.ses('thud')` deyince `SOZ[sahne].thud` kareye yazıyı düşürür ve kendi sesini çalar. Yeni sahne için bir satır ekle; yoksa genel karşılığı kullanılır. Yazı, sorulan şeyi bir saniyeden uzun kapatmaz.
 - **Bitiş sayfası** çocuğun oynadığı üç sahnenin son halinden kurulur.
 - Bütün sesler `seReady()` üzerinden geçer: "Ses efektleri" kapalıysa çalmaz. "Hareketi azalt" açıksa sarsıntı, ışın ve hız çizgisi olmaz.
+
+## Son eklenen kurallar
+- **`izlet(L)`** (js/oyun-turler.js): her ünite dosyası başında `dersYaz`/`kupaYaz`'ı sarar, `sor` ve `kelime` sahnelerine `izle:1` koyar. Sahne `ex.izle` görünce tuşlarını çizmez, yalnız oynar.
+- **`elle:1`** sahneye yazılırsa sonuç çocuğun elindedir (js/u/u10.js `kosu`): sahne ileri sarılıp önceden "doğru" denmez, azaltılmış harekette de hızlanmaz. `data-an` taşıyan tuş basar basmaz çalışır.
+- **Gerçek kod sahneleri:** `ekran` (js/u/u5.js), `tren` (js/u/u8.js, listeler), `pano` (js/u/ek6.js, Arduino). Programı uygulamanın kendi yorumlayıcısı çalıştırır, sonuç elle yazılmaz.
+- Derslerden çıkan eski soru türlerinin örnekleri `tests/eski-turler.json` içindedir; türler içerik düzenleyici için çalışmaya devam eder.
