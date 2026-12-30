@@ -130,8 +130,10 @@ const st=document.createElement('style');st.id='kv-css';st.textContent=`
 @media (orientation:portrait) and (max-width:640px) and (max-height:760px){
  .lbody>.ex:has(>.ia-w>.ia-stage,>.kv-w>.ia-stage){height:100%;min-height:0}
  .lbody>.ex>:not(.ia-w,.kv-w){flex:none}
- .lbody>.ex>:is(.ia-w,.kv-w){min-height:190px}
+ .lbody>.ex>:is(.ia-w,.kv-w){min-height:165px}
  .ia-stage{min-height:0}
+ .lesson:has(#lfoot.ok,#lfoot.bad) .lbody>.ex>:is(.ia-w,.kv-w){min-height:110px}.lesson:has(#lfoot.ok,#lfoot.bad) .lbody>.ex{gap:6px}
+ .lesson:has(#lfoot.ok,#lfoot.bad) .lbody .kv-op .opt:not(.ok,.bad,[aria-pressed="true"]){display:none}
 }
 @keyframes kvYer{0%,100%{scale:1}50%{scale:1.08}}
 @keyframes kvAd{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
