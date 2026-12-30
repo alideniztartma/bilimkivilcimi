@@ -4,7 +4,6 @@ const lesson=(questions,field='yazilim',ilk=false)=>({id:'adapt-test',title:'Den
 const mc=i=>({id:'adapt-t'+i,t:'mc',q:'Bir sayı seç '+i,opts:['Bir','İki','Üç'],a:0,tip:'İlk sayı bir.'});
 const check=async(page,index)=>{
  await page.locator('#lesson .opt[data-i="'+index+'"]').click();
- await page.locator('#lbtn').click();
  await page.waitForFunction(()=>L.state==='fb');
 };
 const next=async page=>{await page.locator('#lbtn').click();await page.waitForFunction(()=>L.state==='q'||L.state==='end')};

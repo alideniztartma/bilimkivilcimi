@@ -114,7 +114,9 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   const bak=()=>{if(!fin&&D.bitti(st,ex))son()},bak2=()=>{sonDok=performance.now();bak();if(!fin&&kesin())son()};
   const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak2()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};
-  svg.addEventListener('pointerdown',e=>{if(dg||fin||e.button>0)return;quiet=false;const t=e.target.closest('[data-d],[data-r],[data-c],[data-an]');if(!t||!G.contains(t))return;if(t.hasAttribute('data-an')){e.preventDefault();dokun(t.getAttribute('data-k'));return}/* an: basar basmaz */const p=pt(e);
+  /* Üstünden geçen süs (yürüyen nokta, kıvılcım) dokunuşu yutmasın: alttaki tuşa bakılır */
+  const alttaki=(e,s)=>{let n=e.target.closest('[data-k]');if(!n&&(e.clientX||e.clientY))n=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest('[data-k]')).find(x=>x&&G.contains(x));return n&&n.matches(s)?n:null};
+  svg.addEventListener('pointerdown',e=>{if(dg||fin||e.button>0)return;quiet=false;const t=alttaki(e,'[data-d],[data-r],[data-c],[data-an]');if(!t||!G.contains(t))return;if(t.hasAttribute('data-an')){e.preventDefault();dokun(t.getAttribute('data-k'));return}/* an: basar basmaz */const p=pt(e);
    dg={t,k:t.getAttribute('data-k'),x:p.x,y:p.y,m:0,r:t.hasAttribute('data-r'),c:t.hasAttribute('data-c'),id:e.pointerId};if(dg.c&&D.cekBas)dg.bas=D.cekBas(st,dg.k,ex);if(dg.r){dg.cx=+t.getAttribute('data-cx');dg.cy=+t.getAttribute('data-cy');dg.a=Math.atan2(p.y-dg.cy,p.x-dg.cx)}
    try{svg.setPointerCapture(e.pointerId)}catch(_){}elGizle()});
   svg.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const p=pt(e);
@@ -130,7 +132,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
    if(d.c&&D.iptal)D.iptal(st,d.k,A,ex,d.bas);else if(!d.r)d.t.removeAttribute('transform');
    draw();last=performance.now()};
   svg.addEventListener('pointerup',birak);svg.addEventListener('pointercancel',iptal);svg.addEventListener('lostpointercapture',iptal);
-  svg.addEventListener('click',e=>{if(quiet){quiet=false;return}const t=e.target.closest('[data-k]');if(t)dokun(t.getAttribute('data-k'))});
+  svg.addEventListener('click',e=>{if(quiet){quiet=false;return}const t=alttaki(e,'[data-k]');if(t)dokun(t.getAttribute('data-k'))});
   svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('[data-k]');if(!t)return;e.preventDefault();e.stopPropagation();dokun(t.getAttribute('data-k'))});
   draw();iaZemin(svg.parentElement,svg,H);if(CIZGI.acik)CIZGI.sahne(svg,ex,()=>st);
   /* Çizim döngüsü: sahne ekrandan kalkınca kendiliğinden durur */
