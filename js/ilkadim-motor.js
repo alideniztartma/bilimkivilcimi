@@ -105,7 +105,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   IA_ST.set(ex._k||ex,{st,goster:acik=>{if(acik)yardim=3;elGoster()}});
   /* Sonuç kesinleşince çocuk bekletilmez: sahnenin bir kopyası (çizilmeden, sessizce) ileri sarılır, başka dokunuş olmadan
      bitiyorsa 'doğru' paneli hemen çıkar. Asıl sahne canlandırmasını arkada sürdürür. */
-  const kesin=()=>{if(!D.hareket)return false;let s,kotu=false;try{s=structuredClone(st)}catch(e){return false}
+  const kesin=()=>{if(!D.hareket||D.elle)return false;/* elle: sonucu çocuğun eli belirler (js/u/u10.js kosu) */let s,kotu=false;try{s=structuredClone(st)}catch(e){return false}
    const V=svg.cloneNode(false),B={ses(){},de(){},cocuk:el,miss:A.miss,yanlis(){kotu=true},yenile(){V.innerHTML='<g class="ia-c">'+D.ciz(s,ex)+'</g>'}};
    try{B.yenile();for(let i=0;i<170&&!kotu;i++){if(D.bitti(s,ex))return true;D.hareket(V,s,.05,B,ex)}}catch(e){}return false};
   const son=()=>{if(fin)return;fin=true;F.innerHTML='';if(!CIZGI.acik)iaSnd('yay');
@@ -114,7 +114,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   const bak=()=>{if(!fin&&D.bitti(st,ex))son()},bak2=()=>{bak();if(!fin&&kesin())son()};
   const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak2()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};
-  svg.addEventListener('pointerdown',e=>{if(dg||fin||e.button>0)return;quiet=false;const t=e.target.closest('[data-d],[data-r],[data-c]');if(!t||!G.contains(t))return;const p=pt(e);
+  svg.addEventListener('pointerdown',e=>{if(dg||fin||e.button>0)return;quiet=false;const t=e.target.closest('[data-d],[data-r],[data-c],[data-an]');if(!t||!G.contains(t))return;if(t.hasAttribute('data-an')){e.preventDefault();dokun(t.getAttribute('data-k'));return}/* an: basar basmaz */const p=pt(e);
    dg={t,k:t.getAttribute('data-k'),x:p.x,y:p.y,m:0,r:t.hasAttribute('data-r'),c:t.hasAttribute('data-c'),id:e.pointerId};if(dg.c&&D.cekBas)dg.bas=D.cekBas(st,dg.k,ex);if(dg.r){dg.cx=+t.getAttribute('data-cx');dg.cy=+t.getAttribute('data-cy');dg.a=Math.atan2(p.y-dg.cy,p.x-dg.cx)}
    try{svg.setPointerCapture(e.pointerId)}catch(_){}elGizle()});
   svg.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;const p=pt(e);
@@ -136,7 +136,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   /* Çizim döngüsü: sahne ekrandan kalkınca kendiliğinden durur */
   {let t1=performance.now(),seen=false;const t0=t1;let ilkEl=false;const loop=now=>{if(!el.isConnected){if(seen||now-t0>8000)return}else seen=true;
     const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;
-    if(el.isConnected&&!document.hidden){if(D.hareket&&!(dg&&!dg.r&&!dg.c))D.hareket(svg,st,iaRM()?dt*5:dt,A,ex);bak();
+    if(el.isConnected&&!document.hidden){if(D.hareket&&!(dg&&!dg.r&&!dg.c))D.hareket(svg,st,iaRM()&&!D.elle?dt*5:dt,A,ex);bak();
      const bos=now-last;if(!F.firstChild&&!dg&&!fin&&(ilkEl?bos>5000:bos>900)){ilkEl=true;elGoster()}}
     requestAnimationFrame(loop)};requestAnimationFrame(loop)}
   o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.neden||ex.tip,goster:!ex.ilk})}};
