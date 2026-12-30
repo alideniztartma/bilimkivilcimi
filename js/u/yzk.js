@@ -220,7 +220,7 @@ dersYaz('yzk1',{v:2,title:'Sohbet robotu',is:'Robot cevabı nereden buluyor?',og
  oy('Robota kitapları okut, sonra ona sor.','okur',{cumle:'gok',okudu:[],raf:['yagmur','yagmur'],hedef:'yagmur',tip:'Kitaplara dokun, sonra Sor düğmesine.',neden:'Kitaplarda yağmur okudu, sana da yağmur dedi.'}),
  so('Bu robot hep masal okudu. Gökten ne düşmüş?','okur',{cumle:'gok',okudu:['elma','elma','elma']},[['damla','Yağmur'],['elma','Elma']],1,['git'],'Masallarda gökten elma düşer. Robot da öyle dedi.','Okuduğu cümlelere bak.'),
  {t:'kelime',ad:'Sohbet robotu',p:'Çok yazı okumuş bir programdır. Sorunca cevabı kelime kelime yazar.',sahne:'okur',cumle:'gok',okudu:['yagmur','yagmur','kar'],oynat:['git'],sure:2500},
- so('Robot şimdi hangi kelimeyi seçer?','okur',{cumle:'gok',okudu:['yagmur','yagmur','kar','kar','kar','elma']},[['damla','Yağmur'],['kartane_','Kar'],['elma','Elma']],1,['git'],'En çok karı okumuştu. Boşluğa onu koydu.','Kitapları say.'),
+ so('Robot şimdi hangi kelimeyi seçer?','okur',{cumle:'gok',okudu:['yagmur','yagmur','kar','kar','kar','elma']},[['damla','Yağmur'],['kartane_','Kar'],['elma','Elma']],1,['git'],'En çok "kar" okumuştu. Boşluğa onu koydu.','Kitapları say.'),
  oy('Robot "elma" deyip duruyor. Yağmur dedirt.','okur',{cumle:'gok',okudu:['elma','elma'],raf:['yagmur','kar','yagmur','elma','yagmur'],hak:3,hedef:'yagmur',tip:'Yağmur, elmadan çok olmalı.',neden:'Yağmur öne geçti, robot kelimeyi değiştirdi.'}),
  oy('Robota "Bugün mutluyum" dedirt.','okur',{cumle:'his',okudu:['uzgun','uzgun'],raf:['mutlu','uzgun','mutlu','mutlu'],hak:3,hedef:'mutlu',tip:'Mutlu yüzlü kitapları ver.',neden:'Üç kitap verdin, robot "mutluyum" dedi.'}),
  {t:'sor',q:'Robot "Bugün mutluyum" yazdı. Gerçekten mutlu mu?',res:'robot',opts:EH,sabit:1,a:1,neden:'Mutluluğu hissetmedi, yalnız okuduğu kelimeyi yazdı.',tip:'Kitapları değiştirince ne olmuştu?'},
@@ -288,7 +288,7 @@ dersYaz('yzk5',{v:2,title:'Görev: Ödev arkadaşı',gorev:{h:'Ödev arkadaşı'
  oy('Yarın sınav var! En iyi üç yardımı seç.','odev',{boss:true,istekler:['cevap','ornek','yaz','soru','kopya','hata'],hak:3,tip:'Robot yapmasın, sana yaptırsın.',neden:'Üç soru, üç doğru. Emek Anka\'nın!',sv:[{istekler:['cevap','ornek','soru','hata']},{},{}]})]});
 
 kupaYaz('yzk',[
- so('Robot en çok karı okumuş. Ne der?','okur',{cumle:'gok',okudu:['kar','elma','kar','yagmur','kar']},[['elma','Elma'],['kartane_','Kar'],['damla','Yağmur']],1,['git'],'En çok okuduğu kelimeyi seçti.','Hangi satır en uzun?'),
+ so('Robot en çok "kar" okumuş. Ne der?','okur',{cumle:'gok',okudu:['kar','elma','kar','yagmur','kar']},[['elma','Elma'],['kartane_','Kar'],['damla','Yağmur']],1,['git'],'En çok okuduğu kelimeyi seçti.','Hangi satır en uzun?'),
  {t:'sor',q:'Robot "Çok üzüldüm" yazdı. Gerçekten üzüldü mü?',res:'robot',opts:EH,sabit:1,a:1,neden:'Robot hissetmez, kelime yazar.',tip:'Robot insan mı?'},
  oy('Aklındaki resmi robota çizdir.','cizdir',{hayal:B3(5,'mavi','balon'),gruplar:{kac:[5,2],renk:['mavi','sari'],ne:['sey','balon']},tip:'Kaç tane, ne renk, ne?',neden:'Açık istek, doğru resim.'}),
  kn('Robot emin konuşuyor. Doğru mu?','yarasa','Yarasa memelidir. Emin olan da yanılır.','Yarasanın tüyü mü var, kürkü mü?'),
