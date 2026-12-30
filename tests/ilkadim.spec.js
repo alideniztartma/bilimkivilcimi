@@ -15,7 +15,7 @@ for (let p = 0; p < PARCA; p++) test(`bütün sahneler dokunarak çözülüyor (
   const liste = await page.evaluate(() => ALL_LESSONS.filter(l => l.ilk).flatMap(l => l.ex.map((e, i) => [l.id, i, e.t])).filter(x => x[2] === 'oyna'));
   expect(liste.length).toBeGreaterThan(20);
   for (const [id, i] of liste.filter((x, n) => n % PARCA === p)) {
-    await page.evaluate(ONIZLE, [id, i]);
+    await page.evaluate(ONIZLE, [id, i]); await page.waitForTimeout(320); /* adım yandan kayarak girer, yer ölçüsü otursun */
     const { s, ks } = await page.evaluate(() => ({ s: L.cur.ex.sahne, ks: OYN[L.cur.ex.sahne].coz(L.cur.ex) }));
     for (const k of ks) { await dokun(page, k); await page.waitForTimeout({ teker: 1750, dislitak: 1500, tahter: 900 }[s] || 120); await page.waitForFunction(() => { const x = L && L.cur && IA_ST.get(L.cur.ex); return !x || L.state === 'fb' || !x.st.mesgul; }, null, { timeout: 12000 }); }
     await page.waitForFunction(() => L && L.state === 'fb' && L.lastOk, null, { timeout: 15000 }).catch(() => { throw new Error(`${id} #${i} (${s}) bitmedi`); });
