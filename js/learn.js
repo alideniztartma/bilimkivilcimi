@@ -410,7 +410,7 @@ function startMode(mode,o={}){
   $('#lesson').hidden=false;document.body.style.overflow='hidden';lessonBg(true);CIZGI.basla(L);
   $('#lclose').innerHTML=ic('x',28);
   if(mode==='speed'){L.end=Date.now()+60000;clearInterval(timerI);timerI=setInterval(tickTimer,250)}
-  renderHead();if(mode==='lesson'&&L.lesson&&CIZGI.acik&&CIZGI.var(L.lesson.id))showMoment('acilis');else if(L.lesson&&L.lesson.gorev&&(mode==='lesson'||mode==='preview'))showGorev();else if(L.lesson&&L.lesson.is&&mode==='lesson'&&ex[0].t!=='story')showMoment('acilis');else showEx();
+  renderHead();if(mode==='lesson'&&L.lesson&&CIZGI.acik&&CIZGI.var(L.lesson.id))showMoment('acilis');else if(mode==='lesson'&&L.lesson&&L.lesson.v===2&&CIZGI.acik)showEx();/* açılışsız ders doğrudan soruyla başlar */else if(L.lesson&&L.lesson.gorev&&(mode==='lesson'||mode==='preview'))showGorev();else if(L.lesson&&L.lesson.is&&mode==='lesson'&&ex[0].t!=='story')showMoment('acilis');else showEx();
 }
 /* Görev kartı: dersin başında kısa hikâye (ilerleme çubuğunu etkilemez) */
 function showGorev(){const g=L.lesson.gorev,say=(g.h||'')+'. '+(g.p||'');L.state='gorev';renderHead();$('#lfoot').className='lfoot';$('#fb').classList.remove('adapt-fb');$('#fb').innerHTML='';
@@ -460,16 +460,13 @@ function showEx(){
   btn.textContent=L.cur.btnText?L.cur.btnText:ex.t==='story'?'Maceraya başla':ex.t==='info'?'Anladım':ex.t==='robot'?'Çalıştır':ex.t==='match'?'Eşleri bul':(typeof EXT==='object'&&EXT[ex.t]&&EXT[ex.t].btn)||'Kontrol et';
   btn.disabled=!L.cur.ready();
   /* Kendiliğinden biten oyunlarda alttaki düğme basılmaz: düğme gibi görünmesin */
-  if(btn.disabled&&['oyna','yerlestir','bagla','evet','sira','gor','iz','tamir'].includes(ex.t)){btn.classList.add('pasif');btn.textContent={evet:'Çarpıya ya da tike dokun',sira:'Sırayla dokun',gor:'Resimlere dokun',iz:'Doğru olana dokun',tamir:'Hatayı bul'}[ex.t]||'Sıra sende'}
+  if(btn.disabled&&(TEK_SECIM.has(ex.t)||['oyna','yerlestir','bagla','evet','sira','gor','iz','tamir'].includes(ex.t))){btn.classList.add('pasif');btn.textContent={evet:'Çarpıya ya da tike dokun',sira:'Sırayla dokun',gor:'Resimlere dokun',iz:'Doğru olana dokun',tamir:'Hatayı bul'}[ex.t]||(TEK_SECIM.has(ex.t)?'Birine dokun':'Sıra sende')}
   if(canSpeak)stopSpeak();
   if(S.tts&&L.cur.speech)setTimeout(()=>{if(S.tts&&L===lesson&&L.cur===cur&&L.state==='q'&&!L.checking)speak(cur.speech)},250);
   addHint(L.cur.ex,ex);
   if(typeof flowAssist==='function')flowAssist(L.cur,L);
 }
-/* Cevaptan sonra doğru/yanlış panelinin gelme süresi (milisaniye). Oyunun bütün ritmi buradan ayarlanır: küçült, daha çabuk gelir.
-   Çocuk önce dokunduğu şeyin sonucunu görür, panel hemen arkasından gelir. Resimli ve yazılı sorular ile kendi kendine biten
-   sahneler bu sürenin bir kısmını bekler (check'in döndürdüğü bekle: 0-1). Hız turunda beklenmez. */
-const PANEL_SURE=700;
+/* Süre: js/ders-ayar.js PANEL_SURE */
 const panelBekle=k=>new Promise(r=>setTimeout(r,L&&L.mode==='speed'?0:PANEL_SURE*k));
 async function mainBtn(){
   const btn=$('#lbtn');if(btn.disabled||!L||L.checking)return;
@@ -550,8 +547,9 @@ function advance(ok){
 function countUp(root){if(reduce)return;root.querySelectorAll('.trio b,.stat.gm').forEach(b=>{const n=[...b.childNodes].reverse().find(x=>x.nodeType===3&&/\d/.test(x.textContent));if(!n)return;
   const m=n.textContent.match(/^(\D*)(\d+)(.*)$/s);if(!m)return;const to=+m[2],t0=performance.now()+350,D=700;n.textContent=m[1]+'0'+m[3];
   const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3);n.textContent=m[1]+Math.round(to*e)+m[3];if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
-/* Seçince hemen kontrol: yalnızca Ayarlar'da "Seçince hemen kontrol et" açıksa. Kapalıyken (varsayılan) çocuk seçer, istediği kadar değiştirir, sonra "Kontrol et"e basar */
-function autoCheck(o){if(S.anlik===true&&L&&L.state==='q'&&L.cur===o&&!$('#lbtn').disabled)mainBtn()}
+/* Tek doğru cevaplı seçme sorularında dokunmak cevaptır: ayrıca düğmeye basılmaz. Dizme, yazma, birden çok seçimde düğme kalır */
+const TEK_SECIM=new Set(['sor','sec','mc','fill','spot','line']);
+function autoCheck(o){if(L&&(S.anlik===true||L.cur&&TEK_SECIM.has(L.cur.ex.t))&&L.state==='q'&&L.cur===o&&!$('#lbtn').disabled)mainBtn()}
 function bossHtml(){const sp=Array.from({length:10},(_,i)=>`<i style="--a:${i*36}deg;--d:${(i%3)*.08}s"></i>`).join('');
   return `<div class="moment mo-boss" role="status"><div class="mo-stage"><div class="mo-sun"></div><div class="mo-spark">${sp}</div><div class="mo-ank">${anka('wow',190,undefined,'act-jump')}</div><div class="mo-fl">${fi('flame',62)}</div></div>
     <span class="lbl bosstag">${L.queue.length===1?'SON SORU':'ZORLU SORU'}</span><h2 class="mo-h">BÜYÜK MEYDAN OKUMA</h2><p class="mo-p">${bossGem()?'İlk denemede bilirsen <b>+3 mozaik taşı</b> senin!':'Bütün öğrendiklerini topla. Hazır mısın?'}</p></div>`}
@@ -560,12 +558,12 @@ function showMoment(k){
   /* Duolingo'daki gibi: buton yok, kısa kutlama kendiliğinden geçer; ekrana dokununca hemen geçer */
   const b=$('#lbtn');b.disabled=true;b.style.visibility='hidden';
   const go=()=>{if(!L||L.kilit)return;clearTimeout(L.momT);if(L.state==='moment'){b.style.visibility='';showEx()}};
-  const mo=$('#lbody .moment');if(mo)mo.addEventListener('click',go);
+  const lb=$('#lbody'),tik=()=>{if(!L||L.state!=='moment'){lb.removeEventListener('click',tik);return}go()};lb.addEventListener('click',tik);
   /* Çizgi roman açılışı kendiliğinden geçmez: çocuk kareleri kendi hızında okur */
   if(k==='acilis'&&CIZGI.acik){b.className='b3';b.textContent='Başla';b.style.visibility='';/* hikâye bitmeden başlanmaz */const ders=L;ders.kilit=true;b.disabled=true;CIZGI.acilisSes(L.lesson,()=>{if(L!==ders)return;ders.kilit=false;if(L.state==='moment'){b.disabled=false;b.classList.add('cz-hazir')}});return}
   if(k==='boss'&&CIZGI.acik)CIZGI.SES.davul();else if(k==='boss'){sfx.thud();setTimeout(()=>{if(L&&L.state==='moment')sfx.whoosh()},180)}else if(k==='acilis')sfx.chirp();else sfx.win();if(k!=='acilis')haptic('heavy');clearTimeout(L.momT);
   if(k==='acilis'&&S.tts&&canSpeak)speak(L.lesson.title+'. '+L.lesson.is);
-  L.momT=setTimeout(go,k==='acilis'?(S.tts?3200:1900):k==='boss'?(reduce?700:CIZGI.acik?1500:1000):reduce?600:850)}
+  L.momT=setTimeout(go,k==='acilis'?(S.tts?3200:1900):k==='boss'?MEYDAN_SURE:reduce?600:850/DERS_HIZ)}
 /* Dersin açılışı: adı ve bugünkü tek iş. Dokununca hemen geçer. */
 function acilisHtml(l){return `<div class="moment kv-acilis" role="status"><div class="mo-stage"><div class="mo-sun"></div><div class="mo-ank">${anka('wave',180,undefined,'act-enter')}</div></div><h2>${esc(l.title.replace(/^Görev:\s*/,''))}</h2><p>${esc(l.is)}</p></div>`}
 $('#lbtn').addEventListener('click',mainBtn);
@@ -1017,7 +1015,6 @@ function renderProfile(){
     <div class="srow"><div class="shead"><span class="sico" style="--ic:#4B5A3A">${ic('vol',18)}</span><div><b>Ses efektleri</b></div></div><button type="button" class="sw" id="sSound" role="switch" aria-checked="${S.sound}" aria-label="Ses efektleri"><i></i></button></div>
     <div class="srow"><div class="shead"><span class="sico" style="--ic:#4B5A3A">${ic('vol',18)}</span><div><b>Arka plan müziği</b><small>Anka’nın radyosu; efektlerden bağımsız.</small></div></div><button type="button" class="sw" id="sMusic" role="switch" aria-checked="${S.music!==false}" aria-label="Arka plan müziği"><i></i></button></div>
     ${canSpeak?`<div class="srow"><div class="shead"><span class="sico" style="--ic:#3E6E8E">${ic('book',18)}</span><div><b>Soruları sesli oku</b></div></div><button type="button" class="sw" id="sTts" role="switch" aria-checked="${S.tts}" aria-label="Soruları sesli oku"><i></i></button></div><div id="speechPrefs"></div>`:''}
-    <div class="srow"><div class="shead"><span class="sico" style="--ic:#A3461F">${ic('check',18)}</span><div><b>Seçince hemen kontrol et</b></div></div><button type="button" class="sw" id="sAnlik" role="switch" aria-checked="${S.anlik===true}" aria-label="Seçince hemen kontrol et"><i></i></button></div>
     <div class="srow col"><div class="shead"><span class="sico" style="--ic:#6F4E8A">${ic('eye',18)}</span><div><b>Görünüm</b></div></div><div class="seg sseg" id="sTheme">${[['auto','Otomatik'],['light','Gündüz'],['dark','Gece']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${S.theme===v}">${t}</button>`).join('')}</div></div>
     ${typeof ANKA_N!=='undefined'&&ANKA_N?`<div class="srow col"><div class="shead"><span class="sico" style="--ic:#C4602F">${ic('clock',18)}</span><div><b>Günlük hatırlatma</b></div></div><div class="seg sseg" id="sRem">${[[-1,'Kapalı'],[17,'17:00'],[19,'19:00'],[21,'21:00']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${remHour()===v}">${t}</button>`).join('')}</div></div>`:''}
     ${(()=>{const GVALS=[10,20,30,50],GLABS=['Rahat · ~3 dk','Düzenli · ~6 dk','Ciddi · ~10 dk','Süper · ~15 dk'],gi=Math.max(0,GVALS.indexOf(S.goal));
@@ -1040,7 +1037,6 @@ function renderProfile(){
   const swH=(id,get,set)=>{const el=$(id);if(el)el.onclick=()=>{const nv=!get();set(nv);sfx.tap();save();renderAll()}};
   swH('#sSound',()=>!!S.sound,v=>S.sound=v);
   swH('#sMusic',()=>S.music!==false,v=>{S.music=v;if(!v&&typeof stopMusic==='function')stopMusic()});
-  swH('#sAnlik',()=>S.anlik===true,v=>S.anlik=v);
   swH('#sVib',()=>S.vib!==false,v=>{S.vib=v;if(v)haptic('heavy')});
   swH('#sTts',()=>!!S.tts,v=>{S.tts=v;S.ttsYok=!v;if(v)speak('Sesli okuma açık.');else if(canSpeak)stopSpeak()});
   if(typeof renderSpeechPrefs==='function')renderSpeechPrefs();

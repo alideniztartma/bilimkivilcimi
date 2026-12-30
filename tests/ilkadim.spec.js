@@ -63,7 +63,7 @@ test('yeni başlayan İlk Adım\'dan başlar, kalp kaybetmez; ilerlemiş çocuk 
     S.done = {}; out.yeni = ['yazilim', 'mekanik', 'elektronik'].map(f => curLesson(f).id).join();
     S.hearts = 0; startMode('lesson', { lesson: ALL_LESSONS.find(l => l.id === 'mi2') }); out.acildi = !!L; S.hearts = 5;
     const e = ALL_LESSONS.filter(l => l.ilk).flatMap(l => l.ex).find(e => e.t === 'sec'); L.queue = [e]; showEx();
-    L.cur.el.querySelector(`.ia-kart[data-i="${+!e.a}"]`).click(); await mainBtn(); out.kalp = S.hearts; out.yanlis = L.lastOk; closeLesson(); return out;
+    L.cur.el.querySelector(`.ia-kart[data-i="${+!e.a}"]`).click(); await new Promise(r => { const k = () => L.state === 'fb' ? r() : setTimeout(k, 20); k(); }); out.kalp = S.hearts; out.yanlis = L.lastOk; closeLesson(); return out;
   });
   expect(s).toEqual({ ileri: 'mk02', dugum: 'acik', yeni: 'yi1,mi2,ei1', acildi: true, kalp: 5, yanlis: false });
   hataYok(hatalar);

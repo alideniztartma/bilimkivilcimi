@@ -86,7 +86,7 @@ test('doğru ve yanlış paneli PANEL_SURE ölçüsünde gelir, yumuşakça aç�
   await expect.poll(()=>page.evaluate(()=>window.__resultFrame)).not.toBeNull();
   const result=await page.evaluate(()=>window.__resultFrame);
   expect(result).toMatchObject({opacity:'1',translate:'0px',visible:true,animation:'panelGel'});
-  expect(result.elapsed).toBeGreaterThan(300);expect(result.elapsed).toBeLessThan(900);
+  expect(result.elapsed).toBeGreaterThan(200);expect(result.elapsed).toBeLessThan(900);
  }
  hataYok(errors);
 });

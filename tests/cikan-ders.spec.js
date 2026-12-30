@@ -34,7 +34,7 @@ for (const [unite, cikan, alan] of CIKAN) test(`${cikan} dersinde kalan çocuk s
   const hatalar = await hazirla(page, { oyunlu1: 1, field: alan, xp: 20, streak: 2, done: unite === 'yi0' ? { yi1: 1 } : {}, wrong: { [cikan + '-0']: 1 } }); await ac(page);
   const sira = unite === 'yi0' ? 'yi3' : 'mi2';
   expect(await page.evaluate(f => { const l = curLesson(f), n = allNodes().find(n => n.id === l.id); return [l.id, nodeState(n)]; }, alan)).toEqual([sira, 'cur']);
-  await page.evaluate(f => startMode('lesson', { lesson: curLesson(f) }), alan); await expect(page.locator('.cz-acilis .cz-kare')).toHaveCount(2);
+  await page.evaluate(f => startMode('lesson', { lesson: curLesson(f) }), alan); await expect(page.locator(unite === 'yi0' ? '#lbody .ia-stage' : '.cz-acilis .cz-kare').first()).toBeVisible();
   await page.evaluate(() => closeLesson());
   /* Çıkan dersle hak edilmiş ama açılmamış sandık kapanmaz */
   expect(await page.evaluate(([u, c]) => { S.done[c] = 1; return nodeState(allNodes().find(n => n.id === u + 'c')); }, [unite, cikan])).toBe('ready');

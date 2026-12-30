@@ -10,7 +10,7 @@ const tur=(ad,havada)=>{const a=(ad||'').split(':')[0];return havada?'hafif':YUV
 /* Açılış karesindeki parçalar sırayla gelir: her parçanın çevresine bir kat sarılır, çizimin kendi dönüşümü bozulmaz */
 function sirala(svg,gec){const U='http://www.w3.org/2000/svg',L=[...svg.children].filter(n=>n.dataset.r!=null||n.querySelector('svg.anka')||n.tagName==='ellipse'&&n.getAttribute('fill')==='#1d1a10');let n=0;
  L.forEach(e=>{if(e.tagName==='ellipse'){e.classList.add('cg-golge');e.style.setProperty('--d',(gec+.16+n*.1).toFixed(2)+'s');return}
-  const g=document.createElementNS(U,'g'),ank=!e.dataset.r&&e.querySelector('svg.anka');g.setAttribute('class','cg '+(ank?'cg-ank':'cg-'+tur(e.dataset.r,e.dataset.h!=null)));g.style.setProperty('--d',(ank?gec:gec+.1+n++*.1).toFixed(2)+'s');e.replaceWith(g);g.appendChild(e)})}
+  const g=document.createElementNS(U,'g'),ank=!e.dataset.r&&e.querySelector('svg.anka');g.setAttribute('class','cg '+(ank?'cg-ank':'cg-'+tur(e.dataset.r,e.dataset.h!=null)));g.style.setProperty('--d',(ank?gec:gec+(.1+n++*.1)/DERS_HIZ).toFixed(2)+'s');e.replaceWith(g);g.appendChild(e)})}
 /* Konuşurken gövde esner; ruh hâline göre bir hareket yapar */
 const HAR={cheer:'jump',wow:'jump',love:'dance',sad:'shake',think:'nod',happy:'wiggle',wave:'enter'};
 function tepki(a,h){if(a&&!RM()&&typeof ankaAct==='function')ankaAct(a,h||HAR[Object.keys(HAR).find(k=>a.classList.contains(k))]||'nod')}
@@ -31,14 +31,14 @@ let olculdu=0;function olc(){if(olculdu>2||hafif())return;olculdu++;let n=0;cons
 
 const st=document.createElement('style');st.id='canli-css';st.textContent=`
 .cg,.cg>*{transform-box:fill-box;transform-origin:50% 100%}
-.cz-kare>svg{transform-origin:50% 70%;animation:cgYak 3.4s cubic-bezier(.2,.6,.3,1) both;animation-delay:calc(.2s + var(--i)*.85s)}
-.cg-golge{animation:cgGolge .3s var(--d) ease-out both}
-.cg-agir{animation:cgAgir .5s var(--d) both}
-.cg-hop{animation:cgHop .42s var(--d) both}
-.cg-hafif{transform-origin:50% 50%;animation:cgHafif .8s var(--d) cubic-bezier(.3,.6,.4,1) both}
-.cg-yuvar{animation:cgYuvarX .6s var(--d) cubic-bezier(.2,.7,.35,1) both}
+.cz-kare>svg{transform-origin:50% 70%;animation:cgYak 3.4s cubic-bezier(.2,.6,.3,1) both;animation-delay:calc((.2s + var(--i)*.85s)*var(--hz,1))}
+.cg-golge{animation:cgGolge calc(.3s*var(--hz,1)) var(--d) ease-out both}
+.cg-agir{animation:cgAgir calc(.5s*var(--hz,1)) var(--d) both}
+.cg-hop{animation:cgHop calc(.42s*var(--hz,1)) var(--d) both}
+.cg-hafif{transform-origin:50% 50%;animation:cgHafif calc(.8s*var(--hz,1)) var(--d) cubic-bezier(.3,.6,.4,1) both}
+.cg-yuvar{animation:cgYuvarX calc(.6s*var(--hz,1)) var(--d) cubic-bezier(.2,.7,.35,1) both}
 .cg-yuvar>*>*{transform-box:fill-box}
-.cg-ank{animation:cgAnk .46s var(--d) both}
+.cg-ank{animation:cgAnk calc(.46s*var(--hz,1)) var(--d) both}
 @keyframes cgYak{from{transform:scale(1.09)}to{transform:none}}
 @keyframes cgGolge{from{opacity:0}to{opacity:.2}}
 @keyframes cgAgir{0%{translate:0 -120px;scale:.96 1.05;opacity:0;animation-timing-function:cubic-bezier(.6,0,.9,.5)}12%{opacity:1}52%{translate:0 0;scale:1 1;animation-timing-function:ease-out}66%{scale:1.13 .84;animation-timing-function:ease-in-out}84%{scale:.97 1.04}100%{translate:0 0;scale:1 1;opacity:1}}
@@ -56,10 +56,10 @@ const st=document.createElement('style');st.id='canli-css';st.textContent=`
 @keyframes cgKag{0%{transform:scale(.3);opacity:1;animation-timing-function:cubic-bezier(.15,.6,.4,1)}38%{transform:translate(var(--x),var(--y)) rotate(calc(var(--r)*.4));opacity:1;animation-timing-function:cubic-bezier(.5,0,.8,.6)}85%{opacity:1}100%{transform:translate(calc(var(--x)*1.15),var(--z)) rotate(var(--r));opacity:0}}
 /* Yeni kare: önce soru balonu, sonra sahne, sonra kartlar; hepsi 0,4 saniyede biter ve dokunmayı engellemez */
 @media (prefers-reduced-motion:no-preference){
-.cr .ex.cz-gir>.qh .qbub{transform-origin:0 70%;animation:cgBal .3s cubic-bezier(.3,1.5,.5,1) both}
-.cr .ex.cz-gir .ia-kartlar .ia-kart,.cr .ex.cz-gir .kv-op .opt{animation:cgKart .32s cubic-bezier(.3,1.4,.5,1) both}
+.cr .ex.cz-gir>.qh .qbub{transform-origin:0 70%;animation:cgBal calc(.3s*var(--hz,1)) cubic-bezier(.3,1.5,.5,1) both}
+.cr .ex.cz-gir .ia-kartlar .ia-kart,.cr .ex.cz-gir .kv-op .opt{animation:cgKart calc(.32s*var(--hz,1)) cubic-bezier(.3,1.4,.5,1) both}
 .cr .ex.cz-gir :is(.ia-kart,.opt):nth-child(2){animation-delay:.05s}.cr .ex.cz-gir :is(.ia-kart,.opt):nth-child(3){animation-delay:.1s}.cr .ex.cz-gir :is(.ia-kart,.opt):nth-child(n+4){animation-delay:.14s}
-.cr .ex.cz-gir>.kv-kel .kv-ad,.cr .ex.cz-gir .kv-ad{animation:cgKart .36s .1s cubic-bezier(.3,1.4,.5,1) both}
+.cr .ex.cz-gir>.kv-kel .kv-ad,.cr .ex.cz-gir .kv-ad{animation:cgKart calc(.36s*var(--hz,1)) .1s cubic-bezier(.3,1.4,.5,1) both}
 .cr .ia-kart.ok,.cr .ex.cz-gir .ia-kart.ok{animation:cgTamam .42s both}
 .cr .ia-kart.bad,.cr .ex.cz-gir .ia-kart.bad{animation:cgOlmaz .4s both}
 .cr .ia-kart:active,.cr .kv-op .opt:active{translate:2px 2px;box-shadow:1px 1px 0 var(--kg)}

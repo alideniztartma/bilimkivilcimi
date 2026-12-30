@@ -47,7 +47,7 @@ EXT.evet={btn:'Kontrol et',hintFirst:true,
   const ans=async v=>{if(busy||o.done)return;busy=true;const k=K[ord[n]],ok=!!v===!!k[2],cd=$('.ia-evc',box);
    if(!ok)miss++;dots[n].className=ok?'ok':'bad';cd.classList.add(ok?'ok':'bad');cd.insertAdjacentHTML('beforeend',`<span class="ia-dmg ${k[2]?'e':'h'}">${k[2]?IA_TIK:IA_CAR}</span>`);
    iaSnd(ok?'pick':'thud');/* Son kartın geri bildirimi beklemeden görünür; yanlışta açıklamayı okumak için kısa süre bırak. */
-   if(n<K.length-1)await sleep(iaRM()?180:ok?280:650);if(!el.isConnected)return;n++;
+   if(n<K.length-1)await sleep(iaRM()?180:(ok?280:650)/DERS_HIZ);if(!el.isConnected)return;n++;
    if(n<K.length){show();busy=false}else{o.done=true;o.miss=miss;$$('.ia-evb button',el).forEach(b=>b.disabled=true);c.ch(true)}};
   el.addEventListener('click',e=>{const b=e.target.closest('.ia-evb button');if(b)ans(+b.dataset.v)});
   o.key=k=>{if(k==='1')ans(0);if(k==='2')ans(1)};
@@ -136,7 +136,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   /* Çizim döngüsü: sahne ekrandan kalkınca kendiliğinden durur */
   {let t1=performance.now(),seen=false;const t0=t1;let ilkEl=false;const loop=now=>{if(!el.isConnected){if(seen||now-t0>8000)return}else seen=true;
     const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;
-    if(el.isConnected&&!document.hidden){if(D.hareket&&!(dg&&!dg.r&&!dg.c))D.hareket(svg,st,iaRM()&&!D.elle?dt*5:dt,A,ex);bak();
+    if(el.isConnected&&!document.hidden){if(D.hareket&&!(dg&&!dg.r&&!dg.c))D.hareket(svg,st,D.elle?dt:dt*(iaRM()?5:DERS_HIZ),A,ex);bak();
      const bos=now-last;if(!F.firstChild&&!dg&&!fin&&(ilkEl?bos>5000:bos>900)){ilkEl=true;elGoster()}}
     requestAnimationFrame(loop)};requestAnimationFrame(loop)}
   o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.neden||ex.tip,goster:!ex.ilk,bekle})}};

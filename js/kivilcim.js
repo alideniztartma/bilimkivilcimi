@@ -13,7 +13,7 @@ const KES={it:250,cek:250,yokus:260,teker:182,tahter:198,denge:198,cevir:270,dis
  kuvvet:0,halat:0,devrilme:0,terazi:0,turla:0,makara:0,rampa:0,cikrik:0,disliyon:0,dislioran:0,kasnak:0,boru:0,somun:0,kafes:0,mancinik:0,tank:0,silindir:0};
 const cizilen=ex=>{const D=OYN[ex.sahne],H=(typeof D.yuk==='function'?D.yuk(ex):D.H)||270;return ex.kes||(D.kes&&(typeof D.kes==='function'?D.kes(ex):D.kes))||KES[ex.sahne]||H};
 /* Kendi başına yaşayan sahne: dokunulmaz, tuşlara biz basarız */
-function perde(ex,kutu,ek){const D=OYN[ex.sahne],H=cizilen(ex);
+function perde(ex,kutu,ek){const D=OYN[ex.sahne],H=cizilen(ex),hz=DERS_HIZ;
  kutu.innerHTML=`<div class="ia-stage kv-perde" style="--o:${(360/H).toFixed(4)}"><div class="kv-ic"><svg viewBox="0 0 360 ${H}" aria-hidden="true"><g class="ia-c"></g></svg>${ek||''}</div></div>`;
  const svg=$('svg',kutu),G=$('.ia-c',svg),P={D,svg,st:null,ex};
  const A={ses:k=>{if(P.sesli)iaSnd(k)},yenile:()=>{if(!P.dondu)P.ciz()},cocuk:kutu,miss:0,de(){},yanlis(){if(P.oynuyor)P.hata=true},izle:true};
@@ -22,9 +22,9 @@ function perde(ex,kutu,ek){const D=OYN[ex.sahne],H=cizilen(ex);
  P.kare=dt=>{if(P.dondu||!D.hareket)return;const son=P.oynuyor?G.innerHTML:null;D.hareket(svg,P.st,dt,A,ex);if(P.hata){G.innerHTML=son;P.dondu=true}};
  P.bas=()=>{P.sesli=P.dondu=P.hata=P.oynuyor=false;P.st=D.bas(ex);P.ciz();(ex.kur||[]).forEach(k=>{D.dokun(P.st,k,A,ex);for(let i=0;i<30;i++)P.kare(.05)});P.ciz();for(let i=0;i<40;i++)P.kare(.05)};
  P.tus=k=>{D.dokun(P.st,k,A,ex);P.ciz()};
- P.oyna=async(sesli)=>{P.sesli=sesli;P.oynuyor=true;const K=ex.oynat||[];for(let n=0;n<K.length;n++){const k=K[n];for(let i=0;P.st.mesgul&&i<100;i++)await sleep(80);if(!kutu.isConnected)return;P.tus(k);if(n<K.length-1)await sleep(iaRM()?60:ex.ara||420)}
-  await sleep(iaRM()?Math.min(500,(ex.sure||1500)/4):ex.sure||1500);P.dondu=true};
- P.bas();iaZemin(kutu.firstElementChild,svg,H);if(CIZGI.acik)CIZGI.sahne(svg,ex,()=>P.st);let t1=performance.now(),gor=false;const t0=t1,don=now=>{if(!kutu.isConnected){if(gor||now-t0>8000)return}else gor=true;const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;if(gor&&!document.hidden)P.kare(iaRM()?dt*5:dt);requestAnimationFrame(don)};requestAnimationFrame(don);
+ P.oyna=async(sesli)=>{P.sesli=sesli;P.oynuyor=true;const K=ex.oynat||[];for(let n=0;n<K.length;n++){const k=K[n];for(let i=0;P.st.mesgul&&i<100;i++)await sleep(80);if(!kutu.isConnected)return;P.tus(k);if(n<K.length-1)await sleep(iaRM()?60:(ex.ara||420)/hz)}
+  await sleep(iaRM()?Math.min(500,(ex.sure||1500)/4):(ex.sure||1500)/hz);P.dondu=true};
+ P.bas();iaZemin(kutu.firstElementChild,svg,H);if(CIZGI.acik)CIZGI.sahne(svg,ex,()=>P.st);let t1=performance.now(),gor=false;const t0=t1,don=now=>{if(!kutu.isConnected){if(gor||now-t0>8000)return}else gor=true;const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;if(gor&&!document.hidden)P.kare(iaRM()?dt*5:dt*hz);requestAnimationFrame(don)};requestAnimationFrame(don);
  return P}
 
 EXT.sor={btn:'Bakalım',hintFirst:true,
@@ -50,7 +50,7 @@ EXT.kelime={btn:'Devam',
  build(ex,c){const {el,o}=c;
   el.innerHTML=`<div class="kv-kel"><div class="kv-w"></div><div class="kv-ad">${anka('wave',84,undefined,'act-enter')}<div><h2>${esc(ex.ad)}${spkBtn(ex.ad+'. '+(ex.p||''))}</h2>${ex.p?`<p>${icSafe(ex.p)}</p>`:''}</div></div>${ex.code?`<pre class="code">${hl(ex.code)}</pre>`:''}</div>`;
   const W=$('.kv-w',el);
-  if(ex.sahne){const P=perde(ex,W);if((ex.oynat||[]).length)(async()=>{await sleep(700);for(let n=0;el.isConnected&&!iaRM()||!n;n++){await P.oyna(n===0);if(!el.isConnected)return;await sleep(700);if(iaRM())return;P.bas();await sleep(500)}})()}
+  if(ex.sahne){const P=perde(ex,W);if((ex.oynat||[]).length)(async()=>{await sleep(700/DERS_HIZ);for(let n=0;el.isConnected&&!iaRM()||!n;n++){await P.oyna(n===0);if(!el.isConnected)return;await sleep(700);if(iaRM())return;P.bas();await sleep(500)}})()}
   else if(ex.res)W.innerHTML=`<div class="kv-tek">${[].concat(ex.res).map(r=>iaPic(r)).join('')}</div>`;else W.remove();
   o.speech=ex.ad+'. '+strip(ex.p||'');o.ready=()=>true;o.check=()=>({ok:true,silent:true})}};
 

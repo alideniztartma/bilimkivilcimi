@@ -14,7 +14,7 @@ Duolingo, Brilliant ve Khan Academy Kids'in herkese açık yazılarından yalnı
 
 ## Dersin iskeleti (uzunluk konunun zorluğuna göre, 5-14 adım)
 **Uzunluk ölçüsü (30 Aralık 2026):** Aynı şeyi ikinci kez soran adım yazılmaz. Çocuğun günlük hayattan bildiği kolay fikir (itmek, yuvarlanmak, aç-kapa) 5-6 adım. Bir yeni kural getiren ders 6-8. Birkaç kuralı ya da hesabı birleştiren zor ders 8-11. İlk Adım dersi en çok 8. Bir adımı silince çocuğun öğrendiği bir şey eksilmiyorsa o adım fazladır. Yanlış yapan çocuk için tekrar zaten sonda geri gelir.
-Cevap paneli `PANEL_SURE` (js/learn.js, 700 ms) sonra yumuşakça gelir; çocuk önce sonucu görür, uzun canlandırmanın bitmesini beklemez: `sor`da sahne arkada oynar, `oyna`da sonuç kesinleşince (sahnenin kopyası ileri sarılır) beklenmez. Yeni sahnede `bitti` süre beklese de sorun değil, ama başarı başka dokunuş gerektirmeden gelmeli.
+Cevap paneli `PANEL_SURE` (js/ders-ayar.js, 450 ms) sonra yumuşakça gelir; çocuk önce sonucu görür, uzun canlandırmanın bitmesini beklemez: `sor`da sahne arkada oynar, `oyna`da sonuç kesinleşince (sahnenin kopyası ileri sarılır) beklenmez. Yeni sahnede `bitti` süre beklese de sorun değil, ama başarı başka dokunuş gerektirmeden gelmeli.
 1. `oyna` kolay: hemen bir şey yap. 2. `sor` ya da ikinci `oyna`: aynı sahnede bir değişiklik. 3. `kelime`: yaptığının adı. 4-5. `sor`, `sor`: iki farklı durum, cevapları farklı. 6. Hızlı resimli adım (`evet`, `sec`, `topla`). 7. `oyna` biraz zor (`sv`). 8. Gerekirse ikinci `kelime` ve hemen ardından onu kullanan `sor`. 9-10. `sor`/`oyna`: işin ince noktası, sık yapılan yanılgı. 11. `boss:true` `oyna`: hepsi birlikte.
 Görev dersleri (`...g`) ünitedeki fikirleri karıştırır, `gorev:{h,p,son}` hikâyesi vardır, 8-10 adımdır, yeni kelime öğretmez.
 
@@ -59,3 +59,6 @@ Ders akışı aynı kalır (tahmin et, gör; yanlış sonda döner), yalnız der
 - **`elle:1`** sahneye yazılırsa sonuç çocuğun elindedir (js/u/u10.js `kosu`): sahne ileri sarılıp önceden "doğru" denmez, azaltılmış harekette de hızlanmaz. `data-an` taşıyan tuş basar basmaz çalışır.
 - **Gerçek kod sahneleri:** `ekran` (js/u/u5.js), `tren` (js/u/u8.js, listeler), `pano` (js/u/ek6.js, Arduino). Programı uygulamanın kendi yorumlayıcısı çalıştırır, sonuç elle yazılmaz.
 - Derslerden çıkan eski soru türlerinin örnekleri `tests/eski-turler.json` içindedir; türler içerik düzenleyici için çalışmaya devam eder.
+- **Hız ve açılışlar tek yerde:** `js/ders-ayar.js`. `DERS_HIZ` sahneleri, adım geçişlerini ve açılışı hızlandırır (`sure` ve `ara` ilk hıza göre yazılır, kendisi bölünür), `PANEL_SURE` doğru/yanlış paneli, `MEYDAN_SURE` büyük meydan okuma ekranı.
+- **Açılış:** `ACILIS.kapali` içindeki ders doğrudan soruyla başlar (her ünitede 1-2 ders). Biçimler sırayla değişir: `iki`, `merak`, `tek`, `serit`; derse özel biçim `ACILIS.bicim`.
+- **Seçme soruları** (`TEK_SECIM`, js/learn.js): dokunmak cevaptır, "Bakalım" düğmesi yoktur. Dizme, yazma ve birden çok seçimde düğme kalır.
