@@ -2,6 +2,7 @@
    Yeni sahneler: gozluk (önce gözlük, sonra kesim izle), tehlike (atölyedeki tehlikeleri bul), kes (cetvelle ölç, işaretle, kestir), kose (tek cıvata döner, iki cıvata tutar), denger (ağır parçaların yeri, ağırlık merkezi) */
 'use strict';
 (function(){
+const dersYaz=(id,d)=>{izlet(d.ex);window.dersYaz(id,d)},kupaYaz=(u,L)=>window.kupaYaz(u,izlet(L));
 const {I,S2,S3,cl,q,T,yazi,Anka,golge,dunya,tepsi,etiket,tus,git,cark}=OC;
 RES.gozlukk=()=>`<path d="M-44 -8Q0 -22 44 -8" fill="none" stroke="${I}" stroke-width="9"/><rect x="-42" y="-14" width="38" height="30" rx="11" fill="#BFE0EC" ${S3}/><rect x="4" y="-14" width="38" height="30" rx="11" fill="#BFE0EC" ${S3}/><path d="M-4 -2h8" stroke="${I}" stroke-width="6"/><path d="M-34 -4l9 -6M12 -4l9 -6" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
 RES.toka=()=>`<path d="M-30 -30Q0 -48 30 -30L24 26Q0 40 -24 26Z" fill="#7A4A2A" ${S3}/><path d="M-26 -4Q0 8 26 -4" fill="none" stroke="${GK.red}" stroke-width="13" stroke-linecap="round"/><circle cy="4" r="8" fill="${GK.gold}" ${S2}/>`;

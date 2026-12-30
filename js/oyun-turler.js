@@ -121,6 +121,8 @@ EXT.bagla=sahneli('_bagla','Emin olduğun eşle başla.');
 /* ---------- Dersleri yaz: kimlik, sıra ve ünite değişmez; yalnızca başlık ve alıştırmalar yenilenir ---------- */
 const DERS_REV=10;/* icerik.js: eski yayınlanan alıştırmalar yeni derslerin üzerine yazılmasın */
 function dersYaz(id,d){for(const u of U){const l=u.lessons.find(l=>l.id===id);if(!l)continue;if(d.title)l.title=d.title;['gorev','is','ogren','v'].forEach(k=>{if(d[k])l[k]=d[k]});l.ex=d.ex;l.rev=d.v===2?DERS_REV+1:DERS_REV;return}throw new Error('Ders yok: '+id)}
+/* İzletilen sahne (sor, kelime) düğmesiz çizilsin diye ex.izle=1 koyar. Yeni üniteler dersYaz/kupaYaz'ı bununla sarar. */
+const izlet=L=>{L.forEach(e=>{if(e.sahne&&(e.t==='sor'||e.t==='kelime')&&e.izle==null)e.izle=1});return L};
 function kupaYaz(uid,list){const u=U.find(u=>u.id===uid);if(!u)throw new Error('Ünite yok: '+uid);u.kupa=list}
 
 (function(){const st=document.createElement('style');st.id='iz-css';st.textContent=`

@@ -2,6 +2,7 @@
    Yeni sahneler: turyol (teker bir turda ne kadar gider), kolrobot (robot kolu öne uzanır, karşı ağırlık dengeler) */
 'use strict';
 (function(){
+const dersYaz=(id,d)=>{izlet(d.ex);window.dersYaz(id,d)},kupaYaz=(u,L)=>window.kupaYaz(u,izlet(L));
 const {I,S2,S3,cl,q,T,yazi,Anka,golge,dunya,tepsi,etiket,tus,git}=OC;
 
 /* ===== Teker yolu ===== {bir:30 (cm, bir tur), tur?:3 (izletme), hedef?:120 (cm; kaç tur gerekir)}  her turda yola iz basar */
