@@ -149,14 +149,11 @@ const isaret=(q,kutular,hafiza,L,a,sinav,neden,tip,x)=>Object.assign({t:'sor',q,
 dersYaz('u9l1',{v:2,title:'Makine nasıl öğrenir?',is:'Robota meyveleri öğretelim!',ogren:[['yzo:elmaK','Örnek gösteririz'],['yzo:limon','Adını söyleriz'],['robot','En çok benzeyeni bulur']],ex:[
  oy('Robota elma ve limon göster. Sonra başlat.',EL,{raf:['elmaK','limon'],hak:2,sinav:['elmaK2','limon2'],tip:'İki meyveye de dokun, sonra Başlat.',neden:'Robot yeni meyveleri örneklere benzetti, doğru ayırdı.'}),
  {t:'kelime',ad:'Örnek',p:'Robota gösterdiğimiz şeydir. Robot yeni meyveyi örneklere benzetir.',sahne:'ayiran',kutular:EL,hafiza:['elmaK','limon'],sinav:['limon2'],oynat:['git'],sure:3000},
- so('Robot hiç örnek görmedi. Elma gelince ne der?',EL,{sinav:['elmaK2']},['Elma','Limon','Bilmiyorum'],2,'Örnek yoksa bilgi de yok.','Kutular bomboş.'),
  so('Robot yalnız elma gördü. Limona ne der?',EL,{hafiza:['elmaK'],sinav:['limon2']},RE,0,'Bildiği tek ad elma. Limona da elma dedi.','Limon adını hiç duydu mu?'),
  oy('Bu robotun bir eksiği var. Doğru örneği göster.',EL,{hafiza:['elmaK'],raf:['elmaKK','limon'],hak:1,sinav:['limon2','elmaK2'],tip:'Hangi kutu boş kalmış?',neden:'Limonu da gördü, artık ikisini ayırıyor.'}),
  {t:'kelime',ad:'Etiket',p:'Örneğin adıdır. Robot adı bizden öğrenir.',sahne:'ayiran',kutular:TK,hafiza:['topT','koniM'],sinav:['topT2'],oynat:['git'],sure:3000},
  isaret('Yeni elma geldi. Robot onu hangisine benzetir?',EL,['elmaK','limon','limonK'],[0,1,2],0,['elmaK2'],'Rengi ve şekli en çok ona benziyor.','Rengine ve şekline bak.'),
- oy('Şimdi oyuncakları öğret: top ve koni.',TK,{raf:['topT','koniM','topB'],hak:2,sinav:['topT2','koniR'],tip:'Her kutuya bir örnek düşsün.',neden:'Aynı robot, yeni örneklerle yeni bir iş öğrendi.'}),
  {t:'kelime',ad:'Yapay zekâ',p:'Görme ve tanıma gibi işleri yapan programlardır. Çoğu örneklerden öğrenir.',res:['robot']},
- {t:'evet',q:'Bunu öğretmek için örnek gerekir mi?',kart:[['kedi','Fotoğraftaki kediyi bulmak',true],['dsaat','Saat 8\'de zil çalmak',false],['yuz_','Yüzün mutlu olduğunu anlamak',true],['hesap','İki sayıyı toplamak',false]],tip:'Tek cümleyle anlatabiliyorsan kural yeter.',neden:'Kediyi tek cümleyle anlatmak zordur, örnek gerekir.'},
  oy('Üç meyveyi de bilsin. Örnekleri sen seç.',EL,{boss:true,raf:['elmaK','limon','elmaS','limonK','elmaKK'],hak:3,sinav:['elmaK2','elmaY','limon2'],tip:'Bantta sarımsı bir elma da var. Ona benzeyen örnek göster.',neden:'Farklı renkte elmalar gördü, hepsini tanıdı.',sv:[{hak:4},{hak:3},{hak:2}]})]});
 RES.yuz_=()=>yuz(1,1);
 
@@ -165,12 +162,9 @@ dersYaz('u9l2',{v:2,title:'İyi örnek seç',is:'Robot neden yanılıyor?',ogren
  so('Mavi top geldi. Robot ne der?',TK,{hafiza:['topT','koniM'],sinav:['topM2']},RT,1,'Gördüğü tek mavi şey koniydi. Rengine aldandı.','Kutularda mavi ne var?'),
  {t:'kelime',ad:'Çeşitli örnek',p:'Farklı renk, boy ve şekil göster. Robot asıl farkı yakalar.',sahne:'ayiran',kutular:TK,hafiza:['topT','topM','koniM','koniT'],sinav:['topM2'],oynat:['git'],sure:3000},
  oy('Robot renge aldanıyor. İki örnekle düzelt.',TK,{hafiza:['topT','koniM'],raf:['topB','topM','koniR','koniT'],hak:2,sinav:['topM2','koniT2','topT2'],tip:'Mavi top ve turuncu koni hiç görmedi.',neden:'Her renkten gördü. Renk artık onu şaşırtmıyor.'}),
- so('Robot üç kırmızı elma gördü. Sarı elmaya ne der?',EL,{hafiza:['elmaK','elmaKK','elmaB','limon'],sinav:['elmaS']},RE,1,'Çok örnek yetmedi. Hepsi birbirine benziyordu.','Sarı elma hangi örneğin rengine yakın?'),
- {t:'sor',q:'Kedi tanıyan robota hangi örnekler iyi?',opts:[['kediler:ayni','Hep aynı kedi'],['kediler:cesit','Farklı kediler']],a:1,neden:'Farklı renk ve boyda kedi gören robot hepsini tanır.',tip:'Dışarıda her renkten kedi var.'},
  oy('Gündüz öğrendi, gece yanılıyor. İki örnek ekle.',TK,{hafiza:['gtop','gkoni'],raf:['gtop2','ntop','nkoni','koniM'],hak:2,sinav:['ntop2','nkoni2','gtop2'],tip:'Gece çekilmiş örnekleri göster.',neden:'Gece örnekleri de gördü, karanlıkta şaşırmadı.'}),
  so('Kutudaki elmanın aynısını soralım. Robot bilir mi?',EL,{hafiza:['elmaK','limon'],sinav:['elmaK']},[['evet','Bilir'],['hayir','Bilemez']],0,'Bildi ama bu elmayı zaten görmüştü.','Bu elma kutuda duruyor.'),
  {t:'kelime',ad:'Sınama',p:'Robotu görmediği şeylerle deneriz. Öğrendi mi, ezberledi mi anlarız.',sahne:'ayiran',kutular:EL,hafiza:['elmaK','limon'],sinav:['elmaY'],oynat:['git'],sure:3000},
- {t:'sor',q:'Robotu sınayacağız. Ona hangi resimleri göstermeliyiz?',opts:['Yeni resimler','Eski örnekler'],a:0,neden:'Eskileri ezberlemiş olabilir. Yeniler gerçeği gösterir.',tip:'Sınavda aynı soruyu çözmek öğrendiğini gösterir mi?'},
  oy('Az örnekle çok şey öğret. En iyilerini seç.',TK,{boss:true,raf:['topT','koniM','topM','koniT','topB'],hak:3,sinav:['topM2','koniT2','topT2'],tip:'Robot renge değil şekle baksın. Aynı renkte top ve koni göster.',neden:'Doğru seçilmiş az örnek işini gördü.',sv:[{hak:4},{hak:3},{hak:2}]})]});
 
 const YANLIS=['elmaK',['limon',E],'limonK'];
@@ -179,11 +173,7 @@ dersYaz('u9l3',{v:2,title:'Yanlış etiketi bul',is:'Biri robotu şaşırtmış!
  so('Limonu Elma kutusuna koyduk. Yeni limona ne der?',EL,{hafiza:YANLIS,sinav:['limon2']},RE,0,'Robot bize inandı. Ona "Elma" diye öğretmiştik.','Yeni limon en çok hangi örneğe benziyor?'),
  {t:'kelime',ad:'Yanlış etiket',p:'Örneğin adı yanlışsa robot da yanlış öğrenir. Bunu kendi fark edemez.',sahne:'ayiran',kutular:EL,hafiza:YANLIS,sinav:['limon2'],oynat:['git'],sure:3000},
  isaret('Hangi örnek yanlış kutuda?',TK,['topT','koniM','topM2'].map((u,i)=>i===2?['topM',Kn]:u).concat(['koniT']),[0,1,2,3],2,['topM2'],'Mavi top, Koni kutusundaymış. Robot yeni topa da koni dedi.','Kutunun adına, sonra içindekilere bak.'),
- oy('Yüzleri karıştırmışlar. Yanlış yüzü bul, yerine geçir.',YU,{hafiza:['gulen','gulenK','uzgun',['gulen2',Uz],'uzgunK'],duzelt:1,sinav:['gulenY','uzgunY'],tip:'Üzgün kutusunda gülümseyen biri var.',neden:'Artık gülen yüzleri doğru tanıyor.'}),
- so('Etiketi düzelttik. Gülümseyen yüz gelince ne der?',YU,{hafiza:['gulen','gulen2','uzgun','uzgun2'],sinav:['gulenY']},[['yzo:gulen','Mutlu'],['yzo:uzgun','Üzgün']],0,'En çok benzeyen örnekler doğru kutuda.','Bu kez bütün yüzler yerinde mi?'),
  oy('Bu kez etiketleri sen ver. Her yüzü kutusuna koy.',YU,{raf:['gulenK','uzgun','gulen2','uzgunK'],elle:1,hak:4,sinav:['gulenY','uzgunY'],tip:'Önce yüze, sonra kutuya dokun.',neden:'Senin verdiğin adlarla öğrendi.'}),
- so('Kutuların adını sildik. Robot limona ne der?',EL,{hafiza:['elmaK','limon'],adsiz:1,sinav:['limon2']},['Limon','Adını bilemez'],1,'Benzeteni buldu ama adını kimse öğretmedi.','Limon adını nereden öğrenecek?'),
- {t:'evet',q:'Bu etiket doğru mu?',kart:[['yzo:limon','Meyve',true],['bisiklet','Yiyecek',false],['kedi','Hayvan',true],['yzo:topM','Kuş',false],['araba','Taşıt',true]],tip:'Resme bak, altındaki adı oku.',neden:'Yanlış etiket robota yanlış şey öğretir.'},
  {t:'sor',q:'Robot sık sık yanılıyor. Önce neye bakarız?',opts:['Örneklere ve etiketlere','Robotun boyasına','Ekranın parlaklığına'],a:0,neden:'Robot ne gördüyse onu öğrenir.',tip:'Robot bildiklerini nereden aldı?'},
  oy('Yanlış etiketi düzelt, eksik örneği ekle.',EL,{boss:true,hafiza:YANLIS,duzelt:1,raf:['elmaKK','elmaS'],hak:1,sinav:['limon2','elmaY','elmaK2'],tip:'Önce kutulara bak. Sonra yeşilimsi elmaya benzeyeni ekle.',neden:'Etiketler doğru, örnekler çeşitli. Hepsini bildi.',sv:[{raf:'',hak:'',sinav:['limon2','elmaK2']},{},{hafiza:['elmaK',['limon',E],['elmaKK',Lm],'limonK'],raf:['elmaB','elmaS']}]})]});
 
@@ -191,13 +181,10 @@ const ye=(q,o,opts,a,oynat,neden,tip)=>Object.assign({t:'sor',q,sahne:'yuzemin',
 dersYaz('u9l4',{v:2,title:'Emin mi, değil mi?',is:'Robot ne kadar emin?',ogren:[['emin:95','Çok emin'],['emin:52','Kararsız'],['anka','Emin değilse sorar']],ex:[
  {t:'oyna',q:'Ağzı kaydır. Robot ne zaman kararsız kalıyor?',sahne:'yuzemin',ilkYer:.95,amac:'kararsiz',tip:'Ağzı ne gülen ne üzgün yap.',neden:'Yüz iki örneğe de eşit benzeyince robot kararsız kaldı.'},
  {t:'kelime',ad:'Eminlik',p:'Robotun tahminine güvenidir. Yüzde 50 kararsız, yüzde 95 çok emin demektir.',sahne:'yuzemin',ilkYer:.5,oynat:['p100','p50'],ara:1800,sure:900},
- ye('Yüz kocaman gülecek. Eminlik ne olur?',{ilkYer:.55},['Artar','Azalır'],0,['p100'],'Yüz, gülen örneğe iyice benzedi.','Yüz hangi örneğe yaklaşacak?'),
  ye('Gülen yüz düzleşiyor. Eminlik ne olur?',{ilkYer:1},['Artar','Azalır'],1,['p50'],'Ortada iki örneğe de uzak kaldı. Eminlik düştü.','Düz ağız kime benziyor?'),
- {t:'oyna',q:'Robot en az yüzde 90 emin olsun: Mutlu!',sahne:'yuzemin',ilkYer:.4,amac:'emin',tip:'Ağzı gülen örneklere yaklaştır.',neden:'Örneğe çok benzeyince robot çok emin oldu.'},
  so('Robot domatesi hiç görmedi. Ona ne der?',EL,{hafiza:['elmaK','limon'],sinav:['domates'],emin:1},['Elma, çok eminim','Bilmiyorum'],0,'Çok emindi ama yanıldı. Emin olmak haklı olmak değildir.','Domates kırmızı ve yuvarlak.'),
  {t:'kelime',ad:'Sınır',p:'Eminlik sınırın altındaysa robot kendi karar vermez, bir insana sorar.',sahne:'ayiran',kutular:TK,hafiza:['topT','koniM'],sinav:['topM2'],emin:1,sinir:80,oynat:['git'],sure:3400},
  so('Sınır yüzde 80. Mavi topta emin değil. Ne yapar?',TK,{hafiza:['topT','koniM'],sinav:['topM2'],emin:1,sinir:80},['Kutuya atar','Anka\'ya sorar'],1,'Eminlik 80\'in altında kaldı. Anka\'ya sordu.','Emin değilse kime danışır?',{sure:3300}),
- so('Sınır yine 80. Turuncu top geldi. Ne yapar?',TK,{hafiza:['topT','koniM'],sinav:['topT2'],emin:1,sinir:80},['Kutuya atar','Anka\'ya sorar'],0,'Örneğe çok benziyor. Eminlik 80\'i geçti.','Kutudaki turuncu topa bak.',{sure:3300}),
  oy('Hiç yanılmasın, en çok 2 kez sorsun. Sınırı ayarla.',TK,{hafiza:['topT','koniM'],sinav:['topT2','topM2','koniR','koniT2'],emin:1,sinir:50,ayar:1,soru:2,tip:'Sınır düşükse yanılır, çok yüksekse hep sorar.',neden:'Bildiğini kendi yaptı, bilmediğini sordu.'}),
  {t:'evet',q:'Yapay zekâ söyledi. Bir büyüğe de sormalı mı?',kart:[['mantar_','Bu mantar yenir mi?',true],['fonograf_','Hangi şarkıyı çalsam?',false],['termometre','Hangi ilacı içeyim?',true],['kitap','Hangi masalı okusam?',false]],tip:'Yanılırsa biri zarar görür mü?',neden:'Sağlık ve güvenlikte hep bir büyüğe sorulur.'},
  oy('İki örnek ekle. Robot sormadan bilsin.',TK,{boss:true,hafiza:['topT','koniM'],raf:['topB','topM','koniR','koniT'],hak:2,sinav:['topM2','koniT2','topT2','koniR'],emin:1,sinir:80,soru:0,tip:'Hangi renkte top ve koni görmemiş?',neden:'Doğru örnekler eminliği artırdı.',sv:[{sinav:['topM2','koniT2']},{},{sinav:['topM2','topT2','koniT2','koniR']}]})]});
@@ -208,11 +195,9 @@ dersYaz('u9l5',{v:2,title:'Görev: Ayıran robot',gorev:{h:'Geri dönüşüm gü
  oy('Robota üç atığı da göster, sonra başlat.',AT,{raf:['sise','kagit','muz'],hak:3,sinav:['sise2','kagit2','muz2'],tip:'Üç örneğe de dokun.',neden:'Üç kutuya üç örnek. Robot işe başladı.'}),
  so('Buruşuk kâğıt geldi. Robot hangi kutuya atar?',AT,{hafiza:['sise','kagit','muz'],sinav:['burusuk2']},[P,Kg,O],2,'Kırışık muz kabuğuna benzetti. Buruşuk kâğıt hiç görmemişti.','Düz mü, kırışık mı? Kutulara bak.'),
  oy('Buruşuk kâğıtta yanılmasın. Bir örnek ekle.',AT,{hafiza:['sise','kagit','muz'],raf:['kagitS','burusuk','siseK'],hak:1,sinav:['burusuk2','kagit2','muz2'],tip:'Yanıldığı şeyin örneğini göster.',neden:'Kâğıdın iki hâlini de gördü.'}),
- isaret('Biri örnekleri karıştırmış. Hangisi yanlış kutuda?',AT,['sise',['siseK',Kg],'kagit','muz'],[0,1,2,3],1,['siseK'],'Küçük şişe Kâğıt kutusundaydı. Robot da şişeye kâğıt dedi.','Her kutunun adını oku.'),
  oy('Yanlış kutudaki örneği doğru kutuya geçir.',AT,{hafiza:['sise','kagit',['burusuk',O],'muz'],duzelt:1,sinav:['burusuk2','sise2','muz2'],tip:'Dokundukça sıradaki kutuya geçer.',neden:'Etiketler düzeldi, atıklar da doğru gitti.'}),
  so('Sınır yüzde 80. Buruşuk kâğıtta ne yapar?',AT,{hafiza:['sise','kagit','muz'],sinav:['burusuk2'],emin:1,sinir:80},['Kutuya atar','Anka\'ya sorar'],1,'Hiçbir örneğe iyice benzemedi. Karışık atmak yerine sordu.','Buruşuk kâğıt örneği var mı?',{sure:3300}),
  {t:'evet',q:'Bu atık Kâğıt kutusuna gider mi?',kart:[['karton','Karton kutu',true],['yzo:muz','Muz kabuğu',false],['kitap','Eski defter',true],['yzo:sise','Plastik şişe',false],['yzo:burusuk','Buruşuk kâğıt',true]],tip:'Neyden yapıldığını düşün.',neden:'Ayrılan kâğıttan yeniden kâğıt yapılır.'},
- {t:'sor',q:'Robot ıslak kâğıtlarda yanılıyor. Ne yaparsın?',opts:['Islak kâğıt örneği gösteririm','Kuru kâğıt gösteririm','Robotu hızlandırırım'],a:0,neden:'Robot neyi görmediyse onda yanılır.',tip:'Buruşuk kâğıtta ne yapmıştın?'},
  oy('Son sınav! Etiketi düzelt, örnek ekle.',AT,{boss:true,hafiza:['sise',['kagit',O],'muz'],duzelt:1,raf:['siseK','burusuk','kagitS'],hak:1,sinav:['kagit2','burusuk2','sise2','muz2'],tip:'Kâğıt kutusu bomboş. Kâğıt nereye gitmiş?',neden:'Dört atık da doğru kutuda!',sv:[{sinav:['kagit2','sise2','muz2'],raf:'',hak:''},{},{hafiza:[['sise',Kg],['kagit',O],'muz']}]})]});
 
 kupaYaz('u9',[

@@ -170,13 +170,10 @@ const SP=[['baglama:seri','Seri'],['baglama:paralel','Paralel']];
 dersYaz('ek04',{v:2,title:'Elektrik Devresinin Elemanları',is:'Devrede kim ne iş yapar?',ogren:[['lamba:on','Alıcı: iş yapar'],['dugme','Anahtar: yolu yönetir'],['simge:pil','Simge: kısa çizim']],ex:[
  {t:'oyna',q:'Üç parçayı da yuvaya tak. Hangisi ne yapıyor?',sahne:'alicitak',alet:['lamba','fan','zil'],amac:'hepsi',tip:'Alttaki parçalara sırayla dokun.',neden:'Aynı pil ışık, hareket ve ses yaptırdı.'},
  {t:'kelime',ad:'Alıcı',p:'Elektrikle iş yapan parçadır. Lamba, pervane ve zil birer alıcıdır.',sahne:'alicitak',alet:['lamba','fan','zil'],amac:'hepsi',oynat:['t1','t2'],sure:2000},
- {t:'evet',q:'Bu parça alıcı mı?',kart:[['lamba:on','Lamba',true],['pil','Pil',false],['vantilator','Pervane',true],['kablo','Tel',false],['zil','Zil',true]],tip:'Elektriği alıp bir iş yapıyor mu?',neden:'Pil enerji verir, tel yol olur. Alıcı iş yapar.'},
  so('Anahtarı kapattık, uçları birleşti. Lamba ne yapar?','akim',{dal:[['lamba','dugme']]},YN,0,['e1'],'Kapalı anahtar yolu tamamladı. Lamba yandı.','Akımın yolu şimdi tam mı?'),
  {t:'kelime',ad:'Anahtar',p:'Kapalı anahtar yolu birleştirir. Açık anahtar yolu ayırır.',sahne:'akim',dal:[['lamba','dugme']],oynat:['e1','e1'],ara:2100,sure:1500},
- ak('Lamba yansın. Hangi anahtar açık kalmış?',{dal:[['dugme:1','lamba','dugme']],tip:'Kolu havada duran anahtarı bul.',neden:'İki anahtar da kapandı, yol tamamlandı.'}),
  {t:'oyna',q:'Devreyi kâğıda çizelim. Lambanın simgesi hangisi?',sahne:'sema',eksik:['lamba'],sec:['dugme','lamba'],tip:'Lamba yuvarlaktır.',neden:'Çarpılı daire, lambanın simgesi.'},
  {t:'kelime',ad:'Simge',p:'Bir parçanın kısa çizimidir. Bütün devreler böyle çizilir.',sahne:'sema',eksik:['lamba','dugme','pil'],sec:['lamba','dugme','pil'],oynat:['t0','t1','t2'],ara:900,sure:2400},
- {t:'sor',q:'Bu, pilin simgesi. Artı uç hangisi?',res:'simgeuc',yer:[[130,180,'Kısa çizgi',42],[230,180,'Uzun çizgi',42]],a:1,neden:'Uzun ince çizgi artı, kısa kalın çizgi eksidir.',tip:'Artı uç, uzun olan çizgidir.'},
  so('Çizimi oku. Perde açılınca lamba yanıyor mu?','sema',{oku:1,anah:[1,0]},YN,1,['ac'],'Soldaki anahtar açık. Yol kopuk kaldı.','İki anahtara da bak.',{sure:2400}),
  {t:'oyna',boss:true,q:'Bütün simgeleri yerine koy, çizim canlansın.',sahne:'sema',eksik:['lamba','dugme','pil'],sec:['pilters','dugme','lamba','pil'],tip:'Pilin artı ucu sağda. Uzun çizgi de sağda olmalı.',neden:'Çizim devreyle aynı oldu, lamba yandı.',sv:[{eksik:['lamba','dugme'],sec:['dugme','pil','lamba']},{},{eksik:['pil','dugme','lamba']}]}]});
 
@@ -184,13 +181,10 @@ dersYaz('ek05',{v:2,title:'Seri Devreler',is:'Tek yolda çok lamba olursa?',ogre
  {t:'oyna',q:'Lamba ekle, üç tane olsun. Işığa ne oluyor?',sahne:'lambalar',tur:'seri',say:1,amac:'ekle',tip:'Yeşil düğmeye dokun.',neden:'Her yeni lambada hepsi biraz daha sönükleşti.'},
  {t:'kelime',ad:'Seri bağlama',p:'Lambalar tek yolda art arda durur. Akım hepsinden sırayla geçer.',sahne:'akim',dal:[['lamba','lamba']],pilyok:1,oynat:['pil'],sure:3400},
  {t:'oyna',q:'Bir lambaya dokun, yerinden sök.',sahne:'lambalar',tur:'seri',say:2,amac:'sok',tip:'İki lambadan birine dokun.',neden:'Biri çıkınca yol koptu, öteki de söndü.'},
- so('En soldaki lambayı söktük. En sağdaki ne yapar?','lambalar',{tur:'seri',say:3},YS,1,['l0'],'Yol nereden koparsa kopsun akım her yerde durur.','Akım pile geri dönebilir mi?'),
  so('Bir lamba daha ekledik. Eski lamba ne yapar?','lambalar',{tur:'seri',say:1,amac:'ekle',enson:2},['Daha parlak','Aynı kalır','Daha sönük'],2,['ekle'],'İki lamba akımı zorladı. Akım azaldı.','Tek yolda ilerlemek zorlaştı mı?'),
  {t:'oyna',q:'Işık zinciri söndü! Bozuk lambayı bul, değiştir.',sahne:'zincir',adet:5,bozuk:[3],tip:'Bozuk lambanın içindeki tel kopuktur.',neden:'Tek bozuk lamba bütün zinciri söndürmüştü.'},
  so('Pili taktık. Hangi lamba daha parlak yanar?','akim',{dal:[['lamba','lamba']],pilyok:1},['Soldaki','İkisi aynı','Sağdaki'],1,['pil'],'Tek yolda ikisinden de aynı akım geçer.','İkisinden geçen akım farklı olabilir mi?',{sure:2600}),
- {t:'evet',q:'Seri zincir söner mi?',kart:[['kopuk','Teli kopar',true],['gunesli','Güneş açar',false],['dugme','Anahtar açılır',true],['tuy','Lambaya tüy konar',false],['lamba','Bir lamba sökülür',true]],tip:'Yol kopuyor mu?',neden:'Yol koparsa söner. Tüy yolu koparmaz.'},
  {t:'oyna',q:'İki lamba sönük. Pil ekle, tam parlasınlar.',sahne:'lambalar',tur:'seri',say:2,amac:'tam',tip:'Bir pil bir lambayı tam yakıyordu.',neden:'İki pil iki lambaya tam yetti.'},
- so('Anahtarı lambaların arasına koyduk. Açınca hangisi söner?','akim',{dal:[['lamba','dugme:1','lamba']]},['Soldaki','Sağdaki','İkisi de'],2,['e1'],'Tek yol var. Anahtar nerede olursa olsun hepsini söndürür.','Yol kaç tane?'),
  {t:'oyna',boss:true,q:'Zinciri baştan sona onar. Birden çok arıza var.',sahne:'zincir',adet:6,bozuk:[1,4],anahtar:1,tip:'Teli kopuk lambaları değiştir. Anahtara da bak.',neden:'Tek yol tamamlandı, bütün zincir yandı.',sv:[{adet:5,bozuk:[1],anahtar:1},{adet:6,bozuk:[1,4],anahtar:1},{adet:6,bozuk:[0,2,5],anahtar:1}]}]});
 
 const kapat=(o)=>Object.assign({dal:[['lamba'],['bos']]},o);
@@ -198,11 +192,8 @@ dersYaz('ek06',{v:2,title:'Paralel Devreler',is:'Biri sönünce öteki yansın!'
  {t:'oyna',q:'Bir lambayı sök. Öteki ne yapıyor?',sahne:'lambalar',tur:'paralel',say:2,amac:'sok',tip:'Lambalardan birine dokun.',neden:'Öteki yanmaya devam etti. Onun yolu ayrı.'},
  {t:'kelime',ad:'Paralel bağlama',p:'Her lambanın kendi yolu vardır. Bu yolların her birine kol denir.',sahne:'akim',dal:[['lamba'],['lamba']],oynat:['cevir'],sure:3000},
  so('Üç koldan ortadakini söktük. Kaç lamba yanar?','lambalar',{tur:'paralel',say:3},['Hiçbiri','1','2'],2,['l1'],'Öteki iki kolun yolu sağlam kaldı.','Kaç kolun yolu hâlâ tam?'),
- so('Boş kola bir lamba taktık. Üstteki lamba ne yapar?','lambalar',{tur:'paralel',say:2,dolu:[1,0]},['Aynı parlar','Azalır','Söner'],0,['l1'],'Her kola pilin bütün itişi gelir. Işık azalmadı.','Üsttekinin yolu değişti mi?'),
  so('Hangi devrenin pili önce biter?','pilyaris',{solda:'seri',sagda:'paralel'},SP,1,['git'],'Paralelde her kol ayrı akım çeker. Pil daha çok çalışır.','Hangisinde lambalar daha parlak?',{sure:4000}),
  {t:'oyna',q:'Pervane dönsün, lamba sönük kalsın.',sahne:'akim',dal:[['lamba','dugme:1'],['fan','dugme']],hedef:[0,1],tip:'Her kolun kendi anahtarı var.',neden:'Kollar ayrı, her alıcıyı tek başına yönettin.'},
- so('Ortak yoldaki anahtarı açtık. Kaç lamba söner?','akim',{dal:[['lamba'],['lamba']],sag:'dugme:1'},['Biri','İkisi de'],1,['e2'],'İki kol da pile bu yoldan ulaşıyordu.','Akım kollara ayrılmadan önce nereden geçiyor?'),
- {t:'sor',q:'Evde salon lambası bozuldu, mutfak yanıyor. Neden?',opts:['Lambalar paralel bağlı','Lambalar seri bağlı','Mutfağın pili dolu'],a:0,tip:'Seride biri bozulunca ne olurdu?',neden:'Evdeki lambaların her birinin yolu ayrıdır.'},
  so('Lambanın yanına boş bir tel taktık. Lamba ne yapar?','akim',kapat(),['Daha parlak','Aynı kalır','Söner'],2,['e1'],'Akım lambayı bıraktı, telden kestirme döndü. Pil kızardı.','Akım kolay yolu mu seçer, zor yolu mu?',Object.assign({sure:3000},GU)),
  {t:'kelime',...GU,ad:'Kısa devre',p:'Akım alıcıya uğramadan döner. Pil çok ısınır, tehlikelidir. Asla deneme.',sahne:'akim',...kapat(),oynat:['e1'],sure:3000},
  {t:'oyna',boss:true,q:'Lamba yansın, pervane dönsün, zil sussun.',sahne:'akim',dal:[['lamba','dugme'],['fan','dugme'],['zil','dugme:1']],sag:'dugme',hedef:[1,1,0],tip:'Önce ortak yoldaki anahtara bak.',neden:'Ortak yol açıldı, her kol ayrı yönetildi.',sv:[{dal:[['lamba','dugme'],['fan','dugme:1'],['zil','dugme:1']],sag:''},{},{dal:[['zil','dugme:1'],['lamba','dugme'],['fan','dugme']],sag:'dugme',hedef:[0,1,1]}]}]});
@@ -211,11 +202,7 @@ dersYaz('ekg2',{v:2,title:'Görev: Ağaç ev ışıkları',gorev:{h:'Ağaç ev �
  {t:'oyna',q:'Okuma lambasını sök. Merdivene ne oluyor?',sahne:'agacev',bag:'seri',amac:'gor',tip:'Evin içindeki lambaya dokun.',neden:'İkisi de söndü. Kedi karanlıkta kaldı.'},
  so('Kablolara bak. Bu iki lamba nasıl bağlanmış?','agacev',{bag:'seri'},SP,0,['oku'],'Tek yol var, ikisi art arda. Bu seri bağlama.','Bir lamba sökülünce ikisi de sönmüştü.'),
  {t:'oyna',q:'Bağlamayı seç ve dene. Merdiven sönmesin.',sahne:'agacev',bag:'seri',amac:'kur',tip:'Her lambanın kendi yolu olmalı.',neden:'Paralelde merdivenin yolu ayrı kaldı.'},
- so('Merdiven lambasını söktük. Okuma lambası ne yapar?','agacev',{bag:'paralel'},YS,0,['merd'],'Okuma lambasının yolu ayrı, yanmaya devam etti.','Şimdi bağlama paralel.'),
  {t:'oyna',q:'Bahçedeki zincir de sönmüş. Bozuk lambayı değiştir.',sahne:'zincir',adet:6,bozuk:[4],tip:'İçindeki teli kopuk lambayı ara.',neden:'Zincir seri. Tek lamba hepsini söndürmüştü.'},
- so('Ortak anahtarı açtık. Hangi lambalar söner?','agacev',{bag:'paralel'},['Okuma','Merdiven','İkisi de'],2,['ana'],'Ortak anahtar iki kolun da yolunu keser.','Anahtar yollar ayrılmadan önce duruyor.'),
- so('Hangi devrenin pili daha uzun dayanır?','pilyaris',{solda:'tek',sagda:'paralel'},[['lamba:on','Tek lamba'],['baglama:paralel','Paralel iki lamba']],0,['git'],'İki kol iki kat akım çeker. Pil daha çabuk biter.','Hangi pil daha az çalışıyor?',{sure:4000}),
- {t:'oyna',q:'Devreni kâğıda çiz, sonra unutma.',sahne:'sema',eksik:['dugme','pil','lamba'],sec:['lamba','pil','dugme','pilters'],tip:'Parlayan parçanın simgesini bul.',neden:'Artık bu devreyi herkes kurabilir.'},
  {t:'sec',...GU,q:'Pilin iki ucuna aynı tel değiyor, pil ısındı. Ne yaparsın?',kart:[['parmak','Elimle tutarım'],['yetiskin','Uzak durur, büyüğe söylerim'],['pil','Bir pil daha eklerim']],a:1,tip:'Bu bir kısa devre.',neden:'Kısa devrede pil çok ısınır, yakabilir.'},
  {t:'oyna',boss:true,q:'Işıkları kur. Biri sökülse de merdiven yansın.',sahne:'agacev',bag:'',amac:'kur',anaAcik:1,bozuk:1,tip:'Bozuk lamba, ortak anahtar, sonra bağlama.',neden:'Bağlama paralel, anahtar kapalı, lamba sağlam.',sv:[{anaAcik:1,bozuk:0},{},{}]}]});
 

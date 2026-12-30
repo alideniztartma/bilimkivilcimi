@@ -38,7 +38,7 @@ test('kod izleme ve onarma: yanlışta öğretici ipucu, sonunda doğru', async 
 
 test('zorluk başarıya göre seçilir: başlangıçta orta, başarıda zor, zorlanınca kolay, tekrarda bir basamak iner', async ({ page }) => {
   const hatalar = await hazirla(page); await ac(page);
-  const s = await page.evaluate(() => { const l = ALL_LESSONS.find(l => l.id === 'mk08'), i = l.ex.findIndex(e => e.sv), e = l.ex[i], k = adaptiveKey(l), out = {};
+  const s = await page.evaluate(() => { const l = ALL_LESSONS.find(l => l.id === 'mkg3'), i = l.ex.findIndex(e => e.sv && !e.boss), e = l.ex[i], k = adaptiveKey(l), out = {};
     for (const [ad, h] of [['yeni', []], ['iyi', [1, 1, 1, 1]], ['zor', [0, 0, .5, 0]]]) { S.adaptive = { [k]: h }; startMode('lesson', { lesson: l }); L.queue = [e]; L.state = 'q'; showEx(); out[ad] = L.cur.ex._sv;
       if (ad === 'iyi') { L.first.add(e); showEx(); out.tekrar = L.cur.ex._sv; } closeLesson(); }
     return out; });

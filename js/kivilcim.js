@@ -126,6 +126,13 @@ const st=document.createElement('style');st.id='kv-css';st.textContent=`
  .kv-kel{flex:1;margin-block:0}
  .kv-perde:has(.kv-yer){justify-content:center}
 }
+/* Kısa ekranda sayfa kaymaz, sahne küçülür */
+@media (orientation:portrait) and (max-width:640px) and (max-height:760px){
+ .lbody>.ex:has(>.ia-w>.ia-stage,>.kv-w>.ia-stage){height:100%;min-height:0}
+ .lbody>.ex>:not(.ia-w,.kv-w){flex:none}
+ .lbody>.ex>:is(.ia-w,.kv-w){min-height:190px}
+ .ia-stage{min-height:0}
+}
 @keyframes kvYer{0%,100%{scale:1}50%{scale:1.08}}
 @keyframes kvAd{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
 @keyframes kvGir{0%{transform:translateX(34px);opacity:0}100%{transform:none;opacity:1}}

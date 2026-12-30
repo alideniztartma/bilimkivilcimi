@@ -48,29 +48,20 @@ dersYaz('mk01',{v:2,is:'Makinelerde neler hareket eder?',ogren:[['iz:daire','Dö
  {t:'oyna',q:'Kediyi yukarı çıkar.',sahne:'iz',ne:'asansor',neden:'Bu kez düz bir çizgi oldu.'},
  {t:'kelime',ad:'Mekanik',p:'Makinelerin nasıl hareket ettiğini inceler.',sahne:'iz',ne:'dolap',oynat:['don'],sure:2700},
  izSor('vantilator','Pervane çalışınca nokta nasıl bir iz çizer?',0,'Pervane yerinde döner. İzi daire olur.'),
- izSor('cekmece','Çekmece açılınca iz nasıl olur?',1,'Çekmece dönmez, düz kayar.'),
- izSor('saat','Saatin kolu ilerleyince iz nasıl olur?',0,'Kol ortadaki noktanın çevresinde döner.'),
- {t:'oyna',q:'Dönen eşyaları bul.',sahne:'topla',liste:[['teker','Teker döner',1],['kitap','Kitap',0,'Kitap dönmez.'],['vantilator','Pervane döner',1],['tahta','Tahta',0,'Tahta dönmez.'],['disli','Dişli döner',1],['canta','Çanta',0,'Çanta dönmez.']],neden:'Teker, pervane ve dişli bir merkezin çevresinde döner.'},
  {t:'oyna',q:'Salıncağa dokun, izine bak.',sahne:'iz',ne:'salincak',neden:'Tam daire değil, yay çizdi. Bu hareket sallanma.'},
- {t:'sec',q:'Araba yuvarlansın. Hangi parça dönmeli?',kart:[['teker','Teker'],['sasi','Gövde'],['kamera','Kamera']],a:0,tip:'Yere hangi parça değiyor?'},
  izSor('tren','Tren giderken bacası nasıl bir iz çizer?',1,'Tren rayda düz gider, bacası da düz gider.',IZ3),
- {t:'evet',q:'Dönerek mi çalışır?',kart:[['makara','Makara',true],['cekmek','Halat çekmek',false],['bisiklet','Bisiklet tekeri',true],['asansor','Asansör',false]],tip:'Yerinde mi dönüyor, bir yere mi gidiyor?'},
- {t:'bagla',boss:true,q:'Her parçayı izine bağla.',cift:[['teker','Teker','iz:daire','Daire'],['asansor','Asansör','iz:duz','Düz çizgi'],['tahterevalli','Tahterevalli','iz:yay','Yay']],tip:'Kırmızı noktayı parçanın ucuna koyduğunu düşün.'}]});
+ {t:'oyna',boss:true,q:'Dönen eşyaları bul.',sahne:'topla',liste:[['teker','Teker döner',1],['kitap','Kitap',0,'Kitap dönmez.'],['vantilator','Pervane döner',1],['tahta','Tahta',0,'Tahta dönmez.'],['disli','Dişli döner',1],['canta','Çanta',0,'Çanta dönmez.']],neden:'Teker, pervane ve dişli bir merkezin çevresinde döner.'}]});
 
 const YON=[['ok:sol','Sola'],['dur','Durur'],['ok:sag','Sağa']];
 const hal=(sol,secim,k,q,a,neden)=>({t:'sor',q,sahne:'halat',sol,secim,hedef:'sag',kur:k.map(i=>'r'+i),kes:216,opts:YON,sabit:1,a,oynat:['git'],sure:1300,neden,tip:'İki yandaki sayıları karşılaştır.'});
 dersYaz('mk02',{v:2,is:'Kutuyu kim çeker?',ogren:[['itmek','Kuvvet: itme'],['cekmek','Kuvvet: çekme'],['dur','Eşitse durur']],title:'Kuvvet Nedir?',ex:[
  {t:'oyna',q:'Yayı ger ve bırak. Araba P çizgisinde dursun.',sahne:'kuvvet',guc:2,zemin:'yol',neden:'Yay arabayı itti.',tip:'Kısa kalırsa yayı biraz daha ger.'},
- {t:'sor',q:'Yayı çok az gerdik. Araba nerede durur?',sahne:'kuvvet',guc:4,zemin:'yol',kes:214,kur:['art','art'],oynat:['git'],sure:1700,yer:[[142,172,'Yakında',36],[262,172,'P çizgisinde',36]],a:0,neden:'Az gerilen yay az iter, araba yakında durur.',tip:'Az gerilen yay ne kadar iter?'},
  {t:'kelime',ad:'Kuvvet',p:'Bir şeyi iten ya da çeken etkidir.',sahne:'kuvvet',guc:3,zemin:'yol',kes:214,kur:['art','art','art'],oynat:['git'],sure:1900},
  hal([1],[2],[0],'Robotlar kutuyu çekecek. Kutu nereye gider?',2,'Sağdaki robot daha güçlü çeker.'),
  hal([2],[2],[0],'Şimdi iki robot da aynı güçte. Kutu ne yapar?',1,'İki kuvvet eşit. Kutu yerinde kalır.'),
  {t:'kelime',ad:'Newton',p:'Kuvvet newton ile ölçülür. Kısaca N yazılır.',sahne:'halat',sol:[1],secim:[3],hedef:'sag',kes:216,kur:['r0'],oynat:['git'],sure:1300},
- hal([2,1],[2],[0],'Solda iki robot var. Kutu nereye gider?',0,'Solda 2 + 1 = 3 N var. Sağdaki 2 N az kalır.'),
  {t:'oyna',q:'Kutu sağa gelsin. Sağ takıma robot koy.',sahne:'halat',sol:[2],secim:[1,2,3],hedef:'sag',tip:'Sağın toplamı daha büyük olmalı.',neden:'Sağın kuvveti büyük, kutu sağa geldi.',sv:[{sol:[1],secim:[1,2]},{sol:[2],secim:[1,2,3]},{sol:[3,1],secim:[1,2,3]}]},
  {t:'sor',q:'Sağa 3 N, sola 1 N çekiyorlar. Geriye kaç N kalır?',sahne:'halat',sol:[1],secim:[3],hedef:'sag',kes:216,kur:['r0'],oynat:['git'],sure:1300,opts:['1 N','2 N','4 N'],sabit:1,a:1,neden:'3 − 1 = 2 N. Kutu sağa gider.',tip:'Zıt yöndeki kuvveti çıkar.'},
- {t:'oyna',q:'Kutu yerinde kalsın. Sağ takımı kur.',sahne:'halat',sol:[2,1],secim:[1,2,3],hedef:'dur',tip:'İki yanın toplamı eşit olmalı.',neden:'Kuvvetler eşit, kutu kıpırdamadı.'},
- {t:'evet',q:'Bu bir çekme mi?',kart:[['cekmek','Yeşil çocuk',true],['iterobot','Kutulu robot',false],['cekrobot','Arabalı robot',true],['itmek','Mavi çocuk',false]],tip:'Çekince eşya sana doğru gelir.'},
  {t:'oyna',boss:true,q:'Sol takım güçlendi! Kutuyu yerinde tut.',sahne:'halat',sol:[3,2],secim:[1,2,3,4],hedef:'dur',tip:'Önce soldaki sayıları topla.',neden:'İki yan da eşit çekti, kutu durdu.',sv:[{sol:[2,2],secim:[1,3,2]},{sol:[3,2],secim:[1,2,4]},{sol:[3,2,1],secim:[1,2,3,4]}]}]});
 
 const DV=['Devrilir','Ayakta kalır'],dv=(egim,w,p,q,a,neden)=>({t:'sor',q,sahne:'devrilme',egim,kes:216,kur:['w'+w,'p'+p],oynat:['git'],sure:1500,opts:DV,sabit:1,a,neden,tip:'Pil yukarıda mı, aşağıda mı? Taban geniş mi?'});
@@ -79,21 +70,15 @@ dersYaz('mk03',{v:2,title:'Denge: devrilme!',is:'Robotu yokuşta ayakta tutalım
  dv(18,0,2,'Taban dar, pil en üstte. Zemin eğilince ne olur?',0,'Ağırlık yukarıda, taban dar. Kolayca devrildi.'),
  dv(18,2,0,'Şimdi taban geniş, pil en altta. Ne olur?',1,'Ağırlık aşağıda, taban geniş. Sağlam durdu.'),
  {t:'kelime',ad:'Ağırlık merkezi',p:'Ağırlığın toplandığı nokta. Alçaktaysa robot zor devrilir.',sahne:'devrilme',egim:18,kes:216,kur:['w2','p0'],oynat:['git'],sure:1500},
- {t:'sec',q:'Hangi robot daha zor devrilir?',kart:[['durus:dar','Dar ve uzun'],['durus:genis','Geniş ve alçak']],a:1,tip:'Ayaklarını açınca mı, bitiştirince mi sağlam durursun?'},
  dv(18,1,2,'Taban orta, pil hâlâ üstte. Ne olur?',0,'Pil yukarıda kalınca robot yine devrildi.'),
  dv(18,1,0,'Aynı taban. Bu kez pili alta indirdik.',1,'Pili indirmek yetti. Ağırlık alçaldı.'),
- {t:'oyna',q:'Yokuş dikleşti. Robotu yeniden kur.',sahne:'devrilme',egim:18,tip:'Ağır pil nerede dursun?',neden:'Alçak pil robotu sağlam tutar.'},
- {t:'evet',q:'Robotu daha sağlam yapar mı?',kart:[['pil','Pili alta koymak',true],['kamera','Ağır kamerayı tepeye koymak',false],['sasi','Tabanı genişletmek',true],['kol','Kolu hep yukarıda tutmak',false]],tip:'Ağır parçalar alçakta mı kalıyor?'},
- dv(24,2,2,'Yokuş çok dik. Taban geniş ama pil üstte. Ne olur?',0,'Bu eğimde geniş taban tek başına yetmedi.'),
  {t:'oyna',boss:true,q:'En dik yokuş! Robotu ayakta tut.',sahne:'devrilme',egim:24,tip:'Hem tabanı hem pili düşün.',neden:'Geniş taban ve alçak pil birlikte çalıştı.'}]});
 
 dersYaz('mkg1',{v:2,title:'Görev: Oyun parkı',gorev:{h:'Parkı açılışa hazırla',p:'Çocuklar kapıda bekliyor. Oyuncakları dene, bozuk olanı düzelt.',son:'Park açıldı! Kuvveti ve dengeyi kullandın.'},ogren:[['itmek','Kuvvet'],['iz:daire','Dönme'],['durus:genis','Denge']],ex:[
  {t:'oyna',q:'Dönme dolabı çevir, bir tur attır.',sahne:'iz',ne:'dolap',neden:'Dolap dönüyor, izi daire.'},
  {t:'sor',q:'Tahterevallide kim aşağı iner?',sahne:'tahta',sol:['kedi'],sag:['yetiskin'],yer:[[78,92,'Kedi',46],[282,84,'Abi',46]],a:1,oynat:['birak'],neden:'Ağır olan aşağı iner.',tip:'Hangisi daha ağır?'},
  {t:'oyna',q:'Halı arabayı yavaşlatıyor. P çizgisine ulaştır.',sahne:'kuvvet',guc:4,zemin:'hali',tip:'Kısa kalırsa yayı biraz daha ger.',neden:'Halı arabayı tutar. Daha güçlü itmek gerekir.',sv:[{guc:3},{guc:4},{guc:5}]},
- {t:'sor',q:'Aynı itişle buzda ne olur?',sahne:'kuvvet',guc:2,zemin:'buz',kes:214,kur:['art','art','art'],oynat:['git'],sure:1350,opts:['P çizgisini geçer','Hemen durur'],sabit:1,a:0,neden:'Buz kaygan, arabayı az yavaşlatır.',tip:'Buzda durmak kolay mı?'},
  {t:'oyna',q:'Halat oyunu berabere bitsin.',sahne:'halat',sol:[3,1],secim:[1,2,3],hedef:'dur',tip:'Soldakileri topla, sağda aynısını kur.',neden:'Kuvvetler eşit: berabere!',sv:[{sol:[2],secim:[1,2]},{sol:[3,1],secim:[1,2,3]},{sol:[3,2],secim:[1,2,3]}]},
- {t:'oyna',q:'Kendi çevresinde dönen eşyaları bul.',sahne:'topla',liste:[['vantilator','Pervane',1],['kutu','Kutu',0,'Kutu dönmez.'],['disli','Dişli',1],['makara','Makara',1],['kitap','Kitap',0,'Kitap dönmez.'],['semsiye','Şemsiye',0,'Şemsiye açılır, kendi çevresinde çalışmaz.']],neden:'Üçü de bir merkezin çevresinde döner.'},
  dv(18,0,0,'Bilet robotunun tabanı dar, pili altta. Yokuşta ne olur?',0,'Taban çok dar. Pil altta olsa da yetmedi.'),
  {t:'oyna',boss:true,q:'Bilet robotunu düzelt, yokuşta dursun.',sahne:'devrilme',egim:24,tip:'Geniş ve alçak olan sağlam durur.',neden:'Park artık güvenli!'}]});
 

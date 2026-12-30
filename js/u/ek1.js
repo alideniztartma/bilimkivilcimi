@@ -134,16 +134,12 @@ const kop=(m,q,a,neden,tip)=>as(q,{dal:[['lamba']],sag:'bos:'+m,pilyok:1},YN,a,[
 
 dersYaz('ek01',{v:2,title:'Elektronik Nedir?',is:'Aletler nasıl karar verir?',ogren:[['rontgen','Çip: karar verir'],['isiksensor','Sensör: algılar'],['lamba:on','Çıkış: iş yapar']],ex:[
  {t:'oyna',q:'Röntgeni gezdir. Hangi eşyaların içinde çip var?',sahne:'rontgen',liste:[['telefon',1],['kitap',0],['kutu',0],['kumanda',1]],tip:'Çip yeşil parlar.',neden:'Telefonda ve kumandada çip var.'},
- {t:'sor',q:'Hesap makinesinin içinde çip var mı?',sahne:'rontgen',liste:[['hesap',1]],opts:EH,sabit:1,a:0,oynat:['o0'],sure:1700,neden:'Toplama işlemini o çip yapar.',tip:'Tuşa basınca hesabı kim yapıyor?'},
  {t:'kelime',ad:'Çip',p:'Küçük bir beyin gibidir. Elektrikle çalışır, karar verir.',sahne:'rontgen',liste:[['telefon',1]],oynat:['o0'],sure:2300},
  {t:'oyna',q:'Anka\'ya dokun, kanat çırpsın. Alet ne yapacak?',sahne:'akilli',giris:'ses',cikis:'lamba',tip:'Soldaki Anka\'ya dokun.',neden:'Mikrofon duydu, çip karar verdi, lamba yandı.'},
  al('Kurala bak. Hava kararınca lamba ne yapar?',{giris:'isik',cikis:'lamba'},YN,0,['olay'],'Sensör karanlığı fark etti, çip lambayı yaktı.','Çipin üstündeki kuralı oku.'),
  al('Sabah oldu. Şimdi lamba ne yapar?',{giris:'isik',cikis:'lamba',o0:1},[['lamba:on','Yanık kalır'],['lamba','Söner']],1,['olay'],'Artık karanlık yok. Çip lambayı söndürdü.','Kural hangi durumda yak diyor?'),
  {t:'kelime',ad:'Elektronik',p:'Elektrikle algılayan, karar veren, iş yapan aletlere elektronik denir.',sahne:'akilli',giris:'yakin',cikis:'zil',oynat:['olay'],sure:3300},
- al('Gündüz sensörü elinle kapattın. Lamba ne yapar?',{giris:'isik',cikis:'lamba'},YN,0,['el'],'Sensör elinin altında karanlık gördü. Çip gece sandı.','Sensör elinin altında ne görür?'),
- {t:'evet',q:'Bu alet elektronik mi?',kart:[['telefon','Telefon',true],['mum','Mum',false],['hesap','Hesap makinesi',true],['kitap','Kitap',false],['dsaat','Dijital saat',true]],tip:'İçinde karar veren bir çip var mı?',neden:'Mumda ve kitapta çip yok.'},
  {t:'oyna',q:'Kedi yaklaşınca zil çalsın. Sensörü seç.',sahne:'akilli',giris:'yakin',cikis:'zil',bos:['giris'],sec:['ses','yakin','isik'],tip:'Kedi sessizce geliyor.',neden:'Mesafe sensörü yaklaşanı fark eder.'},
- al('Çipi çıkardık. Kedi yaklaşınca zil çalar mı?',{giris:'yakin',cikis:'zil',cipyok:1},EH,1,['olay'],'Sensör kediyi gördü ama karar verecek çip yok.','Sensörün haberini kim alacak?'),
  {t:'oyna',boss:true,q:'Kuralı oku, aleti kendin kur.',sahne:'akilli',giris:'isik',cikis:'lamba',bos:['giris','cip','cikis'],sec:['ses','isik','cip','lamba','fan'],tip:'Önce olayı fark edecek sensörü seç.',neden:'Algıladı, karar verdi, yaptı!',
   sv:[{giris:'ses',cikis:'fan',bos:['giris','cikis'],sec:['ses','isik','lamba','fan']},{giris:'isik',cikis:'lamba',bos:['giris','cip','cikis'],sec:['ses','isik','cip','lamba','fan']},{giris:'dokun',cikis:'zil',bos:['giris','cip','cikis','pil'],sec:['yakin','dokun','cip','pil','zil','lamba']}]}]});
 
@@ -152,10 +148,6 @@ dersYaz('ek02',{v:2,title:'Elektrik Akar',is:'Pildeki elektrik nereye gider?',og
  {t:'kelime',ad:'Elektron',p:'Elektriği taşıyan minicik parçacık. Telin içinde de çok var.',sahne:'balon',oynat:['balon','balon','balon','balon','balon','balon'],ara:330,sure:2200},
  ak('Şimdi telde akıtalım. Pili tak, boşluğu kapat.',{dal:[['lamba']],sag:'bos',pilyok:1,tip:'Pil ve tam bir yol lazım.',neden:'Yol tamamlandı, hepsi birden yürüdü.'}),
  {t:'kelime',ad:'Akım',p:'Elektriğin telde akmasıdır. Işıklı noktalar yönünü gösterir.',sahne:'akim',dal:[['lamba']],pilyok:1,oynat:['pil'],sure:3600},
- as('Akım pilin hangi ucundan çıkar?',{dal:[['lamba']],pilyok:1},['Artı (+)','Eksi (−)'],0,['pil'],'Akımı artıdan çıkıp eksiye dönüyor diye gösteririz.','Noktaların çıktığı uca bak.',{sure:2800}),
- as('Pili ters çevirdik. Akımın yönü ne olur?',{dal:[['lamba']]},['Değişir','Aynı kalır'],0,['cevir'],'Artı uç öbür yana geçti. Ampul yine yandı.','Artı uç şimdi hangi yanda?',{sure:3000}),
- {t:'oyna',q:'Telleri çevir. Akım pile geri dönsün.',sahne:'telbul',boy:3,tohum:4,tip:'Pilin iki ucundan da yolu izle.',neden:'Yol halka oldu, akım dolaştı.',sv:[{boy:3,tohum:1},{boy:3,tohum:4},{boy:4,tohum:6}]},
- as('Tel, lambadan sonra kopuk. Lamba yanar mı?',{dal:[['lamba']],sol:'kopuk',pilyok:1},YN,1,['pil'],'Akım pile dönemezse hiç akmaz.','Akım pile geri dönebilir mi?'),
  as('Lambadan geçen akım azalır mı? Ölçerlere bak.',{dal:[['olcer','lamba','olcer']],sag:'dugme'},['Azalır','Aynı kalır'],1,['e3'],'İki ölçer aynı. Akım bitmez, pilin enerjisi azalır.','Giren kadar akım çıkmak zorunda mı?',{sure:2800}),
  as('Bir pil daha ekledik. Lamba ne yapar?',{dal:[['lamba']]},['Daha parlak','Daha sönük'],0,['ekle'],'İki pil daha güçlü iter, akım artar.','Noktalar hızlanır mı, yavaşlar mı?'),
  {t:'kelime',ad:'Volt (V)',p:'Pilin itme gücünü ölçer. Bir kalem pil 1,5 volttur.',sahne:'akim',dal:[['lamba']],oynat:['ekle','cikar'],ara:1800,sure:1600},
@@ -166,13 +158,9 @@ dersYaz('ek03',{v:2,title:'İletkenler ve Yalıtkanlar',is:'Elektrik nelerden ge
  ak('İki kaşık var. Hangisi lambayı yakar? Dene.',{dal:[['lamba','bos']],tepsi:['kasikp','kasik'],tip:'Biri plastik, biri metal.',neden:'Biçimleri aynı. Metal olan akımı geçirdi.'}),
  kop('para','Boşluğa metal para koyduk. Lamba yanar mı?',0,'Para da metal, akımı geçirdi.','Para neyden yapılmış?'),
  {t:'kelime',ad:'İletken',p:'Elektriği kolay geçiren madde. Bütün metaller iletkendir.',sahne:'akim',dal:[['lamba']],sag:'bos:civi',pilyok:1,oynat:['pil'],sure:3000},
- kop('cam','Boşluğa cam koyduk. Lamba yanar mı?',1,'Cam akımı geçirmedi. Lamba sönük kaldı.','Cam bir metal mi?'),
  {t:'kelime',ad:'Yalıtkan',p:'Elektriği geçirmeyen madde. Plastik, cam, kauçuk ve kuru tahta gibi.',sahne:'akim',dal:[['lamba']],sag:'bos:kasikp',pilyok:1,oynat:['pil'],sure:3000},
  {t:'oyna',q:'Önce tahmin et, devre göstersin.',sahne:'gecirgen',seyler:['civi','silgi','kablo','tahta'],tip:'Biçimine değil, maddesine bak.',neden:'Metaller geçirdi, silgi ve tahta geçirmedi.',sv:[{seyler:['civi','silgi','para']},{seyler:['civi','silgi','kablo','tahta']},{seyler:['tahta','kasik','cam','kablo']}]},
- kop('grafit','Kalemin ucu grafit. Metal değil. Lamba yanar mı?',0,'Grafit metal değil ama iletir. Lamba biraz sönük yandı.','Metal olmayan bir iletken de olabilir.'),
  {t:'oyna',q:'Kablo yap. İçini ve dışını seç, lamba yansın.',sahne:'kabloyap',ic:['plastik','bakir'],dis:['demir','plastik'],tip:'Akım içeriden geçsin, dışarı kaçmasın.',neden:'İçi iletken, dışı yalıtkan. Akım yolunda kaldı.'},
- {t:'sor',q:'Kablonun dışını da metal yaptık. Lamba yanar mı?',sahne:'kabloyap',ic:['bakir'],dis:['demir'],kur:['i0','d0'],oynat:['git'],sure:2300,opts:YN,sabit:1,a:1,neden:'Akım kestirmeden döndü. Buna kısa devre denir, pil ısınır.',tip:'Teller ortada birbirine değiyor.'},
- {t:'evet',q:'Bu madde iletken mi?',kart:[['kablo','Bakır tel',true],['kasikp','Plastik kaşık',false],['folyo','Folyo',true],['silgi','Silgi',false],['civi','Demir çivi',true]],tip:'Metal mi, değil mi?',neden:'Metaller iletkendir.'},
  {t:'sor',...GU,q:'Islak elle prize ve fişe neden dokunulmaz?',res:'yasak:islak',opts:['Su prizi kirletir','Islak el elektriği geçirir'],sabit:1,a:1,neden:'Musluk suyu ve vücudun elektriği geçirir. Bu çok tehlikeli.',tip:'Su ve vücudun iletken mi, yalıtkan mı?'},
  ak('İki lamba da yansın. Boşluklara doğru maddeyi koy.',{boss:true,dal:[['lamba','bos'],['lamba','bos']],tepsi:['tahta','kablo','cam','folyo'],tip:'Tepsideki iki iletkeni bul.',neden:'İki yola da iletken koydun.',sv:[{dal:[['lamba','bos']],tepsi:['tahta','kablo','cam']},{dal:[['lamba','bos'],['lamba','bos']],tepsi:['tahta','kablo','cam','folyo']},{dal:[['lamba','bos'],['lamba','bos']],sag:'bos',tepsi:['civi','silgi','folyo','kasikp','para']}]})]});
 
@@ -180,10 +168,7 @@ dersYaz('ekg1',{v:2,title:'Görev: Elektronik avı',gorev:{h:'Elektronik avı',p
  {t:'oyna',q:'Röntgeni gezdir, gizli çiplerin hepsini bul.',sahne:'rontgen',liste:[['dsaat',1],['canta',0],['kamera',1],['saksi',0],['robot',1],['mum',0]],tip:'Tuşu ya da ekranı olan eşyalara bak.',neden:'Saat, kamera ve robotun içinde çip var.'},
  al('Lambaya yanlış sensör takılmış. Karanlıkta yanar mı?',{giris:'isik',cikis:'lamba',takili:'ses'},YN,1,['olay'],'Mikrofon karanlığı fark etmez.','Takılı olan bir mikrofon.'),
  {t:'oyna',q:'Doğru sensörü tak, karanlıkta lamba yansın.',sahne:'akilli',giris:'isik',cikis:'lamba',bos:['giris'],sec:['yakin','isik','dokun'],tip:'Karanlığı hangisi fark eder?',neden:'Işık sensörü karanlığı fark etti.'},
- {t:'sec',...GU,q:'Kumandanın pili bitti. Ne yaparsın?',kart:[['ates','Pili ısıtırım'],['makas','Pili keserim'],['yetiskin','Büyükle yenisini takarım']],a:2,tip:'Pil ısıtılmaz, kesilmez.',neden:'Isınan ya da kesilen pil yanabilir.'},
  {t:'oyna',q:'Lambanın telleri karışmış. Çevir, akım dolaşsın.',sahne:'telbul',boy:3,tohum:5,tip:'Yol pilden çıkıp pile dönmeli.',neden:'Yol halka oldu, lamba yandı.',sv:[{boy:3,tohum:2},{boy:3,tohum:5},{boy:4,tohum:3}]},
- {t:'sor',q:'Kapı zilini hangi düğme çalar?',sahne:'akim',dal:[['fan','dugme'],['zil','dugme']],yer:[[226,74,'Üstteki düğme',32],[226,140,'Alttaki düğme',32]],a:1,oynat:['e3'],sure:1900,neden:'Alttaki düğme zilin yolunda.',tip:'Zilin yolunu parmağınla izle.'},
- as('Pervanenin pilini ters çevirdik. Pervane ne yapar?',{dal:[['fan']]},['Durur','Ters döner'],1,['cevir'],'Akımın yönü değişti, motor ters döndü.','Akım yine akar mı? Hangi yöne?',{sure:3000}),
  ak('Tel iki yerden kopmuş. İletkenlerle onar.',{dal:[['bos','lamba','bos']],tepsi:['silgi','civi','kasikp','para'],tip:'Metal olanları seç.',neden:'Çivi ve para yolu tamamladı.'}),
  {t:'oyna',boss:true,q:'Gece lambasını baştan kur. Pili de unutma.',sahne:'akilli',giris:'isik',cikis:'lamba',bos:['giris','cip','cikis','pil'],sec:['pil','ses','isik','cip','lamba'],tip:'Sensör algılar, çip karar verir, lamba yanar.',neden:'Pil güç verdi, sensör algıladı, çip lambayı yaktı.'}]});
 

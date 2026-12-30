@@ -171,7 +171,7 @@ window.bkDogrula = function () {
   const kel = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
   ALL_LESSONS.filter(l => l.v === 2).forEach(l => { const E = l.ex, n = E.length, yer = l.id;
     if (n < 5 || n > 14) ekle(yer, 'yeni akış: 5-14 adım olmalı, var: ' + n);
-    if (l.ilk && n > 12) ekle(yer, 'yeni akış: İlk Adım dersi çok uzun, var: ' + n);
+    if (l.ilk && n > 8) ekle(yer, 'yeni akış: İlk Adım dersi en çok 8 adım, var: ' + n);
     if (['kelime', 'info', 'mc'].includes(E[0].t)) ekle(yer, 'yeni akış: ders yazıyla değil, bir şey yaparak başlamalı');
     if (E.some(e => e.t === 'info')) ekle(yer, 'yeni akış: bilgi kartı yerine kelime kullan');
     if (E.filter(e => e.t === 'kelime').length > 3) ekle(yer, 'yeni akış: en çok 3 kelime');

@@ -382,7 +382,7 @@ const MODES={
 function gradables(ex){return ex.filter(e=>e.t!=='info'&&e.t!=='story'&&e.t!=='kelime')}
 /* Eski bilgiyi hatırlat: yeni akıştaki derse, aynı alanda daha önce bitirilen derslerden bir soru karışır */
 function hatirlaKat(ders,ex){
-  if(ders.v!==2||ex.length<8)return ex;/* kısa, kolay ders uzamasın */const T=new Set(['sor','sec','evet','mc']),i0=ALL_LESSONS.indexOf(ders);
+  if(ders.v!==2||ex.length<9)return ex;/* kısa, kolay ders uzamasın */const T=new Set(['sor','sec','evet','mc']),i0=ALL_LESSONS.indexOf(ders);
   const pool=ALL_LESSONS.slice(0,i0).filter(l=>l.field===ders.field&&l.v===2&&!!l.ilk===!!ders.ilk&&S.done[l.id]).slice(-6).flatMap(l=>l.ex.filter(e=>T.has(e.t)&&!e.boss&&!e.guvenlik&&!e.oyna));
   if(!pool.length)return ex;const e=Object.assign({},pool[Math.random()*pool.length|0],{hatirla:true}),k=Math.round(ex.length*.6);
   return ex.slice(0,k).concat(e,ex.slice(k))}

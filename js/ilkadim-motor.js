@@ -110,7 +110,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
    try{B.yenile();for(let i=0;i<170&&!kotu;i++){if(D.bitti(s,ex))return true;D.hareket(V,s,.05,B,ex)}}catch(e){}return false};
   const son=()=>{if(fin)return;fin=true;F.innerHTML='';if(!CIZGI.acik)iaSnd('yay');
    $('.ia-yld',svg).innerHTML=Array.from({length:9},(_,i)=>{const a=i*40*Math.PI/180,r=70+(i%3)*26;return `<path class="ia-y" style="--dx:${(Math.cos(a)*r*1.5).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--d:${(i%3)*.05}s" transform="translate(180 ${H/2-20})" d="M0 -11L3.3 -3.3L11 0L3.3 3.3L0 11L-3.3 3.3L-11 0L-3.3 -3.3Z" fill="${['#EBC27A','#D9822B','#FFF3C4'][i%3]}" stroke="#2F2E24" stroke-width="1.5"/>`}).join('');
-   if(!ex.ilk)A.de(ex.neden||'Oldu!','ok');o.done=true;c.ch(true)};
+   if(!ex.ilk)A.de(ex.neden||'Doğru!','ok');o.done=true;c.ch(true)};
   const bak=()=>{if(!fin&&D.bitti(st,ex))son()},bak2=()=>{bak();if(!fin&&kesin())son()};
   const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak2()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};

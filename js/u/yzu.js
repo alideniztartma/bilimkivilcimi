@@ -191,13 +191,10 @@ const EH=[['evet','Evet'],['hayir','Hayır']];
 
 dersYaz('yzu1',{v:2,title:'Gerçek mi, yapay mı?',is:'Yapay resmi yakala!',ogren:[['el_:6','Tuhaflık ara'],['goz','İlk kaynağa bak'],['dur','Emin değilsen paylaşma']],ex:[
  oy('Bu resmi robot yaptı. İki tuhaflığı bul.','foto',{foto:'park',hata:['kopek','tabela'],tip:'Bacakları say, yazıyı oku.',neden:'Beş bacaklı köpek, anlamsız yazı. Demek ki yapay!'}),
- {t:'sor',q:'Bu resimde tuhaf olan hangisi?',sahne:'foto',foto:'parti',hata:['el'],yer:fyer('parti',['el'],['el','pasta','bardak']),a:0,oynat:['f:el'],neden:'Elde altı parmak var. Robotlar elleri bazen yanlış çizer.',tip:'Parmakları say.',sure:1000},
  {t:'kelime',ad:'Yapay görüntü',p:'Yapay zekânın yaptığı resim ya da videodur. Gerçek gibi görünebilir.',sahne:'foto',foto:'deniz',hata:[],oynat:['robot'],sure:1900},
- oy('İki tuhaflık daha! Dikkatli bak.','foto',{foto:'deniz',hata:['marti','gunes'],tip:'Gökyüzüne bak, say.',neden:'Üç kanatlı martı, iki Güneş. Dünyada olmaz.'}),
  so('Bu resimde hiç tuhaflık yok. Kesin gerçek mi?','foto',{foto:'park',hata:[]},[['evet','Kesin gerçek'],['hayir','Belli olmaz']],1,['robot'],'Bunu da robot yapmış! Yalnız bakmak yetmez.','Robot hatasız resim de yapabilir mi?'),
  oy('Uçan fil mi? İlk kim paylaşmış, bul.','ilkkaynak',{konu:'fil',halka:['Anka','Sınıf'],kaynak:'saka',tip:'Kaynağa kadar geri git.',neden:'İlk paylaşan "Robota çizdirdik" demiş.'}),
  {t:'kelime',ad:'İlk kaynak',p:'Resmi ilk paylaşan kişi ya da yerdir. Şaşırınca oraya bak.',sahne:'ilkkaynak',konu:'fil',halka:['Anka','Sınıf'],kaynak:'saka',oynat:['geri','geri'],ara:900,sure:1700},
- so('Uçan balığı ilk bir müze paylaşmış. Ne dersin?','ilkkaynak',{konu:'balik',halka:['Anka','Sınıf'],kaynak:'muze'},[['evet','Gerçek'],['hayir','Yapay']],0,['geri','geri','gercek'],'Uçan balıklar gerçekten var! Sudan fırlayıp süzülürler.','Müze güvenilir bir kaynak mı?',1300),
  so('Emin olmadan paylaştın. Kaç kişiye ulaşır?','yayil',{konu:'fil'},['Bir kişiye','Çok kişiye'],1,['paylas'],'Herkes başkasına yollar. Yanlış, hızla yayılır.','Arkadaşların da paylaşırsa?',2100),
  {t:'sor',q:'Arkadaşının yüzünü komik yapmışlar. Paylaşır mısın?',opts:[['mesaj_','Paylaşırım'],['dur','Paylaşmam']],a:1,neden:'Resimdeki kişi incinebilir. Bir büyüğüne söyle.',tip:'O arkadaşın görse ne hisseder?'},
  oy('Son dedektiflik: Bütün tuhaflıkları bul.','foto',{boss:true,foto:'parti',hata:['alev','pasta','el'],tip:'Mumlara, yazıya ve ele bak.',neden:'Hepsini yakaladın, dedektif!',sv:[{hata:['el','pasta']},{},{foto:'park',hata:['golge','kopek','tabela'],tip:'Güneş nerede, gölge nerede?'}]})]});
@@ -208,12 +205,8 @@ dersYaz('yzu2',{v:2,title:'Adil makine',is:'Kapı herkese açılsın!',ogren:[['
  {t:'kelime',ad:'Adil',p:'Herkese eşit davranan demektir. Adil kapı herkese açılır.',sahne:'kapi',gordu:['uzun','cocuk','sandalye'],gelen:['cocuk','sandalye2'],oynat:['git'],sure:3000},
  so('Beş yetişkin daha gösterdik. Şimdi çocuğa açılır mı?','kapi',{gordu:['uzun','uzun2','kadin','uzun','uzun2','kadin','uzun'],gelen:['cocuk2']},[['evet','Açılır'],['hayir','Açılmaz']],1,['git'],'Örnek çoktu ama hepsi birbirine benziyordu.','İçlerinde çocuk var mı?',1700),
  oy('Bir örnek ekle. Sandalyeli arkadaş da girsin.','kapi',{gordu:['uzun','cocuk'],raf:['uzun2','sandalye','cocuk2'],hak:1,gelen:['sandalye2','cocuk2'],tip:'Kapıda bekleyene kim benziyor?',neden:'Robot artık tekerlekli sandalyeyi de tanıyor.'}),
- {t:'kelime',ad:'Eksik örnek',p:'Örneklerde bazıları yoksa makine onlara haksızlık eder.',res:['kisiler:tek','kisiler:cesit']},
  so('Kapı bu kez nineye açılmadı. Suç kimde?','kapi',{gordu:['uzun','cocuk','sandalye'],gelen:['nine']},['Eksik örneklerde','Ninede'],0,['git'],'Bastonlu birini hiç görmemişti. Örnekleri düzeltmeliyiz.','Nine yanlış bir şey yaptı mı?',1700),
- {t:'evet',q:'Bu örnekler herkesi kapsıyor mu?',kart:[['kisiler:cesit','Her boydan insanlar',true],['kisiler:tek','Yalnız yetişkinler',false],['mikrofon','Yalnız erkek sesleri',false],['kulak','Çocuk, yaşlı, genç sesleri',true]],tip:'Dışarıda kalan biri var mı?',neden:'Adil makine için herkesten örnek gerekir.'},
- {t:'ogret',q:'Bu robot gece de çalışacak. Örnekleri sen seç.',sahne:'gece',kac:4,tip:'Gündüz de gece de top ve koni görsün.',neden:'İki durumu da gören makine, ikisinde de bildi.',sv:[{kac:5},{kac:4},{kac:3}]},
  oy('Üç örnek seç. Kapıda kimse kalmasın.','kapi',{raf:['uzun','uzun2','cocuk','kadin','nine'],hak:3,gelen:['nine','cocuk2','kadin'],tip:'Aynı tip iki kişi seçersen yerin kalmaz.',neden:'Üç farklı örnek, üç mutlu insan.'}),
- {t:'sor',q:'Ses robotu çocukları anlamıyor. Ne yaparız?',opts:['Çocuk sesleri de dinletiriz','Çocuklar bağırır','Daha çok yetişkin sesi ekleriz'],a:0,neden:'Neyi eksik duyduysa onu ekleriz.',tip:'Kapıda ne yapmıştık?'},
  oy('Dört kişi geliyor. Kapı hepsine açılsın.','kapi',{boss:true,raf:['uzun','cocuk','uzun2','sandalye','cocuk2','nine'],hak:4,gelen:['kadin','sandalye2','nine','cocuk2'],tip:'Her tipten bir kişi göster.',neden:'Kapı artık adil. Kimse dışarıda kalmadı!',sv:[{raf:['uzun','cocuk','uzun2','sandalye'],hak:3,gelen:['kadin','sandalye2','cocuk2']},{},{gordu:['uzun'],hak:3}]})]});
 
 dersYaz('yzu3',{v:2,title:'Fikir arkadaşı',is:'Fikir robottan, emek senden!',ogren:[['mesaj_','Fikir al'],['kalem_','Kendin yap'],['yuz_','Yardımı söyle']],ex:[
@@ -221,12 +214,8 @@ dersYaz('yzu3',{v:2,title:'Fikir arkadaşı',is:'Fikir robottan, emek senden!',o
  so('Robot hepsini kendi boyadı. Bu kimin resmi?','boya',{oneri:['Gün batımı','olsun mu?']},[['robot','Robotun'],['anka','Anka\'nın']],0,['robot'],'Anka hiç boyamadı. O yüzden resim onun değil.','Kim boyadı?',1500),
  {t:'kelime',ad:'Emek',p:'Bir işi yapmak için harcadığın çabadır. Emek seni geliştirir.',res:['tablo_','kalem_']},
  oy('Robotun fikirlerinden kendi hikâyeni kur.','hikaye',{tip:'Kim, nerede, ne yapıyor? Birer tane seç.',neden:'Robot fikir verdi, hikâyeyi sen seçtin.'}),
- {t:'evet',q:'Bu istek fikir almak mı?',kart:[['mesaj_','Hikâyeme üç başlık öner',true],['mesaj_:kizil','Hikâyeyi sen yaz',false],['mesaj_','Resmime renk öner',true],['mesaj_:kizil','Ödevimi baştan yap',false]],tip:'Fikirden sonra işi kim yapacak?',neden:'Fikir yol gösterir, işi sen yaparsın.'},
  so('Robot fikir verdi, hikâyeyi sen kurdun. Öğretmenine ne dersin?','hikaye',{secili:{kim:'dino',nere:'gok',is:'zipla'}},['Robottan fikir aldım','Hiç yardım almadım'],0,['git'],'Yardımı söylemek dürüstlüktür. Emeğin yine senindir.','Hangisi doğru?',1300),
  {t:'kelime',ad:'Dürüstlük',p:'Aldığın yardımı söylemektir. Yaptığın işle de gurur duyarsın.',sahne:'hikaye',secili:{kim:'kedi',nere:'deniz',is:'dans'},oynat:['git'],sure:2600},
- {t:'sor',q:'Robotun fikrini beğenmedin. Ne yaparsın?',opts:[['kalem_','Kendi fikrimi bulurum'],['robot','Yine de onu yaparım']],a:0,neden:'Karar senin. En güzel fikir seninki olabilir.',tip:'Hikâye kimin?'},
- oy('Bir resim daha boya, altına doğru imzayı at.','boya',{oneri:['Pembe gök','olsun mu?'],imza:1,tip:'Fikir aldın mı? Kim boyadı?',neden:'İmzan da resmin kadar güzel.'}),
- {t:'sor',q:'Şiiri robot yazdı, sen "Ben yazdım" dedin. Doğru mu?',opts:EH,sabit:1,a:1,neden:'O şiir senin emeğin değil. Kimin yazdığını söylemelisin.',tip:'Kim yazdı?'},
  oy('Yeni bir hikâye kur, imzasını dürüst at.','hikaye',{boss:true,imza:1,tip:'Fikir robottan, seçim senden.',neden:'Güzel hikâye, dürüst yazar!'})]});
 
 dersYaz('yzu4',{v:2,title:'Robotun gözü',is:'Robot nasıl görür?',ogren:[['kamera','Kamera görür'],['kareli:top','Kareler oluşur'],['cip','Yapay zekâ tanır']],ex:[
@@ -235,10 +224,7 @@ dersYaz('yzu4',{v:2,title:'Robotun gözü',is:'Robot nasıl görür?',ogren:[['k
  {t:'kelime',ad:'Piksel',p:'Resmi oluşturan küçük karelerden biridir. Robot resmi böyle görür.',sahne:'goz',nesne:'kutu',kare:2,oynat:['arti','arti','arti'],ara:700,sure:1200},
  {t:'sor',q:'Robotun gözü sensin. Bu kareler ne?',sahne:'piksel',bas0:'koni',opts:[['sekil:top','Top'],['sekil:koni','Koni'],['sekil:kutu','Çerçeve']],sabit:1,a:1,oynat:['bak'],neden:'Üstü ince, altı geniş: koni.',tip:'Üstü mü geniş, altı mı?',sure:900},
  oy('Eksik kareleri boya, robot koni desin.','piksel',{bas0:'..#....#....#...##..##...',hedef:'koni',siniflar:['top','koni','kutu'],tip:'Alta doğru genişlesin.',neden:'Kareler koniye benzedi, robot koni dedi.'}),
- so('Işığı söndürdük. Robot topu tanır mı?','goz',{nesne:'top',kare:16},[['evet','Tanır'],['hayir','Tanımaz']],1,['sondur'],'Bütün kareler karanlık kaldı. Hepsi aynı görünüyor.','Karanlıkta kareler nasıl olur?',1200),
- {t:'kelime',ad:'Tanıma',p:'Kamera kareleri yakalar. Yapay zekâ neye benzediğini tahmin eder.',res:['kamera','cip']},
  oy('Oda karanlık, kareler az. Robota yardım et.','goz',{nesne:'kutu',kare:2,karanlik:1,tip:'Önce ışığı yak, sonra kareleri çoğalt.',neden:'Işık ve kare olunca robot gördü.'}),
- oy('Bu bir top. Kareleri değiştir, çerçeve olsun.','piksel',{bas0:'########.###..###..######',hedef:'kutu',siniflar:['top','koni','kutu'],tip:'Çerçevenin içi boştur.',neden:'Birkaç kare değişti, robotun cevabı da değişti.'}),
  {t:'sor',q:'Robot ağlayan bir yüz gördü. Üzülür mü?',res:'uzgun_',opts:EH,sabit:1,a:1,neden:'Robot yüzü kareler olarak görür. Üzüntüyü hissetmez.',tip:'Robotun gördüğü ne?'},
  oy('Robot kalp görsün. Kareleri sen boya.','piksel',{boss:true,bas0:'.....#####.###...#.......',hedef:'kalp',siniflar:['top','koni','kutu','kalp'],tip:'Üstte iki tepe, altta tek uç.',neden:'Karelerden bir kalp yaptın, robot tanıdı!',sv:[{bas0:'.#.#.#####.###...#.......'},{},{bas0:'.#...##.##.###...#.......'}]})]});
 
@@ -249,9 +235,7 @@ dersYaz('yzu5',{v:2,title:'Görev: Sınıf gazetesi',gorev:{h:'Sınıf gazetesi'
  oy('Gelen fotoğraf şüpheli. İki tuhaflığı bul.','foto',{foto:'deniz',hata:['tekne','marti'],tip:'Tekne nerede duruyor?',neden:'Yapay resmi yakaladın, gazeteye koymadın.'}),
  so('"Fil uçtu" haberi geldi. Gazeteye koyar mısın?','ilkkaynak',{konu:'fil',halka:['Anka','Sınıf'],kaynak:'saka'},[['evet','Koyarım'],['hayir','Koymam']],1,['geri','geri','yapay'],'İlk kaynağı bir şaka sayfası çıktı.','Önce kimden geldiğine bak.',1300),
  oy('Robottan başlık iste. Kişisel bilgileri karala.','karala',{mesaj:['gazete','arka','baslik','okul'],cevap:'Meraklı Kalemler nasıl?',tip:'Arkadaşının bilgisi de gizli kalmalı.',neden:'Güzel bir başlık aldın, kimsenin bilgisi gitmedi.'}),
- oy('Gazetenin işareti top olsun. Kareleri boya.','piksel',{bas0:'.##..##.##.###.####..##..',hedef:'top',siniflar:['top','koni','kutu'],tip:'Ortası dolu, köşeleri boş.',neden:'Robot bile hemen tanıdı.'}),
  {t:'sor',q:'Anketi yalnız bir sınıfa sorduk. Adil mi?',res:'kisiler:tek',opts:EH,sabit:1,a:1,neden:'Okulda başka sınıflar da var. Herkesten örnek gerekir.',tip:'Kapı robotunu hatırla.'},
- {t:'evet',q:'Bu, gazeteye girer mi?',kart:[['kitap','Kitaptan kontrol edilmiş bilgi',true],['foto_','İzinsiz bir fotoğraf',false],['cicek','Kendi çizdiğin resim',true],['evcik','Bir arkadaşının ev adresi',false]],tip:'Biri zarar görür ya da üzülür mü?',neden:'Doğru ve izinli olan girer.'},
  oy('Sayfada yanlışlar var. Düzelt, sonra bas.','gazete',{boss:true,tip:'Fotoğraf, haber, imza: üçüne de bak.',neden:'Doğru haber, izinli fotoğraf, dürüst imza!',sv:[{foto0:0,haber0:0,imza0:1},{foto0:2,haber0:0,imza0:0},{foto0:0,haber0:2,imza0:2}]})]});
 
 kupaYaz('yzu',[

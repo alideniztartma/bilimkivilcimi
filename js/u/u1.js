@@ -58,13 +58,10 @@ dersYaz('u1l1',{v:2,title:'Algoritma nedir?',is:'Sıra bozulursa ne olur?',ogren
  isl('Kitabı kargola. Adımlara sırayla dokun.',{mod:'canli',is:'kutu',dogru:['koy','kapak','bant'],esya:'kitap',tip:'Kapak kapanınca kitap içeri girebilir mi?',neden:'Üç adım, doğru sırada. Kargo hazır!'}),
  son('Önce kapattı, sonra koydu. Kitap nerede?','kutu',['kapak','koy','bant'],['Kutunun içinde','Kutunun dışında'],1,'Adımlar aynı, sıra yanlış. Kitap dışarıda kaldı.',{esya:'kitap',tip:'Kapalı kutuya kitap girer mi?'}),
  {t:'kelime',ad:'Algoritma',p:'Bir işi bitiren sıralı adımlar.',sahne:'sirayap',is:'kutu',esya:'kitap',robot:1,prg:['koy','kapak','bant'],oynat:['git'],sure:4500},
- son('“Kapat” adımını unuttuk. Robot ne yapar?','kutu',['koy','bant'],['Kapağı kendi kapatır','Açık kutuyu bantlar'],1,'Robot eksik adımı tahmin etmez, yazılanı yapar.',{esya:'kitap',tip:'Robot yalnızca şeritteki kartları yapar.'}),
  {t:'kelime',ad:'Açık adım',p:'“Koy” deyip yerini söylemezsen, robot bak nereye koyar!',sahne:'sirayap',is:'kutu',esya:'kitap',robot:1,prg:['bir','kapak'],oynat:['git'],sure:3300},
  {t:'evet',q:'Robot bu adımı şaşırmadan yapar mı?',kart:[['kutu','Kitabı kutuya koy',true],['kunefe','Güzel bir tatlı yap',false],['kapak','Kapağı kapat',true],['serbet','Biraz bir şey dök',false]],tip:'Ne yapacağı tam belli mi?'},
  isl('Künefenin eksik adımını bul.',{mod:'bos',is:'kunefe',prg:['kadayif','peynir',null,'pisir','serbet'],sec:['serbet','kadayif2','pisir'],tip:'Peynir iki şeyin arasında erir.',neden:'Peynir iki kadayıfın arasında erir.'}),
  son('Peynir en alta kondu. Pişince ne olur?','kunefe',['peynir','kadayif','kadayif2','pisir'],['Ortada güzelce erir','Tepsiye yapışır'],1,'Peynir sıcak tepsiye değdi, yapışıp yandı.',{tip:'Sıcak tepsiye hangisi değiyor?'}),
- son('Şerbeti pişirmeden önce dökersek ne olur?','kunefe',['kadayif','peynir','kadayif2','serbet','pisir'],['Şerbet yanar','Künefe güzel olur'],0,'Şekerli şerbet ateşte yandı. Önce pişmeli.',{tip:'Şerbet şekerlidir. Şeker ateşte ne olur?'}),
- {t:'sec',q:'Hangisi künefenin algoritması?',kart:[['kunefe','Künefe resmi'],['tarif','Tarif'],['peynir','Peynir']],a:1,tip:'Hangisi adımları sırayla söylüyor?',neden:'Tarif, adımları sırayla söyler.'},
  isl('Karışan tarifi baştan sıraya diz.',{boss:true,mod:'yaz',is:'kunefe',dogru:TAM.concat('fistik'),tip:'Önce katlar, sonra ateş, en son süs.',neden:'Bu bir algoritma: her adım tam yerinde!'})]});
 
 dersYaz('u1l2',{v:2,title:'Robota komut ver',is:'Üç komutla robotu her yere götür!',ogren:[['dizi:f','İleri: bir kare'],['dizi:l,r','Dön: yerinde döner'],['dizi:f,r,f','Sıra yolu değiştirir']],ex:[
@@ -72,22 +69,15 @@ dersYaz('u1l2',{v:2,title:'Robota komut ver',is:'Üç komutla robotu her yere g�
  yer3('İki “ileri” var. Robot hangi karede durur?',{harita:['R...'],yon:1,prg:['f','f']},[[1,0,BIR[0]],[2,0,BIR[1]],[3,0,BIR[2]]],'Bir “ileri”, bir kare. İki “ileri”, iki kare.'),
  y('Yıldız köşede. Dön ve ilerle.',{mod:'canli',harita:['R.','#*'],yon:1,neden:'Önce yıldıza doğru döndün, sonra ilerledin.',tip:'Robotun kırmızı ucu nereye bakıyor?'}),
  kel('Dönmek','Robot yerinde döner. Başka kareye geçmez.',{harita:['...','.R.','...'],yon:0,prg:['r','r']}),
- yer3('Bir “ileri”, bir “sağa dön”. Robot nerede durur?',{harita:['R..','...'],yon:1,prg:['f','r']},[[1,0,'Bir kare ileride'],[2,0,'İki kare ileride'],[1,1,'Aşağıdaki kare']],'Dönünce yalnız yüzü değişti, karesi değişmedi.'),
  {t:'sor',q:'Robot aşağı bakıyor. Sola dönünce yüzü nereye bakar?',sahne:'yuru',don:1,harita:['.R.'],yon:2,prg:['l'],opts:[['ok:sol','Sola'],['ok:yukari','Yukarı'],['ok:sag','Sağa']],sabit:1,a:2,oynat:['git'],sure:1700,neden:'Sol, robotun kendi solu. Senin sağın olabilir!',tip:'Kendini robotun yerine koy.'},
- y('Dönüş komutu eksik. Doğrusunu seç.',{mod:'bos',harita:['..*','R##'],yon:0,prg:['f',null,'f','f'],sec:['l','r','f'],tip:'Köşede robotun hangi yanı yıldıza bakıyor?',neden:'Yukarı bakarken sağa dönen, sağa gider.'}),
- yer3('Program uzadı. Robot hangi karede durur?',{harita:['...','R..','...'],yon:1,prg:['f','l','f']},[[1,2,'Alttaki kare'],[2,1,'Düz ilerideki kare'],[1,0,'Üstteki kare']],'İlerledi, soluna döndü, yukarı çıktı.'),
  {t:'sor',q:'Aynı komutlar, farklı sıra. Hangisi yıldıza varır?',sahne:'yuru',don:1,harita:['.*','R.'],yon:0,prg:['f','r','f'],gizli:1,opts:[['dizi:f,r,f','Önce ileri'],['dizi:r,f,f','Önce dön']],a:0,oynat:['git'],sure:3300,neden:'Önce dönen robot yıldızın altında kalırdı.',tip:'İkisini de parmağınla dene.'},
- y('Kayanın çevresinden dolaş.',{sus:1,harita:['...','R#*'],yon:0,en:7,tip:'Önce kayanın olmadığı sıraya çık.',neden:'Üst sıradan dolaştı, yıldıza indi.',sv:[{harita:['.*','R#'],en:4},{harita:['...','R#*'],en:7},{harita:['#...','R.#*'],yon:1,en:8}]}),
  y('İki kaya, uzun yol. Programı sen yaz.',{boss:true,sus:1,harita:['R.#*','#...'],yon:1,en:8,tip:'Her köşede dur ve robotun yüzünü düşün.',neden:'Üç komutla bütün yolu yazdın.',sv:[{harita:['R.#','#.*'],en:5},{harita:['R.#*','#...'],en:8},{harita:['R.#*','#.#.','#...'],en:10}]})]});
 
 dersYaz('u1l3',{v:2,title:'Hata avcısı',is:'Böcek-9 programları bozdu. Hataları yakala!',ogren:[['bocek','Hata (bug)'],['tamirli','Hata ayıklama'],['dizi:f,f,f','Program sonuna kadar çalışır']],ex:[
  y('Önce çalıştır. Sonra yanlış kartı değiştir.',{harita:['..*','R..','...'],yon:1,en:4,prg:['f','f','r','f'],tip:'Yıldız yukarıda. Robot nereye döndü?',neden:'“Sağa dön” yerine “sola dön” gerekiyordu.'}),
  kart('Robot yıldıza gidemiyor. İlk yanlış kart hangisi?',{harita:['*.','..','..','R.'],yon:0,prg:['f','r','f']},1,'Düz gitmesi gerekirken ikinci kartta döndü.'),
  kel('Hata','Programı şaşırtan adım. İngilizcesi “bug”, yani böcek.',{harita:['..*','R#.'],yon:0,prg:['r','f']}),
- y('Program yolda bitiyor. Eksik komutu ekle.',{sus:1,harita:['.*','.#','R#'],yon:0,en:4,prg:['f','f','r'],tip:'Robot en son nereye bakıyor?',neden:'Robot dönmüştü ama ilerlememişti.'}),
- gor('Böcek-9 fazladan bir “ileri” ekledi. Robot ne yapar?',{harita:['R.*.'],yon:1,prg:['f','f','f']},['Yıldızda durur','Yıldızı geçer'],1,'Robot yıldızı görünce durmaz, programı bitirir.'),
  y('Fazla kartı bul ve sil.',{sus:1,harita:['..*.','R#..'],yon:0,en:5,prg:['f','r','f','f','f'],tip:'Yıldıza kaç “ileri” var, say.',neden:'Bir “ileri” fazlaydı.'}),
- gor('Bu programda hata var mı?',{harita:['...','R#*'],yon:0,prg:['f','r','f','f','r','f']},['Hata var','Hata yok'],1,'Uzun ama doğru. Kayayı dolaşıp yıldıza vardı.'),
  kel('Hata ayıklama','İzle, ilk yanlışı bul, düzelt, yeniden dene.',{harita:['..*','R..'],yon:1,prg:['f','f','l','f']}),
  kart('Son kartta kayaya çarptı. Asıl hata hangi kartta?',{harita:['..*','.R.','#..'],yon:1,prg:['r','f','r','f']},0,'Daha ilk kartta ters yöne döndü, sonra çarptı.',{tip:'Çarptığı kart ile şaştığı kart aynı olmayabilir.'}),
  y('Şimdi o kartı düzelt.',{harita:['..*','.R.','#..'],yon:1,en:4,prg:['r','f','r','f'],sus:1,tip:'Yıldız yukarıda. İlk dönüş hangi yöne olmalı?',neden:'Tek kart değişti, bütün yol düzeldi.'}),
@@ -97,10 +87,8 @@ dersYaz('u1l4',{v:2,title:'Görev: Kayıp künefe',gorev:{h:'Künefeyi kurtar',p
  y('Çark\'ın tekeri karşıda. Programı yaz.',{sus:1,hedef:'teker',harita:['R..','##*'],yon:1,en:5,tip:'Köşede hangi yana döneceksin?',neden:'Teker bulundu!',sv:[{harita:['R.','#*'],en:4},{harita:['R..','##*'],en:5},{harita:['R.#','#.*'],en:6}]}),
  yer3('Bu program robotu hangi parçaya götürür?',{harita:['a..','.R.','b.c'],esya:{a:'disli',b:'carkkol',c:'pil'},yon:0,prg:['l','f','l','f']},[[0,0,'Dişli'],[0,2,'Kol'],[2,2,'Pil']],'İki kez soluna döndü, aşağıdaki kola vardı.'),
  y('Dişliye giden iki eksik kartı bul.',{mod:'bos',hedef:'disli',harita:['*..','##R'],yon:0,prg:['f',null,'f',null],sec:['r','f','l'],tip:'Önce hangi yöne dönmeli?',neden:'Sola döndü, iki kare ilerledi.'}),
- son('Böcek-9 önce pişirdi, sonra peynir koydu. Ne olur?','kunefe',['kadayif','pisir','peynir'],['Peynir erimez','Peynir güzelce erir'],0,'Ateş söndükten sonra konan peynir erimedi.',{tip:'Peynir ateşi gördü mü?'}),
  kart('Pile giden programda ilk yanlış kart hangisi?',{hedef:'pil',harita:['..*','..#','R..'],yon:0,prg:['f','f','l','f']},2,'Yukarı bakarken sağa dönmeliydi, sola döndü.'),
  y('Bu programı düzelt, pili al.',{sus:1,hedef:'pil',harita:['..*','..#','R..'],yon:0,en:5,prg:['f','f','l','f'],tip:'Önce dönüşü düzelt. Sonra yolun yetiyor mu, bak.',neden:'Dönüş düzeldi, eksik “ileri” eklendi.'}),
- y('İki cıvatayı da topla. Altı kart yeter.',{sus:1,hedef:'civata',harita:['.*.','R#*'],yon:0,en:6,tip:'Yol üst sıradan geçiyor.',neden:'İki cıvata da tamam, hem de en kısa yoldan!'}),
  isl('Parçalar tamam. Şimdi tarifi sıraya diz.',{mod:'yaz',is:'kunefe',tip:'Peynir arada, şerbet ateşten sonra.',neden:'Künefe pişti, mis gibi koktu.'}),
  y('Künefe soğumadan Çark\'a ulaştır.',{boss:true,sus:1,hedef:'cark',harita:['R.#*','#...'],yon:1,en:8,tip:'Takılırsan çalıştır, ilk yanlış kartı bul.',neden:'Afiyet olsun Çark!',sv:[{harita:['R#*','...'],yon:2,en:7},{harita:['R.#*','#...'],en:8},{harita:['R.#*','#.#.','#...'],en:10}]})]});
 

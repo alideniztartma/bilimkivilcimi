@@ -193,42 +193,27 @@ const yk=(ad,p,o,pr)=>({t:'kelime',ad,p,sahne:'yuru',...o,oynat:['git'],sure:pr*
 
 dersYaz('yi1',{v:2,is:'Oklarla robotu yürütelim!',ogren:[['ok:sag','Ok yolu gösterir'],['dizi:sag','Bir ok, bir adım']],ex:[
  y('Oka dokun, robot yürüsün!',{mod:'canli',harita:['R.*'],tus:['sag']}),
- y('Yıldız yukarıda. Robotu götür!',{mod:'canli',harita:['*','.','R'],tus:['asagi','yukari']}),
  nerede('Robot hangisine gider?',{harita:['.a.','.Rb','...'],esya:{a:'elma',b:'top'},prg:['sag']},[[1,0,'Elma'],[2,1,'Top']],'Ok sağı gösteriyor. Robot sağa gitti.'),
  yk('Ok','Robot, okun gösterdiği yere gider.',{harita:['...','.R.','...'],prg:['yukari']},1),
- nerede('Şimdi hangisine gider?',{harita:['.a.','bR.','.c.'],esya:{a:'elma',b:'top',c:'cicek'},prg:['asagi']},[[1,0,'Elma'],[0,1,'Top'],[1,2,'Çiçek']],'Ok aşağıyı gösteriyor.'),
- y('Elmaya götüren oku seç!',{mod:'bos',harita:['*..','.R.','..a'],hedef:'elma',esya:{a:'top'},prg:[null,'sol'],sec:['asagi','yukari']}),
- nerede('Tek ok var. Nerede durur?',{harita:['Rab'],esya:{a:'top',b:'elma'},prg:['sag']},[[1,0,'Top'],[2,0,'Elma']],'Bir ok, bir adım.'),
  yk('Adım','Bir ok, bir adım demek.',{harita:['R..'],prg:['sag','sag']},2),
  nerede('İki ok var. Nerede durur?',{harita:['Rabc'],esya:{a:'top',b:'elma',c:'cicek'},prg:['sag','sag']},[[1,0,'Top'],[2,0,'Elma'],[3,0,'Çiçek']],'İki ok, iki adım.'),
  y('Taşın yanından geç!',{mod:'canli',harita:['R#*','...'],sus:1}),
- {t:'sec',q:'Robot aşağı insin. Hangi ok?',kart:[['ok:yukari','Yukarı'],['ok:asagi','Aşağı'],['ok:sol','Sola']],a:1,tip:'Okun ucu nereye bakıyor?'},
  y('Taşlara çarpma, yıldızı al!',{boss:true,mod:'canli',sus:1,harita:['R.#*','#...','....']})]});
 
 dersYaz('yi2',{v:2,is:'Önce ne, sonra ne?',ogren:[['corap','Önce'],['ayakkabi','Sonra'],['dizi:yukari,sag','Sıra']],ex:[
  isl('Ayağı giydir!',{mod:'canli',is:'ayak',tip:'Çorap içeride kalır.'}),
  son('Sırayı karıştırdık. Ne olur?','ayak',['ayakkabi','corap'],[['sonuc:ayak/corap,ayakkabi','Çorap içeride'],['sonuc:ayak/ayakkabi,corap','Çorap dışarıda']],1,'Çorap ayakkabının üstünde kaldı!'),
  {t:'kelime',ad:'Sıra',p:'Önce biri, sonra öteki.',sahne:'sirayap',is:'ayak',prg:['corap','ayakkabi'],oynat:['git'],sure:3100},
- son('Önce süt dökülürse ne olur?','bardak',['sut','bardak'],[['sonuc:bardak/bardak,sut','Bardak dolar'],['sonuc:bardak/sut,bardak','Masaya dökülür']],1,'Bardak yoktu, süt döküldü.'),
  isl('Anka süt istiyor. Hazırla!',{mod:'canli',is:'bardak',tip:'Süt neyin içine dökülür?'}),
- son('Önce topu koyduk. Ne olur?','kutu',['koy','kapak'],[['sonuc:kutu/koy,kapak','Top içeride'],['sonuc:kutu/kapak,koy','Top dışarıda']],0,'Top girdi, sonra kapak kapandı.'),
- {t:'sira',q:'Çiçek nasıl büyür?',kart:[['tohum','Tohum'],['filiz','Filiz'],['cicek','Çiçek']],tip:'En önce toprağa ne konur?'},
- bak('Yıldıza varır mı?',{harita:['.*','R#'],prg:['yukari','sag']},EH,0,'Önce yukarı, sonra sağa. Yol açık!',{sabit:1}),
- bak('Okların sırası değişti. Varır mı?',{harita:['.*','R#'],prg:['sag','yukari']},EH,1,'Önce sağa gitti, taşa çarptı.',{sabit:1}),
  y('Önce hangi ok, sonra hangisi?',{mod:'bos',harita:['R#','.*'],prg:[null,null],sec:['sag','asagi']}),
  isl('Hediyeyi hazırla!',{boss:true,mod:'yaz',is:'kutu',dogru:['koy','kapak','kurdele'],esya:'araba:y',tip:'Kurdele en sona kalır.'})]});
 
 dersYaz('yi3',{v:2,is:'Okları diz, robot kendi yürüsün!',ogren:[['dizi:sag,sag,yukari','Program'],['robot','Robot sırayla yapar']],ex:[
  y('Okları diz, sonra çalıştır!',{mod:'yaz',en:2,harita:['R.*'],tus:['yukari','sag']}),
- nerede('Robot hangisine varır?',{harita:['.a','..','Rb'],esya:{a:'elma',b:'top'},prg:['yukari','yukari','sag']},[[1,0,'Elma'],[1,2,'Top']],'Okları sırayla yaptı, elmaya vardı.'),
  yk('Program','Robotun sırayla yaptığı komutlar.',{harita:['..*','R..'],prg:['sag','sag','yukari']},3),
  y('Yıldıza giden programı yap!',{mod:'yaz',en:3,harita:['.*','..','R.'],tus:['yukari','asagi','sag']}),
  nerede('Robot hangisine varır?',{harita:['a.b','.R.','c..'],esya:{a:'elma',b:'top',c:'cicek'},prg:['asagi','sol']},[[0,0,'Elma'],[2,0,'Top'],[0,2,'Çiçek']],'Önce aşağı, sonra sola gitti.'),
  y('Eksik oku bul!',{mod:'bos',harita:['..*','R..'],prg:['sag',null,'sag'],sec:['asagi','yukari','sol']}),
- {t:'sor',q:'Yıldıza hangi program götürür?',sahne:'yuru',harita:['R.','#.','.*'],prg:['sag','asagi','asagi'],gizli:1,opts:[['dizi:sag,asagi,asagi','Önce sağa'],['dizi:asagi,asagi,sag','Önce aşağı']],a:0,oynat:['git'],sure:3200,neden:'Aşağıda taş var. Önce sağa gitmeli.'},
- y('Taşa çarpma!',{mod:'yaz',en:4,harita:['R#*','...'],sus:1}),
- bak('Robot yıldıza varır mı?',{harita:['..*','R#.'],prg:['yukari','sag']},EH,1,'Bir ok eksik, yolda kaldı.',{sabit:1}),
- y('Bir ok daha ekle!',{mod:'yaz',en:3,harita:['..*','R#.'],prg:['yukari','sag'],sus:1}),
  y('Yanlış oku bul, değiştir!',{mod:'yaz',harita:['.#.','R.*','...'],prg:['sag','yukari'],sus:1,en:2,tip:'Çalıştır, nerede şaştığına bak.'}),
  y('Uzun yolu programla!',{boss:true,mod:'yaz',en:6,sus:1,harita:['..#*','.#..','R...']})]});
 
@@ -237,10 +222,7 @@ dersYaz('yig',{v:2,gorev:{h:'Yıldızları topla',p:'Yıldızlar yere düştü. 
  nerede('Hangi yıldızı alır?',{gece:1,harita:['a..','.R.','..b'],esya:{a:'yildiz',b:'yildiz'},prg:['sag','asagi']},[[0,0,'Üstteki yıldız'],[2,2,'Alttaki yıldız']],'Önce sağa, sonra aşağı gitti.'),
  y('Eksik oku bul!',{mod:'bos',gece:1,harita:['*..','#.R'],prg:['yukari','sol',null],sec:['asagi','sol','sag']}),
  isl('Yıldızı kutuya sakla!',{mod:'canli',is:'kutu',esya:'yildiz',tip:'Kapak kapalıysa yıldız girmez.'}),
- bak('Yıldıza varır mı?',{gece:1,harita:['R#*','...'],prg:['sag','sag']},EH,1,'Yolda taş var. Önce aşağı inmeli.',{sabit:1}),
- y('Şimdi doğru programı yap!',{mod:'yaz',gece:1,sus:1,en:4,harita:['R#*','...']}),
  y('Yanlış oku bul, değiştir!',{mod:'yaz',gece:1,sus:1,harita:['...','.#*','R..'],prg:['sag','sag','asagi'],en:3,tip:'Çalıştır, nerede şaştığına bak.'}),
- {t:'sira',q:'Robot ne yapar? Sırayla dokun.',kart:[['dizi:sag,sag','Program çalışır'],['robot','Robot yürür'],['yildiz','Yıldızı alır']],tip:'Robot önce komut ister.'},
  y('Son iki yıldızı da topla!',{boss:true,mod:'yaz',gece:1,sus:1,en:5,harita:['..#*','.#..','R.*.'],tip:'Önce yakındakini al.'})]});
 
 kupaYaz('yi0',[

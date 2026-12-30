@@ -246,15 +246,10 @@ const oy=(q,ne,o)=>Object.assign({t:'oyna',q,sahne:'oyuncak',ne,tepsi:['pil']},o
 
 dersYaz('ei1',{v:2,is:'Oyuncakları uyandıralım!',ogren:[['pil','Pil güç verir'],['fener:on','Pil var, yanar'],['pilbos','Pil biter']],ex:[
  {t:'oyna',q:'Feneri yak!',sahne:'pil',tip:'Pil güç verir.'},
- oy('Robotu uyandır!','robot',{tip:'Pil güç verir.'}),
  {t:'sor',q:'Pili yok. Araba gider mi?',sahne:'oyuncak',ne:'araba',guc:0,opts:EH,sabit:1,a:1,oynat:['git'],sure:1500,neden:'Pil yoksa güç yok.'},
  {t:'kelime',ad:'Pil',p:'Pil, oyuncağa güç verir.',sahne:'oyuncak',ne:'robot',guc:1,oynat:['git'],sure:2400},
- {t:'sor',q:'Pil taktık. Şimdi gider mi?',sahne:'oyuncak',ne:'araba',guc:1,opts:EH,sabit:1,a:0,oynat:['git'],sure:2000,neden:'Pil güç verdi, araba gitti.'},
- oy('Pervaneye hangisi güç verir?','fan',{tepsi:['kasik','pil','tuy'],tip:'Fenere ne takmıştın?'}),
  {t:'evet',q:'Pille çalışır mı?',kart:[['fener','Fener',true],['top','Top',false],['kumanda','Kumanda',true],['kasik','Kaşık',false],['robot','Oyuncak robot',true]],tip:'Güç isteyen eşya pil ister.'},
- {t:'sor',q:'Pili bitince robot ne yapar?',sahne:'oyuncak',ne:'robot',guc:2,opts:[['robot','Hep oynar'],['robotuyku','Uyur']],sabit:1,a:1,oynat:['git'],sure:4200,neden:'Pilin gücü bitti, robot durdu.'},
  oy('Dolu pili bul, robotu uyandır!','robot',{tepsi:['pilbos','pil'],tip:'Dolu pilin çizgisi yeşil ve uzun.'}),
- {t:'sec',q:'Hangi pil dolu?',kart:[['pilbos','Bitmiş'],['pildolu','Dolu']],a:1,tip:'Dolu pilin çizgisi uzun.'},
  {t:'oyna',boss:true,q:'Bütün oyuncaklara pil tak!',sahne:'raf',liste:['fan','robot','lamba'],tepsi:['pil','pilbos','pil','pil'],tip:'Kırmızı çizgili pil bitmiştir.'}]});
 RES.robotuyku=()=>`<g transform="translate(0 12)">${yzBot(0,0,1.12,{off:1})}</g><path d="M30 -34H42L30 -20H42" fill="none" stroke="${GK.blue}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
 
@@ -263,63 +258,43 @@ dersYaz('ei2',{v:2,title:'Dikkat, elektrik!',is:'Kendimizi nasıl koruruz?',ogre
  {t:'oyna',...GU,q:'Kablo kopmuş! Anka\'yı uzaklaştır!',sahne:'uzak',tehlike:'kopuk',tip:'Büyüğün yanı güvenli.'},
  {t:'gor',...GU,q:'Üç kural var. Dokun, dinle.',kart:[['yasak:priz','Priz','Prize asla dokunma!'],['yasak:kopuk','Kopuk kablo','Kopuk kabloya asla dokunma!'],['yasak:islak','Islak el','Islak elle elektrikli eşyaya dokunma!']]},
  {t:'sor',...GU,q:'Anka priz gördü. Ne yapsın?',sahne:'uzak',tehlike:'priz',opts:[['yetiskin','Büyüğün yanına gitsin'],['parmak','Elini uzatsın']],a:0,oynat:['anka'],sure:2300,neden:'Prize dokunulmaz. Büyüğün yanı güvenli.',tip:'Priz oyuncak değildir.'},
- {t:'evet',...GU,q:'Güvenli mi?',kart:[['fener:on','Feneri yakmak',true],['priz:el','Prize dokunmak',false],['robot','Pilli robotla oynamak',true],['kopuk','Kopuk kabloyu tutmak',false]],tip:'Priz ve kopuk kablo çok tehlikelidir.'},
  {t:'kelime',ad:'Dur, uzaklaş, söyle!',p:'Tehlike görünce dokunma, büyüğe söyle.',sahne:'uzak',tehlike:'su',oynat:['anka'],sure:2500},
  {t:'oyna',...GU,q:'Güvenli eşyaları topla!',sahne:'topla',liste:[['robot','Pilli robot',1],['priz','Priz',0],['top','Top',1],['fener','Fener',1],['kopuk','Kopuk kablo',0],['kitap','Kitap',1]],tip:'Şimşek varsa dokunma.'},
- {t:'oyna',...GU,q:'Ellerin ıslak. Kurula!',sahne:'kurula',tip:'Havluyu elin üstünde gezdir.'},
  {t:'sor',...GU,q:'Islak elle düğmeye basılır mı?',res:'islak',opts:EH,sabit:1,a:1,neden:'Su elektriği geçirir. Önce elini kurula.',tip:'Su ile elektrik yan yana gelmez.'},
- {t:'sira',...GU,q:'Kablo kopuk! Sırayla ne yaparsın?',kart:[['dur','Dur, dokunma'],['anka','Uzaklaş'],['yetiskin','Büyüğe söyle']],tip:'Önce dur, sonra uzaklaş.'},
  {t:'sec',...GU,q:'Top prizin yanında. Ne yaparsın?',kart:[['yetiskin','Büyükten isterim'],['parmak','Elimi uzatırım']],a:0,tip:'Priz yakınsa büyük yardım eder.'},
  {t:'oyna',...GU,boss:true,q:'Anka\'yı güvenli yoldan götür!',sahne:'kacin',oda:['kp.','.sk','p.k'],tip:'Şimşek olan yere basma.'}]});
 
 dersYaz('ei3',{v:2,title:'Yolu tamamla',is:'Elektriğe yol yapalım!',ogren:[['devre:lamba','Yol tam'],['devreKopuk:lamba','Yol kopuk']],ex:[
  ak('Yolu tamamla, lamba yansın!',{dal:[['lamba','bos']],tip:'Yol tam olunca elektrik dolaşır.'}),
  as('Yol kopuk. Lamba yanar mı?',{dal:[['lamba']],sag:'kopuk',pilyok:1},YN,1,['pil'],'Yol kopuk, elektrik geçemedi.'),
- as('Yol tam. Lamba yanar mı?',{dal:[['lamba']],pilyok:1},YN,0,['pil'],'Yol tam, elektrik dolaştı.'),
  {t:'kelime',ad:'Elektriğin yolu',p:'Pilden çıkar, dolaşır, pile döner.',sahne:'akim',dal:[['lamba']],pilyok:1,oynat:['pil'],sure:3200},
- ak('Pervaneyi döndür!',{dal:[['bos','fan']],sag:'bos',sol:'bos',tip:'Bütün boşlukları kapat.'}),
  {t:'sor',q:'Yol nerede kopuk?',sahne:'akim',dal:[['lamba','duz']],sol:'kopuk',pilyok:1,yer:[[42,140,'Sol yan',34],[226,94,'Üst',34],[318,140,'Sağ yan',34]],a:0,oynat:['pil'],sure:2000,neden:'Elektrik oradan geçemedi.',tip:'Yolu parmağınla izle.'},
- ak('Mavi teli çıkar, pervane dursun!',{dal:[['fan','tel']],hedef:[0],tip:'Yol koparsa her şey durur.'}),
- as('Mavi teli çıkarırsak ne olur?',{dal:[['tel','lamba']]},YN,1,['e0'],'Yol koptu, elektrik durdu.',{tip:'Yol yine tam kalır mı?'}),
  {t:'oyna',q:'Telleri çevir, lamba yansın!',sahne:'telbul',boy:3,tohum:1,tip:'Yol pilden çıkıp pile dönmeli.'},
- {t:'sec',q:'Hangi lamba yanar?',kart:[['devreKopuk:lamba','Yol kopuk'],['devre:lamba0','Yol tam','devre:lamba']],a:1,tip:'Yol koparsa elektrik geçemez.'},
  ak('Lamba yansın, pervane dönsün!',{boss:true,dal:[['fan','bos','lamba']],sag:'bos',sol:'bos',pilyok:1,ankasiz:1,tip:'Pili de unutma.'})]});
 
 const ikiDal=(o)=>Object.assign({dal:[['lamba','dugme'],['fan','dugme']]},o);
 dersYaz('ei4',{v:2,title:'Düğmeye bas',is:'Düğme içeride ne yapar?',ogren:[['dugme:on','Yol birleşir'],['dugme','Yol ayrılır']],ex:[
  {t:'oyna',q:'Işığı yak!',sahne:'dugme',tip:'Duvardaki düğmeye dokun.'},
- {t:'oyna',q:'Işığı kapat, Anka uyusun!',sahne:'dugme',hedef:'kapat',tip:'Düğmeye bir daha dokun.'},
  ak('Düğmeye bas, içini gör!',{dal:[['lamba','dugme']],tip:'Düğme yolu birleştirir.'}),
  {t:'kelime',ad:'Düğme',p:'Basınca yol birleşir. Yine basınca ayrılır.',sahne:'akim',dal:[['lamba','dugme']],oynat:['e1','e1'],ara:1900,sure:1300},
  as('Basınca pervane ne yapar?',{dal:[['dugme','fan']]},DN,0,['e0'],'Yol birleşti, pervane döndü.',{tip:'Yol birleşince elektrik dolaşır.'}),
- as('Bir daha basınca ne yapar?',{dal:[['dugme','fan']],kur:['e0']},DN,1,['e0'],'Yol ayrıldı, pervane durdu.',{tip:'Yol birleşik kalır mı?'}),
- {t:'oyna',q:'Zili çal!',sahne:'teli',tip:'Zilin telini parmağınla izle.'},
  {t:'sor',q:'Pervaneyi hangi düğme çalıştırır?',sahne:'akim',...ikiDal(),yer:[[226,74,'Üstteki düğme',32],[226,140,'Alttaki düğme',32]],a:1,oynat:['e3'],sure:1900,neden:'Alttaki düğme pervanenin yolunda.',tip:'Pervanenin yolunu izle.'},
- ak('Yalnız lamba yansın!',ikiDal({hedef:[1,0],tip:'Lambanın yolundaki düğmeyi bul.'})),
- {t:'evet',q:'Düğmesi var mı?',kart:[['fener','Fener',true],['karpuz','Karpuz',false],['kumanda','Kumanda',true],['kitap','Kitap',false],['vantilator','Pervane',true]],tip:'Açıp kapattığın eşyaları düşün.'},
  ak('Zil sussun, pervane dönsün!',{boss:true,dal:[['zil','dugme:1'],['fan','dugme']],hedef:[0,1],tip:'Önce zilin düğmesini bul.'})]});
 
 const kop=(m,q,a,neden,o)=>as(q,Object.assign({dal:[['lamba']],sag:'bos:'+m,pilyok:1},o),YN,a,['pil'],neden,{tip:'Metal mi, değil mi?'});
 dersYaz('ei5',{v:2,title:'Geçer mi?',is:'Elektrik nelerden geçer?',ogren:[['kasik','Metal: geçer'],['kasikp','Plastik: geçmez']],ex:[
  ak('Kaşığı boşluğa koy!',{dal:[['lamba','bos']],tepsi:['kasik'],tip:'Kaşık yolu tamamlar.'}),
  kop('silgi','Silgi koyduk. Lamba yanar mı?',1,'Silgi elektriği geçirmedi.'),
- kop('para','Metal para koyduk. Yanar mı?',0,'Para metal, elektrik geçti.'),
  {t:'kelime',ad:'Metal',p:'Elektrik metalden geçer.',sahne:'akim',dal:[['lamba']],sag:'bos:civi',pilyok:1,oynat:['pil'],sure:2800},
  kop('kasikp','Bu kaşık plastik. Yanar mı?',1,'Aynı kaşık ama plastik. Geçmedi.'),
  ak('Hepsini tek tek dene!',{dal:[['lamba','bos']],tepsi:['tahta','civi','silgi','para'],dene:1,tip:'Lamba yanarsa elektrik geçti.'}),
- {t:'evet',q:'Elektrik geçer mi?',kart:[['para','Metal para',true],['silgi','Silgi',false],['civi','Çivi',true],['tahta','Kuru tahta',false],['kasik','Metal kaşık',true]],tip:'Metaller elektriği geçirir.'},
- kop('folyo','Folyo da metal. Yanar mı?',0,'Folyo ince ama metal, geçti.'),
  {t:'sor',...GU,q:'Prize metal sokulur mu?',res:'yasak:priz',opts:EH,sabit:1,a:1,neden:'Asla! Priz çok tehlikeli. Hep uzak dur.',tip:'Prizle deney yapılmaz.'},
- ak('Hangi kaşık lambayı yakar?',{dal:[['lamba','bos']],tepsi:['kasikp','kasik'],tip:'Metal olanı seç.'}),
  ak('Boşlukları doldur, pervane dönsün!',{boss:true,dal:[['bos','fan','bos']],tepsi:['silgi','folyo','tahta','civi'],tip:'İki metal bul.'})]});
 
 dersYaz('eig',{v:2,title:'Görev: Gece lambası',gorev:{h:'Gece lambası bozuldu',p:'Anka karanlıkta uyuyamıyor. Öğrendiklerinle lambayı tamir et.',son:'Lamba yandı, Anka mışıl mışıl uyudu.'},is:'Gece lambasını tamir edelim!',ogren:[['pil','Pil'],['devre:lamba','Tam yol'],['dugme:on','Düğme']],ex:[
  oy('Lambaya hangisi güç verir?','lamba',{tepsi:['corap','pil','elma'],tip:'Robotu ne uyandırmıştı?'}),
- as('Lamba yanar mı?',{dal:[['kopuk','lamba']],pilyok:1},YN,1,['pil'],'Yol kopuk, elektrik geçemedi.',{tip:'Yolu parmağınla izle.'}),
  ak('Yolu tamir et, lamba yansın!',{dal:[['bos','lamba','bos']],sol:'bos',tip:'Bütün boşlukları kapat.'}),
- {t:'evet',q:'Gece lambasına lazım mı?',kart:[['pil','Pil',true],['ayakkabi','Ayakkabı',false],['kablo','Tel',true],['dugme','Düğme',true],['karpuz','Karpuz',false]],tip:'Güç, yol ve düğme lazım.'},
  ak('Boşluğu metalle kapat!',{dal:[['lamba','bos']],tepsi:['tuy','kasikp','para'],tip:'Elektrik metalden geçer.'}),
- as('Basınca lamba ne olur?',{dal:[['lamba','dugme:1']]},YN,1,['e1'],'Yol ayrıldı, lamba söndü.',{tip:'Düğme şimdi yolu birleştiriyor.'}),
  {t:'sec',...GU,q:'Lambanın kablosu kopmuş. Ne yaparsın?',kart:[['kopuk','Tutarım'],['yetiskin','Büyüğe söylerim']],a:1,tip:'Kopuk kabloya dokunma.'},
  ak('Zil sussun, lamba yansın!',{dal:[['zil','dugme:1'],['lamba','dugme']],hedef:[0,1],tip:'Yolu parmağınla izle.'}),
  {t:'oyna',boss:true,q:'Anka karanlıktan korktu. Lambayı yak!',sahne:'gece',tip:'Pili tak, teli bağla, düğmeye bas.'}]});
