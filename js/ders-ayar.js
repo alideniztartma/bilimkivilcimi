@@ -3,9 +3,6 @@
 /* Sahne canlandırmaları, adım geçişleri ve çizgi roman açılışı bu kadar kat hızlı oynar (1: ilk hız, 1.33: süreler dörtte bir kısa).
    Çocuğun kendi oynadığı oyun sahnesi (elle:1, Çark'ın oyunu) etkilenmez: zorluğu değişmesin. */
 const DERS_HIZ=1.33;
-/* Cevaptan doğru/yanlış paneline kadar geçen süre (ms). Çocuk önce dokunduğu şeyin sonucunu görür, panel hemen arkasından gelir.
-   Resimli ve yazılı sorular ile kendi kendine biten sahneler bunun bir kısmını bekler (check'in döndürdüğü bekle: 0-1). Hız turunda beklenmez. */
-const PANEL_SURE=450;
 /* "Büyük meydan okuma" ekranı (ms). Dokununca hemen geçer. */
 const MEYDAN_SURE=700;
 /* Ders çizgi roman açılışıyla mı, doğrudan ilk soruyla mı başlasın? Kapalı listesindekiler doğrudan başlar; hikâyeleri silinmedi

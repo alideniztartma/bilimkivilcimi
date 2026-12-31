@@ -3,7 +3,7 @@ const {hazirla,ac,hataYok}=require('./yardimci');
 test('çizim ölçeği görünür; aynı kenarı iki komutla çizmek geçer',async({page})=>{
  const errors=await hazirla(page,{share:false,sound:false});await page.emulateMedia({reducedMotion:'reduce'});await ac(page,'cizim');
  await expect(page.locator('.draw-scale')).toContainText('10 birim');await expect(page.locator('.draw-guide')).toContainText('100 birim');
- await page.locator('[data-tadd="f"]').click();await expect(page.locator('#tprog')).toContainText('50 birim');
+ await page.locator('[data-tadd="f"]').click();await expect(page.locator('#tprog')).toContainText('100 birim');
  // Kareyi 100 yerine 50+50 komutlarıyla tamamla.
  await page.evaluate(()=>{DR.prog=[{t:'rep',n:4,kids:[{t:'f',n:50},{t:'f',n:50},{t:'r',n:90}]}];drawTProg()});
  await page.locator('#trun').click();await expect(page.locator('#tres')).toContainText('Kare tamam!',{timeout:15000});

@@ -3,10 +3,22 @@
 :root{--spring:cubic-bezier(.2,1.15,.34,1);--spring2:cubic-bezier(.2,1.06,.35,1);--out:cubic-bezier(.2,.8,.3,1)}
 
 /* ---------- Düğmeler: alt kenarlı bas-kalk, bırakınca yay ---------- */
-.b3,.obtn,.opt,.chip,.goals button{transition:transform .22s var(--spring),box-shadow .22s var(--spring),filter .15s,background-color .2s,border-color .2s}
-.b3:active,.obtn:active:not(:disabled),.opt:active,.chip:active,.goals button:active{transition-duration:.05s}
-.b3:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--cd)}
+/* 2–3 px fiziksel basma ve sert gölgenin kısalması. Bırakınca kısa, tek geri dönüş.
+   translate ayrı özelliktir: SVG konumu, dönüş ve ölçek bozulmaz. */
+.b3,.obtn,.opt,.chip,.goals button,.mb,.cl,.pz,.ia-kart,.ia-evb button,.lr,.og-k,.ist-k,.kd-ch,.kd-slot,.xk-pc{transition:translate .13s var(--out),transform .13s var(--out),box-shadow .13s var(--out),filter .13s}
+button.bk-pressed:not(:disabled),a.bk-pressed,[role="button"].bk-pressed{translate:0 3px!important;transition:none!important;filter:brightness(.93)}
+/* Mevcut :active hareketini yeni basmayla toplama. */
+:is(.b3,.obtn,.opt,.chip,.goals button,.mb,.cl,.pz,.ia-evb button,.hintb-foot).bk-pressed:not(:disabled){transform:none!important}
+.b3.bk-pressed:not(:disabled){box-shadow:0 1px 0 var(--cd)!important}
+.ia-evb button.bk-pressed:not(:disabled){box-shadow:0 2px 0 rgba(0,0,0,.35)!important}
+.ia-kart.bk-pressed:not(:disabled){transform:none!important}
+.cr .ia-kart.bk-pressed:not(:disabled){box-shadow:1px 1px 0 var(--kg)!important}
+.b3:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--cd)}
 .opt:active,.chip:active,.goals button:active{transform:translateY(3px)}
+#lesson button,#lesson [role="button"]{-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){
+ button.bk-pressed:not(:disabled),a.bk-pressed,[role="button"].bk-pressed{translate:none!important;filter:brightness(.9)}
+}
 /* Yalnız dokunulan parça hareket eder; tüm seçenekler için ayrı katman açmayız. */
 
 /* ---------- Ders: seçenekler ---------- */

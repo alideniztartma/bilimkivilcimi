@@ -132,8 +132,8 @@ EXT.ogret={btn:'Öğret ve sına',hintFirst:true,
    $$('.og-k',el).forEach(b=>b.disabled=true);
    const t0=$('.og-t',el);if(t0.scrollIntoView)t0.scrollIntoView({block:'nearest',behavior:az()?'auto':'smooth'});
    for(let i=0;i<R.length;i++){if(!el.isConnected)break;const s=$(`.og-s[data-q="${i}"]`,el),b=kart(R[i].en);
-    s.classList.add('bak');if(b)b.classList.add('en');ses('tick');await bekle(620);
-    s.classList.remove('bak');s.classList.add(R[i].ok?'ok':'bad');$('span',s).textContent=Z.sinif[R[i].tahmin]+(R[i].ok?' ✓':' ✗');ses(R[i].ok?'pick':'tap');await bekle(420);if(b)b.classList.remove('en')}
+    s.classList.add('bak');if(b)b.classList.add('en');ses('tick');await bekle(250);
+    s.classList.remove('bak');s.classList.add(R[i].ok?'ok':'bad');$('span',s).textContent=Z.sinif[R[i].tahmin]+(R[i].ok?' ✓':' ✗');ses(R[i].ok?'pick':'tap');if(i<R.length-1)await bekle(180);if(b)b.classList.remove('en')}
    const y=R.findIndex(r=>!r.ok),ok=y<0;let neden='';
    if(!ok){const q=Z.sinav[y],en=Z.ornek[R[y].en],tek=new Set(sec.map(i=>etiket(Z.ornek[i])));
     neden=ex.bozuk?`Makine bir ${q.ad} gördü ve "${Z.sinif[R[y].tahmin]}" dedi. Ona yanlış etiketli bir örnek öğretmişiz.`
@@ -215,10 +215,8 @@ EXT.istem={btn:'Gönder',hintFirst:true,
   ciz();
   o.check=async()=>{o.busy=true;o.done=true;$$('.ist-k',el).forEach(b=>b.disabled=true);
    const R=sonuc(ex,sec),ch=$('.ist-chat',el),m=document.createElement('div');
-   m.className='ist-m ist-bot';m.innerHTML=`<b class="ist-ad">${typeof ic==='function'?ic('robot',16):''}Bilge</b><p>…</p>`;ch.appendChild(m);
+   m.className='ist-m ist-bot';m.innerHTML=`<b class="ist-ad">${typeof ic==='function'?ic('robot',16):''}Bilge</b><p>${esc(String(R.cevap))}</p>`;ch.appendChild(m);
    if(m.scrollIntoView)m.scrollIntoView({block:'nearest',behavior:az()?'auto':'smooth'});
-   await bekle(700);const p=$('p',m),t=String(R.cevap);
-   if(az()||!el.isConnected)p.textContent=t;else{const adim=Math.max(1,Math.ceil(t.length/60));for(let i=adim;i<t.length+adim;i+=adim){if(!el.isConnected)break;p.textContent=t.slice(0,i);await bekle(18)}p.textContent=t}
    m.classList.add(R.ok?'ok':'bad');ses(R.ok?'pick':'tap');
    o.busy=false;return {ok:R.ok,ans:R.ok?'':R.neden,tip:ex.tip}}}
  };

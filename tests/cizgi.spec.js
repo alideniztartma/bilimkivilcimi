@@ -55,10 +55,18 @@ test('ders bitince ilerleme eskisi gibi yazılır; elle eklenen eski düzendeki 
  await page.waitForFunction(()=>L.state==='end');expect(await page.evaluate(()=>S.done.mi2)).toBe(3);
  await page.evaluate(()=>closeLesson());await page.evaluate(e=>startMode('preview',{lesson:{id:'x',title:'x',ex:[e]}}),eskiTurler('tamir')[0].e);expect(await page.evaluate(()=>CIZGI.acik||document.querySelector('#lesson').classList.contains('cr'))).toBe(false);hataYok(h)});
 
-test('doğru paneli sonuç görüldükten hemen sonra, sahne canlandırması bitmeden gelir',async({page})=>{
- const h=await hazirla(page,{sound:false});await ac(page);
- const sure=await page.evaluate(async()=>{const o={};const bek=f=>new Promise(r=>{const t0=performance.now(),k=()=>f()||performance.now()-t0>6000?r(performance.now()-t0):setTimeout(k,5);k()});
+test('canlı sahnenin sonucu, gerçek bitiş karesinden önce veya ek beklemeyle gelmez',async({page})=>{
+ const h=await hazirla(page,{sound:false,tts:false});await ac(page);
+ const observations=await page.evaluate(async()=>{const out={};
   for(const [id,i,k] of [['mig',5,'top'],['mi3',0,'t1'],['mi3',1,null],['mk02',3,null]]){if(L)closeLesson();const l=ALL_LESSONS.find(l=>l.id===id);startMode('preview',{lesson:{...l,is:null,ex:[{...l.ex[i],boss:false}]}});await new Promise(r=>setTimeout(r,250));
-   if(k)document.querySelector(`#lesson .ia-c [data-k="${k}"]`).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));else{document.querySelector(`#lbody [data-i="${l.ex[i].a}"]`).click()}
-   o[id+i]=await bek(()=>L.state==='fb'&&document.querySelector('#lfoot').classList.contains('ok')&&!document.querySelector('#lbtn').disabled)}return o});
- for(const [k,v] of Object.entries(sure)){expect(v,k).toBeGreaterThan(330);expect(v,k).toBeLessThan(800)}hataYok(h)});
+   const e=L.cur.ex,st=IA_ST.get(e._k||e)?.st,D=OYN[e.sahne],g=()=>document.querySelector('#lbody .ia-c'),t=performance.now();let first=null,moved=0,last=g()?.innerHTML;
+   const result=new Promise(resolve=>{const f=()=>{const next=g()?.innerHTML;if(last!==next){moved++;last=next}const done=st&&D.bitti(st,e);
+      if(done&&first===null)first=performance.now();
+      if(L.state==='fb'){const panel=performance.now(),same=next;requestAnimationFrame(()=>requestAnimationFrame(()=>resolve({ok:L.lastOk,moved,done:st?!!done:null,delta:first===null?null:panel-first,stable:!st?g()?.innerHTML===same:null,elapsed:panel-t})));return}
+      if(performance.now()-t>12000)return resolve({timeout:true});requestAnimationFrame(f)};requestAnimationFrame(f)});
+   if(k)document.querySelector(`#lesson .ia-c [data-k="${k}"]`).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));else document.querySelector(`#lbody [data-i="${l.ex[i].a}"]`).click();
+   out[id+i]=await result;
+  }return out});
+ for(const [k,v] of Object.entries(observations)){expect(v.timeout,k).toBeUndefined();expect(v.ok,k).toBe(true);if(v.done!==null){expect(v.done,k).toBe(true);expect(v.delta,k).toBeLessThan(120)}else{expect(v.stable,k).toBe(true)}}
+ hataYok(h)
+});

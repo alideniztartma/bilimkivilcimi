@@ -882,12 +882,8 @@ EXT.tahmin={btn:'Görelim!',
   o.speech=(typeof qTxt==='function'?qTxt(ex):ex.q)+'. '+ord.map(i=>opts[i]).join('. ');
   o.ready=()=>sel>=0;
   o.check=async()=>{o.done=true;$$('.opt',el).forEach(b=>b.disabled=true);const tf=$('.xk-tf',el),ok=sel===ex.a;$('.xk-tq',el).textContent='Tahminin ve gerçek';
-   if(tf){tf.classList.add('xk-tense');const q=$('.xk-q',tf);if(q)q.textContent='3';
-    SND.drum();if(q&&!RM()){await sleep(270);if(!el.isConnected)return{ok,ans:''};q.textContent='2';await sleep(270);if(!el.isConnected)return{ok,ans:''};q.textContent='1';await sleep(260)}else await sleep(800);
-    if(!el.isConnected)return{ok,ans:''};
-    const f1=figOf(ex.sonra)||f0;tf.classList.remove('xk-tense');$('.xk-fi',tf).innerHTML=f1;if(q)q.remove();const g0=$('.xk-gr0',tf);if(g0)g0.remove();
-    tf.insertAdjacentHTML('beforeend','<span class="xk-gr">Gerçekte</span>');void tf.offsetWidth;tf.classList.add('xk-rev')}
-   else{SND.drum();await sleep(800);if(!el.isConnected)return{ok,ans:''}}
+   if(tf){const q=$('.xk-q',tf),f1=figOf(ex.sonra)||f0;$('.xk-fi',tf).innerHTML=f1;if(q)q.remove();const g0=$('.xk-gr0',tf);if(g0)g0.remove();
+    tf.insertAdjacentHTML('beforeend','<span class="xk-gr">Gerçekte</span>')}
    SND.reveal();
    $$('.opt',el).forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a)});
    if(ex.neden){const nd=$('.xk-nd',el);nd.innerHTML=`<div class="xk-say">${typeof anka==='function'?anka(ok?'cheer':'think',78,undefined,'act-enter'):''}<div class="bubble"><b>${ok?'Tahminin doğru!':'İşte gerçekte olan:'}</b>${esc(ex.neden)}</div></div>`;
@@ -1487,11 +1483,11 @@ EXT.canli={btn:'Çalıştır',hintFirst:true,
     if(f){await sleep(420);if(rows[i])rows[i].classList.replace('xk-on','xk-err');
      SND.wah();const H=S.hata&&S.hata[f.key];nar((H&&H.mood)||'sad',OOPS[Math.floor(Math.random()*OOPS.length)],cnMsg(N,f),'bad','act-shake');
      if(!RM()){stage.classList.remove('xk-jolt');void stage.offsetWidth;stage.classList.add('xk-jolt')}
-     await sleep(1150);return r}
+     if(!demoDone)await sleep(1150);return r}
     await sleep(470);done.add(id);if(rows[i])rows[i].classList.replace('xk-on','xk-okd');
-    Object.assign(vs,{ph:'rest',cur:null,mv:false});draw(vs);await sleep(170)}
-   if(r.ok){Object.assign(vs,{win:true,idx:prog.length,mv:!!S.genel});draw(vs);SND.yay();if(typeof confetti==='function')confetti();nar('cheer','Harika!',S.son,'ok','act-jump');await sleep(1350)}
-   else{nar('think','Bitti mi?',S.erken(T[r.miss[0]]),'bad','act-shake');snd('thud');await sleep(1000)}
+    Object.assign(vs,{ph:'rest',cur:null,mv:false});draw(vs);if(i<nRun-1)await sleep(170)}
+   if(r.ok){Object.assign(vs,{win:true,idx:prog.length,mv:!!S.genel});draw(vs);SND.yay();if(typeof confetti==='function')confetti();nar('cheer','Harika!',S.son,'ok','act-jump');if(!demoDone)await sleep(1350)}
+   else{nar('think','Bitti mi?',S.erken(T[r.miss[0]]),'bad','act-shake');snd('thud');if(!demoDone)await sleep(1000)}
    return r};
   o.ready=()=>!running&&!o.done&&prog.length>0&&!(N.haz&&demoDone&&prog.join('|')===N.haz.join('|'));
   o.check=async()=>{

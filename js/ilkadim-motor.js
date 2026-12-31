@@ -120,17 +120,12 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
    const v=iaElYer(p,H);F.innerHTML=`<g class="ia-el ${v.sur?'sur':'tik'}" style="--x:${v.x}px;--y:${v.y}px;--x2:${v.x2}px;--y2:${v.y2}px"><circle r="${v.r}" class="ia-dal"/><g class="ia-el-acisi" transform="rotate(${v.a}) scale(${v.k})"><g class="ia-parmak"><g transform="translate(-.5 22.5)">${IA_EL}</g></g></g></g>`};
   const elGizle=()=>{if(F.firstChild)F.innerHTML='';last=performance.now()};
   IA_ST.set(ex._k||ex,{st,goster:acik=>{if(acik)yardim=3;elGoster()}});
-  /* Sonuç kesinleşince çocuk bekletilmez: sahnenin bir kopyası (çizilmeden, sessizce) ileri sarılır, başka dokunuş olmadan
-     bitiyorsa 'doğru' paneli hemen çıkar. Asıl sahne canlandırmasını arkada sürdürür. */
-  // Robotun gerçek son karesi görülmeden sonucu açma; diğer oyunların hızlı geri bildirimi aynı kalır.
-  const robotHareket=['yuru','yol','iso','dongu','hizyol','sirayap'].includes(ex.sahne);
-  const kesin=()=>{if(robotHareket||!D.hareket||D.elle)return false;/* elle: sonucu çocuğun eli belirler (js/u/u10.js kosu) */let s,kotu=false;try{s=structuredClone(st)}catch(e){return false}
-   const V=svg.cloneNode(false),B={ses(){},de(){},cocuk:el,miss:A.miss,yanlis(){kotu=true},yenile(){V.innerHTML='<g class="ia-c">'+D.ciz(s,ex)+'</g>'}};
-   try{B.yenile();for(let i=0;i<400&&!kotu;i++){if(D.bitti(s,ex))return true;D.hareket(V,s,.05,B,ex)}}catch(e){}return false};
-  let sonDok=0,bekle=.4;/* son dokunuştan panele PANEL_SURE geçsin; sahne zaten sürdüyse az beklenir */const son=()=>{if(fin)return;fin=true;bekle=robotHareket?0:Math.max(.4,1-(performance.now()-sonDok)/PANEL_SURE);F.innerHTML='';if(!CIZGI.acik)iaSnd('yay');
+  /* Sahnedeki gerçek son kareyi bekle: başarıyı önden tahmin eden 400 adımlık kopya yok.
+     Sabit bir sonuç (ör. ışık düğmesi) zaten D.bitti tarafından hemen bildirilir. */
+  const son=()=>{if(fin)return;fin=true;F.innerHTML='';if(!CIZGI.acik)iaSnd('yay');
    $('.ia-yld',svg).innerHTML=Array.from({length:9},(_,i)=>{const a=i*40*Math.PI/180,r=70+(i%3)*26;return `<path class="ia-y" style="--dx:${(Math.cos(a)*r*1.5).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--d:${(i%3)*.05}s" transform="translate(180 ${H/2-20})" d="M0 -11L3.3 -3.3L11 0L3.3 3.3L0 11L-3.3 3.3L-11 0L-3.3 -3.3Z" fill="${['#EBC27A','#D9822B','#FFF3C4'][i%3]}" stroke="#2F2E24" stroke-width="1.5"/>`}).join('');
-   if(!ex.ilk){if(robotHareket)A.de(ex.neden||'Doğru!','ok');else panelBekle(bekle).then(()=>{if(el.isConnected)A.de(ex.neden||'Doğru!','ok')})}o.done=true;c.ch(true)};
-  const bak=()=>{if(!fin&&D.bitti(st,ex))son()},bak2=()=>{sonDok=performance.now();bak();if(!fin&&kesin())son()};
+   if(!ex.ilk)A.de(ex.neden||'Doğru!','ok');o.done=true;c.ch(true)};
+  const bak=()=>{if(!fin&&D.bitti(st,ex))son()},bak2=bak;
   const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak2()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};
   /* Üstünden geçen süs (yürüyen nokta, kıvılcım) dokunuşu yutmasın: alttaki tuşa bakılır */
@@ -160,7 +155,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
     if(el.isConnected&&!document.hidden){if(D.hareket&&!(dg&&!dg.r&&!dg.c))D.hareket(svg,st,D.elle?dt:dt*(iaRM()?5:DERS_HIZ),A,ex);bak();
      const bos=now-last;if(!F.firstChild&&!dg&&!fin&&now-sonYokla>=300&&(ilkEl?bos>5000:bos>900)){ilkEl=true;elGoster()}}
     requestAnimationFrame(loop)};requestAnimationFrame(loop)}
-  o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.neden||ex.tip,goster:!ex.ilk,bekle})}};
+  o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.neden||ex.tip,goster:!ex.ilk})}};
 
 /* Sahnenin en üst ve en alt rengi: sahne ekrandaki boşluğa yayılınca kenarlar bu renklerle dolar */
 function iaZemin(stage,svg,H){try{let u=null,a=null;svg.querySelectorAll('.ia-c>rect').forEach(r=>{const g=k=>+(r.getAttribute(k)||0),f=r.getAttribute('fill');if(!/^#/.test(f||'')||g('width')<360||g('x')>0||g('y')>=H)return;if(g('y')<=0&&!u)u=f;if(g('y')+g('height')>=H-1)a=f});

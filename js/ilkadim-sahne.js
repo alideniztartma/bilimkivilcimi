@@ -88,7 +88,7 @@ OYN.dislitak={H:300,ip:'Boşluğa tam sığan dişliyi bul.',coz:ex=>ex.r===36?[
 /* ================= ELEKTRONİK ================= */
 /* Pili yerine tak */
 OYN.pil={H:280,ip:'Pili boş yere koy.',coz:()=>['pil'],
- bas:()=>({v:0,t:0}),parmak:s=>s.v?null:{x:180,y:238,x2:150,y2:122},bitti:s=>s.v&&s.t>1.100,
+ bas:()=>({v:0,t:0}),parmak:s=>s.v?null:{x:180,y:238,x2:150,y2:122},bitti:(s,ex)=>s.v&&(ex.ne!=='robot'||s.t>1.100),
  dokun(s,k,A){if(s.v)return;s.v=1;s.t=0;A.ses('on')},
  ciz(s,ex){const rob=ex.ne==='robot',slot=(x,y)=>`<rect x="${x-40}" y="${y-22}" width="80" height="44" rx="8" fill="#3A392F" ${S3}/>${s.v?`<g transform="translate(${x} ${y}) scale(.98)">${RES.pil()}</g>`:`<rect x="${x-33}" y="${y-15}" width="66" height="30" rx="5" fill="none" stroke="${GK.ember}" stroke-width="3" stroke-dasharray="6 5"/>`}`;
   return oda(280,176,!rob)+(rob?`<g data-a="rb"><path d="M118 176V160M242 176V160" stroke="${I}" stroke-width="16" stroke-linecap="round"/><rect x="100" y="84" width="160" height="80" rx="16" fill="${GK.steel}" ${S3}/><rect x="124" y="20" width="112" height="60" rx="18" fill="${GK.olive}" ${S3}/><path d="M180 20V8" stroke="${I}" stroke-width="5"/><circle cx="180" cy="7" r="7" fill="${s.v?'#7CCB6A':'#8C8577'}" ${S3}/>${[155,205].map(x=>s.v?`<circle cx="${x}" cy="46" r="11" fill="${GK.gold}" ${S3}/><circle cx="${x+2}" cy="44" r="3" fill="#fff"/>`:`<path d="M${x-10} 46H${x+10}" stroke="${GK.cream}" stroke-width="5" stroke-linecap="round"/>`).join('')}<path d="${s.v?'M164 62Q180 74 196 62':'M168 66H192'}" fill="none" stroke="${GK.cream}" stroke-width="4" stroke-linecap="round"/>${slot(180,124)}</g>`
@@ -98,7 +98,7 @@ OYN.pil={H:280,ip:'Pili boş yere koy.',coz:()=>['pil'],
 /* Yolu tamamla: tel parçalarını koy, akım dolaşsın */
 const TELP=[['M70 62H126',98,62],['M234 62H290',262,62],['M290 112V160',290,136],['M70 112V160',70,136]];
 OYN.kablo={H:260,ip:'Boş yerlere dokun, yolu tamamla.',coz:ex=>(ex.bos||[1,3]).map(i=>'b'+i),
- bas:()=>({d:{},t:0}),parmak:(s,ex)=>{const b=(ex.bos||[1,3]).find(i=>!s.d[i]);return b==null?null:{x:TELP[b][1],y:TELP[b][2]}},bitti:s=>s.tam&&s.t>1.300,
+ bas:()=>({d:{},t:0}),parmak:(s,ex)=>{const b=(ex.bos||[1,3]).find(i=>!s.d[i]);return b==null?null:{x:TELP[b][1],y:TELP[b][2]}},bitti:s=>s.tam,
  dokun(s,k,A,ex){const i=+k.slice(1);if(s.d[i])return;s.d[i]=1;s.tam=(ex.bos||[1,3]).every(b=>s.d[b]);s.t=0;A.ses(s.tam?(ex.ne==='fan'?'motor':'on'):'pick')},
  ciz(s,ex){const B=ex.bos||[1,3],on=s.tam,w=d=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#D65A3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
   return `<rect width="360" height="260" fill="${on?'#FBEFC9':'#E7DDC4'}"/>`+w('M126 62H234')+w('M290 62V112')+w('M70 62V112')+w('M70 160V206H290V160')+TELP.map((p,i)=>B.includes(i)?(s.d[i]?w(p[0]):`<g data-k="b${i}" aria-label="Boş yer"><circle cx="${p[1]}" cy="${p[2]}" r="34" fill="transparent"/><g class="ia-nab"><circle cx="${p[1]}" cy="${p[2]}" r="25" fill="#FBF6EA" stroke="${GK.ember}" stroke-width="4" stroke-dasharray="7 5"/><path d="M${p[1]-9} ${p[2]}h18M${p[1]} ${p[2]-9}v18" stroke="${GK.ember}" stroke-width="5" stroke-linecap="round"/></g></g>`):w(p[0])).join('')+
@@ -107,13 +107,13 @@ OYN.kablo={H:260,ip:'Boş yerlere dokun, yolu tamamla.',coz:ex=>(ex.bos||[1,3]).
  hareket(svg,s,dt){if(s.tam)s.t+=dt}};
 /* Düğmeye bas: ışığı yak / kapat */
 OYN.dugme={H:260,ip:'Duvardaki düğmeye dokun.',coz:()=>['d'],
- bas:ex=>({on:ex.hedef==='kapat',n:0,t:0}),parmak:(s,ex)=>s.on===(ex.hedef!=='kapat')?null:{x:292,y:120},bitti:(s,ex)=>s.on===(ex.hedef!=='kapat')&&s.t>1,
+ bas:ex=>({on:ex.hedef==='kapat',n:0,t:0}),parmak:(s,ex)=>s.on===(ex.hedef!=='kapat')?null:{x:292,y:120},bitti:(s,ex)=>s.on===(ex.hedef!=='kapat'),
  dokun(s,k,A){if(s.n&&s.t<1.100&&s.ok)return;s.on=!s.on;s.n++;s.t=0;A.ses('click')},
  ciz(s){return oda(260,206,!s.on)+`<path d="M130 0V34" stroke="${I}" stroke-width="5"/>${s.on?`<path d="M130 62L20 206H240Z" fill="#FFE58A" opacity=".5"/>`:''}<path d="M94 62Q98 32 130 32Q162 32 166 62Z" fill="${GK.terra}" ${S3}/><circle cx="130" cy="66" r="13" fill="${s.on?'#FFF3C4':'#8A8779'}" ${S3}/>${Anka(130,208,92,s.on?'cheer':'sleep')}<g data-k="d" aria-label="Düğme"><rect x="244" y="60" width="96" height="120" fill="transparent"/><g transform="translate(292 118) scale(1.200)">${RES.dugme(s.on?'on':'')}</g></g>`},
  hareket(svg,s,dt){s.t+=dt}};
 /* Hangi düğme? Teli takip et */
 OYN.teli={H:290,ip:'Zilin telini parmağınla takip et.',coz:()=>['0','2'],
- bas:()=>({on:[0,0,0],t:0}),parmak:s=>s.on.some(x=>x)?null:{x:304,y:82,x2:68,y2:214},bitti:s=>s.on[1]&&s.t>1.100,
+ bas:()=>({on:[0,0,0],t:0}),parmak:s=>s.on.some(x=>x)?null:{x:304,y:82,x2:68,y2:214},bitti:s=>s.on[1],
  /* düğme i → cihaz: 0→zil(2. cihaz) ... */
  dokun(s,k,A){const M=[1,2,0],i=+k,c=M[i];s.on[c]=s.on[c]?0:1;s.t=0;A.ses(c===1&&s.on[c]?'bell':c===2&&s.on[c]?'motor':'click')},
  ciz(s){const X=[62,300,180],Y=74,B=[68,180,292],M=[1,2,0],K=[GK.red,GK.blue,'#4F8A3A'],P=['M68 214C68 150 300 190 300 118','M180 214C180 180 180 160 180 118','M292 214C292 160 62 170 62 118'];
@@ -125,7 +125,7 @@ OYN.teli={H:290,ip:'Zilin telini parmağınla takip et.',coz:()=>['0','2'],
 /* Elektrik geçer mi? Dört şeyi de dene */
 const TEST=[['kasik','Kaşık',1],['silgi','Silgi',0],['para','Para',1],['tahta','Tahta',0]];
 OYN.gecer={H:300,ip:'Her birini boşluğa koy, lambaya bak.',coz:()=>['kasik','silgi','para','tahta'],
- bas:()=>({s:null,d:{},t:0}),parmak:s=>{const i=TEST.findIndex(x=>!s.d[x[0]]);return i<0||s.s&&s.t<1?null:{x:54+i*84,y:246,x2:180,y2:62}},bitti:s=>TEST.every(x=>s.d[x[0]])&&s.t>1.200,
+ bas:()=>({s:null,d:{},t:0}),parmak:s=>{const i=TEST.findIndex(x=>!s.d[x[0]]);return i<0||s.s&&s.t<1?null:{x:54+i*84,y:246,x2:180,y2:62}},bitti:s=>TEST.every(x=>s.d[x[0]]),
  dokun(s,k,A){s.s=k;s.d[k]=1;s.t=0;A.ses(TEST.find(x=>x[0]===k)[2]?'on':'thud')},
  ciz(s){const on=s.s&&TEST.find(x=>x[0]===s.s)[2],w=d=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#D65A3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
   return `<rect width="360" height="300" fill="${on?'#FBEFC9':'#E7DDC4'}"/>`+w('M130 62H54V158H140')+w('M230 62H306V158H220')+(on?'<path class="gflow" d="M220 158H306V62H54V158H140" fill="none" stroke="#FFE58A" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>':'')+
@@ -135,7 +135,7 @@ OYN.gecer={H:300,ip:'Her birini boşluğa koy, lambaya bak.',coz:()=>['kasik','s
  hareket(svg,s,dt){s.t+=dt}};
 /* Gece lambası: pil + tel + düğme */
 OYN.gece={H:300,ip:'Pili tak, teli bağla, düğmeye bas.',coz:()=>['pil','tel','d'],
- bas:()=>({p:0,w:0,on:0,t:0}),parmak:s=>!s.p?{x:80,y:250,x2:80,y2:178}:!s.w?{x:180,y:178}:!s.on?{x:282,y:172}:null,bitti:s=>s.on&&s.t>1.400,
+ bas:()=>({p:0,w:0,on:0,t:0}),parmak:s=>!s.p?{x:80,y:250,x2:80,y2:178}:!s.w?{x:180,y:178}:!s.on?{x:282,y:172}:null,bitti:s=>s.on,
  dokun(s,k,A){s.t=0;if(k==='pil'){s.p=1;A.ses('pick')}if(k==='tel'){s.w=1;A.ses('pick')}if(k==='d'){if(s.p&&s.w){s.on=1;A.ses('on')}else{s.kl=1;A.ses('click')}}},
  ciz(s){const w=d=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="10" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#D65A3A" stroke-width="4.500" stroke-linecap="round"/>`;
   return oda(300,140,!s.on)+(s.on?`<circle cx="180" cy="66" r="120" fill="#FFE58A" opacity=".45"/>`:[[40,30],[96,18],[250,24],[318,44],[290,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.500" fill="#fff"/>`).join(''))+
