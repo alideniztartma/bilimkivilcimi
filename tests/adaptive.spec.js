@@ -65,7 +65,7 @@ test('İlk Adım resimli seçimi ve sıralama sonucu bir saniyeden kısa sürede
  hataYok(errs)
 });
 
-test('doğru ve yanlış paneli PANEL_SURE ölçüsünde gelir, yumuşakça açılır', async({page})=>{
+test('doğru ve yanlış paneli PANEL_SURE ölçüsünde gelir, metin yumuşakça oturur', async({page})=>{
  const errors=await hazirla(page,{sound:false,share:false,anlik:true});await page.emulateMedia({reducedMotion:'no-preference'});await ac(page);
  for(const correct of [true,false]){
   await page.evaluate(()=>{if(L)closeLesson();startMode('preview',{lesson:{title:'Hız',ex:[{t:'mc',q:'Hangisi doğru?',opts:['A','B','C'],a:0}]}})});
@@ -84,7 +84,7 @@ test('doğru ve yanlış paneli PANEL_SURE ölçüsünde gelir, yumuşakça aç�
   await expect(page.locator('#lfoot')).toHaveClass(correct?'lfoot ok':'lfoot bad');
   await expect.poll(()=>page.evaluate(()=>window.__resultFrame)).not.toBeNull();
   const result=await page.evaluate(()=>window.__resultFrame);
-  expect(result).toMatchObject({opacity:'1',translate:'0px',visible:true,animation:'panelGel'});
+  expect(result).toMatchObject({opacity:'1',translate:'none',visible:true,animation:'none'});
   expect(result.elapsed).toBeGreaterThan(200);expect(result.elapsed).toBeLessThan(900);
  }
  hataYok(errors);

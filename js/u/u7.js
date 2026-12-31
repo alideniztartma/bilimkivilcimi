@@ -15,7 +15,7 @@ dersYaz('u7l1',{v:2,title:'Kendi komutun',is:'Robota yeni bir komut öğret!',og
  o1('Robot iki kez zıplasın. Eksik komutu ekle.',{prg:ZP.concat('zipla()','{0}'),dogru:['zipla()'],sec:['zipla()','zipla','hopla()'],tip:'Birinci hoplamayı hangi satır yaptırdı?',neden:'Komutu bir kez öğrettin, iki kez çağırdın.'}),
  ke('Fonksiyon','Bir adla tanımlanan komutlardır. def ile tanımlanır.',{prg:ZP.concat('zipla()')}),
  so('Fonksiyon çağrılmadı. Ekranda ne yazar?',{prg:ZP.concat('print("Bitti")')},['Hop! ve Bitti','Yalnız Bitti'],1,'Çağrılmayan fonksiyon çalışmaz.',{tip:'zipla() yazan bir satır var mı?'}),
- so('alkis() iki kez çağrıldı. Kaç satır yazar?',{prg:['def alkis():','    print("Şak")','    print("Şak")','alkis()','alkis()']},['2','4','5'],1,'Her çağrıda iki satır: 2 + 2.',{sabit:1,tip:'Bir çağrı kaç satır yazıyor?'}),
+ so('alkis() iki kez çağrıldı. Kaç satır yazar?',{prg:['def alkis():','    print("Alkış!")','    print("Alkış!")','alkis()','alkis()']},['2','4','5'],1,'Her çağrıda iki satır: 2 + 2.',{sabit:1,tip:'Bir çağrı kaç satır yazıyor?'}),
  o1('Robot tam 4 kez hoplasın.',{sus:1,prg:ZP.concat('for i in range({0}):','    {1}'),dogru:['4','zipla()'],sec:['zipla','4','zipla()','3'],tip:'Döngü çağrıyı tekrarlar. Parantezi unutma.',neden:'Döngü, kendi komutunu dört kez çağırdı.'}),
  o1('Komutu baştan sen yap: robot “Selam” desin.',{boss:true,sus:1,prg:['{0} selam():','    print("Selam")','{1}'],dogru:['def','selam()'],sec:['selam()','for','def','selam'],tip:'Öğreten kelime neydi? Sonra adıyla çağır.',neden:'Robotun artık senin yazdığın bir komutu var!'})]});
 

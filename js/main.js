@@ -11,7 +11,11 @@ let page='ogren';
 function renderNav(){
   const cur=page.startsWith('lab-')?'atolye':(SUB[page]!=null?SUB[page]:page);
   const h=PAGES.map(p=>`<a class="nav ${p[4]?'dsk':''} nav-${p[0]}" href="#${p[0]}" ${p[0]===cur?'aria-current="page"':''}><span class="ni">${ic(p[2],24)}</span><span class="lg">${p[1]}</span><span class="sh">${p[3]}</span></a>`).join('');
-  $('#sideNav').innerHTML=h;$('#tabNav').innerHTML=h;
+  /* Sayaç/ders güncellemeleri sırasında aynı menüyü yeniden yaratma: odağı ve ikon hareketini koru. */
+  for(const nav of [$('#sideNav'),$('#tabNav')]){
+    if(nav.children.length!==PAGES.length)nav.innerHTML=h;
+    for(const a of nav.children){const active=a.getAttribute('href')==='#'+cur;if(active){if(a.getAttribute('aria-current')!=='page')a.setAttribute('aria-current','page')}else a.removeAttribute('aria-current')}
+  }
   $$('.side .small a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+page));
   $$('.side .small a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
 }
@@ -20,8 +24,10 @@ const validPage=h=>PAGES.some(p=>p[0]===h)||SUB[h]!=null||isTrack(h)||(/^lab-[a-
 let firstRoute=true;
 function route(){
   let h=location.hash.slice(1);if(!validPage(h))h='ogren';
-  if(firstRoute||h===page||reduce){firstRoute=false;doRoute();return}
-  doRoute();const sec=$$('[data-page]').find(s=>!s.hidden);if(sec){$$('section.pg-in').forEach(x=>x.classList.remove('pg-in'));void sec.offsetWidth;sec.classList.add('pg-in');clearTimeout(route.t);route.t=setTimeout(()=>sec.classList.remove('pg-in'),700)}
+  const animate=!firstRoute&&h!==page&&!matchMedia('(prefers-reduced-motion: reduce)').matches;firstRoute=false;
+  clearTimeout(route.t);$$('section.pg-in').forEach(x=>x.classList.remove('pg-in'));
+  doRoute();const sec=$$('[data-page]').find(s=>!s.hidden);
+  if(animate&&sec){sec.classList.add('pg-in');route.t=setTimeout(()=>sec.classList.remove('pg-in'),220)}
 }
 function doRoute(){
   if(canSpeak)stopSpeak();
