@@ -51,44 +51,57 @@ function doRoute(){
   if(typeof unitSpy==='function')unitSpy(true);
 }
 addEventListener('hashchange',route);
-/* Mobil alt menüde yatay kaydırma: sola → sonraki, sağa → önceki.
+/* Mobil alt menüde parmağı gezdir: altındaki sekme, parmak kalkmadan açılır.
    Yalnız menüde başlayan tek parmak hareketi; ders, sayfa ve sistem hareketleri serbest. */
 (function tabSwipe(){
   const nav=$('#tabNav');if(!nav)return;
   let start=null,engelle=0;
   const clear=()=>{start=null};
+  const hit=(x,y)=>{const a=document.elementFromPoint(x,y)?.closest('.nav:not(.dsk)');return a&&nav.contains(a)?a:null};
+  const blocked=()=>!$('#lesson').hidden||!$('#modal').hidden;
   nav.addEventListener('pointerdown',e=>{
     engelle=0;
     if(e.pointerType!=='touch'||!e.isPrimary||start){clear();return}
     const a=e.target.closest('.nav:not(.dsk)');
     /* Kenardaki Android geri hareketini ve menünün dışındaki güvenli alanı yakalama. */
-    if(!a||e.clientX<24||e.clientX>innerWidth-24||!$('#lesson').hidden||!$('#modal').hidden)return;
-    start={id:e.pointerId,x:e.clientX,y:e.clientY,hash:location.hash,from:a,vertical:false,moved:false,time:performance.now()};
+    if(!a||e.clientX<24||e.clientX>innerWidth-24||blocked())return;
+    start={id:e.pointerId,x:e.clientX,y:e.clientY,hash:location.hash,from:a,vertical:false,moved:false,scrub:false,changed:false,time:performance.now()};
   });
   nav.addEventListener('pointermove',e=>{
     if(!start||e.pointerId!==start.id)return;
-    const x=Math.abs(e.clientX-start.x),y=Math.abs(e.clientY-start.y);
-    if(Math.hypot(x,y)>12)start.moved=true;
-    if(y>18&&y>x*1.2)start.vertical=true;
+    const s=start,x=Math.abs(e.clientX-s.x),y=Math.abs(e.clientY-s.y);
+    if(Math.hypot(x,y)>12)s.moved=true;
+    if(s.hash!==location.hash||blocked()){clear();return}
+    // Dikey hareketi kaydırmadan ayır. Yatay gezdirme başladıktan sonra yalnız menünün içindeki hedefler seçilir.
+    if(!s.scrub){
+      if(y>18&&y>x*1.2)s.vertical=true;
+      if(s.vertical||x<8||x<y*1.3)return;
+      s.scrub=true;
+    }
+    const a=hit(e.clientX,e.clientY);
+    if(!a||a.hash===s.hash||a.hash==='#'+page)return;
+    /* İlk değişimde bir geçmiş adımı, aynı parmakla sonraki değişimlerde yalnız güncelleme.
+       Normal hashchange dinleyicilerini bu pointermove sırasında çalıştırırız. */
+    const oldURL=location.href;
+    if(s.changed)history.replaceState(null,'',a.hash);
+    else{history.pushState(null,'',a.hash);s.changed=true}
+    s.hash=location.hash;
+    // pushState/replaceState doğal hashchange üretmez. Yuva/oyun/ses temizliği dâhil normal yönlendirme dinleyicilerini çalıştır.
+    dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}));
   });
-  nav.addEventListener('pointercancel',clear);
-  nav.addEventListener('lostpointercapture',clear);
+  const cancel=()=>{if(start&&start.moved)engelle=performance.now()+500;clear()};
+  nav.addEventListener('pointercancel',cancel);
+  nav.addEventListener('lostpointercapture',cancel);
   nav.addEventListener('pointerup',e=>{
     if(!start||e.pointerId!==start.id)return;
     const s=start;clear();
     const dx=e.clientX-s.x,dy=e.clientY-s.y;
-    if(s.hash!==location.hash||!$('#lesson').hidden||!$('#modal').hidden)return;
-    /* Bazı WebView'lar kaydırmadan hemen sonraki sentetik click'i yutar.
-       Gerçek kısa dokunuşu bağlantının normal davranışıyla tamamla. */
-    if(!s.moved&&Math.hypot(dx,dy)<=10&&performance.now()-s.time<600){
-      engelle=performance.now()+500;s.from.click();return;
+    if(s.hash!==location.hash||blocked()){engelle=performance.now()+500;return}
+    if(s.scrub||s.moved||s.vertical){engelle=performance.now()+500;return}
+    /* Gerçek kısa dokunuş da çalışır; bazı WebView'lar gezdirmenin ardından click'i yutar. */
+    if(Math.hypot(dx,dy)<=10&&performance.now()-s.time<600){
+      engelle=performance.now()+500;s.from.click()
     }
-    if(s.vertical||Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.45||Math.abs(dy)>56)return;
-    /* Sınırda dahi, kaydırmanın ardından tarayıcının ürettiği tıklama sekme açmasın. */
-    engelle=performance.now()+500;
-    const tabs=$$('.nav:not(.dsk)',nav),active=tabs.findIndex(a=>a.getAttribute('aria-current')==='page');
-    const i=active>=0?active:tabs.indexOf(s.from),next=tabs[i+(dx<0?1:-1)];
-    if(i>=0&&next)location.hash=next.hash;
   });
   nav.addEventListener('click',e=>{
     if(engelle>performance.now()&&e.detail>0){e.preventDefault();e.stopImmediatePropagation();engelle=0}
