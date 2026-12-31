@@ -33,8 +33,8 @@ const unitDone=ui=>U[ui].lessons.every(l=>S.done[l.id]);
 /* Atlayarak henüz öğrenilmemiş güvenlik dersini tamamlanmış sayma. */
 const safetyPending=ui=>U[ui].lessons.some(l=>!S.done[l.id]&&l.ex.some(e=>e.guvenlik));
 const skipSafetyPending=ui=>U.some((u,i)=>u.field===U[ui].field&&unitOrd(i)<=unitOrd(ui)&&safetyPending(i));
-function nodeState(n){
-  if(n.k==='lesson'){if(S.done[n.id])return'done';const c=curLesson(U[n.ui].field);return c&&c.id===n.id?'cur':n.l.ilk&&c&&!c.ilk?'acik':'lock'}
+function nodeState(n,cur=undefined){
+  if(n.k==='lesson'){if(S.done[n.id])return'done';const c=cur===undefined?curLesson(U[n.ui].field):cur;return c&&c.id===n.id?'cur':n.l.ilk&&c&&!c.ilk?'acik':'lock'}
   if(n.k==='chest')return S.chests[n.id]?'open':S.done[n.after]||(n.cikan||[]).some(id=>S.done[id])?'ready':'lock';
   return S.trophies[n.ui]?'done':unitDone(n.ui)?'ready':'lock';
 }
@@ -55,7 +55,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.fmenu'))closeFm
 addEventListener('resize',closeFmenu);
 let PATH_ANIM=true;
 function renderPath(){if(typeof petTick==='function')petTick();
-  const ns=allNodes(),cf=curField(),F=fieldOf(cf);let h=ankaMsg()+mobileQuests()+(typeof tekrarKarti==='function'?tekrarKarti():'')+dailyFactCard(true),gi=0;
+  const ns=allNodes(),cf=curField(),F=fieldOf(cf),pathCur=curLesson(cf)||null;let h=ankaMsg()+mobileQuests()+(typeof tekrarKarti==='function'?tekrarKarti():'')+dailyFactCard(true),gi=0;
   fieldUnits(cf).forEach(({u,ui},fi_)=>{
     const un=ns.filter(n=>n.ui===ui),k=fi_+1;
     /* Duolingo gibi: tek yapışkan başlık kartı (#stickyUnit) en üstte; ünitelerin başında yalnızca ince ayırıcı */
@@ -63,7 +63,7 @@ function renderPath(){if(typeof petTick==='function')petTick();
     h+=`<section class="unit" data-u-idx="${ui}" data-u-no="${k}" style="--c:var(--u${ui+1});--cd:var(--u${ui+1}d)">
       ${fi_?`<div class="udiv"><span>${k}. ÜNİTE · ${esc(u.title)}</span></div>`:''}<div class="nodes">`;
     un.forEach((n,i)=>{
-      const st=nodeState(n),dx=OFF[i%8]*(k%2?1:-1);
+      const st=nodeState(n,pathCur),dx=OFF[i%8]*(k%2?1:-1);
       let inner,lbl;
       const gv=n.k==='lesson'&&/^Görev/.test(n.l.title);
       if(n.k==='lesson'){inner=st==='done'?ic('check',30):st==='cur'?(gv?ic('flag',30):n.l.ex.some(e=>e.t==='robot'||e.sahne==='yol')?ic('robot',30):fi('star',30)):st==='acik'?fi('star',26):ic(gv?'flag':'lock',24);lbl=n.l.title}
@@ -72,7 +72,7 @@ function renderPath(){if(typeof petTick==='function')petTick();
       h+=`<div class="nw" style="--dx:${dx}px;--i:${gi++}" data-node="${n.id}">
         ${st==='cur'?'<span class="tipstart">BAŞLA</span>':''}${n.k==='trophy'&&st==='ready'?'<span class="tipstart">KUPA SINAVI</span>':''}${gv&&st!=='cur'?`<span class="gvtag${dx>0?' l':''}">GÖREV</span>`:''}
         <button class="node k-${n.k} ${st}${gv?' gv':''}" type="button" aria-label="${esc(lbl)}"><span>${inner}</span></button>
-        ${st==='cur'&&n.k==='lesson'?`<div class="buddy" style="--side:${dx>=0?-1:1}">${anka(S.pet&&S.pet.food<25?'sad':S.lessons?'happy':'wave',100)}<span class="bb">${esc(S.pet&&S.pet.food<25?'Acıktım! Bana dokun, yuvama gidelim.':BUDDY_LINE)}</span></div>`:i===2&&!un.some(m=>nodeState(m)==='cur'&&m.k==='lesson')?`<div class="udeco" style="--side:${dx>=0?-1:1}">${ic(U[ui].icon||UDECO[ui]||'star',96)}</div>`:''}
+        ${st==='cur'&&n.k==='lesson'?`<div class="buddy" style="--side:${dx>=0?-1:1}">${anka(S.pet&&S.pet.food<25?'sad':S.lessons?'happy':'wave',100)}<span class="bb">${esc(S.pet&&S.pet.food<25?'Acıktım! Bana dokun, yuvama gidelim.':BUDDY_LINE)}</span></div>`:i===2&&!un.some(m=>nodeState(m,pathCur)==='cur'&&m.k==='lesson')?`<div class="udeco" style="--side:${dx>=0?-1:1}">${ic(U[ui].icon||UDECO[ui]||'star',96)}</div>`:''}
       </div>`;
     });
     h+='</div>'+band(30,ui+2)+'</section>';
