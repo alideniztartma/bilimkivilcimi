@@ -4,6 +4,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.Display;
 import android.view.WindowManager;
+import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
 
 /* Ekranın desteklediği en yüksek yenileme hızını (ör. 120 Hz) ister.
@@ -13,6 +14,20 @@ public class MainActivity extends BridgeActivity {
   public void onCreate(Bundle savedInstanceState) {
     registerPlugin(AnkaPlugin.class);
     super.onCreate(savedInstanceState);
+    // Renkleri web arayüzünün kendi açık/koyu teması yönetir.
+    // Android/OEM otomatik karartması aynı turuncunun iki farklı görünmesine yol açmasın.
+    if (Build.VERSION.SDK_INT >= 29) {
+      getWindow().getDecorView().setForceDarkAllowed(false);
+      WebView webView = getBridge() == null ? null : getBridge().getWebView();
+      if (webView != null) {
+        webView.setForceDarkAllowed(false);
+        if (Build.VERSION.SDK_INT >= 33) {
+          webView.getSettings().setAlgorithmicDarkeningAllowed(false);
+        } else {
+          webView.getSettings().setForceDark(android.webkit.WebSettings.FORCE_DARK_OFF);
+        }
+      }
+    }
     highRefresh();
   }
 

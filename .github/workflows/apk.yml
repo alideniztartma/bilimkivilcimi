@@ -56,9 +56,9 @@ jobs:
           npm init -y
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/haptics@7 @capacitor/status-bar@7 @capacitor/splash-screen@7 @capacitor/share@7 @capacitor-community/text-to-speech@6.1.0 @capacitor/filesystem@7 @capacitor/app@7 @capgo/capacitor-updater@7 @capacitor/assets@3
           npx cap init "Anka #BilimKıvılcımı" org.antiochrising.bilimkivilcimi --web-dir www
-          node -e "const f='capacitor.config.json',fs=require('fs'),c=JSON.parse(fs.readFileSync(f));c.android=Object.assign({},c.android,{adjustMarginsForEdgeToEdge:'force'});c.backgroundColor='#E26715';c.plugins=Object.assign({},c.plugins,{StatusBar:{overlaysWebView:false,style:'DARK',backgroundColor:'#E26715'},SplashScreen:{launchAutoHide:false,launchShowDuration:0,launchFadeOutDuration:150,backgroundColor:'#E26715',showSpinner:false},CapacitorUpdater:{autoUpdate:false,statsUrl:'',updateUrl:'',channelUrl:'',appReadyTimeout:15000}});fs.writeFileSync(f,JSON.stringify(c,null,2));console.log(c)"
+          node -e "const f='capacitor.config.json',fs=require('fs'),c=JSON.parse(fs.readFileSync(f));c.android=Object.assign({},c.android,{adjustMarginsForEdgeToEdge:'force'});c.backgroundColor='#D9822B';c.plugins=Object.assign({},c.plugins,{StatusBar:{overlaysWebView:false,style:'DARK',backgroundColor:'#D9822B'},SplashScreen:{launchAutoHide:false,launchShowDuration:0,launchFadeOutDuration:150,backgroundColor:'#D9822B',showSpinner:false},CapacitorUpdater:{autoUpdate:false,statsUrl:'',updateUrl:'',channelUrl:'',appReadyTimeout:15000}});fs.writeFileSync(f,JSON.stringify(c,null,2));console.log(c)"
           npx cap add android
-          npx capacitor-assets generate --android --iconBackgroundColor '#97411C' --splashBackgroundColor '#E26715' --splashBackgroundColorDark '#E26715'
+          npx capacitor-assets generate --android --iconBackgroundColor '#97411C' --splashBackgroundColor '#D9822B' --splashBackgroundColorDark '#D9822B'
           cp ../android/MainActivity.java android/app/src/main/java/org/antiochrising/bilimkivilcimi/MainActivity.java
           mkdir -p android/app/src/main/res/drawable-nodpi
           cp ../android/splash_icon.png android/app/src/main/res/drawable-nodpi/splash_icon.png
@@ -66,7 +66,7 @@ jobs:
           cp ../android/java/*.java android/app/src/main/java/org/antiochrising/bilimkivilcimi/
           cp -r ../android/res/. android/app/src/main/res/
           node ../android/patch-manifest.js
-          node -e "const fs=require('fs');for(const f of ['android/app/src/main/res/values/styles.xml','android/app/src/main/res/values-v31/styles.xml']){if(!fs.existsSync(f))continue;let s=fs.readFileSync(f,'utf8');s=s.replace(/(<style name=\"AppTheme.NoActionBarLaunch\"[^>]*>)/,'\$1<item name=\"windowSplashScreenBackground\">#E26715</item><item name=\"windowSplashScreenAnimatedIcon\">@drawable/splash_icon</item><item name=\"android:windowBackground\">#E26715</item>');fs.writeFileSync(f,s);console.log(f,s)}"
+          node -e "const fs=require('fs');for(const f of ['android/app/src/main/res/values/styles.xml','android/app/src/main/res/values-v31/styles.xml']){if(!fs.existsSync(f))continue;let s=fs.readFileSync(f,'utf8');s=s.replace(/(<style name=\"AppTheme.NoActionBarLaunch\"[^>]*>)/,'\$1<item name=\"windowSplashScreenBackground\">#D9822B</item><item name=\"windowSplashScreenAnimatedIcon\">@drawable/splash_icon</item><item name=\"android:windowBackground\">#D9822B</item><item name=\"android:forceDarkAllowed\">false</item>');fs.writeFileSync(f,s);console.log(f,s)}"
           npx cap sync android
 
       - name: Deneme APK'sı için paket adı ve uygulama adı
