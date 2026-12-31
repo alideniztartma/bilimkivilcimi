@@ -172,12 +172,12 @@ OYN.kuyusec=Object.assign({},OYN.kuyu,{ip:'Kolu seç, sonra saat yönünde çevi
 const KLK=['Kaya kalkar','Kaya kalkmaz'],KD=(q,o,a,neden,tip)=>Object.assign({t:'sor',q,sahne:'kaldirac',izle:1,opts:KLK,sabit:1,a,oynat:['git'],sure:1500,neden,tip},o);
 const EG=[['egik:sol','Sol iner'],['egik:duz','Düz durur'],['egik:sag','Sağ iner']],dn=(q,sol,sag,a,neden)=>({t:'sor',q,sahne:'denk',sol,sag,opts:EG,sabit:1,a,oynat:['birak'],sure:1900,neden,tip:'Her yükün ağırlığını, durduğu sayıyla çarp.'});
 dersYaz('mk04',{v:2,title:'Kaldıraçlar',is:'Koca kayayı nasıl kaldırırız?',ogren:[['tahterevalli','Kaldıraç'],['kaldir:yakin','Destek yüke yakın'],['kapi:kol','Uzaktan bas']],ex:[
- {t:'oyna',q:'Desteği sürükle, sonra bas. Kaya kalksın!',sahne:'kaldirac',ne:'destek',yuk:5,guc:3,d:4,tip:'Desteği kayaya doğru kaydır.',neden:'Destek kayaya yaklaşınca Anka\'nın gücü yetti.'},
- KD('Bu kaya daha ağır, destek de uzakta. Ne olur?',{yuk:8,guc:3,d:4},1,'Destek uzakta. Kayanın kolu uzun, Anka\'nınki kısa kaldı.','Yeşil kol mu uzun, kırmızı kol mu?'),
- {t:'kelime',ad:'Kaldıraç',p:'Desteğin üstünde dönen çubuk. Uzun koldan basınca ağır yük kalkar.',sahne:'kaldirac',izle:1,yuk:8,guc:3,d:1,oynat:['git'],sure:1900},
- {t:'sor',q:'Destek sabit. Anka nereye basarsa kaya kalkar?',sahne:'kaldirac',izle:1,bekle:1,yuk:5,guc:3,d:2,yer:[[179,140,'Desteğe yakın',27],[304,112,'Uca',27]],a:1,oynat:['p6','git'],sure:1500,neden:'Destekten uzağa basınca kuvvet büyür.',tip:'Hangi yer desteğe daha uzak?'},
- dn('İki yük de 2 numarada. Bırakınca ne olur?',[[20,2]],[[10,2]],0,'Uzaklık aynı. Ağır olan aşağı indi.'),
- dn('Hafif yükü 4 numaraya koyduk. Bırakınca ne olur?',[[20,2]],[[10,4]],1,'20 × 2 = 40, 10 × 4 = 40. İki yan eşit.'),
+ {t:'oyna',q:'Desteği kaydır, çubuğa bas ve kayayı kaldır!',sahne:'kaldirac',ne:'destek',yuk:5,guc:3,d:4,tip:'Desteği kayaya doğru kaydır.',neden:'Destek kayaya yaklaşınca Anka\'nın gücü yetti.'},
+ KD('Bu kaya daha ağır, destek kayadan uzakta. Kaya kalkar mı?',{yuk:8,guc:3,d:4},1,'Destek uzakta. Kayanın kolu uzun, Anka\'nınki kısa kaldı.','Yeşil kol mu uzun, kırmızı kol mu?'),
+ {t:'kelime',ad:'Kaldıraç',p:'Destek üzerinde dönen çubuktur. Uzağından basınca yükü kaldırmak kolaylaşır.',sahne:'kaldirac',izle:1,yuk:8,guc:3,d:1,oynat:['git'],sure:1900},
+ {t:'sor',q:'Destek sabit. Anka nereye basarsa kaya kalkar?',sahne:'kaldirac',izle:1,bekle:1,yuk:5,guc:3,d:2,yer:[[179,140,'Desteğe yakın',27],[304,112,'Uca',27]],a:1,oynat:['p6','git'],sure:1500,neden:'Destekten uzağa basmak kayayı kaldırmayı kolaylaştırır.',tip:'Hangi yer desteğe daha uzak?'},
+ dn('İki yük de 2. noktada. Teraziyi bırakınca ne olur?',[[20,2]],[[10,2]],0,'Uzaklık aynı. Ağır olan aşağı indi.'),
+ dn('Hafif yükü 4. noktaya koyduk. Teraziyi bırakınca ne olur?',[[20,2]],[[10,4]],1,'20 × 2 = 40, 10 × 4 = 40. İki yan eşit.'),
  {t:'oyna',q:'Yükü öyle bir yere koy ki çubuk düz dursun.',sahne:'terazi',tema:'park',sol:[[30,2]],sag:[20],tip:'İki yanda ağırlık × uzaklık eşit olmalı.',neden:'Ağırlık × uzaklık iki yanda eşit oldu.',sv:[{sol:[[20,1]],sag:[10]},{sol:[[30,2]],sag:[20]},{sol:[[40,3]],sag:[30]}]},
  {t:'oyna',boss:true,q:'Dev kaya! Hem desteği hem Anka\'yı yerleştir.',sahne:'kaldirac',ne:'iki',yuk:14,guc:3,d:4,el:5,tip:'Destek kayaya yakın, Anka uçta olsun.',neden:'Anka\'nın kolu en uzun hâline geldi. Dev kaya kalktı!',sv:[{yuk:8},{yuk:11},{yuk:14}]}]});
 
@@ -185,37 +185,37 @@ const IK=[[74,206,'Tek ip',34],[238,206,'İki ip',34]];
 dersYaz('mk05',{v:2,title:'Makaralar',is:'Ağır kutuyu iple yukarı çekelim!',ogren:[['makara','Makara yön değiştirir'],['makarah','İpler yükü paylaşır']],ex:[
  {t:'oyna',q:'Halkayı aşağı çek. Kutuya ne oluyor?',sahne:'palanga',n:1,yuk:4,neden:'Sen aşağı çektin, kutu yukarı çıktı.',tip:'Turuncu halkayı tut, aşağı sürükle.'},
  {t:'kelime',ad:'Makara',p:'Üstünden ip geçen tekerlek. Çekme yönünü değiştirir.',sahne:'palanga',izle:1,n:1,yuk:4,oynat:['ip'],sure:1600},
- {t:'sor',q:'Kutu 6 N. Tek ip taşıyor. Kaç N ile çekeriz?',sahne:'palanga',izle:1,n:1,yuk:6,opts:['3 N','6 N','12 N'],sabit:1,a:1,oynat:['ip'],sure:1600,neden:'Yükün hepsi tek ipte. Makara yalnız yönü değiştirdi.',tip:'Yükü paylaşan başka ip var mı?'},
- {t:'oyna',q:'Kutuya da bir makara taktık. Yine çek.',sahne:'palanga',n:2,yuk:6,neden:'Kutuyu iki ip taşıdı. Bu kez 3 N yetti.',tip:'Halkayı sonuna kadar çek.'},
+ {t:'sor',q:'6 N ağırlığındaki kutuyu bir ip taşıyor. Kaç N ile çekmeliyiz?',sahne:'palanga',izle:1,n:1,yuk:6,opts:['3 N','6 N','12 N'],sabit:1,a:1,oynat:['ip'],sure:1600,neden:'Yükün hepsi tek ipte. Makara yalnız yönü değiştirdi.',tip:'Yükü paylaşan başka ip var mı?'},
+ {t:'oyna',q:'Kutuya bir makara daha taktık. İpi tekrar çek.',sahne:'palanga',n:2,yuk:6,neden:'Kutuyu iki ip taşıdı. Bu kez 3 N yetti.',tip:'Halkayı sonuna kadar çek.'},
  {t:'kelime',ad:'Hareketli makara',p:'Yükle birlikte yükselir. Yükü iki ip paylaşır.',sahne:'palanga',izle:1,n:2,yuk:8,oynat:['ip'],sure:1900},
- {t:'sor',q:'Yük 8 N, dört ip taşıyor. Kaç N yeter?',sahne:'palanga',izle:1,n:4,yuk:8,opts:['2 N','4 N','8 N'],sabit:1,a:0,oynat:['ip'],sure:2600,neden:'8 ÷ 4 = 2 N.',tip:'Yükü ip sayısına böl.'},
- {t:'sor',q:'Kutular 1 m yükselecek. Hangisinde ipi daha uzun çekeriz?',sahne:'palanga',izle:1,iki:[1,2],olc:1,yuk:8,yer:IK,a:1,oynat:['ip'],sure:1900,neden:'Az kuvvetin bedeli var: 2 m ip çektik.',tip:'İki ipin ikisi de kısalmalı.'},
- {t:'oyna',boss:true,q:'En ağır kutu! Yeten en az ipli düzeni bul.',sahne:'palangasec',secim:[1,2,4],yuk:12,guc:4,tip:'12\'yi önce 1\'e, sonra 2\'ye, sonra 4\'e böl.',neden:'12 ÷ 4 = 3 N. Anka\'nın gücü yetti.',sv:[{yuk:8,guc:4,tip:'8\'i önce 1\'e, sonra 2\'ye böl.',neden:'8 ÷ 2 = 4 N. Anka\'nın gücü yetti.'},{yuk:12,guc:4},{yuk:10,guc:3,tip:'10\'u önce 1\'e, sonra 2\'ye, sonra 4\'e böl.',neden:'10 ÷ 4 = 2,5 N. Anka\'nın gücü yetti.'}]}]});
+ {t:'sor',q:'8 N ağırlığındaki yükü dört ip taşıyor. Kaç N yeter?',sahne:'palanga',izle:1,n:4,yuk:8,opts:['2 N','4 N','8 N'],sabit:1,a:0,oynat:['ip'],sure:2600,neden:'8 ÷ 4 = 2 N.',tip:'Yükü ip sayısına böl.'},
+ {t:'sor',q:'Kutular 1 m yükselecek. Hangisinde ipi daha uzun çekeriz?',sahne:'palanga',izle:1,iki:[1,2],olc:1,yuk:8,yer:IK,a:1,oynat:['ip'],sure:1900,neden:'Daha az kuvvet gerekti ama 2 m ip çektik.',tip:'İki ipin ikisi de kısalmalı.'},
+ {t:'oyna',boss:true,q:'Kutuyu kaldırabilecek en az ipli düzeni seç.',sahne:'palangasec',secim:[1,2,4],yuk:12,guc:4,tip:'12\'yi önce 1\'e, sonra 2\'ye, sonra 4\'e böl.',neden:'12 ÷ 4 = 3 N. Anka\'nın gücü yetti.',sv:[{yuk:8,guc:4,tip:'8\'i önce 1\'e, sonra 2\'ye böl.',neden:'8 ÷ 2 = 4 N. Anka\'nın gücü yetti.'},{yuk:12,guc:4},{yuk:10,guc:3,tip:'10\'u önce 1\'e, sonra 2\'ye, sonra 4\'e böl.',neden:'10 ÷ 4 = 2,5 N. Anka\'nın gücü yetti.'}]}]});
 
 const IR=[[56,176,'Kısa rampa',34],[276,164,'Uzun rampa',34]];
 dersYaz('mk06',{v:2,title:'Rampa ve Çıkrık',is:'Uzun yol, kolay iş!',ogren:[['rampa','Rampa'],['cikrik','Çıkrık'],['ok:asagi','Uzun yol, az kuvvet']],ex:[
  {t:'oyna',q:'Rampanın ucunu sürükle, sonra kutuyu it.',sahne:'egikyol',sec:1,yuk:12,guc:4,boy:1.5,tip:'Ucu sola çek, rampa uzasın.',neden:'Rampa uzadıkça itmek kolaylaştı.'},
- {t:'sor',q:'Kutular aynı. Hangi rampada itmek daha kolay?',sahne:'egikyol',izle:1,iki:[1.5,3],yuk:12,yer:IR,a:1,oynat:['git'],sure:2000,neden:'Uzun rampa daha yatık: 8 N yerine 4 N yetti.',tip:'Dik yokuş mu yorar, yatık yokuş mu?'},
+ {t:'sor',q:'Kutular aynı ağırlıkta. Hangi rampada itmek daha kolay?',sahne:'egikyol',izle:1,iki:[1.5,3],yuk:12,yer:IR,a:1,oynat:['git'],sure:2000,neden:'Uzun rampa daha az eğimli. 8 N yerine 4 N yetti.',tip:'Dik yokuş mu daha çok yorar, az eğimli yokuş mu?'},
  {t:'kelime',ad:'Rampa',p:'Yükü yukarı çıkaran eğik yol. Uzadıkça itmek kolaylaşır.',sahne:'egikyol',izle:1,boy:4,yuk:12,oynat:['git'],sure:2100},
- {t:'oyna',q:'Rampayı duvara çarpmadan yeterince uzat, sonra it.',sahne:'egikyol',sec:1,yuk:12,guc:4,yer:3,boy:1.5,tip:'Duvar izin verdiği kadar uzat.',neden:'Rampa hem sığdı hem itmeye yetti.',sv:[{yuk:8,guc:4,yer:3},{yuk:12,guc:4,yer:3},{yuk:12,guc:3,yer:4}]},
+ {t:'oyna',q:'Rampayı duvara çarpmadan yeterince uzat, sonra it.',sahne:'egikyol',sec:1,yuk:12,guc:4,yer:3,boy:1.5,tip:'Duvar izin verdiği kadar uzat.',neden:'Rampa yere sığdı, kuvvetin yükü kaldırmaya yetti.',sv:[{yuk:8,guc:4,yer:3},{yuk:12,guc:4,yer:3},{yuk:12,guc:3,yer:4}]},
  {t:'oyna',q:'Kolu çevir, kovayı kuyudan çıkar.',sahne:'kuyu',kol:2,yuk:6,tip:'Kırmızı tutacağı saat yönünde döndür.',neden:'Kol döndü, ip sarıldı, kova yükseldi.'},
  {t:'kelime',ad:'Çıkrık',p:'Kolu çevirince ip mile sarılır, yük yükselir.',sahne:'kuyu',izle:1,kol:3,yuk:6,oynat:['kol'],sure:2300},
- {t:'sor',q:'Kovalar aynı. Hangi kolu çevirmek daha kolay?',sahne:'kuyu',izle:1,iki:[3,1],yuk:6,yer:[[92,66,'Uzun kol',50],[268,66,'Kısa kol',50]],a:0,oynat:['kol'],sure:2300,neden:'Uzun kolda elin daha uzun yol gider, 2 N yeter.',tip:'Kapıyı uzaktan itmeyi hatırla.'},
+ {t:'sor',q:'Kovalar aynı. Hangi kolu çevirmek daha kolay?',sahne:'kuyu',izle:1,iki:[3,1],yuk:6,yer:[[92,66,'Uzun kol',50],[268,66,'Kısa kol',50]],a:0,oynat:['kol'],sure:2300,neden:'Uzun kolda elin daha fazla yol alır ama 2 N yeter.',tip:'Kapıyı uzaktan itmeyi hatırla.'},
  {t:'oyna',boss:true,q:'En ağır kasa! Rampayı kur, kamyona çıkar.',sahne:'egikyol',sec:1,yuk:16,guc:4,yer:4,boy:1.5,tip:'Kasayı rampa boyuna böl. Anka\'nın gücünü geçmesin.',neden:'16 ÷ 4 = 4 N. Uzun rampa işi çözdü.',sv:[{yuk:12,guc:6,yer:3,neden:'12 ÷ 2 = 6 N. Rampa uzadı, Anka\'nın gücü yetti.'},{yuk:16,guc:4,yer:4},{yuk:18,guc:6,yer:3,neden:'18 ÷ 3 = 6 N. Rampa uzadı, Anka\'nın gücü yetti.'}]}]});
 
 dersYaz('mkg2',{v:2,title:'Görev: Taşınma günü',gorev:{h:'Kukla atölyesi taşınıyor',p:'Eşyalar ağır, sokak dar. Basit makinelerle hepsini kamyona taşı.',son:'Atölye yeni yerinde! Ağır yükleri makinelerle kaldırdın.'},ogren:[['tahterevalli','Kaldıraç'],['makarah','Makara'],['rampa','Rampa']],ex:[
  {t:'oyna',q:'Dolabın altına çubuk soktuk. Desteği yerleştir, kaldır.',sahne:'kaldirac',ne:'destek',esya:'dolap',yuk:9,guc:3,d:3,tip:'Destek dolaba yakın olsun.',neden:'Dolap kalktı, altına tekerlek sığar.'},
  {t:'oyna',q:'Sağdaki sandığın yerini bul, sırık düz dursun.',sahne:'terazi',tema:'kol',sol:[[30,1]],sag:[10],tip:'Hafif sandığı kaç kat uzağa koymalı?',neden:'Üç kat hafif yük, üç kat uzakta dengeledi.',sv:[{sol:[[20,1]],sag:[10]},{sol:[[30,1]],sag:[10]},{sol:[[40,3]],sag:[30]}]},
- {t:'oyna',q:'Kukla sandığını çek. En az ipli düzeni seç.',sahne:'palangasec',secim:[1,2,4],yuk:8,guc:4,tip:'Yükü ip sayısına böl.',neden:'İpler yükü paylaştı, sandık yükseldi.',sv:[{yuk:6,guc:3},{yuk:8,guc:4},{yuk:12,guc:4}]},
- {t:'sor',q:'Sandık 1 m yükseldi. Dört ipte kaç metre ip çektik?',sahne:'palanga',izle:1,n:4,olc:1,yuk:8,opts:['1 m','2 m','4 m'],sabit:1,a:2,oynat:['ip'],sure:2700,neden:'Dört ipin her biri 1 m kısaldı.',tip:'Her ip 1 m kısalırsa elinden toplam ne kadar geçer?'},
+ {t:'oyna',q:'Sandığı kaldırabilecek en az ipli düzeni seç.',sahne:'palangasec',secim:[1,2,4],yuk:8,guc:4,tip:'Yükü ip sayısına böl.',neden:'İpler yükü paylaştı, sandık yükseldi.',sv:[{yuk:6,guc:3},{yuk:8,guc:4},{yuk:12,guc:4}]},
+ {t:'sor',q:'Sandık dört iple 1 m yükseldi. Kaç metre ip çektik?',sahne:'palanga',izle:1,n:4,olc:1,yuk:8,opts:['1 m','2 m','4 m'],sabit:1,a:2,oynat:['ip'],sure:2700,neden:'Dört ipin her biri 1 m kısaldı.',tip:'Her ip 1 m kısalırsa elinden toplam ne kadar geçer?'},
  {t:'sor',q:'Kuyudan su çekeceğiz. Hangi kol daha çok yorar?',sahne:'kuyu',izle:1,iki:[1,2],yuk:8,yer:[[92,66,'Kısa kol',50],[268,66,'Uzun kol',50]],a:0,oynat:['kol'],sure:2300,neden:'Kısa kolda 8 N gerekti, uzun kolda 4 N.',tip:'Yoran, daha çok kuvvet isteyendir.'},
  {t:'oyna',boss:true,q:'Son sandık! Rampayı kur, kamyona çıkar.',sahne:'egikyol',sec:1,yuk:12,guc:4,yer:3,boy:1.5,tip:'Rampa duvara değmeden uzasın.',neden:'Son sandık da kamyonda!',sv:[{yuk:10,guc:5,yer:3},{yuk:12,guc:4,yer:3},{yuk:12,guc:3,yer:4}]}]});
 
 kupaYaz('mk2',[
  KD('Destek kayaya yakın, Anka uçta. Ne olur?',{yuk:12,guc:3,d:1},0,'Anka\'nın kolu beş kat uzun. Kaya kalktı.','Hangi kol daha uzun?'),
- {t:'sor',q:'Yük 12 N, iki ip taşıyor. Kaç N yeter?',sahne:'palanga',izle:1,n:2,yuk:12,opts:['6 N','12 N','24 N'],sabit:1,a:0,oynat:['ip'],sure:1900,neden:'12 ÷ 2 = 6 N.',tip:'Yükü ip sayısına böl.'},
- {t:'evet',q:'Gereken kuvveti azaltır mı?',kart:[['makara','Yalnız çekme yönünü değiştirmek',false],['rampa','Rampayı uzatmak',true],['cikrik','Çıkrığın kolunu uzatmak',true],['kaldir:uzak','Desteği yükten uzaklaştırmak',false]],tip:'Elin daha uzun yol alıyorsa kuvvet azalır.'},
+ {t:'sor',q:'12 N ağırlığındaki yükü iki ip taşıyor. Kaç N yeter?',sahne:'palanga',izle:1,n:2,yuk:12,opts:['6 N','12 N','24 N'],sabit:1,a:0,oynat:['ip'],sure:1900,neden:'12 ÷ 2 = 6 N.',tip:'Yükü ip sayısına böl.'},
+ {t:'evet',q:'Bu değişiklik gereken kuvveti azaltır mı?',kart:[['makara','Yalnız çekme yönünü değiştirmek',false],['rampa','Rampayı uzatmak',true],['cikrik','Çıkrığın kolunu uzatmak',true],['kaldir:uzak','Desteği yükten uzaklaştırmak',false]],tip:'Elin daha uzun yol alıyorsa kuvvet azalır.'},
  dn('Solda 10 kg, sağda 20 kg var. Bırakınca ne olur?',[[10,4]],[[20,2]],1,'10 × 4 = 40, 20 × 2 = 40. İki yan eşit.'),
  {t:'sor',q:'Hangi rampada kutuyu itmek daha zor?',sahne:'egikyol',izle:1,iki:[1.5,3],yuk:12,yer:IR,a:0,oynat:['git'],sure:2000,neden:'Kısa rampa dik. 4 N yerine 8 N gerekti.',tip:'Dik olan mı zorlar, yatık olan mı?'},
- {t:'mc',q:'12 N yükü 4 m rampada itiyoruz, yükseklik 1 m. Kuvvet kaç N?',opts:['3 N','4 N','8 N'],a:0,tip:'Yükü rampanın boyuna böl.',neden:'12 ÷ 4 = 3 N.'}]);
+ {t:'mc',q:'12 N yükü 4 m rampayla 1 m yüksekliğe çıkarıyoruz. Kaç N gerekir?',opts:['3 N','4 N','8 N'],a:0,tip:'Yükü rampanın boyuna böl.',neden:'12 ÷ 4 = 3 N.'}]);
 })();

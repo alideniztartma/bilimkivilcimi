@@ -33,24 +33,24 @@ const ke=(ad,p,o)=>Object.assign({t:'kelime',ad,p,sahne:'tren'},{ad_:0},o,{oynat
 const Y3='yuk = ["elma", "nar", "muz"]',Y2='yuk = ["elma", "nar"]';
 dersYaz('u8l1',{v:2,title:'Liste nedir?',is:'Bir adda bir tren dolusu bilgi!',ogren:[['tren','Liste: sıralı vagonlar'],['vagon:0,elma','İlk vagon 0 numara'],['py:yuk[1]','Numarasıyla çağır']],ex:[
  o1('Ekranda “nar” yazsın. Hangi vagon?',{prg:[Y3,'print(yuk[{0}])'],dogru:['1'],sec:['0','1','2'],tip:'Vagonların üstündeki numaraya bak.',neden:'Numaralar 0\'dan başlar: elma 0, nar 1.'}),
- {t:'kelime',ad:'Liste',p:'Tek adda, sırayla duran birçok bilgi. Köşeli parantezle yazılır.',res:'tren'},
- so('yuk[0] hangi yük?',{prg:[Y3,'print(yuk[0])']},[['elma','elma'],['nar','nar'],['muz','muz']],0,'Lokomotiften sonraki ilk vagon 0 numara.',{sabit:1,tip:'Python saymaya kaçtan başlar?'}),
- so('Üç vagon var. yuk[3] ne yapar?',{prg:[Y3,'print(yuk[3])']},['muz yazar','Hata verir'],1,'Numaralar 0, 1, 2. 3 numara yok.',{tip:'Son vagonun numarası kaç?'}),
+ {t:'kelime',ad:'Liste',p:'Birden fazla değeri sırayla tutar. Köşeli parantezle yazılır.',res:'tren'},
+ so('yuk[0] hangi meyveyi gösterir?',{prg:[Y3,'print(yuk[0])']},[['elma','elma'],['nar','nar'],['muz','muz']],0,'Lokomotiften sonraki ilk vagon 0 numara.',{sabit:1,tip:'Python saymaya kaçtan başlar?'}),
+ so('Üç vagonlu listede yuk[3] ne gösterir?',{prg:[Y3,'print(yuk[3])']},['muz yazar','Hata verir'],1,'Numaralar 0, 1, 2. 3 numara yok.',{tip:'Son vagonun numarası kaç?'}),
  o1('Önce “muz”, sonra “elma” yazsın.',{sus:1,prg:[Y3,'print(yuk[{0}])','print(yuk[{1}])'],dogru:['2','0'],sec:['0','1','2','3'],tip:'0\'dan say: elma, nar, muz.',neden:'2 numara muz, 0 numara elma.'}),
- o1('Birinciyle sonuncuyu topla, 13 çıksın.',{boss:true,sus:1,ad:'a',prg:['a = [4, 7, 9]','print(a[{0}] + a[{1}])'],dogru:['0','2'],sec:['1','0','2','3'],tip:'4 hangi numarada, 9 hangi numarada?',neden:'4 + 9 = 13. Listeyi okudun!'})]});
+ o1('İlk ve son sayıyı topla, 13 yazdır.',{boss:true,sus:1,ad:'a',prg:['a = [4, 7, 9]','print(a[{0}] + a[{1}])'],dogru:['0','2'],sec:['1','0','2','3'],tip:'4 hangi numarada, 9 hangi numarada?',neden:'4 + 9 = 13. Listeyi okudun!'})]});
 
 dersYaz('u8l2',{v:2,title:'Listeyi değiştir',is:'Trene vagon tak, yük değiştir!',ogren:[['py:append','append: sona ekle'],['py:len','len: kaç vagon?'],['vagon:1,karpuz','yuk[1] = yenisi']],ex:[
  o1('Trenin sonuna muz ekle.',{prg:[Y2,'yuk.append({0})'],dogru:['"muz"'],sec:['"nar"','"muz"','"elma"'],tip:'Tırnağın içinde yazan yük gelir.',neden:'Yeni vagon trenin sonuna takıldı.'}),
  {t:'kelime',ad:'append',p:'Listenin sonuna ekler. Okunuşu: epend.',sahne:'tren',prg:[Y2,'yuk.append("portakal")'],oynat:['git'],sure:3200},
- so('len(yuk) ekrana ne yazar?',{prg:[Y3,'print(len(yuk))']},['2','3','muz'],1,'len vagonları sayar. Son numara 2 ama vagon 3 tane.',{sabit:1,tip:'Vagonları 1\'den başlayarak say.'}),
+ so('len(yuk) ekrana ne yazar?',{prg:[Y3,'print(len(yuk))']},['2','3','muz'],1,'len vagonları sayar. 0’dan başlayan üç vagon vardır.',{sabit:1,tip:'Vagonları 1\'den başlayarak say.'}),
  so('Bu satırdan sonra trende ne olur?',{prg:[Y2,'yuk[0] = "karpuz"']},['elma gider, karpuz gelir','Sona karpuz eklenir'],0,'yuk[0] ilk vagonu gösterir, yükü değişir.',{tip:'0 numaralı vagon hangisi?'}),
  o1('Hem muz gelsin hem de ekranda 3 yazsın.',{sus:1,prg:[Y2,'yuk.{0}("muz")','print({1}(yuk))'],dogru:['append','len'],sec:['print','len','append'],tip:'Biri ekler, biri sayar.',neden:'Eklendi, sayıldı: 3 vagon.'}),
  o1('Muz ekle, sonra nar yerine karpuz koy.',{boss:true,sus:1,prg:[Y2,'yuk.append({0})','yuk[{1}] = "karpuz"'],dogru:['"muz"','1'],sec:['0','"muz"','1','"nar"'],tip:'nar kaç numaralı vagonda?',neden:'elma, karpuz, muz. Tren tam istenen gibi!'})]});
 
 dersYaz('u8l3',{v:2,title:'Listeyle döngü',is:'Bütün vagonları tek satırla gez!',ogren:[['py:for','for: sırayla gez'],['py:in','in: listede var mı?'],['kasa','Gezerken topla']],ex:[
  o1('Her yük ayrı satıra yazılsın.',{prg:[Y3,'for y in yuk:','    print({0})'],dogru:['y'],sec:['yuk','y','"y"'],tip:'y her turda sıradaki yük olur.',neden:'y sırayla elma, nar, muz oldu.'}),
- {t:'kelime',ad:'for ve liste',p:'for her turda listeden sıradakini alır.',sahne:'tren',ad_:0,prg:[Y2,'for y in yuk:','    print(y)'],oynat:['git'],sure:4600},
- so('print dışarıda kaldı. Kaç kez yazar?',{prg:[Y3,'for y in yuk:','    print(y)','print("Bitti")']},['1 kez “Bitti”','3 kez “Bitti”'],0,'“Bitti” döngünün dışında, bir kez çalıştı.',{tip:'Hangi satır içeriden başlıyor?'}),
+ {t:'kelime',ad:'for ve liste',p:'for her turda listeden bir sonraki değeri alır.',sahne:'tren',ad_:0,prg:[Y2,'for y in yuk:','    print(y)'],oynat:['git'],sure:4600},
+ so('Döngü dışındaki “Bitti” kaç kez yazılır?',{prg:[Y3,'for y in yuk:','    print(y)','print("Bitti")']},['1 kez “Bitti”','3 kez “Bitti”'],0,'“Bitti” döngünün dışında, bir kez çalıştı.',{tip:'Hangi satır içeriden başlıyor?'}),
  so('Trende muz yok. Ekranda ne yazar?',{prg:[Y2,'print("muz" in yuk)']},['True','False'],1,'in sorar: listede var mı? False, yok demek.',{sabit:1,tip:'True doğru, False yanlış demek.'}),
  o1('Puanları topla, 10 çıksın.',{sus:1,ad:'a',prg:['a = [3, 5, 2]','t = 0','for p in a:','    t = t + {0}','print({1})'],dogru:['p','t'],sec:['a','p','1','t'],tip:'Her turda sıradaki puanı ekle, sonunda toplamı yaz.',neden:'0, 3, 8, 10. Hepsini gezip topladı.'}),
  o1('Listedeki en büyük sayıyı bul: 9.',{boss:true,sus:1,ad:'a',prg:['a = [4, 9, 6]','en = 0','for s in a:','    if s {0} en:','        en = {1}','print(en)'],dogru:['>','s'],sec:['s','>','<','a'],tip:'Daha büyüğünü görünce onu sakla.',neden:'4\'ü sakladı, 9\'u görünce değiştirdi, 6\'da değiştirmedi.'})]});
@@ -60,15 +60,15 @@ dersYaz('u8l4',{v:2,title:'Görev: Robot envanteri',gorev:{h:'Robot envanteri',p
  o1('Listeye çip ekle.',{ad:'p',prg:['p = ["motor", "pil"]','p{0}("cip")'],dogru:['.append'],sec:['.append','.len','[1]'],tip:'Sona ekleyen kelime neydi?',neden:'Çip trenin sonuna takıldı.'}),
  so('Vida kutuları 12, 8 ve 20. Toplam kaç vida?',{ad:'v',prg:['v = [12, 8, 20]','t = 0','for k in v:','    t = t + k','print(t)']},['3','28','40'],2,'12 + 8 + 20 = 40.',{sabit:1,tip:'Üç sayıyı topla.'}),
  so('Beşten az parça kalan kutu kaç tane?',{ad:'k',prg:['k = [2, 9, 1]','az = 0','for n in k:','    if n < 5:','        az = az + 1','print(az)']},['1','2','3'],1,'2 ve 1, beşten az. İki kutu eksik.',{sabit:1,tip:'Hangileri 5\'ten küçük?'}),
- o1('Bozuk motor yerine yenisini koy, çip ekle.',{boss:true,sus:1,ad:'p',prg:['p = ["bant", "pil"]','p[{0}] = "motor"','p.append({1})','print({2}(p))'],dogru:['0','"cip"','len'],sec:['len','1','0','"cip"'],tip:'Bantlı vagon kaç numara? Sonra ekle, say.',neden:'motor, pil, çip: 3 parça hazır!'})]});
+ o1('Bant yerine motor koy, listeye çip ekle.',{boss:true,sus:1,ad:'p',prg:['p = ["bant", "pil"]','p[{0}] = "motor"','p.append({1})','print({2}(p))'],dogru:['0','"cip"','len'],sec:['len','1','0','"cip"'],tip:'Bantlı vagon kaç numara? Sonra ekle, say.',neden:'motor, pil, çip: 3 parça hazır!'})]});
 
 kupaYaz('u8',[
- so('yuk[1] hangisi?',{prg:[Y3,'print(yuk[1])']},[['elma','elma'],['nar','nar'],['muz','muz']],1,'0 elma, 1 nar.',{sabit:1,tip:'0\'dan say.'}),
+ so('yuk[1] hangi meyvedir?',{prg:[Y3,'print(yuk[1])']},[['elma','elma'],['nar','nar'],['muz','muz']],1,'0 elma, 1 nar.',{sabit:1,tip:'0\'dan say.'}),
  o1('Trenin sonuna portakal ekle.',{prg:[Y2,'yuk.{0}("portakal")'],dogru:['append'],sec:['len','append','print'],tip:'Sona ekleyen kelime.',neden:'Yeni vagon takıldı.'}),
- so('Kaç yazar?',{prg:[Y3,'yuk.append("nar")','print(len(yuk))']},['3','4','nar'],1,'3 vagon vardı, biri daha geldi.',{sabit:1,tip:'Ekledikten sonra say.'}),
+ so('Kod ekrana hangi sayıyı yazar?',{prg:[Y3,'yuk.append("nar")','print(len(yuk))']},['3','4','nar'],1,'3 vagon vardı, biri daha geldi.',{sabit:1,tip:'Ekledikten sonra say.'}),
  so('Trende elma var mı? Ekranda ne yazar?',{prg:[Y2,'print("elma" in yuk)']},['True','False'],0,'Var, yani True.',{sabit:1,tip:'True doğru demek.'}),
  o1('Her yükü yazdır.',{sus:1,prg:[Y3,'for y in {0}:','    print({1})'],dogru:['yuk','y'],sec:['y','yuk','3'],tip:'Neyi geziyorsun, neyi yazdırıyorsun?',neden:'Üç yük, üç satır.'}),
- o1('Toplam 12 çıksın.',{boss:true,sus:1,ad:'a',prg:['a = [5, 4, 3]','t = 0','for s in a:','    t = {0}','print(t)'],dogru:['t + s'],sec:['t + 1','s','t + s'],tip:'Toplamın üstüne sıradakini ekle.',neden:'5, 9, 12.'})]);
+ o1('Listedeki sayıları topla, 12 yazdır.',{boss:true,sus:1,ad:'a',prg:['a = [5, 4, 3]','t = 0','for s in a:','    t = {0}','print(t)'],dogru:['t + s'],sec:['t + 1','s','t + s'],tip:'Toplamın üstüne sıradakini ekle.',neden:'5, 9, 12.'})]);
 
 CIZGI.ekle({
 u8l1:['lab',['Üç yük, üç ayrı kutu mu?','hop','think','s',['elma 176 .7 zip','nar 250 .7 zip','muz 324 .7 zip']],['Hepsi tek trende!','vij','cheer','s',['tren 250 1.25 zip']]],

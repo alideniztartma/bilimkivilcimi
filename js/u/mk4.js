@@ -59,23 +59,23 @@ const EH=[['evet','Evet'],['hayir','Hayır']];
 dersYaz('mk10',{v:2,title:'Miller ve Rulmanlar',is:'Ağır yükü yuvarlayarak taşıyalım!',ogren:[['mil','Mil'],['rulman','Rulman'],['teker','Kolay döner']],ex:[
  {t:'oyna',q:'Ağır kasayı it. Arkada kalan boruyu öne taşı.',sahne:'boru',yol:3,tip:'Boşta kalan boru yine işe yarar.',neden:'Borular yuvarlandı, kasa yere sürtmedi.'},
  {t:'kelime',ad:'Mil',p:'Dönen parçayı ortasından taşıyan çubuk.',sahne:'donus',t2:['yok'],ad0:0,oynat:['w0'],sure:1500},
- {t:'oyna',q:'İki tekeri de döndür. Hangisi uzun dönüyor?',sahne:'donus',t2:['yok','var'],neden:'Rulmanlı teker çok daha uzun döndü.'},
+ {t:'oyna',q:'İki tekeri de döndür. Hangisi daha uzun süre dönüyor?',sahne:'donus',t2:['yok','var'],neden:'Rulmanlı teker çok daha uzun döndü.'},
  {t:'kelime',ad:'Rulman',p:'İçindeki bilyeler yuvarlanır, mil kolayca döner.',sahne:'donus',t2:['var'],ad0:0,oynat:['w0'],sure:2600},
  {t:'sor',q:'Bu tekerin rulmanını çıkardık. Döndürünce ne olur?',sahne:'donus',t2:['yok'],opts:['Hemen durur','Uzun uzun döner'],a:0,oynat:['w0'],sure:1900,neden:'Teker mile sürttü, çabucak durdu.',tip:'Bilyeler yoksa teker neye sürter?'},
- {t:'sor',q:'Arkadaki boru boşta kaldı. Kasa nasıl ilerler?',sahne:'boru',yol:3,kur:['it'],kes:216,opts:['Boruyu öne koyunca','Boru arkada kalınca'],a:0,oynat:['boru','it'],sure:2200,neden:'Öne gelen boru kasayı yine yuvarladı.',tip:'Kasanın önünde boru yoksa nereye sürter?'},
- {t:'oyna',boss:true,q:'Arabanın tekerini içeriden dışarıya doğru tak.',sahne:'donus',kur2:1,ipu:'Parçaya dokun ya da sürükle.',tip:'Önce mil, çevresine rulman, en dışa teker.',neden:'Mil taşıdı, rulman kolaylaştırdı, araba gitti!'}]});
+ {t:'sor',q:'Arkadaki boru boşta kaldı. Kasayı ilerletmek için ne yaparsın?',sahne:'boru',yol:3,kur:['it'],kes:216,opts:['Boruyu öne koyunca','Boru arkada kalınca'],a:0,oynat:['boru','it'],sure:2200,neden:'Boruyu öne alınca kasa yine borular üzerinde ilerledi.',tip:'Kasanın önünde boru yoksa nereye sürter?'},
+ {t:'oyna',boss:true,q:'Arabanın tekerini içeriden dışarıya doğru tak.',sahne:'donus',kur2:1,ipu:'Parçaya dokun ya da sürükle.',tip:'Önce mil, çevresine rulman, en dışa teker.',neden:'Mil tekeri taşıdı, rulman kolayca dönmesini sağladı.'}]});
 
 dersYaz('mk11',{v:2,title:'Bağlantı Elemanları',is:'Parçalar nasıl bir arada durur?',ogren:[['civata','Sökülür'],['percin','Kalıcı'],['kilitli','Gevşemez']],ex:[
  {t:'oyna',q:'Somunu sık, kapak yerinde dursun.',sahne:'somun',is:'sik',tip:'Saat yönüne, sağa çevir.',neden:'Sağa çevirince somun kapağa bastırdı.'},
- {t:'sor',q:'Şimdi sola çevireceğiz. Somun ne yapar?',sahne:'somun',is:'sok',kes:216,opts:['Gevşer','Daha çok sıkışır'],a:0,oynat:['sol','sol','sol'],sure:1700,neden:'Sağ sıkar, sol gevşetir.',tip:'Musluğu ya da kavanozu açtığın yönü düşün.'},
+ {t:'sor',q:'Somunu sola çevirince ne olur?',sahne:'somun',is:'sok',kes:216,opts:['Gevşer','Daha çok sıkışır'],a:0,oynat:['sol','sol','sol'],sure:1700,neden:'Sağ sıkar, sol gevşetir.',tip:'Musluğu ya da kavanozu açtığın yönü düşün.'},
  {t:'kelime',ad:'Cıvata ve somun',p:'Çevirince takılır, çevirince sökülür.',res:'civata'},
- {t:'oyna',q:'Motor çok sarsıyor. Kapak düşmesin!',sahne:'titre',kolay:1,is2:[['ac','']],sec:['somun','kilitli'],tip:'Kendiliğinden dönmeye direnen somunu bul.',neden:'Kilitli somun sarsıntıda gevşemedi.'},
+ {t:'oyna',q:'Motor çok sarsılıyor. Kapağı sağlamca bağla!',sahne:'titre',kolay:1,is2:[['ac','']],sec:['somun','kilitli'],tip:'Kendiliğinden dönmeye direnen somunu bul.',neden:'Kilitli somun sarsıntıda gevşemedi.'},
  {t:'sor',q:'Perçin iki ucundan ezildi. Çevirince çıkar mı?',res:'percin',opts:EH,sabit:1,a:1,neden:'Perçin kalıcıdır. Sökmek için kesmek ya da delmek gerekir.',tip:'Perçinde çevrilecek diş var mı?'},
  {t:'evet',q:'Bozmadan sökülür mü?',kart:[['civata','Cıvata ve somun',true],['kaynak','Kaynak',false],['kilitli','Kilitli somun',true],['percin','Perçin',false]],tip:'Çevirerek açılanlar sökülür.'},
  {t:'oyna',boss:true,q:'İki kapağa da en uygun bağlantıyı tak.',sahne:'titre',is2:[['ac','Sık açılır'],['kal','Hiç açılmaz']],sec:['somun','percin','kilitli'],tip:'Açılacak kapak sökülebilmeli ama sarsıntıda da durmalı.',neden:'Biri kolay sökülür, öteki kalıcı. İkisi de düşmedi!'}]});
 
 dersYaz('mk12',{v:2,title:'Mekanik Yapılar ve Dayanıklılık',is:'İnce çubuklar koca kamyonu nasıl taşır?',ogren:[['ucgen','Üçgen sağlam'],['capraz','Çapraz çubuk'],['sasi','Şasi']],ex:[
- {t:'oyna',q:'İkisini de yandan it. Hangisi yamuldu?',sahne:'itkare',sek:['kare','ucgen'],neden:'Kare yamuldu, üçgen dimdik kaldı.'},
+ {t:'oyna',q:'İki çerçeveyi yandan it. Hangisi yamuluyor?',sahne:'itkare',sek:['kare','ucgen'],neden:'Kare yamuldu, üçgen dimdik kaldı.'},
  {t:'kelime',ad:'Üçgen',p:'Kenarları sabitse biçimi bozulmaz. En sağlam şekildir.',sahne:'itkare',sek:['ucgen'],oynat:['i0']},
  {t:'sor',q:'Kareye çapraz bir çubuk taktık. İtince ne olur?',sahne:'itkare',sek:['capraz'],opts:['Yamulur','Dik durur'],a:1,oynat:['i0'],neden:'Çapraz çubuk kareyi iki üçgene böldü.',tip:'Çubuğun iki yanında hangi şekiller oluştu?'},
  {t:'oyna',q:'Köprüye çapraz çubuk tak, kamyonu geçir.',sahne:'kafes',bolme:2,tip:'Her bölmeye bir çapraz yeter.',neden:'Her bölme iki üçgen oldu, köprü taşıdı.'},
@@ -95,7 +95,7 @@ kupaYaz('mk4',[
  {t:'sor',q:'Somunu sağa çevirdik. Ne olur?',sahne:'somun',is:'sik',kes:216,opts:['Sıkışır','Gevşer'],a:0,oynat:['sag','sag','sag'],sure:1700,neden:'Saat yönü sıkar.'},
  {t:'sor',q:'Kareyi yandan ittik. Ne olur?',sahne:'itkare',sek:['kare'],opts:['Dik durur','Yamulur'],a:1,oynat:['i0'],neden:'Karenin köşeleri oynar.'},
  {t:'evet',q:'Bozmadan sökülür mü?',kart:[['percin','Perçin',false],['civata','Cıvata ve somun',true],['kaynak','Kaynak',false]],tip:'Çevirerek açılanı düşün.'},
- {t:'oyna',q:'Motor sarsıyor. Kapak düşmesin!',sahne:'titre',kolay:1,is2:[['ac','']],sec:['somun','kilitli'],tip:'Gevşemeyen somunu seç.',neden:'Kilitli somun tuttu.'},
+ {t:'oyna',q:'Motor sarsılıyor. Kapağı sağlamca bağla!',sahne:'titre',kolay:1,is2:[['ac','']],sec:['somun','kilitli'],tip:'Gevşemeyen somunu seç.',neden:'Kilitli somun tuttu.'},
  {t:'oyna',boss:true,q:'Köprüyü sağlamlaştır, kamyonu geçir.',sahne:'kafes',bolme:3,tip:'Her bölmeye tek çapraz.',neden:'Üçgenler köprüyü taşıdı.'}]);
 
 CIZGI.ekle({

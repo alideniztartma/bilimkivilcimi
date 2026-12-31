@@ -40,43 +40,43 @@ OYN.soket={yuk:ex=>ex.izle?200:266,kes:()=>196,ip:'Çevir, sonra it. Zorlama!',N
 
 /* ================= DERSLER ================= */
 dersYaz('ekl1',{v:2,title:'Lehimle tanış',is:'Metal eriyince yapıştırıcı olur mu?',ogren:[['lehimtel','Lehim'],['havya','Havya çok sıcak'],['yetiskin','Hep bir büyükle']],ex:[
- {t:'oyna',q:'Lehim başlamadan masayı hazırla. Uygun olanları seç.',guvenlik:true,sahne:'topla',liste:[['gozlukk','Gözlük',1],['yetiskin','Yanında büyük',1],['stand','Havya standı',1],['pil','Takılı pil',0,'Önce pil çıkar, devrede elektrik kalmasın.'],['atki','Atkı',0,'Sarkan atkı sıcak uca değer.'],['karton','Karton yığını',0,'Kâğıt sıcak uçtan tutuşabilir.']],tip:'Gözü koru, sıcağı sabitle, yalnız çalışma.',neden:'Masa hazır, artık güvenli.'},
+ {t:'oyna',q:'Lehim öncesi güvenli çalışma eşyalarını seç.',guvenlik:true,sahne:'topla',liste:[['gozlukk','Gözlük',1],['yetiskin','Yanında büyük',1],['stand','Havya standı',1],['pil','Takılı pil',0,'Önce pil çıkar, devrede elektrik kalmasın.'],['atki','Atkı',0,'Sarkan atkı sıcak uca değer.'],['karton','Karton yığını',0,'Kâğıt sıcak uçtan tutuşabilir.']],tip:'Gözlük, havya standı ve yetişkin gerekli.',neden:'Güvenli çalışma için gerekli önlemler alındı.'},
  {t:'kelime',ad:'Lehim',p:'Kolay eriyen metal tel. Soğuyunca kabloyu tutar, elektriği de geçirir.',res:'lehimtel'},
  {t:'kelime',ad:'Havya',p:'Lehimi eriten alet. Ucu fırından bile sıcaktır, büyüğün tutar.',res:'havya'},
  {t:'sor',q:'Hangisi kabloyu hem tutar hem elektriği geçirir?',opts:[['lehimtel','Lehim'],['bant','Bant']],a:0,neden:'Lehim metaldir, elektriği geçirir. Bant geçirmez.',tip:'Hangisi metal?'},
- {t:'sor',q:'Havyanın işi bitti. Nereye konur?',guvenlik:true,opts:[['stand','Standına'],['tahta','Masanın üstüne']],a:0,neden:'Sıcak uç masayı ve kabloları yakar.',tip:'Sıcak tencere nereye konur?'},
- {t:'oyna',boss:true,q:'Büyüğün havyayı tutuyor. Kaç saniye ısıtsın?',sahne:'lehimle',sn:3,sec:[1,3,10],tip:'Az olursa yapışmaz, çok olursa yanar.',neden:'3 saniye: lehim yayıldı, LED yandı!'}]});
+ {t:'sor',q:'Sıcak havya nereye konur?',guvenlik:true,opts:[['stand','Standına'],['tahta','Masanın üstüne']],a:0,neden:'Sıcak uç masayı ve kabloları yakar.',tip:'Sıcak tencere nereye konur?'},
+ {t:'oyna',boss:true,q:'Oyunda yetişkin kaç saniye lehim yapsın?',sahne:'lehimle',sn:3,sec:[1,3,10],tip:'Az olursa yapışmaz, çok olursa yanar.',neden:'3 saniye: lehim yayıldı, LED yandı!'}]});
 
 dersYaz('ekl2',{v:2,title:'Doğru an',is:'Az da olmaz, çok da!',ogren:[['lehimtop','Az: top gibi'],['lehimiyi','Tam: parlak dağ'],['lehimyanik','Çok: yanık']],ex:[
- {t:'sor',q:'Yalnız 1 saniye ısıttık. Lehim nasıl kalır?',sahne:'lehimle',sn:3,sec:[1,3,10],bas0:1,opts:[['lehimtop','Top gibi'],['lehimiyi','Dağ gibi']],a:0,oynat:['git'],sure:3300,neden:'Yayılamadı. Buna soğuk lehim denir, kolay kopar.',tip:'Az ısınan yağ tavaya yayılır mı?'},
- {t:'oyna',q:'Bu kez doğru süreyi sen söyle.',sahne:'lehimle',sn:3,sec:[1,3,10],tip:'Lehim küçük bir dağ gibi yayılsın.',neden:'Parlak ve yayılmış: iyi lehim.'},
+ {t:'sor',q:'Oyunda 1 saniye ısıttık. Lehim nasıl görünür?',sahne:'lehimle',sn:3,sec:[1,3,10],bas0:1,opts:[['lehimtop','Top gibi'],['lehimiyi','Dağ gibi']],a:0,oynat:['git'],sure:3300,neden:'Yayılamadı. Buna soğuk lehim denir, kolay kopar.',tip:'Az ısınan yağ tavaya yayılır mı?'},
+ {t:'oyna',q:'Oyundaki lehim için doğru süreyi seç.',sahne:'lehimle',sn:3,sec:[1,3,10],tip:'Lehim küçük bir dağ gibi yayılsın.',neden:'Parlak ve yayılmış: iyi lehim.'},
  {t:'sor',q:'Hangisi iyi lehim?',opts:[['lehimtop','Birinci'],['lehimiyi','İkinci'],['lehimyanik','Üçüncü']],sabit:1,a:1,neden:'Parlak, kenarları yayılmış, küçük bir dağ gibi.',tip:'Parlak olanı ara.'},
  {t:'sor',q:'Kabloyu oynatınca LED yanıp sönüyor. Neden?',res:'led',opts:['Lehim tam tutmamış','Pil fazla dolu'],a:0,neden:'Gevşek lehim yolu bir açar bir kapar.',tip:'Oynatınca ne kopup birleşiyor?'},
- {t:'sor',q:'İki komşu bacağın lehimi birleşmiş. Pil takılırsa?',guvenlik:true,res:'kopruleh',opts:['Kısa devre olur','Daha sağlam olur'],a:0,neden:'Akım kısa yoldan geçer, parça ısınır.',tip:'Akım artık nereden geçebilir?'},
- {t:'oyna',boss:true,q:'Kalın kablo daha geç ısınır. Süreyi seç!',sahne:'lehimle',sn:5,sec:[2,5,15],tip:'3 saniyeden biraz fazla.',neden:'Kalın kabloya 5 saniye yetti. Usta gözü!'}]});
+ {t:'sor',q:'İki komşu bacak lehimle birleşmiş. Pil takılırsa ne olur?',guvenlik:true,res:'kopruleh',opts:['Kısa devre olur','Daha sağlam olur'],a:0,neden:'Akım kısa yoldan geçer, parça ısınır.',tip:'Akım artık nereden geçebilir?'},
+ {t:'oyna',boss:true,q:'Oyunda kalın kablo için süreyi seç.',sahne:'lehimle',sn:5,sec:[2,5,15],tip:'3 saniyeden biraz fazla.',neden:'Oyunda 5 saniye yeterli oldu.'}]});
 
 dersYaz('ekl3',{v:2,title:'Tak çıkar: konnektör',is:'Her gün sökülen pil lehimlenir mi?',ogren:[['soket','Tek yönde girer'],['kablo','Kırmızı: artı'],['parmak','Gövdesinden tut']],ex:[
  {t:'oyna',q:'Konnektörü doğru çevir, tak.',sahne:'soket',ters:1,tip:'Sarı tırnak üste, kırmızı kırmızıya.',neden:'Tık! Yerine oturdu.'},
  {t:'kelime',ad:'Konnektör',p:'Kabloyu söküp takmayı sağlar. Tırnağı ters takılmasını önler.',res:'soket'},
  {t:'sor',q:'Robotun pilini her gün söküp şarj ediyorsun. Nasıl bağlarsın?',opts:[['soket','Konnektörle'],['lehimtel','Lehimle']],a:0,neden:'Lehim her seferinde sökülmez, konnektör tık diye çıkar.',tip:'Hangisi kolay çıkar?'},
- {t:'sor',q:'Tırnak ters duruyor. İtersek girer mi?',sahne:'soket',ters:1,opts:[['evet','Evet'],['hayir','Hayır']],sabit:1,a:1,oynat:['tak'],sure:1100,neden:'Tırnak bunun için var. Zorlarsan kırılır.',tip:'Sarı tırnağın yerine bak.'},
- {t:'sor',q:'Kablonun plastiği soyulmuş, teli görünüyor. Ne yaparsın?',guvenlik:true,opts:[['yetiskin','Büyüğüme gösteririm'],['parmak','Elimle düzeltirim']],a:0,neden:'Çıplak tel kısa devre yapar. Büyüğün pili çıkarıp kapatır.',tip:'Çıplak tele dokunulmaz.'},
- {t:'oyna',boss:true,q:'Üç konnektör var. Ters olanı çevir, düz olanı hemen tak!',sahne:'soket',adet:3,tersler:[0,1,1],tip:'Her seferinde önce tırnağa bak.',neden:'Üçü de oturdu, hiç zorlamadın!'}]});
+ {t:'sor',q:'Konnektör ters duruyor. Zorlamadan takılır mı?',sahne:'soket',ters:1,opts:[['evet','Evet'],['hayir','Hayır']],sabit:1,a:1,oynat:['tak'],sure:1100,neden:'Tırnak bunun için var. Zorlarsan kırılır.',tip:'Sarı tırnağın yerine bak.'},
+ {t:'sor',q:'Kablonun çıplak teli görünüyor. Ne yaparsın?',guvenlik:true,opts:[['yetiskin','Büyüğüme gösteririm'],['parmak','Elimle düzeltirim']],a:0,neden:'Çıplak tel kısa devre yapar. Büyüğün pili çıkarıp kapatır.',tip:'Çıplak tele dokunma, yetişkine haber ver.'},
+ {t:'oyna',boss:true,q:'Üç konnektörü doğru yönde tak.',sahne:'soket',adet:3,tersler:[0,1,1],tip:'Her seferinde önce tırnağa bak.',neden:'Üçü de oturdu, hiç zorlamadın!'}]});
 
 dersYaz('eklg',{v:2,title:'Görev: Kopan kablo',gorev:{h:'Kopan kablo',p:'Yarışa on dakika kala Çark\'ın motor kablosu koptu! Büyüğünle birlikte onar.',son:'Çark son saniyede piste yetişti!'},ogren:[['pil','Önce pil çıkar'],['lehimiyi','Lehimlettin'],['soket','Taktın']],ex:[
- {t:'sor',q:'Onarıma başlıyorsunuz. İlk iş?',guvenlik:true,opts:[['pil','Pili çıkarmak'],['havya','Havyayı ısıtmak']],a:0,neden:'Devrede elektrik varken lehim yapılmaz.',tip:'Önce güvenlik.'},
- {t:'oyna',q:'Kopan teli lehimletin. Süreyi seç.',sahne:'lehimle',sn:3,sec:[1,3,12],tip:'Ne az, ne çok.',neden:'Tel sıkıca tutundu.'},
+ {t:'sor',q:'Onarımdan önce ne yapılmalı?',guvenlik:true,opts:[['pil','Pili çıkarmak'],['havya','Havyayı ısıtmak']],a:0,neden:'Devrede elektrik varken lehim yapılmaz.',tip:'Önce güvenlik.'},
+ {t:'oyna',q:'Oyunda kopan telin lehim süresini seç.',sahne:'lehimle',sn:3,sec:[1,3,12],tip:'Ne az, ne çok.',neden:'Tel sıkıca tutundu.'},
  {t:'sor',q:'4 motor var, her birinde 2 lehim noktası. Toplam kaç?',res:'motor',opts:['6','8','16'],sabit:1,a:1,neden:'4 × 2 = 8 nokta.',tip:'İkişer ikişer say.'},
  {t:'oyna',q:'Motorların konnektörlerini tak.',sahne:'soket',adet:2,tersler:[1,0],tip:'Tırnağa bak.',neden:'İkisi de tık dedi.'},
- {t:'oyna',boss:true,q:'Çark hâlâ dönmüyor! Sinyalin durduğu yeri bul.',sahne:'sistem',zin:[['pil','Pil'],['arduino','Kart'],['surucu','Sürücü'],['soket','Soket'],['motor','Motor']],kop:[2],tip:'Yolla, ışığın durduğu yere dokun.',neden:'Bulundu, onarıldı. Çark yarışta!'}]});
+ {t:'oyna',boss:true,q:'Çark dönmüyor. Sinyalin kesildiği yeri bul.',sahne:'sistem',zin:[['pil','Pil'],['arduino','Kart'],['surucu','Sürücü'],['soket','Soket'],['motor','Motor']],kop:[2],tip:'Yolla, ışığın durduğu yere dokun.',neden:'Bulundu, onarıldı. Çark yarışta!'}]});
 
 kupaYaz('ek8',[
  {t:'sor',q:'Hangisi iyi lehim?',opts:[['lehimyanik','Birinci'],['lehimtop','İkinci'],['lehimiyi','Üçüncü']],sabit:1,a:2,neden:'Parlak, küçük bir dağ gibi.'},
  {t:'sor',q:'Sıcak havya nereye konur?',guvenlik:true,opts:[['stand','Standına'],['karton','Kartonun üstüne']],a:0,neden:'Stand sıcak ucu havada tutar.'},
  {t:'oyna',q:'Konnektörü tak.',sahne:'soket',ters:1,tip:'Tırnak üstte.',neden:'Tık!'},
- {t:'sor',q:'10 saniye ısıttık. Ne olur?',sahne:'lehimle',sn:3,sec:[1,3,10],bas0:10,opts:['Yanar, kararır','Daha parlak olur'],a:0,oynat:['git'],sure:3300,neden:'Fazla ısı kartı bozar.'},
- {t:'sor',q:'Kırmızı kablo çoğunlukla nereye gider?',res:'kablo',opts:['Artıya','Eksiye'],a:0,neden:'Kırmızı artı, siyah eksi.'},
- {t:'oyna',boss:true,q:'Doğru süreyi seç, LED yansın.',sahne:'lehimle',sn:3,sec:[1,3,8],tip:'Üçü hatırla.',neden:'Parlak lehim!'}]);
+ {t:'sor',q:'Oyunda lehimi 10 saniye ısıttık. Ne olur?',sahne:'lehimle',sn:3,sec:[1,3,10],bas0:10,opts:['Yanar, kararır','Daha parlak olur'],a:0,oynat:['git'],sure:3300,neden:'Fazla ısı kartı bozar.'},
+ {t:'sor',q:'Kırmızı kablo çoğunlukla nereye gider?',res:'kablo',opts:['Artıya','Eksiye'],a:0,neden:'Genellikle kırmızı artı, siyah eksi. Etiketi kontrol et.'},
+ {t:'oyna',boss:true,q:'Oyunda doğru lehim süresini seç.',sahne:'lehimle',sn:3,sec:[1,3,8],tip:'Üçü hatırla.',neden:'Parlak lehim!'}]);
 
 CIZGI.ekle({
 ekl1:['atolye',['Kablo yine düştü!','tuh','sad','s',['kablo 206 1 tit','motor 312 .85']],['Lehim onu tutar!','cek','think','s',['lehimtel 196 .85 zip','havya 306 1 zip']]],

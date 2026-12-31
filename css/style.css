@@ -416,10 +416,10 @@ code{font-family:var(--mono);font-size:.9em;background:var(--tessera);border:1px
 .rstar.got{animation:got .45s forwards}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes got{to{transform:scale(2) rotate(90deg);opacity:0}}
-.rbot{position:absolute;width:calc((100% - 32px) / 5);height:calc((100% - 32px) / 5);left:calc(8px + var(--x) * ((100% - 32px) / 5 + 4px));top:calc(8px + var(--y) * ((100% - 32px) / 5 + 4px));display:grid;place-items:center;transition:left .28s ease-in-out,top .28s ease-in-out}
-.rbot>div{width:94%;transform:rotate(calc(var(--r) * 1deg));transition:transform .26s ease-in-out}
-.rbot.bump>div{animation:bump .4s}
-.rbot.yay>div{animation:yay .7s}
+.rbot{position:absolute;width:calc((100% - 32px) / 5);height:calc((100% - 32px) / 5);left:calc(8px + var(--x) * ((100% - 32px) / 5 + 4px));top:calc(8px + var(--y) * ((100% - 32px) / 5 + 4px));display:grid;place-items:center;transition:left .17s ease-in-out,top .17s ease-in-out}
+.rbot>div{width:94%;transform:rotate(calc(var(--r) * 1deg));transition:transform .16s ease-in-out}
+.rbot.bump>div{animation:bump .24s}
+.rbot.yay>div{animation:yay .32s}
 @keyframes bump{30%{translate:0 -4px}50%{translate:3px 0}70%{translate:-3px 0}}
 @keyframes yay{40%{scale:1.3}}
 .pbuild{display:grid;gap:12px}

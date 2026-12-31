@@ -92,20 +92,20 @@ dersYaz('ual1',{v:2,title:'Oyun bir döngüdür',is:'İlk oyununu yap, sonra oyn
  {t:'kelime',ad:'Kare',p:'Ekrandaki tek bir resim. Hızla değişince hareket olur.',res:'filmserit'},
  {t:'sor',q:'Oyun saniyede 60 kare çiziyor. 2 saniyede kaç kare?',res:'filmserit',opts:['62','120','30'],a:1,sabit:1,neden:'60 + 60 = 120 kare.',tip:'Her saniye için 60 ekle.'},
  {t:'kelime',ad:'Oyun döngüsü',p:'Tuşa bak, hesapla, çiz. Oyun bunu durmadan yapar.',res:'oyundongu'},
- {t:'sor',q:'Döngü çizmeyi unuttu. Oyuncu ne görür?',res:'oyundongu',opts:['Donmuş bir resim','Daha hızlı bir oyun'],a:0,neden:'Yeni kare gelmezse eski resim ekranda kalır.',tip:'Hareketi görmeni ne sağlıyordu?'},
+ {t:'sor',q:'Oyun yeni kare çizmezse oyuncu ne görür?',res:'oyundongu',opts:['Donmuş bir resim','Daha hızlı bir oyun'],a:0,neden:'Yeni kare gelmezse eski resim ekranda kalır.',tip:'Hareketi görmeni ne sağlıyordu?'},
  ks('İlk oyunun! Zıplama gücünü seç, 3 engel geç.',{boss:true,ayar:{hiz:5,yercekimi:8},sec:{ziplama:[3,8]},hedef:3,tip:'Çark engelden daha yükseğe çıkmalı.',neden:'Sayıyı sen seçtin, oyunu sen oynadın!'})]});
 
 dersYaz('ual2',{v:2,title:'Yer çekimi ve zıplama',is:'Çark uçup gitmesin!',ogren:[['kosan','Zıpla: hız yukarı'],['py:hiz - 2','Yer çekimi hızı azaltır'],['engel','Tam boyda zıpla']],ex:[
  ks('Yer çekimini seç, Çark uçup gitmesin.',{ayar:{hiz:5,ziplama:8},sec:{yercekimi:[1,8]},hedef:2,tip:'Yer çekimi Çark\'ı aşağı çeker.',neden:'Güçlü yer çekimi Çark\'ı geri indirdi.'}),
- {t:'kelime',ad:'Yer çekimi',p:'Oyunda bir sayıdır. Zıplayan her şeyi aşağı çeker.',sahne:'kosu',ayar:{hiz:5,yercekimi:8,ziplama:8},hedef:1,oynat:['git'],sure:3000},
- {t:'sor',q:'Yer çekimi 8\'den 14\'e çıktı. Çark nasıl zıplar?',sahne:'kosu',ayar:{hiz:5,yercekimi:14,ziplama:8},hedef:1,cizgi:8,oynat:['git'],sure:3200,opts:['Daha alçak','Daha yüksek'],a:0,neden:'Daha güçlü çekildi, çizgiye ulaşamadı.',tip:'Yer çekimi hangi yöne çeker?'},
+ {t:'kelime',ad:'Yer çekimi',p:'Oyunda cisimleri aşağı çeken etkidir.',sahne:'kosu',ayar:{hiz:5,yercekimi:8,ziplama:8},hedef:1,oynat:['git'],sure:3000},
+ {t:'sor',q:'Oyundaki yer çekimi arttı. Çark nasıl zıplar?',sahne:'kosu',ayar:{hiz:5,yercekimi:14,ziplama:8},hedef:1,cizgi:8,oynat:['git'],sure:3200,opts:['Daha alçak','Daha yüksek'],a:0,neden:'Daha güçlü çekildi, çizgiye ulaşamadı.',tip:'Yer çekimi hangi yöne çeker?'},
  o1('Yer çekimi yukarı hızı azaltsın, ekranda 4 yazsın.',{prg:['hiz = 6','hiz = hiz {0} 2','print(hiz)'],dogru:['-'],sec:['+','-','*'],dun:'kutu',kutu:['hiz'],tip:'6\'dan 4\'e nasıl inersin?',neden:'Her karede hız biraz azalır.'}),
  so('Çark önce 6, sonra 4 yükseldi. y kaç?',{prg:['y = 0','y = y + 6','y = y + 4','print(y)'],dun:'kutu',kutu:['y']},['6','10','24'],1,'Önce 6, sonra 4 yükseldi: 10.',{sabit:1,tip:'İki yükselişi topla.'}),
  ks('İki sayıyı da sen seç, 3 engel geç.',{boss:true,ayar:{hiz:5},sec:{yercekimi:[1,8],ziplama:[3,8]},hedef:3,tip:'Çark hem engeli aşmalı hem de yere inmeli.',neden:'Zıplaması tam ayarında bir oyun yaptın!'})]});
 
 dersYaz('ual3',{v:2,title:'Çarpışma ve puan',is:'Çarptı mı, geçti mi? Oyun nereden bilir?',ogren:[['carpisma','Kutular değdi mi?'],['py:if','if ile sorarız'],['altin','Geçince puan artar']],ex:[
  ks('Engeller çok hızlı. Hızı ayarla, 3 engel geç.',{ayar:{yercekimi:8,ziplama:8},sec:{hiz:[6,20]},hedef:3,tip:'Çark\'ın inip yeniden zıplamasına zaman kalmalı.',neden:'Çark\'ın zıplamaya zamanı kaldı.'}),
- {t:'kelime',ad:'Çarpışma',p:'Her şeyin çevresinde görünmez bir kutu var. Kutular değerse çarpışma olur.',res:'carpisma'},
+ {t:'kelime',ad:'Çarpışma',p:'Nesnelerin görünmez sınırları değerse oyun çarpışmayı algılar.',res:'carpisma'},
  so('Engel 40\'ta. Ekranda ne yazar?',{prg:['engel_x = 40','if engel_x < 50:','    print("Çarptı")','else:','    print("Geçti")']},['Çarptı','Geçti'],0,'40, 50\'den küçük. Koşul doğru.',{tip:'40 küçük mü 50\'den?'}),
  o1('3 engel geçildi, puan 30 olsun.',{prg:['puan = 0','for i in range(3):','    puan = puan + {0}','print(puan)'],dogru:['10'],sec:['3','10','30'],tip:'Üç turda 30 olacak.',neden:'10, 20, 30. Her engel 10 puan.'}),
  so('5 engel geçtik ama satır yanlış. Ekranda ne yazar?',{prg:['puan = 0','for i in range(5):','    puan = 1','print(puan)']},['1','5','0'],0,'Her turda yeniden 1 oldu. Artması için puan + 1 gerek.',{sabit:1,tip:'puan = 1 ekler mi, yerine mi yazar?'}),

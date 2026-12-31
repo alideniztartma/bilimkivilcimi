@@ -53,16 +53,16 @@ OYN.sinyal={yuk:ex=>ex.izle?200:286,kes:()=>196,ip:'Dilimlere dokun: 1 yürütü
 /* ================= DERSLER ================= */
 const EH=[['evet','Evet'],['hayir','Hayır']];
 dersYaz('ek07',{v:2,title:'Direnç ve Kondansatör',is:'Akımı kıs, enerjiyi biriktir!',ogren:[['direnc','Akımı azaltır'],['kondansator','Enerji biriktirir'],['led:on','LED güvende']],ex:[
- {t:'oyna',q:'Gece fotoğrafı çek. Doldur, dolunca patlat!',sahne:'flas',atis:1,tip:'Gösterge kırmızı çizgiye gelsin.',neden:'Enerji birikti, sonra bir anda ışık oldu.'},
+ {t:'oyna',q:'Flaşı doldur, gece fotoğrafı çek.',sahne:'flas',atis:1,tip:'Gösterge kırmızı çizgiye gelsin.',neden:'Enerji birikti, sonra bir anda ışık oldu.'},
  {t:'kelime',ad:'Kondansatör',p:'Enerjiyi biriktirir, gerekince bir anda verir.',res:'kondansator'},
- {t:'oyna',q:'LED güzelce yansın ama bozulmasın. Direnci seç.',sahne:'kisici',volt:5,sec:[0,300,10000],hedef:300,tip:'Hiç yoksa çok akım gelir, çok büyükse az.',neden:'300 Ω akımı tam kararında tuttu.'},
+ {t:'oyna',q:'LED’i güvenle yakacak direnci seç.',sahne:'kisici',volt:5,sec:[0,300,10000],hedef:300,tip:'Hiç yoksa çok akım gelir, çok büyükse az.',neden:'300 Ω akımı tam kararında tuttu.'},
  {t:'kelime',ad:'Direnç',p:'Akımın geçişini zorlaştırır, akımı azaltır. Birimi ohm (Ω).',res:'direnc'},
  {t:'sor',q:'LED\'i dirençsiz bağladık. Ne olur?',sahne:'kisici',volt:5,sec:[0],hedef:300,bas0:0,opts:['Bir an parlar, bozulur','Güzelce yanar'],a:0,oynat:['git'],sure:1700,neden:'Akımı kısan bir şey yoktu, LED fazla akımdan yandı.',tip:'Musluğu sonuna kadar açmak gibi.'},
  {t:'sor',q:'Bu kez kocaman bir direnç taktık. LED nasıl yanar?',sahne:'kisici',volt:5,sec:[10000],hedef:300,bas0:10000,opts:['Çok sönük','Çok parlak'],a:0,oynat:['git'],sure:1500,neden:'Direnç büyüdükçe akım azalır.',tip:'Musluğu iyice kısarsan su nasıl akar?'},
- {t:'oyna',boss:true,q:'Pil güçlendi: 9 V! Yeni direnci bul.',sahne:'kisici',volt:9,sec:[100,300,500,9000],hedef:500,tip:'Pil güçlenince direnç de büyümeli.',neden:'Daha güçlü pile daha büyük direnç.'}]});
+ {t:'oyna',boss:true,q:'Pil 9 V oldu. Uygun direnci seç.',sahne:'kisici',volt:9,sec:[100,300,500,9000],hedef:500,tip:'Pil güçlenince direnç de büyümeli.',neden:'Daha güçlü pile daha büyük direnç.'}]});
 
 dersYaz('ek08',{v:2,title:'LED ve Diyot',is:'Akım neden tek yönden geçiyor?',ogren:[['kapitek','Tek yönlü kapı'],['led:on','Uzun bacak artıya'],['direnc','Direnci unutma']],ex:[
- {t:'oyna',q:'Lamba yansın. Kapıyı doğru yöne çevir.',sahne:'gecit',ters:1,tip:'Üçgenin ucu lambaya baksın.',neden:'Kapı açıldı, akım lambaya ulaştı.'},
+ {t:'oyna',q:'Diyodu doğru yöne çevir, lambayı yak.',sahne:'gecit',ters:1,tip:'Üçgenin ucu lambaya baksın.',neden:'Kapı açıldı, akım lambaya ulaştı.'},
  {t:'kelime',ad:'Diyot',p:'Akımı yalnız bir yönde geçiren kapı.',sahne:'gecit',ters:0,oynat:['git'],sure:1700},
  {t:'sor',q:'Diyot ters duruyor. Pili bağlayınca ne olur?',sahne:'gecit',ters:1,opts:['Lamba yanar','Akım kapıda kalır'],a:1,oynat:['git'],sure:1500,neden:'Ters diyot akımı geçirmez.',tip:'Kapı akımın geldiği yöne mi bakıyor?'},
  {t:'kelime',ad:'LED',p:'Işık veren diyot. Uzun bacağı pilin artısına bağlanır.',res:'led:on'},
@@ -78,17 +78,17 @@ dersYaz('ek09',{v:2,title:'Transistör',is:'Minik bir sinyal, koca motoru nasıl
  {t:'oyna',boss:true,q:'Kedi yoldan geçiyor. Robotu durdur, sonra bayrağa ulaştır.',sahne:'sinyal',n:6,yol:3,kedi:[1,2],nerede:2,tip:'Kedi geçerken 0 ver, gidince 1.',neden:'Durdu, bekledi, yürüdü. Hepsi 0 ve 1 ile!'}]});
 
 dersYaz('ekg3',{v:2,title:'Görev: Bozuk oyuncak',gorev:{h:'Bozuk oyuncak',p:'Küçük kardeşin oyuncak arabası sustu: farı yanmıyor, motoru dönmüyor. Onar bakalım.',son:'Araba yeniden yolda, kardeşin çok sevindi!'},ogren:[['led:on','Farı yaktın'],['transistor','Motoru döndürdün'],['bir','Komut verdin']],ex:[
- {t:'oyna',q:'Farın yönü ters. Çevir, yak.',sahne:'gecit',ters:1,led:1,tip:'Üçgenin ucu akımın gittiği yöne.',neden:'Far yandı!'},
+ {t:'oyna',q:'Farın LED’i ters. Doğru yöne çevir.',sahne:'gecit',ters:1,led:1,tip:'Üçgenin ucu akımın gittiği yöne.',neden:'Far yandı!'},
  {t:'oyna',q:'Far yine bozulmasın. Doğru direnci tak.',sahne:'kisici',volt:6,sec:[0,400,10000],hedef:400,tip:'Ne hiç, ne de çok büyük.',neden:'Akım kısıldı, far güvende.'},
- {t:'oyna',q:'Motor kartın sinyalini duysun.',sahne:'transistor',tip:'Araya elektronik düğme koy.',neden:'Transistör motoru pilden besledi.'},
- {t:'sor',q:'Motora hep 0 geliyor. Araba ne yapar?',res:'sifir',opts:['Durur','Hızlanır','Geri gider'],a:0,neden:'0, “dur” demek.',tip:'0 ne demekti?'},
+ {t:'oyna',q:'Kartın sinyaliyle motoru çalıştır.',sahne:'transistor',tip:'Araya elektronik düğme koy.',neden:'Transistör motoru pilden besledi.'},
+ {t:'sor',q:'Motora hep 0 sinyali geliyor. Araba ne yapar?',res:'sifir',opts:['Durur','Hızlanır','Geri gider'],a:0,neden:'0, “dur” demek.',tip:'0 ne demekti?'},
  {t:'oyna',boss:true,q:'Son deneme! Kediyi bekle, bayrağa var.',sahne:'sinyal',n:6,yol:4,kedi:[2,3],nerede:3,tip:'Kediye varmadan dur, geçince devam et.',neden:'Oyuncak tamir oldu!'}]});
 
 kupaYaz('ek3',[
  {t:'sor',q:'LED\'in akımını hangisi kısar?',opts:[['direnc','Direnç'],['pil','Pil'],['kablo','Kablo']],a:0,neden:'Direnç akımı azaltır.'},
  {t:'sor',q:'Kondansatör ne yapar?',res:'kondansator',opts:['Enerji biriktirir','Işık verir','Akımı ölçer'],a:0,neden:'Biriktirir, sonra bir anda verir.'},
  {t:'sor',q:'Diyot ters. Lamba yanar mı?',sahne:'gecit',ters:1,opts:EH,sabit:1,a:1,oynat:['git'],sure:1500,neden:'Ters diyot akımı geçirmez.'},
- {t:'oyna',q:'LED kararında yansın.',sahne:'kisici',volt:5,sec:[0,250,9000],hedef:250,tip:'Ortadakini dene.',neden:'Tam kararında.'},
+ {t:'oyna',q:'LED’i güvenle yakacak direnci seç.',sahne:'kisici',volt:5,sec:[0,250,9000],hedef:250,tip:'Ortadakini dene.',neden:'Tam kararında.'},
  {t:'sor',q:'Büyük motorun gücü nereden gelir?',opts:[['pil','Pilden'],['arduino','Kartın sinyalinden']],a:0,neden:'Sinyal yalnız kapıyı açar, güç pildedir.'},
  {t:'oyna',boss:true,q:'Kediyi bekle, bayrağa ulaş.',sahne:'sinyal',n:6,yol:3,kedi:[0,1],nerede:1,tip:'Kedi hemen önünde, önce bekle.',neden:'Sabırlı robot!'}]);
 

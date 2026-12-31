@@ -31,10 +31,10 @@ OYN.kolrobot={yuk:ex=>ex.sec?298:232,kes:()=>220,ip:'Arkaya ağırlık koy, sonr
 /* ================= DERSLER ================= */
 const EH=[['evet','Evet'],['hayir','Hayır']],TK=['..*','.R.','...'];
 dersYaz('mkr1',{v:2,title:'Sürüş Sistemi',is:'İki motorla robotu her yere sür!',ogren:[['ok:yukari','İkisi ileri: düz'],['donsag','Zıt yön: döner'],['teker','Tur yolu verir']],ex:[
- {t:'oyna',q:'İki motoru da ileri ver, robot yıldıza gitsin.',sahne:'tank',yon:0,en:2,harita:['.*.','...','.R.'],tip:'İki yan aynı yönde dönerse robot düz gider.',neden:'İki yan birlikte döndü, robot düz gitti.'},
- {t:'sor',q:'Sol motor ileri, sağ motor geri. Robot ne yapar?',sahne:'tank',yon:0,en:9,harita:TK,kur:['Lu','Rd'],kes:222,opts:[['ok:yukari','Düz gider'],['donsag','Sağa döner'],['donsol','Sola döner']],sabit:1,a:1,oynat:['git'],sure:1300,neden:'Sol yan öne, sağ yan arkaya gitti. Robot yerinde sağa döndü.',tip:'Sol omzunu öne, sağ omzunu arkaya it. Nereye döndün?'},
- {t:'kelime',ad:'Yerinde dönüş',p:'İki yan zıt yönde dönünce robot olduğu yerde döner.',sahne:'tank',yon:0,en:9,harita:TK,oynat:['Ld','Ru','git'],sure:1300},
- {t:'sor',q:'Teker bir turda 30 cm gidiyor. 3 turda kaç cm?',sahne:'turyol',bir:30,tur:3,opts:['33 cm','60 cm','90 cm'],sabit:1,a:2,oynat:['git'],sure:2600,neden:'30 + 30 + 30 = 90 cm.',tip:'Her tur yola bir iz daha ekler.'},
+ {t:'oyna',q:'İki motoru da ileri çalıştır, robot yıldıza ulaşsın.',sahne:'tank',yon:0,en:2,harita:['.*.','...','.R.'],tip:'İki yan aynı yönde dönerse robot düz gider.',neden:'İki yan birlikte döndü, robot düz gitti.'},
+ {t:'sor',q:'Sol motor ileri, sağ motor geri dönüyor. Robot ne yapar?',sahne:'tank',yon:0,en:9,harita:TK,kur:['Lu','Rd'],kes:222,opts:[['ok:yukari','Düz gider'],['donsag','Sağa döner'],['donsol','Sola döner']],sabit:1,a:1,oynat:['git'],sure:1300,neden:'Sol yan öne, sağ yan arkaya gitti. Robot yerinde sağa döndü.',tip:'Sol omzunu öne, sağ omzunu arkaya it. Nereye döndün?'},
+ {t:'kelime',ad:'Yerinde dönüş',p:'İki teker aynı hızda, ters yönlerde dönerse robot yerinde döner.',sahne:'tank',yon:0,en:9,harita:TK,oynat:['Ld','Ru','git'],sure:1300},
+ {t:'sor',q:'Teker bir turda 30 cm ilerliyor. 3 turda kaç cm ilerler?',sahne:'turyol',bir:30,tur:3,opts:['33 cm','60 cm','90 cm'],sabit:1,a:2,oynat:['git'],sure:2600,neden:'30 + 30 + 30 = 90 cm.',tip:'Her tur yola bir iz daha ekler.'},
  {t:'oyna',q:'Bayrak 200 cm ötede. Teker kaç tur atsın?',sahne:'turyol',bir:50,hedef:200,tip:'50, 100, 150... Bayrağa kadar say.',neden:'4 × 50 = 200 cm. Tam bayrakta durdu.',sv:[{bir:50,hedef:150,q:'Bayrak 150 cm ötede. Teker kaç tur atsın?',neden:'3 × 50 = 150 cm.'},{bir:50,hedef:200},{bir:40,hedef:200,q:'Bayrak 200 cm ötede. Teker kaç tur atsın?',tip:'40, 80, 120... Bayrağa kadar say.',neden:'5 × 40 = 200 cm.'}]},
  {t:'oyna',boss:true,q:'Engellerin çevresinden dolaş, yıldıza ulaş.',sahne:'tank',yon:0,en:5,harita:['..*','.##','R..'],tip:'Önce ileri, köşede yerinde dön.',neden:'Dönüşleri iki motorla sen yaptın!'}]});
 
@@ -42,7 +42,7 @@ dersYaz('mkr2',{v:2,title:'Toplayıcı',is:'Robot yerden topu nasıl kapar?',ogr
  {t:'oyna',q:'Silindirleri çevir, topu içeri al.',sahne:'silindir',is:'al',hiz:false,tip:'Topa değen iki yüzey de içeri doğru aksın.',neden:'Zıt dönen silindirler topu birlikte içeri itti.'},
  {t:'kelime',ad:'Toplayıcı',p:'Zıt dönen silindirlerle topu robotun içine çeker.',sahne:'silindir',is:'al',hiz:false,oynat:['Ut','As','git'],sure:2200},
  {t:'sor',q:'İki silindir de aynı yöne dönüyor. Top içeri girer mi?',sahne:'silindir',is:'al',hiz:false,kur:['Us','As'],kes:216,opts:EH,sabit:1,a:1,oynat:['git'],sure:1700,neden:'Biri içeri, öteki dışarı itti. Top yerinde döndü.',tip:'Topa değen iki yüzey aynı yana mı gidiyor?'},
- {t:'sor',q:'İkisini de ters çevirdik. Top ne yapar?',sahne:'silindir',is:'at',hiz:false,kur:['Us','At'],kes:216,opts:['İçeri girer','Dışarı fırlar'],a:1,oynat:['git'],sure:1700,neden:'Yönler ters dönünce top da ters yöne gitti.',tip:'İçeri alan dönüşün tam tersi.'},
+ {t:'sor',q:'İki silindiri de ters çevirdik. Top ne yapar?',sahne:'silindir',is:'at',hiz:false,kur:['Us','At'],kes:216,opts:['İçeri girer','Dışarı fırlar'],a:1,oynat:['git'],sure:1700,neden:'Yönler ters dönünce top da ters yöne gitti.',tip:'İçeri alan dönüşün tam tersi.'},
  {t:'sor',q:'Top silindirde sıkıştı. İlk ne yaparsın?',guvenlik:true,opts:[['dugme','Gücü keserim'],['parmak','Elimi uzatırım']],a:0,neden:'Dönen silindir parmağı içeri çeker. Önce güç kesilir, sonra bir büyükle çıkarılır.',tip:'Silindir dönerken el uzatılmaz.'},
  {t:'oyna',boss:true,q:'Pas zamanı! Topu dışarı hızla fırlat.',sahne:'silindir',is:'at',hiz:true,tip:'İçeri alan yönlerin tersini seç, hızlıya bas.',neden:'Ters yön ve hız: harika pas!'}]});
 
@@ -51,21 +51,21 @@ dersYaz('mkr3',{v:2,title:'Kol ve Asansör',is:'Robot ağır kutuyu yükseğe na
  {t:'sor',q:'Arkada hiç ağırlık yok. Kol uzanınca ne olur?',sahne:'kolrobot',uzun:2,yuk2:1,arka:0,opts:['Öne devrilir','Sapasağlam durur'],a:0,oynat:['uzat'],sure:2000,neden:'Yük öne gitti, onu tutacak ağırlık yoktu.',tip:'Kol uzadıkça yük tekerleklerin önüne geçer.'},
  {t:'kelime',ad:'Karşı ağırlık',p:'Öbür yana konur, yükü dengeler, motorun işi kolaylaşır.',sahne:'kolrobot',uzun:1,yuk2:1,arka:1,oynat:['uzat'],sure:1700},
  {t:'kelime',ad:'Asansör',p:'Yükü ip ya da zincirle dümdüz yukarı taşır.',res:'asansor'},
- {t:'sor',q:'Asansörde 8 N yükü iki ip taşıyor. Kaç N yeter?',sahne:'palanga',izle:1,n:2,yuk:8,opts:['4 N','8 N','16 N'],sabit:1,a:0,oynat:['ip'],sure:1900,neden:'8 ÷ 2 = 4 N. İpler yükü paylaştı.',tip:'Yükü ip sayısına böl.'},
- {t:'oyna',boss:true,q:'Kol iki kat uzadı, iki kutu var. Robotu dengele.',sahne:'kolrobot',uzun:2,yuk2:2,sec:1,tip:'Kol iki kat uzunsa her kutu iki ağırlık ister.',neden:'Uzak yük daha çok devirir. Dört ağırlık tam yetti.'}]});
+ {t:'sor',q:'Asansörde 8 N ağırlığındaki yükü iki ip taşıyor. Kaç N yeter?',sahne:'palanga',izle:1,n:2,yuk:8,opts:['4 N','8 N','16 N'],sabit:1,a:0,oynat:['ip'],sure:1900,neden:'8 ÷ 2 = 4 N. İpler yükü paylaştı.',tip:'Yükü ip sayısına böl.'},
+ {t:'oyna',boss:true,q:'Kol iki kat uzadı ve iki kutu taşıyor. Robotu dengele.',sahne:'kolrobot',uzun:2,yuk2:2,sec:1,tip:'Kol iki kat uzunsa her kutu iki ağırlık ister.',neden:'Uzak yük daha çok devirir. Dört ağırlık tam yetti.'}]});
 
 dersYaz('mkrg',{v:2,title:'Görev: Maç robotu',gorev:{h:'Maç robotu',p:'Final maçı bugün. Robot topa sürecek, topu kapacak, sepete koyacak.',son:'Maç bitti, kupa sizin!'},ogren:[['donsag','Sürdün'],['silindir','Topladın'],['asansor','Yükselttin']],ex:[
  {t:'oyna',q:'Engellere çarpmadan topa git.',sahne:'tank',yon:0,en:6,harita:['.*','.#','R.'],tip:'Düz git, köşede yerinde dön.',neden:'Robot topun başında!'},
  {t:'oyna',q:'Topu yakala. Silindirlerin yönünü ve hızını seç.',sahne:'silindir',is:'al',hiz:true,tip:'İki yüzey de içeri aksın.',neden:'Top robotun içinde!'},
- {t:'sor',q:'Sepet 6 m ötede. Robot saniyede 2 m gidiyor. Kaç saniye?',res:'saat',opts:['3 saniye','4 saniye','12 saniye'],sabit:1,a:0,neden:'2 + 2 + 2 = 6 m. Üç saniyede varır.',tip:'2, 4, 6... Kaç kez saydın?'},
- {t:'sor',q:'Kol topla öne uzanacak, arkada ağırlık var. Ne olur?',sahne:'kolrobot',uzun:1,yuk2:1,arka:1,opts:['Devrilir','Dengede kalır'],a:1,oynat:['uzat'],sure:1600,neden:'Karşı ağırlık yükü dengeledi.',tip:'Önde bir kutu, arkada bir ağırlık.'},
- {t:'oyna',boss:true,q:'Asansör geç kaldı. Çıkışı 3 kat hızlandır!',sahne:'dislioran',motor:48,hedef:3,secim:[12,16,24],ne:'hizli',tip:'Hızlanmak için çıkış dişlisi küçülür: 48 ÷ 3.',neden:'16 dişli çıkış 3 kat hızlı döndü. Sayı oldu!'}]});
+ {t:'sor',q:'Sepet 6 m uzakta. Robot saniyede 2 m gidiyor. Kaç saniyede ulaşır?',res:'saat',opts:['3 saniye','4 saniye','12 saniye'],sabit:1,a:0,neden:'2 + 2 + 2 = 6 m. Üç saniyede varır.',tip:'2, 4, 6... Kaç kez saydın?'},
+ {t:'sor',q:'Robotun kolu topla öne uzanıyor, arkada ağırlık var. Devrilir mi?',sahne:'kolrobot',uzun:1,yuk2:1,arka:1,opts:['Devrilir','Dengede kalır'],a:1,oynat:['uzat'],sure:1600,neden:'Karşı ağırlık yükü dengeledi.',tip:'Önde bir kutu, arkada bir ağırlık.'},
+ {t:'oyna',boss:true,q:'Asansör geç kaldı. Çıkış dişlisini 3 kat hızlandır!',sahne:'dislioran',motor:48,hedef:3,secim:[12,16,24],ne:'hizli',tip:'Hızlanmak için çıkış dişlisi küçülür: 48 ÷ 3.',neden:'16 dişli çıkış 3 kat hızlı döndü. Sayı oldu!'}]});
 
 kupaYaz('mk6',[
- {t:'sor',q:'İki motor da ileri. Robot ne yapar?',sahne:'tank',yon:0,en:9,harita:TK,kur:['Lu','Ru'],kes:222,opts:[['ok:yukari','Düz gider'],['donsag','Sağa döner'],['donsol','Sola döner']],sabit:1,a:0,oynat:['git'],sure:1300,neden:'İki yan birlikte döndü.'},
- {t:'sor',q:'Teker bir turda 20 cm gidiyor. 4 turda kaç cm?',sahne:'turyol',bir:20,tur:4,opts:['24 cm','60 cm','80 cm'],sabit:1,a:2,oynat:['git'],sure:3200,neden:'4 × 20 = 80 cm.'},
- {t:'sor',q:'Silindirler topu dışarı itiyor. İçeri almak için ne yaparsın?',res:'silindir',opts:['İkisini de ters çeviririm','İkisini de hızlandırırım'],a:0,neden:'İki yön de terse dönünce top içeri akar.'},
- {t:'sor',q:'Top sıkıştı. İlk ne yaparsın?',guvenlik:true,opts:[['dugme','Gücü keserim'],['parmak','Elimi uzatırım']],a:0,neden:'Önce güç kesilir.'},
+ {t:'sor',q:'İki motor da ileri dönüyor. Robot ne yapar?',sahne:'tank',yon:0,en:9,harita:TK,kur:['Lu','Ru'],kes:222,opts:[['ok:yukari','Düz gider'],['donsag','Sağa döner'],['donsol','Sola döner']],sabit:1,a:0,oynat:['git'],sure:1300,neden:'İki yan birlikte döndü.'},
+ {t:'sor',q:'Teker bir turda 20 cm ilerliyor. 4 turda kaç cm ilerler?',sahne:'turyol',bir:20,tur:4,opts:['24 cm','60 cm','80 cm'],sabit:1,a:2,oynat:['git'],sure:3200,neden:'4 × 20 = 80 cm.'},
+ {t:'sor',q:'Silindirler topu dışarı itiyor. İçeri almak için ne yaparsın?',res:'silindir',opts:['İkisini de ters çeviririm','İkisini de hızlandırırım'],a:0,neden:'Silindirler ters dönünce top içeri girer.'},
+ {t:'sor',q:'Top silindirlerde sıkıştı. Önce ne yaparsın?',guvenlik:true,opts:[['dugme','Gücü keserim'],['parmak','Elimi uzatırım']],a:0,neden:'Önce güç kesilir.'},
  {t:'sor',q:'Arkada ağırlık yok, kol öne uzandı. Ne olur?',sahne:'kolrobot',uzun:2,yuk2:2,arka:0,opts:['Dik durur','Öne devrilir'],a:1,oynat:['uzat'],sure:2000,neden:'Öndeki yük ağır bastı.'},
  {t:'oyna',boss:true,q:'Robotu dengele, kolu uzat.',sahne:'kolrobot',uzun:1,yuk2:3,sec:1,tip:'Her kutuya bir ağırlık.',neden:'Üç kutu, üç ağırlık!'}]);
 

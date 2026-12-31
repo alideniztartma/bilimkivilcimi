@@ -40,8 +40,8 @@ OYN.sistem={yuk:ex=>ex.izle?186:252,kes:()=>182,ip:'Sinyali yolla, ışığın d
 
 /* ================= DERSLER ================= */
 const SU=[['pil','Pil'],['nemsensor','Sensör'],['arduino','Kart'],['pompa','Pompa']],LA=[['pil','Pil'],['dugme','Düğme'],['direnc','Direnç'],['lamba','Lamba']];
-dersYaz('ek13',{v:2,title:'Devre Tasarımına Giriş',is:'Lehimlemeden önce tahtada dene!',ogren:[['simge:lamba','Şema: devrenin planı'],['bread','Sütun boydan boya bağlı'],['led:on','Önce dene, sonra yap']],ex:[
- {t:'oyna',q:'LED\'in kısa bacağını tak, sonra pili bağla.',sahne:'bread',dir:1,arti:3,eksi:5,tip:'Mavi tel hangi sütundan çıkıyor?',neden:'Kısa bacak mavi telin sütununda. Yol kapandı.'},
+dersYaz('ek13',{v:2,title:'Devre Tasarımına Giriş',is:'Lehimlemeden önce tahtada dene!',ogren:[['simge:lamba','Şema: devrenin planı'],['bread','Aynı sütundaki delikler bağlı'],['led:on','Önce dene, sonra yap']],ex:[
+ {t:'oyna',q:'LED\'in kısa bacağını tak, sonra pili bağla.',sahne:'bread',dir:1,arti:3,eksi:5,tip:'Mavi tel hangi sütundan çıkıyor?',neden:'Kısa bacak mavi tele bağlandı, devre tamamlandı.'},
  {t:'kelime',ad:'Breadboard',p:'Lehimsiz deneme tahtası. Aynı sütundaki delikler içeriden bağlıdır.',res:'bread'},
  {t:'sor',q:'İki bacak da aynı sütunda. LED yanar mı?',sahne:'bread',dir:1,arti:3,eksi:6,bas0:3,opts:[['evet','Evet'],['hayir','Hayır']],sabit:1,a:1,oynat:['git'],sure:900,neden:'Aynı sütun tek tel gibidir, akım LED\'in içinden geçmez.',tip:'Aynı sütundaki delikler birbirine bağlı.'},
  {t:'kelime',ad:'Şema',p:'Devrenin simgelerle çizilmiş planı. Bu simge lambadır.',res:'simge:lamba'},
@@ -49,10 +49,10 @@ dersYaz('ek13',{v:2,title:'Devre Tasarımına Giriş',is:'Lehimlemeden önce tah
  {t:'oyna',boss:true,q:'Bağlantılar değişti. LED\'i yine yak!',sahne:'bread',dir:2,arti:5,eksi:8,tip:'Mavi teli izle, hangi sütunda?',neden:'Telleri izledin, yolu sen kapattın!',sv:[{dir:1,arti:4,eksi:6},{},{dir:3,arti:6,eksi:2}]}]});
 
 dersYaz('ek14',{v:2,title:'Elektronik Sistem Oluşturma',is:'Fesleğen tatilde de susuz kalmasın!',ogren:[['nemsensor','Sensör ölçer'],['arduino','Kart karar verir'],['pompa','Pompa sular']],ex:[
- {t:'oyna',q:'Pompa çalışmıyor. Sinyali yolla, durduğu yeri onar.',sahne:'sistem',zin:SU,kop:[1],tip:'Yeşil ışıkların bittiği yere bak.',neden:'Sensörün sesi artık karta ulaşıyor.'},
+ {t:'oyna',q:'Pompa çalışmıyor. Sinyalin kesildiği yeri onar.',sahne:'sistem',zin:SU,kop:[1],tip:'Yeşil ışıkların bittiği yere bak.',neden:'Sensörün sesi artık karta ulaşıyor.'},
  {t:'kelime',ad:'Sistem',p:'Birlikte tek bir işi yapan parçalar. Biri koparsa iş durur.',sahne:'sistem',zin:SU,kop:[],oynat:['git'],sure:2600},
- {t:'sor',q:'Sensör ile kart arası koptu. Pompa ne yapar?',sahne:'sistem',zin:SU,kop:[1],opts:['Çalışmaz','Yine de sular'],a:0,oynat:['git'],sure:1500,neden:'Kart toprağın kuruduğunu öğrenemez.',tip:'Karta haber gitmezse ne olur?'},
- {t:'sor',q:'Toprak ıslandı. Kart pompaya ne der?',res:'saksi',opts:['“Dur”','“Daha çok sula”'],a:0,neden:'Fazla su da bitkiye zarar verir.',tip:'Islak toprağa su gerekir mi?'},
+ {t:'sor',q:'Sensörün kartla bağlantısı koptu. Pompa çalışır mı?',sahne:'sistem',zin:SU,kop:[1],opts:['Çalışmaz','Yine de sular'],a:0,oynat:['git'],sure:1500,neden:'Kart toprağın kuruduğunu öğrenemez.',tip:'Karta haber gitmezse ne olur?'},
+ {t:'sor',q:'Toprak ıslandı. Kart pompaya hangi komutu verir?',res:'saksi',opts:['“Dur”','“Daha çok sula”'],a:0,neden:'Fazla su da bitkiye zarar verir.',tip:'Islak toprağa su gerekir mi?'},
  {t:'oyna',boss:true,q:'Pompa yalnız toprak kuruyken çalışsın.',sahne:'gun',tur:'nem',alt:30,ust:60,tip:'Islak saatlerde çalışıyorsa çizgiyi indir.',neden:'Sen tatildeyken fesleğen iyi olacak!'}]});
 
 dersYaz('ek15',{v:2,title:'Test Etme ve Geliştirme',is:'Tahmin etme, ölç!',ogren:[['olcualeti','Ölçü aleti'],['pilbos','Bitmiş pili bul'],['evet','Tek tek dene']],ex:[
@@ -67,16 +67,16 @@ dersYaz('ekg5',{v:2,title:'Görev: Bilim şenliği',gorev:{h:'Yıldız panosu',p
  {t:'oyna',q:'Önce tahtada bir yıldız LED\'i yak.',sahne:'bread',dir:2,arti:4,eksi:7,tip:'Mavi telin sütununa.',neden:'İlk yıldız parladı.'},
  {t:'sor',q:'Bir LED 20 mA çekiyor. 4 yıldız kaç mA çeker?',res:'led:on',opts:['24 mA','40 mA','80 mA'],sabit:1,a:2,neden:'20 + 20 + 20 + 20 = 80 mA.',tip:'Dört tane 20 topla.'},
  {t:'oyna',q:'Yıldızlar yalnız karanlıkta yansın.',sahne:'gun',tur:'isik',alt:35,ust:50,tip:'Gündüz yanıyorsa çizgiyi indir.',neden:'Karanlığı kendisi anlıyor.'},
- {t:'oyna',q:'Pano sustu! Sinyalin durduğu yeri onar.',sahne:'sistem',zin:[['pil','Pil'],['isiksensor','Sensör'],['arduino','Kart'],['led','Yıldız']],kop:[2],tip:'Yeşil ışıklar nerede bitiyor?',neden:'Kart yıldızlara yeniden ulaştı.'},
- {t:'oyna',boss:true,q:'İki bağlantı birden koptu! İkisini de bul.',sahne:'sistem',zin:[['pil','Pil'],['dugme','Düğme'],['isiksensor','Sensör'],['arduino','Kart'],['lamba','Pano']],kop:[0,3],tip:'Onar, yine yolla, yeniden bak.',neden:'Adım adım aradın, ikisini de buldun!'}]});
+ {t:'oyna',q:'Pano çalışmıyor. Sinyalin kesildiği yeri onar.',sahne:'sistem',zin:[['pil','Pil'],['isiksensor','Sensör'],['arduino','Kart'],['led','Yıldız']],kop:[2],tip:'Yeşil ışıklar nerede bitiyor?',neden:'Kart yıldızlara yeniden ulaştı.'},
+ {t:'oyna',boss:true,q:'İki bağlantı birden koptu! İkisini de bul.',sahne:'sistem',zin:[['pil','Pil'],['dugme','Düğme'],['isiksensor','Sensör'],['arduino','Kart'],['lamba','Pano']],kop:[0,3],tip:'Onar, sinyali tekrar gönder.',neden:'Adım adım aradın, ikisini de buldun!'}]});
 
 kupaYaz('ek5',[
  {t:'sor',q:'Breadboard\'da aynı sütundaki delikler nasıldır?',res:'bread',opts:['Birbirine bağlı','Birbirinden ayrı'],a:0,neden:'Sütunun altında metal şerit var.'},
- {t:'oyna',q:'LED\'in kısa bacağını tak, yak.',sahne:'bread',dir:1,arti:4,eksi:7,tip:'Mavi teli izle.',neden:'Yol kapandı.'},
- {t:'sor',q:'Pil 0,2 V gösterdi. Ne yaparsın?',res:'olcualeti',opts:['Pili değiştiririm','LED\'i değiştiririm'],a:0,neden:'0,2 V bitmiş pil demek.'},
- {t:'sor',q:'Sensör ile kart arası kopuk. Pompa çalışır mı?',sahne:'sistem',zin:SU,kop:[1],opts:[['evet','Evet'],['hayir','Hayır']],sabit:1,a:1,oynat:['git'],sure:1500,neden:'Haber karta ulaşmaz.'},
+ {t:'oyna',q:'LED\'in kısa bacağını tak, yak.',sahne:'bread',dir:1,arti:4,eksi:7,tip:'Mavi teli izle.',neden:'Devre tamamlandı.'},
+ {t:'sor',q:'Pilde 0,2 V ölçtün. Ne yaparsın?',res:'olcualeti',opts:['Pili değiştiririm','LED\'i değiştiririm'],a:0,neden:'0,2 V bitmiş pil demek.'},
+ {t:'sor',q:'Sensörün kartla bağlantısı kopuk. Pompa çalışır mı?',sahne:'sistem',zin:SU,kop:[1],opts:[['evet','Evet'],['hayir','Hayır']],sabit:1,a:1,oynat:['git'],sure:1500,neden:'Haber karta ulaşmaz.'},
  {t:'oyna',q:'Biten pili bul, değiştir.',sahne:'pilolc',v:[0.4,1.5,1.4],tip:'En küçük sayı.',neden:'Bulundu.'},
- {t:'oyna',boss:true,q:'Sinyalin durduğu iki yeri onar.',sahne:'sistem',zin:SU,kop:[0,2],tip:'Onar, yeniden yolla.',neden:'Sistem çalışıyor!'}]);
+ {t:'oyna',boss:true,q:'Sinyalin kesildiği iki yeri onar.',sahne:'sistem',zin:SU,kop:[0,2],tip:'Onar, yeniden yolla.',neden:'Sistem çalışıyor!'}]);
 
 CIZGI.ekle({
 ek13:['atolye',['Yapıştırdım ama yanmıyor!','tuh','sad','s',['led 250 1.15 tit']],['Önce tahtada deneyelim!','tik','cheer','s',['bread 210 1.15 zip','led:on 320 .8 zip']]],

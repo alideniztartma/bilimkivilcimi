@@ -29,7 +29,7 @@ const oku=ex=>{let o=TB.get(ex);if(o)return o;const H=ex.harita.map(l=>[...l]),Y
 const adimla=(ex,b,c)=>{const {M:H}=oku(ex);let d=b.d;if(c==='l')return{x:b.x,y:b.y,d:(d+3)%4,c};if(c==='r')return{x:b.x,y:b.y,d:(d+1)%4,c};if(c!=='f')d=OKY[c];const x=b.x+DX[d],y=b.y+DY[d];return !H[y]||!H[y][x]||H[y][x]==='#'?{x:b.x,y:b.y,d:c==='f'?d:b.d,c,v:1,vd:d}:{x,y,d:c==='f'?d:b.d,c}};
 const basla=ex=>{const {r}=oku(ex);return{x:r[0],y:r[1],d:ex.yon||0}};
 /* Programın her adımı ve sonucu. son: 'oldu' | 'carpti' | 'gecti' | 'eksik' */
-function calis(ex,p){const {Y}=oku(ex),iz=[],al=new Set();let b=basla(ex);for(let j=0;j<p.length;j++){b=Object.assign(adimla(ex,b,p[j]),{j});iz.push(b);if(b.v)return{iz,son:'carpti',x:b.x,y:b.y,d:b.d};if(Y.includes(b.x+','+b.y))al.add(b.x+','+b.y)}
+function calis(ex,p){const {Y}=oku(ex),iz=[],al=new Set();let b=basla(ex);for(let j=0;j<p.length;j++){b=Object.assign(adimla(ex,b,p[j]),{j});iz.push(b);if(b.v)return{iz,son:'carpti',x:b.x,y:b.y,d:b.d};if(Y.includes(b.x+','+b.y))al.add(b.x+','+b.y);if(ex.mod==='yaz'&&!ex.tamBitir&&Y.length&&al.size===Y.length)return{iz,son:'oldu',x:b.x,y:b.y,d:b.d}}
  return{iz,x:b.x,y:b.y,d:b.d,son:al.size===Y.length&&Y.includes(b.x+','+b.y)?'oldu':al.size===Y.length&&Y.length?'gecti':'eksik'}}
 /* En kısa yol (komut dizisi). b: başlangıç durumu, al: toplanan hedefler */
 function yolBul(ex,b,al){const {Y}=oku(ex),C=(ex.tus||(ex.don?['f','l','r']:['sag','yukari','asagi','sol'])),tam=(1<<Y.length)-1,bit=(b,m)=>{const i=Y.indexOf(b.x+','+b.y);return i<0?m:m|1<<i};b=b||basla(ex);let m0=0;(al||[]).forEach(k=>m0|=1<<Y.indexOf(k));
@@ -46,7 +46,7 @@ const robotUst=`<path d="M-9 -26L-24 -54H24L9 -26Z" fill="#FFD95C" opacity=".6"/
 OYN.yuru={olc:OL,yuk:ex=>OL(ex).H,ip:'Robot yalnızca verdiğin komutu yapar.',
  coz(ex){if(ex.mod==='canli')return yolBul(ex)||['yok-1'];if(ex.mod==='bos'){const r=bosDoldur(ex);return r?r.map(i=>'s'+i):['yok-1']}if(ex.mod==='yaz'){const b=yolBul(ex);return !b||b.length>ex.en?['yok-1']:onar(ex).concat('git')};return['git']},
  bas(ex){const b=basla(ex);return Object.assign(b,{p:(ex.prg||[]).slice(),px:b.x,py:b.y,pd:b.d*90,yol:[[b.x,b.y]],al:[],iz:[],i:0,a:0,t:0,j:-1,kir:-1,sn:-1,bek:0,q:[]})},
- bitti:(s,ex)=>!!s.ok&&s.t>.45,
+ bitti:s=>!!s.ok&&!s.mesgul,
  parmak(s,ex,m){if(s.mesgul||s.ok)return null;const g=OL(ex),X=k=>this.tx(ex,g,k),ty=g.y1+38;
   if(ex.mod==='canli'){const bas=s.x===g.r[0]&&s.y===g.r[1]&&!s.iz.length;if(!(m>=2||s.carp>1||bas&&!ex.sus))return null;const r=yolBul(ex,s,s.al);return r&&r.length?{x:X(r[0]),y:ty}:null}
   if(ex.mod==='bos'){if(m<(ex.ilk?1:2))return null;const r=bosDoldur(ex),n=ex.prg.filter((k,i)=>k==null&&s.p[i]!=null).length;return{x:X('s'+r[n]),y:ty}}
@@ -59,12 +59,12 @@ OYN.yuru={olc:OL,yuk:ex=>OL(ex).H,ip:'Robot yalnızca verdiğin komutu yapar.',
   if(ex.mod==='canli'){if(s.mesgul){if(s.q.length<3)s.q.push(k);return}s.iz=[adimla(ex,s,k)];s.i=0;s.mesgul=1;return}
   if(s.mesgul)return;
   if(k==='git'){if(!s.p.length){A.de('Program boş. Önce bir komut seç.');return}this.kos(s,A,ex);return}
-  if(ex.mod==='bos'){const i=s.p.indexOf(null);if(i<0)return;s.p[i]=ex.sec[+k.slice(1)];A.ses('pick');if(!s.p.includes(null)){s.mesgul=1;s.kur=.45}return}
+  if(ex.mod==='bos'){const i=s.p.indexOf(null);if(i<0)return;s.p[i]=ex.sec[+k.slice(1)];A.ses('pick');if(!s.p.includes(null)){s.mesgul=1;s.kur=.14}return}
   s.kir=-1;if(/^c\d/.test(k)){const i=+k.slice(1);s.sec=s.sec===i?null:i;A.ses('pick');if(s.sec!=null)A.de('Şimdi yerine gelecek komutu seç ya da sil.');return}
   if(k==='sil'){if(s.sec!=null)s.p.splice(s.sec,1);else s.p.pop();s.sec=null;A.ses('whoosh');return}
   if(s.sec!=null){s.p[s.sec]=k;s.sec=null;A.ses('pick');return}
   if(s.p.length>=ex.en){A.de('Kutular doldu. Karta dokunup değiştirebilirsin.');return}s.p.push(k);A.ses('pick')},
- kos(s,A,ex){const b=basla(ex),r=calis(ex,s.p);Object.assign(s,b,{px:b.x,py:b.y,pd:b.d*90,yol:[[b.x,b.y]],al:[],r,iz:r.iz,i:0,a:0,j:r.iz[0].j,kir:-1,sec:null,bek:.35,mesgul:1,izledi:1,acik:1});A.ses('on')},
+ kos(s,A,ex){const b=basla(ex),r=calis(ex,s.p);Object.assign(s,b,{px:b.x,py:b.y,pd:b.d*90,yol:[[b.x,b.y]],al:[],r,iz:r.iz,i:0,a:0,j:r.iz[0].j,kir:-1,sec:null,bek:.10,mesgul:1,izledi:1,acik:1});A.ses('on')},
  ciz(s,ex){const g=OL(ex),c=g.c,G=ex.gece,ust=G?'#2C3452':'#CFE0D6',alt=G?'#39436A':'#B8C9A9';let o=`<rect width="360" height="${g.H}" fill="${ust}"/><rect y="${f1(g.y1-34)}" width="360" height="${f1(g.H-g.y1+34)}" fill="${alt}"/>`+(G?[[18,90],[340,84],[22,170],[346,190],[12,250]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.500" fill="#fff"/>`).join(''):'')+`<rect x="${f1(g.x0+5)}" y="${f1(g.y0+9)}" width="${f1(g.w*c)}" height="${f1(g.h*c+5)}" rx="10" fill="#1d1a10" opacity=".25"/>`;
   const H=g.M;
   H.forEach((l,y)=>l.forEach((k,x)=>{const X=g.x0+x*c,Y=g.y0+y*c,renk=G?(x+y)%2?'#8791B5':'#A5AECB':(x+y)%2?'#E3D3AE':'#F6EDD6';o+=`<rect x="${f1(X+1)}" y="${f1(Y+7)}" width="${f1(c-2)}" height="${f1(c-2)}" rx="7" fill="${ton(renk,-.38)}" stroke="${I}" stroke-width="1.500"/><rect x="${f1(X+1)}" y="${f1(Y+1)}" width="${f1(c-2)}" height="${f1(c-3)}" rx="7" fill="${renk}" stroke="${I}" stroke-width="1.500"/>`}));
@@ -87,12 +87,12 @@ OYN.yuru={olc:OL,yuk:ex=>OL(ex).H,ip:'Robot yalnızca verdiğin komutu yapar.',
    else if(s.geri>0){s.geri-=dt;if(s.geri<=0)this.don(s,A,ex)}
    else if(s.bek>0)s.bek-=dt;
    else{const e=s.iz[s.i];if(!s.bs){s.bs=1;s.ox=s.px;s.oy=s.py;s.od=s.pd;A.ses(e.c==='l'||e.c==='r'?'tick':'tap')}
-    s.a=Math.min(1,s.a+dt/(ex.mod==='canli'?.38:.62));const p=s.a*s.a*(3-2*s.a);
+    s.a=Math.min(1,s.a+dt/(ex.mod==='canli'?.24:.30));const p=s.a*s.a*(3-2*s.a);
     if(e.v){const k=Math.sin(s.a*Math.PI)*.3;bx=DX[e.vd]*k;by=DY[e.vd]*k;bum=s.a>.4?1:0;if(s.a>.45&&!s.vs){s.vs=1;A.ses('thud')}}
     else{s.px=s.ox+(e.x-s.ox)*p;s.py=s.oy+(e.y-s.oy)*p;const h=e.c==='l'?-90:e.c==='r'?90:0;s.pd=s.od+h*p;if(!h)zip=Math.abs(Math.sin(p*Math.PI*2))*(ex.don?0:4)}
     if(s.a>=1){s.px=e.x;s.py=e.y;s.x=e.x;s.y=e.y;s.d=e.d;s.a=0;s.bs=0;s.vs=0;if(!e.v&&(e.x!==s.ox||e.y!==s.oy))s.yol.push([e.x,e.y]);const k=e.x+','+e.y;if(g.Y.includes(k)&&!s.al.includes(k)){s.al.push(k);if(g.Y.length>1||ex.mod)A.ses('coin')}
      if(ex.mod==='canli'){s.mesgul=0;s.iz=s.iz.slice();if(e.v)s.carp=(s.carp||0)+1;if(s.al.length===g.Y.length){s.ok=1;s.t=0;s.q=[]}else if(s.q.length)this.dokun(s,s.q.shift(),A,ex);A.yenile();return}
-     s.i++;s.bek=.16;if(s.i>=s.iz.length){const son=s.r.son;s.t=0;s.carpti=son==='carpti';if(s.carpti)s.kir=e.j;if(ex.hata!=null&&A.izle)s.kir=ex.hata;s.j=-1;
+     s.i++;s.bek=.06;if(s.i>=s.iz.length){const son=s.r.son;s.t=0;s.carpti=son==='carpti';if(s.carpti)s.kir=e.j;if(ex.hata!=null&&A.izle)s.kir=ex.hata;s.j=-1;
       if(son==='oldu'&&ex.mod){s.ok=1;s.mesgul=0}else if(ex.mod&&!A.izle){s.geri=1.700;A.yanlis(ex.ilk?'':ex.mod==='bos'?'Olmadı. Robot nerede şaştı, gördün mü?':SOZ[son])}else s.mesgul=0}else s.j=s.iz[s.i].j;A.yenile();return}}}
   if(s.carpti)bum=1;const X=g.hx(s.px+bx),Y=g.hy(s.py+by);T(q(svg,'bot'),`translate(${f1(X)} ${f1(Y-zip)})${ex.don?` rotate(${f1(s.pd)})`:''}`);
   const sv=s.iz[Math.min(s.i,s.iz.length-1)],b=q(svg,'bum');if(b){b.setAttribute('opacity',bum&&sv&&sv.v?1:0);if(bum&&sv&&sv.v)T(b,`translate(${f1(g.hx(s.x+DX[sv.vd]*.5))} ${f1(g.hy(s.y+DY[sv.vd]*.5))}) scale(${f1(g.c/60*10)/10})`)}
@@ -152,14 +152,14 @@ OYN.sirayap={yuk:ex=>SG(ex).H,ip:'Adımlar soldan sağa sırayla yapılır.',
  L:ex=>ex.mod==='bos'?ex.sec:ex.kart||[...isDogru(ex)],
  coz(ex){const D=isDogru(ex),K=this.L(ex);if(ex.mod==='bos')return ex.prg.map((k,i)=>k==null?'e'+K.findIndex(x=>ayni([x],[D[i]])):null).filter(Boolean);const kul=new Set();return D.map(k=>{const i=K.findIndex((x,i)=>!kul.has(i)&&ayni([x],[k]));kul.add(i);return'e'+i}).concat(ex.mod==='yaz'?'git':[])},
  bas(ex){const n=ex.mod?this.L(ex).length:0;let o=ex.mod?iaKaris(n):[];if(n>1&&o.every((v,i)=>v===i))o=o.slice(1).concat(0);return{p:(ex.prg||[]).slice(),kul:[],ord:o,L:[],u:1,i:-1,t:0,bek:0}},
- bitti:s=>!!s.ok&&s.t>.7,
+ bitti:s=>!!s.ok&&!s.mesgul,
  parmak(s,ex,m){if(s.mesgul||s.ok)return null;const K=this.L(ex),D=isDogru(ex),n=K.length,yer=i=>{const p=YR(ex,s.ord.indexOf(i));return{x:p.x,y:p.y+4}};if(ex.mod==='bos')return m<2?null:yer(+this.coz(ex)[0].slice(1));if(m<2)return null;
   if(ex.mod==='yaz'){const b=s.p.findIndex((k,i)=>!ayni([k],[D[i]]));if(b>=0&&s.p[b]!=null)return{x:SL(ex).kx(b),y:36};if(s.p.filter(Boolean).length===D.length)return YR(ex,n)}
   const bs=s.p.indexOf(null),h=D[ex.mod==='yaz'?bs<0?s.p.length:bs:s.L.length],i=K.findIndex((x,i)=>!s.kul.includes(i)&&ayni([x],[h]));return i<0?null:yer(i)},
  dokun(s,k,A,ex){if(s.ok)return;if(s.mesgul)return;const K=this.L(ex);
-  if(k==='git'){const n=ex.mod==='yaz'?isDogru(ex).length:0;if(s.p.filter(Boolean).length<n){A.de('Önce bütün adımları şeride diz.');return}s.L=[];s.i=0;s.mesgul=1;s.bek=.3;s.u=1;A.ses('on');return}
+  if(k==='git'){const n=ex.mod==='yaz'?isDogru(ex).length:0;if(s.p.filter(Boolean).length<n){A.de('Önce bütün adımları şeride diz.');return}s.L=[];s.i=0;s.mesgul=1;s.bek=.12;s.u=1;A.ses('on');return}
   if(k[0]==='c'){const i=+k.slice(1);if(s.p[i]==null)return;s.p[i]=null;s.kul[i]=null;A.ses('whoosh');return}
-  const i=+k.slice(1);if(ex.mod==='bos'){const b=s.p.indexOf(null);if(b<0)return;s.p[b]=K[i];s.kul.push(i);A.ses('pick');if(!s.p.includes(null)){s.L=[];s.i=0;s.mesgul=1;s.bek=.5}return}
+  const i=+k.slice(1);if(ex.mod==='bos'){const b=s.p.indexOf(null);if(b<0)return;s.p[b]=K[i];s.kul.push(i);A.ses('pick');if(!s.p.includes(null)){s.L=[];s.i=0;s.mesgul=1;s.bek=.18}return}
   if(s.kul.includes(i))return;const b=s.p.indexOf(null),j=b<0?s.p.length:b;s.kul[j]=i;s.p[j]=K[i];A.ses('pick');if(ex.mod==='canli'){s.i=s.p.length-1;s.mesgul=1;s.bek=0}},
  ciz(s,ex){const g=SL(ex),{h2,ust,H,z}=SG(ex),zem=f1(ust+148*z),t=!!ex.mod,w=g.n*g.cw+12;let o=`<rect width="360" height="${H}" fill="#F1E2BF"/><rect x="26" y="96" width="70" height="8" rx="3" fill="#E0C78F"/><rect x="286" y="88" width="50" height="42" rx="6" fill="#D6E9EA" stroke="#D9BE86" stroke-width="5"/><rect y="${zem}" width="360" height="${f1(H-zem)}" fill="#C99E6C"/><path d="M0 ${zem}H360" stroke="${I}" stroke-width="3"/><path d="M0 ${+zem+4}H360" stroke="#fff" stroke-width="3" opacity=".28"/><svg x="0" y="${ust}" width="360" height="${f1(200*z)}" viewBox="0 0 360 200"><g data-a="is"></g></svg>`;
   o+=`<rect x="${f1(180-w/2)}" y="7" width="${w}" height="${h2*2+16}" rx="13" fill="#2F2E24" ${S2}/>`;
@@ -170,10 +170,10 @@ OYN.sirayap={yuk:ex=>SG(ex).H,ip:'Adımlar soldan sağa sırayla yapılır.',
   return o},
  hareket(svg,s,dt,A,ex){s.t+=dt;const G=q(svg,'is'),koy=()=>{if(G)G.innerHTML=IS[ex.is].ciz(s.L,s.u,ex)};
   if(s.mesgul){if(s.geri>0){s.geri-=dt;if(s.geri<=0){s.L=[];s.u=1;s.mesgul=0;s.i=-1;if(ex.mod==='canli'){s.p=[];s.kul=[]}else if(ex.mod==='bos'){s.p=ex.prg.slice();s.kul=[]}A.yenile();return}}
-   else if(s.bek>0){const b=s.bek;s.bek-=dt;if(b>.3&&s.bek<=.3)A.yenile()}
-   else{if(s.L.length<=s.i){s.L.push(s.p[s.i]);s.u=0;A.ses('whoosh')}s.u=Math.min(1,s.u+dt/(ex.is==='bardak'&&s.p[s.i]==='sut'?1.5:1));
+   else if(s.bek>0){s.bek-=dt;if(s.bek<=0)A.yenile()}
+   else{if(s.L.length<=s.i){s.L.push(s.p[s.i]);s.u=0;A.ses('whoosh')}s.u=Math.min(1,s.u+dt/(ex.is==='bardak'&&s.p[s.i]==='sut'?1.05:.72));
     if(s.u>=1){A.ses('thud');const son=s.i>=(ex.mod==='canli'?isDogru(ex).length:s.p.length)-1;
-     if(son){s.t=0;if(!ex.mod||A.izle)s.mesgul=0;else if(ayni(s.p,isDogru(ex))){s.ok=1;s.mesgul=0;A.ses('coin')}else{s.geri=2.300;const z=IS[ex.is].soz;A.yanlis(ex.ilk?'':(z&&z(s.p.slice())||'Sıra karıştı.')+(ex.mod==='yaz'?' Karta dokun, geri al.':''))}}else if(ex.mod==='canli')s.mesgul=0;else{s.i++;s.bek=.3}A.yenile();return}}}
+     if(son){s.t=0;if(!ex.mod||A.izle)s.mesgul=0;else if(ayni(s.p,isDogru(ex))){s.ok=1;s.mesgul=0;A.ses('coin')}else{s.geri=2.300;const z=IS[ex.is].soz;A.yanlis(ex.ilk?'':(z&&z(s.p.slice())||'Sıra karıştı.')+(ex.mod==='yaz'?' Karta dokun, geri al.':''))}}else if(ex.mod==='canli')s.mesgul=0;else{s.i++;s.bek=.12}A.yenile();return}}}
   if(s.mesgul||!G||!G.firstChild)koy()}};
 RES.sonuc=v=>{const [a,b,e]=String(v).split('/'),t=IS[a],[x,y,z]=t.kirp;return `<g transform="scale(${z}) translate(${-x} ${-y})">${t.ciz(b?b.split(','):[],1,{is:a,esya:e})}</g>`};
 
@@ -196,7 +196,7 @@ dersYaz('yi1',{v:2,is:'Oklarla robotu yürütelim!',ogren:[['ok:sag','Ok yolu g�
  nerede('Robot hangisine gider?',{harita:['.a.','.Rb','...'],esya:{a:'elma',b:'top'},prg:['sag']},[[1,0,'Elma'],[2,1,'Top']],'Ok sağı gösteriyor. Robot sağa gitti.'),
  yk('Ok','Robot, okun gösterdiği yere gider.',{harita:['...','.R.','...'],prg:['yukari']},1),
  yk('Adım','Bir ok, bir adım demek.',{harita:['R..'],prg:['sag','sag']},2),
- nerede('İki ok var. Nerede durur?',{harita:['Rabc'],esya:{a:'top',b:'elma',c:'cicek'},prg:['sag','sag']},[[1,0,'Top'],[2,0,'Elma'],[3,0,'Çiçek']],'İki ok, iki adım.'),
+ nerede('Robot iki komutu uygularsa nereye varır?',{harita:['.c.','Ra.','.b.'],esya:{a:'top',b:'elma',c:'cicek'},prg:['sag','yukari']},[[1,1,'Top'],[1,2,'Elma'],[1,0,'Çiçek']],'Önce sağa, sonra yukarı gitti.'),
  y('Taşın yanından geç!',{mod:'canli',harita:['R#*','...'],sus:1}),
  y('Taşlara çarpma, yıldızı al!',{boss:true,mod:'canli',sus:1,harita:['R.#*','#...','....']})]});
 

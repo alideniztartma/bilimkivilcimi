@@ -4,7 +4,8 @@
 'use strict';
 const TK_ARA=[1,3,7,16,35],TK_DERS=3,TK_SORU=6;
 const tkGun=(d=new Date())=>Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5);
-const tkUygun=l=>!!l&&!l.ilk&&gradables(l.ex).length>0;
+const tkSorulabilir=l=>gradables(l.ex).filter(e=>e.t!=='gor'&&!e.oyna);
+const tkUygun=l=>!!l&&!l.ilk&&tkSorulabilir(l).length>0;
 /* Eski ilerlemesi olan çocuk: biten dersleri bir yığın yapmamak için önümüzdeki 1-6 güne dağıt. */
 function tkHazirla(){if(!S.tekrar||typeof S.tekrar!=='object'||Array.isArray(S.tekrar))S.tekrar={};
   const b=tkGun();let i=0,ek=false;
@@ -13,9 +14,12 @@ function tkHazirla(){if(!S.tekrar||typeof S.tekrar!=='object'||Array.isArray(S.t
 function tkPlanla(id){const l=ALL_LESSONS.find(x=>x.id===id);if(!tkUygun(l))return;if(!S.tekrar)S.tekrar={};if(!S.tekrar[id])S.tekrar[id]={g:tkGun()+TK_ARA[0],a:0}}
 function tkVadesi(){if(!S.tekrar)return [];const b=tkGun();
   return ALL_LESSONS.filter(l=>S.done[l.id]&&S.tekrar[l.id]&&S.tekrar[l.id].g<=b&&tkUygun(l)).sort((x,y)=>S.tekrar[x.id].g-S.tekrar[y.id].g)}
-/* Tekrar oturumu: en eski üç dersten karışık altı soru */
+/* Her vadesi gelen dersten en az bir gerçek soru: ölçülmeyen dersin tekrar arası açılmaz. */
 function tkSorular(){const ds=tkVadesi().slice(0,TK_DERS);if(!ds.length)return null;
-  const ex=variedPractice(shuffle(gradables(ds.flatMap(l=>l.ex))),TK_SORU);return {ex,ids:ds.map(l=>l.id)}}
+  const pools=ds.map(l=>shuffle(tkSorulabilir(l))),first=pools.map(p=>p.shift()).filter(Boolean);
+  const rest=variedPractice(shuffle(pools.flat()),Math.max(0,TK_SORU-first.length));
+  const ex=variedPractice(shuffle(first.concat(rest)),TK_SORU);
+  return {ex,ids:[...new Set(ex.map(tkDersOf))].filter(id=>ds.some(l=>l.id===id))}}
 const tkDersOf=ex=>{const id=String(ex&&(ex._k&&ex._k.id||ex.id)||'');return id.slice(0,id.lastIndexOf('-'))};
 /* Oturum bitince: ilk denemede yanlış soru çıkan ders yarın yeniden gelir, öteki derslerin arası açılır. */
 function tkBitir(ids,yanlis){const b=tkGun(),kotu=new Set([...yanlis].map(tkDersOf));let acilan=0;
