@@ -348,26 +348,29 @@ function buildEx0(ex,ch){
       if(m){n=Math.max(2,Math.min(9,n+ +m.dataset.n));draw()}});
     draw();o.ready=()=>prog.length>0;
     o.check=async()=>{o.busy=true;el.classList.add('lock-ui');
+      const current=()=>el.isConnected&&L&&L.cur===o;
+      // Stil/yerleşimi hesaplayınca CSS geçişi gerçek Animation nesnesine dönüşür.
+      const animEnd=async node=>{if(!current()||matchMedia('(prefers-reduced-motion: reduce)').matches)return;node.getBoundingClientRect();if(typeof node.getAnimations==='function')await Promise.all(node.getAnimations().map(a=>a.finished.catch(()=>{})))};
       /* Çalışan blok vurgulanır: hangi komutun o an çalıştığını çocuk görür; döngüde tur sayısı da yanar */
       const ops=loop?Array.from({length:n},(_,t)=>prog.map((op,i)=>({op,i,t}))).flat():prog.map((op,i)=>({op,i,t:0}));
       const bl=$$('[data-del]',el),lh=$('.lh b',el);P.classList.add('running');
       const mark=(i,t)=>{bl.forEach((b,k)=>{b.classList.toggle('run',k===i)});if(lh)lh.textContent=(t+1)+' / '+n};
       let x=R0.x,y=R0.y,d=ex.dir,r=ex.dir*90,got=new Set(),crash=false;
-      for(const {op,i,t} of ops){if(!el.isConnected)return{ok:false,robot:true};mark(i,t);
-        if(op==='l'){d=(d+3)%4;r-=90;bot.style.setProperty('--r',r);await sleep(300)}
-        else if(op==='r'){d=(d+1)%4;r+=90;bot.style.setProperty('--r',r);await sleep(300)}
+      for(const {op,i,t} of ops){if(!current())return{ok:false,robot:true,bekle:0};mark(i,t);
+        if(op==='l'){d=(d+3)%4;r-=90;bot.style.setProperty('--r',r);await animEnd(bot.firstElementChild)}
+        else if(op==='r'){d=(d+1)%4;r+=90;bot.style.setProperty('--r',r);await animEnd(bot.firstElementChild)}
         else{const nx=x+DIRS[d][0],ny=y+DIRS[d][1];
-          if(nx<0||ny<0||nx>4||ny>4||walls.has(nx+','+ny)){crash=true;if(bl[i])bl[i].classList.add('runbad');bot.classList.add('bump');sfx.bad();await sleep(420);break}
-          x=nx;y=ny;bot.style.setProperty('--x',x);bot.style.setProperty('--y',y);await sleep(320);
-          if(!el.isConnected)return{ok:false,robot:true};
+          if(nx<0||ny<0||nx>4||ny>4||walls.has(nx+','+ny)){crash=true;if(bl[i])bl[i].classList.add('runbad');bot.classList.add('bump');sfx.bad();await animEnd(bot.firstElementChild);break}
+          x=nx;y=ny;bot.style.setProperty('--x',x);bot.style.setProperty('--y',y);await animEnd(bot);
+          if(!current())return{ok:false,robot:true,bekle:0};
           if(stars.some(q=>q.x===x&&q.y===y)&&!got.has(x+','+y)){got.add(x+','+y);$(`[data-s="${x},${y}"]`,el).classList.add('got');sfx.coin()}
           if(got.size===stars.length)break}}
-      if(!crash)bl.forEach(b=>b.classList.remove('run'));P.classList.remove('running');if(lh)lh.textContent=n;
+      if(!current())return{ok:false,robot:true,bekle:0};if(!crash)bl.forEach(b=>b.classList.remove('run'));P.classList.remove('running');if(lh)lh.textContent=n;
       const ok=got.size===stars.length;
       // A failed run's program is available to edit, but only for the identical map/variant.
       if(el.isConnected&&L&&L.cur===o){if(ok)drafts.delete(key);else drafts.set(key,{sig,prog:prog.slice(),n})}
-      if(ok){bot.classList.add('yay');await sleep(360)}
-      return{ok,robot:true,ans:crash?'Robot duvara ya da kenara çarptı.':ok?'':'Robot bütün yıldızlara ulaşamadı.',tip:crash?'Robotun hangi yöne baktığını unutma.':'Komutları tek tek takip ederek dene.'}};
+      if(ok)bot.classList.add('yay');
+      return{ok,robot:true,bekle:0,ans:crash?'Robot duvara ya da kenara çarptı.':ok?'':'Robot bütün yıldızlara ulaşamadı.',tip:crash?'Robotun hangi yöne baktığını unutma.':'Komutları tek tek takip ederek dene.'}};
     return o}
   /* Etkileşimli alıştırmalar (js/etkilesim.js): devre, kaydir, ayir, tahmin ... */
   if(typeof EXT==='object'&&EXT[ex.t]){EXT[ex.t].build(ex,{el,o,ch,top,qHead,mini,autoCheck:()=>autoCheck(o)});return o}
@@ -380,10 +383,11 @@ const MODES={
  lesson:{hearts:true,requeue:true},preview:{requeue:true},practice:{requeue:true},mistakes:{requeue:true},daily:{requeue:true},speed:{},exam:{},place:{}
 };
 function gradables(ex){return ex.filter(e=>e.t!=='info'&&e.t!=='story'&&e.t!=='kelime')}
-/* Eski bilgiyi hatırlat: yeni akıştaki derse, aynı alanda daha önce bitirilen derslerden bir soru karışır */
+/* Yeni derse yalnızca daha önce yanlış yapılan bir soru döner; bilinen konular dersi uzatmaz. */
 function hatirlaKat(ders,ex){
-  if(ders.v!==2||ex.length<9)return ex;/* kısa, kolay ders uzamasın */const T=new Set(['sor','sec','evet','mc']),i0=ALL_LESSONS.indexOf(ders);
-  const pool=ALL_LESSONS.slice(0,i0).filter(l=>l.field===ders.field&&l.v===2&&!!l.ilk===!!ders.ilk&&S.done[l.id]).slice(-6).flatMap(l=>l.ex.filter(e=>T.has(e.t)&&!e.boss&&!e.guvenlik&&!e.oyna));
+  if(ders.v!==2||ex.length<9)return ex;
+  const T=new Set(['sor','sec','evet','mc']),i0=ALL_LESSONS.indexOf(ders);if(i0<=0)return ex;
+  const pool=ALL_LESSONS.slice(0,i0).filter(l=>l.field===ders.field&&l.v===2&&!!l.ilk===!!ders.ilk&&S.done[l.id]).slice(-6).flatMap(l=>l.ex.filter(e=>T.has(e.t)&&!e.boss&&!e.guvenlik&&!e.oyna&&e.id&&S.wrong&&S.wrong[e.id]));
   if(!pool.length)return ex;const e=Object.assign({},pool[Math.random()*pool.length|0],{hatirla:true}),k=Math.round(ex.length*.6);
   return ex.slice(0,k).concat(e,ex.slice(k))}
 function startMode(mode,o={}){
@@ -487,7 +491,8 @@ async function mainBtn(){
     const bonus=ok&&bossOn(ex)&&bossGem()&&!L.first.has(ex)?3:0;if(bonus){L.bonus=(L.bonus||0)+bonus;setTimeout(()=>{if(L)sfx.coin()},300)}
     const comeback=ok&&(L.wrongRun||0)>0&&L.mode!=='speed';if(ok){if(!extra){L.wrongRun=0;L.combo++;}L.maxCombo=Math.max(L.maxCombo,L.combo);if(r.robot&&!extra)L.robotOK++;sfx.ok();
       if(L.mode==='speed')L.score++;
-      if(L.mode==='mistakes'&&ex.id)delete S.wrong[ex.id]}
+      if(L.mode==='mistakes'&&ex.id)delete S.wrong[ex.id];
+      if(ex.hatirla&&ex.id&&!L.first.has(ex)&&!L.cur.assisted&&!L.cur.miss&&S.wrong&&S.wrong[ex.id]){delete S.wrong[ex.id];save()}}
     else if(free){if(!extra)L.combo=0;sfx.tap()}
     else{const firstMiss=!L.first.has(ex);L.combo=0;L.wrongRun=(L.wrongRun||0)+1;L.misses++;L.first.add(ex);if(!CIZGI.acik)sfx.bad();
       if(ex.id&&EXBYID[ex.id]&&L.mode!=='place'&&L.mode!=='preview')S.wrong[ex.id]=1;

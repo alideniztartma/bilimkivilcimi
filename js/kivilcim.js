@@ -22,7 +22,10 @@ function perde(ex,kutu,ek){const D=OYN[ex.sahne],H=cizilen(ex),hz=DERS_HIZ;
  P.kare=dt=>{if(P.dondu||!D.hareket)return;const son=P.oynuyor?G.innerHTML:null;D.hareket(svg,P.st,dt,A,ex);if(P.hata){G.innerHTML=son;P.dondu=true}};
  P.bas=()=>{P.sesli=P.dondu=P.hata=P.oynuyor=false;P.st=D.bas(ex);P.ciz();(ex.kur||[]).forEach(k=>{D.dokun(P.st,k,A,ex);for(let i=0;i<30;i++)P.kare(.05)});P.ciz();for(let i=0;i<40;i++)P.kare(.05)};
  P.tus=k=>{D.dokun(P.st,k,A,ex);P.ciz()};
- P.oyna=async(sesli)=>{P.sesli=sesli;P.oynuyor=true;const K=ex.oynat||[];for(let n=0;n<K.length;n++){const k=K[n];for(let i=0;P.st.mesgul&&i<100;i++)await sleep(80);if(!kutu.isConnected)return;P.tus(k);if(n<K.length-1)await sleep(iaRM()?60:(ex.ara||420)/hz)}
+ P.oyna=async(sesli,robotSonu=false)=>{P.sesli=sesli;P.oynuyor=true;const K=ex.oynat||[];for(let n=0;n<K.length;n++){const k=K[n];for(let i=0;P.st.mesgul&&i<100;i++)await sleep(80);if(!kutu.isConnected)return;P.tus(k);if(n<K.length-1)await sleep(iaRM()?60:(ex.ara||420)/hz)}
+  if(robotSonu){const hareketSuruyor=()=>ex.sahne==='yol'?P.st.i>=0||P.st.px!==P.st.x||P.st.py!==P.st.y:!!P.st.mesgul&&!(D.bitti&&D.bitti(P.st,ex));
+   while(kutu.isConnected&&!P.dondu&&hareketSuruyor())await new Promise(requestAnimationFrame);
+   if(kutu.isConnected)P.dondu=true;return}
   await sleep(iaRM()?Math.min(500,(ex.sure||1500)/4):(ex.sure||1500)/hz);P.dondu=true};
  P.bas();iaZemin(kutu.firstElementChild,svg,H);if(CIZGI.acik)CIZGI.sahne(svg,ex,()=>P.st);let t1=performance.now(),gor=false;const t0=t1,don=now=>{if(!kutu.isConnected){if(gor||now-t0>8000)return}else gor=true;const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;if(gor&&!document.hidden)P.kare(iaRM()?dt*5:dt*hz);requestAnimationFrame(don)};requestAnimationFrame(don);
  return P}
@@ -41,7 +44,7 @@ EXT.sor={btn:'Bakalım',hintFirst:true,
   o.key=k=>sec(ord[+k-1]);o.ready=()=>sel>=0;
   o.check=async()=>{o.done=true;el.classList.add('lock-ui');
    /* Önce sahne kıpırdar, sonra şıkların rengi ve panel birlikte gelir (PANEL_SURE); sahne arkada oynamayı sürdürür */
-   const oy=P&&(ex.oynat||[]).length;if(oy){P.oyna(true);await panelBekle(1)}
+   const oy=P&&(ex.oynat||[]).length;if(oy){if(['yuru','yol','iso','dongu','hizyol','sirayap'].includes(ex.sahne))await P.oyna(true,true);else{P.oyna(true);await panelBekle(1)}}
    B.forEach(b=>{const i=+b.dataset.i;b.classList.toggle('ok',i===ex.a);b.classList.toggle('bad',i===sel&&i!==ex.a);b.classList.toggle('sol',i!==ex.a&&i!==sel)});
    if(resli&&Array.isArray(ex.opts[ex.a])&&ex.opts[ex.a][2]){const p=B.find(b=>+b.dataset.i===ex.a);$('.ia-pic',p).outerHTML=iaPic(ex.opts[ex.a][2])}
    return{ok:sel===ex.a,ans:K[ex.a].t,mono:ex.mono,tip:ex.neden||ex.tip,goster:!!ex.neden,bekle:oy?0:.6}}}};

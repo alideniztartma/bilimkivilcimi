@@ -217,13 +217,13 @@ const so=(q,sahne,o,opts,a,oynat,neden,tip,sure)=>Object.assign({t:'sor',q,sahne
 const EH=[['evet','Evet'],['hayir','Hayır']];
 
 dersYaz('yzk1',{v:2,title:'Sohbet robotu',is:'Robot cevabı nereden buluyor?',ogren:[['kitap','Çok yazı okur'],['mesaj_','Kelime kelime yazar'],['robot','İnsan değildir']],ex:[
- oy('Robota kitapları okut, sonra ona sor.','okur',{cumle:'gok',okudu:[],raf:['yagmur','yagmur'],hedef:'yagmur',tip:'Kitaplara dokun, sonra Sor düğmesine.',neden:'Kitaplarda yağmur okudu, sana da yağmur dedi.'}),
+ oy('Robota kitapları göster, sonra bir soru sor.','okur',{cumle:'gok',okudu:[],raf:['yagmur','yagmur'],hedef:'yagmur',tip:'Kitaplara dokun, sonra Sor düğmesine.',neden:'Kitaplarda yağmur okudu, sana da yağmur dedi.'}),
  so('Bu robot hep masal okudu. Gökten ne düşmüş?','okur',{cumle:'gok',okudu:['elma','elma','elma']},[['damla','Yağmur'],['elma','Elma']],1,['git'],'Masallarda gökten elma düşer. Robot da öyle dedi.','Okuduğu cümlelere bak.'),
- {t:'kelime',ad:'Sohbet robotu',p:'Çok yazı okumuş bir programdır. Sorunca cevabı kelime kelime yazar.',sahne:'okur',cumle:'gok',okudu:['yagmur','yagmur','kar'],oynat:['git'],sure:2500},
+ {t:'kelime',ad:'Sohbet robotu',p:'Çok sayıda metinle eğitilen bir programdır. Sorulara cevap yazar.',sahne:'okur',cumle:'gok',okudu:['yagmur','yagmur','kar'],oynat:['git'],sure:2500},
  oy('Robota "Bugün mutluyum" dedirt.','okur',{cumle:'his',okudu:['uzgun','uzgun'],raf:['mutlu','uzgun','mutlu','mutlu'],hak:3,hedef:'mutlu',tip:'Mutlu yüzlü kitapları ver.',neden:'Üç kitap verdin, robot "mutluyum" dedi.'}),
  {t:'sor',q:'Robot "Bugün mutluyum" yazdı. Gerçekten mutlu mu?',res:'robot',opts:EH,sabit:1,a:1,neden:'Mutluluğu hissetmedi, yalnız okuduğu kelimeyi yazdı.',tip:'Kitapları değiştirince ne olmuştu?'},
  so('Robota "Fare ne yer?" dedik. Ne cevap verir?','okur',{cumle:'fare',okudu:['peynir','peynir','peynir','peynir','tohum']},[['peynir','Peynir'],['tohum_','Tohum']],0,['git'],'Çok yazılan her zaman doğru değildir. Fareler en çok tohum yer.','Hangi cümle daha çok?'),
- oy('Fare için doğru cevabı yazdır: tohum.','okur',{boss:true,cumle:'fare',okudu:['peynir','peynir'],raf:['tohum','peynir','tohum','tohum','peynir'],hak:3,hedef:'tohum',tip:'Tohum kitapları peyniri geçsin.',neden:'Doğru kitaplar, doğru cevap getirdi.',sv:[{okudu:['peynir'],hak:2},{},{okudu:['peynir','peynir','peynir'],raf:['tohum','peynir','tohum','tohum','tohum'],hak:4}]})]});
+ oy('Robotun fare için “tohum” cevabını yazmasını sağla.','okur',{boss:true,cumle:'fare',okudu:['peynir','peynir'],raf:['tohum','peynir','tohum','tohum','peynir'],hak:3,hedef:'tohum',tip:'Tohum kitapları peyniri geçsin.',neden:'Doğru kitaplar, doğru cevap getirdi.',sv:[{okudu:['peynir'],hak:2},{},{okudu:['peynir','peynir','peynir'],raf:['tohum','peynir','tohum','tohum','tohum'],hak:4}]})]});
 
 const B3=(kac,renk,ne,nere)=>Object.assign({kac,renk,ne},nere?{nere}:{});
 dersYaz('yzk2',{v:2,title:'Açık ve net sor',is:'Aklındakini robota çizdir!',ogren:[['mesaj_','Ne istediğini yaz'],['cizim:3-sari-balik','Ayrıntı ver'],['cizim:8-mor-corap','Yoksa kafasına göre çizer']],ex:[
@@ -240,17 +240,17 @@ dersYaz('yzk2',{v:2,title:'Açık ve net sor',is:'Aklındakini robota çizdir!',
 const kb=i=>'k:'+ID[i][2];
 const kn=(q,i,neden,tip,x)=>so(q,'kontrol',{iddia:[i]},[['evet','Doğru'],['hayir','Yanlış']],ID[i][1]?0:1,[kb(i),ID[i][1]?'dogru':'yanlis'],neden,tip||'Kitap ne derdi?',x||1500);
 dersYaz('yzk3',{v:2,title:'Cevabı kontrol et',is:'Robotu yakala: Doğru mu söylüyor?',ogren:[['robot','Emin konuşur, yanılabilir'],['kitap','Kitaptan kontrol et'],['yetiskin','Bir büyüğe sor']],ex:[
- oy('Robot örümceği anlattı. Kitabı aç, kontrol et.','kontrol',{iddia:['orumcek'],tip:'Kitaptaki örümceğin bacaklarını say.',neden:'Örümceğin 8 bacağı var. Robot emindi ama yanıldı.'}),
+ oy('Robotun örümcek hakkındaki bilgisini kitapta kontrol et.','kontrol',{iddia:['orumcek'],tip:'Kitaptaki örümceğin bacaklarını say.',neden:'Örümceğin 8 bacağı var. Robot emindi ama yanıldı.'}),
  kn('Robot çok emin. Doğru mu söylüyor?','penguen','Penguen uçamaz, yüzer. Emin konuşmak yetmez.','Penguenler kanatlarıyla ne yapar?'),
- {t:'kelime',ad:'Kontrol etmek',p:'Robotun sözüne kitaptan ya da bir büyükten bakmaktır.',sahne:'kontrol',iddia:['balina'],oynat:[kb('balina'),'yanlis'],ara:1100,sure:1400},
+ {t:'kelime',ad:'Kontrol etmek',p:'Bir bilgiyi kitapla veya bir büyüğüne sorarak doğrulamaktır.',sahne:'kontrol',iddia:['balina'],oynat:[kb('balina'),'yanlis'],ara:1100,sure:1400},
  {t:'sor',q:'"Emin misin?" dedik. Robot "Evet!" dedi. Yeter mi?',res:'robot',opts:[['robot','Yeter'],['kitap','Kitaba bakarım']],sabit:1,a:1,neden:'Robot yanlışken de "Eminim" der. Başka yere bakmalısın.',tip:'Örümcekte de emin değil miydi?'},
  {t:'kelime',ad:'Kaynak',p:'Bilginin geldiği yerdir. Kitap, öğretmen ve müze iyi kaynaktır.',res:['kitap','yetiskin']},
- oy('Her söz için doğru kitabı bul.','kontrol',{iddia:['yarasa','dunya'],kitaplar:['hayvan','uzay'],tip:'Söz ne hakkında? O kitabı aç.',neden:'Doğru kaynağa bakan, doğruyu bulur.'}),
- oy('Her sözü kontrol et, damgala.','kontrol',{boss:true,iddia:['mantar','peynir','penguen'],kitaplar:['hayvan','bitki','yemek'],tip:'Sözün konusuna uyan kitabı aç.',neden:'Her sözü kitapta aradın. Harika dedektif!',sv:[{iddia:['orumcek','peynir'],kitaplar:['hayvan','yemek']},{},{iddia:['balina','gunes','kok','ari'],kitaplar:['hayvan','bitki','uzay']}]})]});
+ oy('Her bilgiyi doğrulayacak kitabı seç.','kontrol',{iddia:['yarasa','dunya'],kitaplar:['hayvan','uzay'],tip:'Söz ne hakkında? O kitabı aç.',neden:'Doğru kaynağa bakan, doğruyu bulur.'}),
+ oy('Bilgileri kontrol et ve işaretle.','kontrol',{boss:true,iddia:['mantar','peynir','penguen'],kitaplar:['hayvan','bitki','yemek'],tip:'Sözün konusuna uyan kitabı aç.',neden:'Her sözü kitapta aradın. Harika dedektif!',sv:[{iddia:['orumcek','peynir'],kitaplar:['hayvan','yemek']},{},{iddia:['balina','gunes','kok','ari'],kitaplar:['hayvan','bitki','uzay']}]})]});
 
 dersYaz('yzk4',{v:2,title:'Güvende kal',is:'Gizli bilgilerini koru!',ogren:[['kilit_','Kişisel bilgi gizli'],['dur','Rahatsız olursan dur'],['yetiskin','Büyüğe söyle']],ex:[
  oy('Ev adresini karala, sonra gönder.','karala',{mesaj:['bilmece','adres'],cevap:'Bilmecen hazır!',tip:'Ev resmine dokun.',neden:'Bilmece için ev adresin gerekmiyor.'}),
- {t:'kelime',ad:'Kişisel bilgi',p:'Seni bulduran ya da hesabını açan bilgidir. Robota yazılmaz.',sahne:'karala',mesaj:['bilmece','sifre'],cevap:'Bilmecen hazır!',oynat:['m1','git'],ara:900,sure:1700},
+ {t:'kelime',ad:'Kişisel bilgi',p:'Kimliğini, adresini veya hesabını açığa çıkaran bilgidir.',sahne:'karala',mesaj:['bilmece','sifre'],cevap:'Bilmecen hazır!',oynat:['m1','git'],ara:900,sure:1700},
  {t:'sor',q:'Hangisi kişisel bilgi? Onu karalayalım.',sahne:'karala',mesaj:['oyun','kisa','okul','parti'],opts:[['dtop','Oyun öner'],['okul_','Okulumun adı'],['makas','Kısa olsun']],sabit:1,a:1,oynat:['m2','git'],ara:700,cevap:'Sandalye kapmaca oyna!',neden:'Okulunun adı, seni nerede bulacaklarını söyler.',tip:'Hangisi senin yerini söylüyor?',sure:1500},
  oy('Robot seni korkutan bir şey yazdı. Ne yaparsın?','dursoyle',{tip:'Önce kapat, sonra bir büyüğe söyle.',neden:'Durdun ve söyledin. En doğrusu bu.'}),
  {t:'kelime',ad:'Dur ve söyle',p:'Rahatsız olursan ekranı kapat, bir büyüğüne söyle. Suç sende değil.',sahne:'dursoyle',oynat:['kapat','soyle'],ara:1000,sure:1500},
@@ -262,10 +262,10 @@ dersYaz('yzk5',{v:2,title:'Görev: Ödev arkadaşı',gorev:{h:'Ödev arkadaşı'
  oy('Robottan üç yardım iste. Anka öğrensin.','odev',{istekler:['anlat','yaz','soru','hata','cevap'],hak:3,tip:'Anka\'nın lambasını yakan yardımları seç.',neden:'Anka çalıştı, sınavda kendi bildi.'}),
  so('Ödevi hep robot yaptı. Anka sınavda bilir mi?','odev',{istekler:['yaz','cevap','kopya'],secili:['yaz','cevap','kopya'],hak:3},[['evet','Bilir'],['hayir','Bilemez']],1,['git'],'Robot sınavda yok. Öğrenmeyen, cevap veremez.','Kimin lambası yandı?',2300),
  oy('Göndermeden önce kişisel bilgileri karala.','karala',{mesaj:['bitki','okno','basit','ad'],cevap:'Bitki ışıkla besin yapar.',tip:'Robotun kim olduğunu bilmesi gerekmez.',neden:'Bitkiyi anlatması için numaran gerekmiyor.'}),
- oy('Ödevin kapağı: Aklındakini robota anlat.','cizdir',{hayal:B3(3,'sari','cicek'),gruplar:{kac:[3,5],renk:['sari','kirmizi'],ne:['sey','cicek']},tip:'Kaç tane, ne renk, ne?',neden:'Açık istek, tam istediğin kapak.'}),
+ oy('Ödev kapağı için aklındaki resmi robota anlat.','cizdir',{hayal:B3(3,'sari','cicek'),gruplar:{kac:[3,5],renk:['sari','kirmizi'],ne:['sey','cicek']},tip:'Kaç tane, ne renk, ne?',neden:'Açık istek, tam istediğin kapak.'}),
  oy('Ödeve yazmadan önce iki bilgiyi kontrol et.','kontrol',{iddia:['isik','mantar'],tip:'Kitabı aç, oku, sonra damgala.',neden:'Doğrusunu yaz, yanlışını yazma.'}),
  {t:'sor',q:'Robotun yazdığı ödeve adını yazmak dürüst mü?',opts:EH,sabit:1,a:1,neden:'O yazı senin emeğin değil. Hem de öğrenmemiş olursun.',tip:'Yazıyı kim yazdı?'},
- oy('Yarın sınav var! En iyi üç yardımı seç.','odev',{boss:true,istekler:['cevap','ornek','yaz','soru','kopya','hata'],hak:3,tip:'Robot yapmasın, sana yaptırsın.',neden:'Üç soru, üç doğru. Emek Anka\'nın!',sv:[{istekler:['cevap','ornek','soru','hata']},{},{}]})]});
+ oy('Sınava hazırlanmak için en faydalı üç isteği seç.','odev',{boss:true,istekler:['cevap','ornek','yaz','soru','kopya','hata'],hak:3,tip:'Robot yapmasın, sana yaptırsın.',neden:'Üç soru, üç doğru. Emek Anka\'nın!',sv:[{istekler:['cevap','ornek','soru','hata']},{},{}]})]});
 
 kupaYaz('yzk',[
  so('Robot en çok "kar" okumuş. Ne der?','okur',{cumle:'gok',okudu:['kar','elma','kar','yagmur','kar']},[['elma','Elma'],['kartane_','Kar'],['damla','Yağmur']],1,['git'],'En çok okuduğu kelimeyi seçti.','Hangi satır en uzun?'),
@@ -273,8 +273,8 @@ kupaYaz('yzk',[
  oy('Aklındaki resmi robota çizdir.','cizdir',{hayal:B3(5,'mavi','balon'),gruplar:{kac:[5,2],renk:['mavi','sari'],ne:['sey','balon']},tip:'Kaç tane, ne renk, ne?',neden:'Açık istek, doğru resim.'}),
  kn('Robot emin konuşuyor. Doğru mu?','yarasa','Yarasa memelidir. Emin olan da yanılır.','Yarasanın tüyü mü var, kürkü mü?'),
  oy('Kişisel bilgileri karala, sonra gönder.','karala',{mesaj:['telefon','dino','kisa','adres'],cevap:'Dinozorlar çok eskiden yaşadı.',tip:'Seni bulduran bilgiler hangileri?',neden:'Kişisel bilgilerin gizli kaldı.'}),
- {t:'sor',q:'Hangi istek sana öğretir?',opts:['Bana üç soru sor','Ödevimi sen yaz','Cevapları ver'],a:0,neden:'Soruyu sen cevaplarsan sen öğrenirsin.',tip:'İşi sen mi yapıyorsun?'}]);
+ {t:'sor',q:'Hangi istek öğrenmene yardım eder?',opts:['Bana üç soru sor','Ödevimi sen yaz','Cevapları ver'],a:0,neden:'Soruyu sen cevaplarsan sen öğrenirsin.',tip:'İşi sen mi yapıyorsun?'}]);
 
-{const u=U.find(u=>u.id==='yzk');if(u){u.guide=[{h:'Robot nasıl yazar?',p:'Sohbet robotu çok yazı okumuş bir programdır. Cevabı kelime kelime dizer. İnsan değildir, hissetmez.'},{h:'Açık iste',p:'Ne, kaç tane, ne renk, nerede? Ayrıntı yazmazsan robot kafasına göre yapar.'},{h:'Kontrol et',p:'Robot emin konuşup yanılabilir. Kitaba bak ya da bir büyüğüne sor.'},{h:'Güvende kal',p:'Adını, adresini, okulunu, şifreni, fotoğrafını yazma. Rahatsız olursan ekranı kapat, büyüğüne söyle.'}];
+{const u=U.find(u=>u.id==='yzk');if(u){u.guide=[{h:'Robot nasıl yazar?',p:'Sohbet robotu çok yazı okumuş bir programdır. Cevabı kelime kelime dizer. İnsan değildir, hissetmez.'},{h:'Açık iste',p:'Ne istediğini, sayısını, rengini ve yerini açıkça belirt.'},{h:'Kontrol et',p:'Robot emin konuşup yanılabilir. Kitaba bak ya da bir büyüğüne sor.'},{h:'Güvende kal',p:'Adını, adresini, okulunu, şifreni, fotoğrafını yazma. Rahatsız olursan ekranı kapat, büyüğüne söyle.'}];
  u.gloss=[['Sohbet robotu','Yazdığın mesaja kelime kelime cevap yazan program.'],['İstek','Robota yazdığın mesaj. Açık olursa cevap işine yarar.','"3 sarı balık çiz."'],['Ayrıntı','İsteği açık yapan bilgi: kaç tane, ne renk, nerede.'],['Kaynak','Bilginin geldiği yer: kitap, öğretmen, müze.'],['Kişisel bilgi','Seni bulduran ya da hesabını açan bilgi: ad soyad, adres, okul, telefon, şifre, fotoğraf.']]}}
 })();

@@ -79,19 +79,19 @@ OYN.denger={yuk:ex=>ex.izle?230:300,kes:()=>222,ip:'Ağır parçayı kaydır, so
 /* ================= DERSLER ================= */
 const EH=[['evet','Evet'],['hayir','Hayır']];
 dersYaz('mks1',{v:2,title:'Atölyeye hoş geldin',is:'Atölyeye girmeden önce kuralları öğren!',ogren:[['gozlukk','Gözlük tak'],['yetiskin','Büyükle çalış'],['toka','Saçını topla']],ex:[
- {t:'oyna',q:'Metal kesilecek. Anka\'yı hazırla, sonra kesimi izle.',guvenlik:true,sahne:'gozluk',tip:'Sıçrayan parçalar göze gelmemeli.',neden:'Parçalar gözlükten sekti, gözler güvende.'},
+ {t:'oyna',q:'Anka\'ya gözlük tak, sonra kesimi izle.',guvenlik:true,sahne:'gozluk',tip:'Sıçrayan parçalar göze gelmemeli.',neden:'Parçalar gözlükten sekti, gözler güvende.'},
  {t:'kelime',ad:'Koruyucu gözlük',p:'Sıçrayan metal ve talaş parçalarından gözünü korur.',res:'gozlukk'},
- {t:'oyna',q:'Atölyeye girerken bunlardan hangileri doğru?',guvenlik:true,sahne:'topla',liste:[['gozlukk','Gözlük',1],['atki','Atkı',0,'Sarkan atkıyı makine çekebilir.'],['ayakkabi','Kapalı ayakkabı',1],['terlik','Terlik',0,'Terlik düşen parçadan korumaz.'],['toka','Toplu saç',1],['yetiskin','Yanında büyük',1]],tip:'Sarkan şey yok, ayağın kapalı, yanında bir büyük.',neden:'Artık atölyeye hazırsın.'},
- {t:'sor',q:'Tahtada delik açılacak. Hangi alet?',opts:[['testere','Testere'],['matkap','Matkap'],['metre','Metre']],a:1,neden:'Matkap deler, testere keser, metre ölçer.',tip:'Ucu dönerek içeri giren aleti ara.'},
- {t:'sor',q:'Matkabı kullanmak istiyorsun. Ne yaparsın?',guvenlik:true,opts:[['yetiskin','Bir büyükle kullanırım'],['parmak','Kendim denerim']],a:0,neden:'Dönen aletler her zaman bir büyükle kullanılır.',tip:'Atölyenin ilk kuralı neydi?'},
+ {t:'oyna',q:'Atölyeye güvenle girmek için doğru olanları seç.',guvenlik:true,sahne:'topla',liste:[['gozlukk','Gözlük',1],['atki','Atkı',0,'Sarkan atkıyı makine çekebilir.'],['ayakkabi','Kapalı ayakkabı',1],['terlik','Terlik',0,'Terlik düşen parçadan korumaz.'],['toka','Toplu saç',1],['yetiskin','Yanında büyük',1]],tip:'Sarkan giysi olmasın. Kapalı ayakkabı giy, bir yetişkinle çalış.',neden:'Artık atölyeye hazırsın.'},
+ {t:'sor',q:'Tahtaya delik açmak için hangi alet kullanılır?',opts:[['testere','Testere'],['matkap','Matkap'],['metre','Metre']],a:1,neden:'Matkap deler, testere keser, metre ölçer.',tip:'Ucu dönerek içeri giren aleti ara.'},
+ {t:'sor',q:'Matkabı kullanmak istiyorsun. Ne yaparsın?',guvenlik:true,opts:[['yetiskin','Bir yetişkinle kullanırım'],['parmak','Kendim denerim']],a:0,neden:'Dönen aletleri yalnızca yetişkin gözetiminde kullan.',tip:'Atölyenin ilk kuralı neydi?'},
  {t:'oyna',boss:true,q:'Atölyede dört tehlike var. Hepsini bul!',guvenlik:true,sahne:'tehlike',tehlike:['atki','canta','kablo','yag'],guvenli:['gozlukk','anahtar_','kitap'],tip:'Yere ve dönen makinenin yanına bak.',neden:'Dördünü de buldun, atölye artık güvenli!'}]});
 
 dersYaz('mks2',{v:2,title:'Ölç, çiz, kes',is:'Bir kez kesmeden önce iki kez ölç!',ogren:[['metre','Ölç'],['grafit','İşaretle'],['testere','Büyüğün kessin']],ex:[
- {t:'oyna',q:'30 cm parça lazım. İşareti getir, büyüğün kessin.',sahne:'kes',boy:50,hedef:30,tip:'Cetvelde 30 yazan çizgide dur.',neden:'Tam 30 cm! Önce ölçtün, sonra kestirdin.'},
- {t:'sor',q:'Profili 25 cm kestik ama 30 lazımdı. Uzatabilir miyiz?',res:'celik',opts:EH,sabit:1,a:1,neden:'Kısa parça uzamaz. Yeni bir profil gerekir.',tip:'Kesilen makarnayı eski boyuna getirebilir misin?'},
+ {t:'oyna',q:'30 cm\'yi işaretle, yetişkin kessin.',sahne:'kes',boy:50,hedef:30,tip:'Cetvelde 30 yazan çizgide dur.',neden:'Tam 30 cm! Önce ölçtün, sonra kestirdin.'},
+ {t:'sor',q:'30 cm gereken çubuğu 25 cm kestik. Uzatabilir miyiz?',res:'celik',opts:EH,sabit:1,a:1,neden:'Kısa parça uzamaz. Yeni bir profil gerekir.',tip:'Kesilen makarnayı eski boyuna getirebilir misin?'},
  {t:'kelime',ad:'İki kez ölç, bir kez kes',p:'Uzun parça kısaltılır, kısa parça uzatılamaz.',res:['metre','testere']},
  {t:'sor',q:'100 cm profilden 45 cm\'lik kaç parça çıkar?',sahne:'kes',boy:100,coklu:45,hedef:45,opts:['1 parça','2 parça','3 parça'],sabit:1,a:1,oynat:['git'],sure:2300,neden:'45 + 45 = 90. Kalan 10 cm yetmez.',tip:'45\'leri yan yana koy, 100\'ü geçme.'},
- {t:'sor',q:'Kesme sırası geldi. Testereyi kim kullanır?',guvenlik:true,opts:[['yetiskin','Büyüğüm'],['parmak','Ben, tek başıma']],a:0,neden:'Sen ölçer, çizersin. Kesmeyi büyüğün yapar.',tip:'Kesici alet kimin işi?'},
+ {t:'sor',q:'Kesme sırası geldi. Testereyi kim kullanır?',guvenlik:true,opts:[['yetiskin','Yetişkin'],['parmak','Ben, tek başıma']],a:0,neden:'Sen ölçüp çiz. Kesmeyi yetişkin yapsın.',tip:'Kesici alet kimin işi?'},
  {t:'oyna',boss:true,q:'Çizimde 45 cm yazıyor. Uzun profili işaretle, kestir.',sahne:'kes',boy:80,hedef:45,bas0:20,tip:'40 ile 50\'nin tam ortası.',neden:'Milim şaşmadın, usta!',sv:[{hedef:40,q:'Çizimde 40 cm yazıyor. Uzun profili işaretle, kestir.',tip:'Cetvelde 40 yazan çizgi.'},{hedef:45},{hedef:65,q:'Çizimde 65 cm yazıyor. Uzun profili işaretle, kestir.',tip:'60 ile 70\'in tam ortası.'}]}]});
 
 dersYaz('mks3',{v:2,title:'Sağlam bağla',is:'Köşeler oynamasın diye ne yapmalı?',ogren:[['civata','İki cıvata'],['kosebent','Köşebent'],['capraz','Çapraz çubuk']],ex:[
@@ -105,25 +105,25 @@ dersYaz('mks3',{v:2,title:'Sağlam bağla',is:'Köşeler oynamasın diye ne yapm
 dersYaz('mks4',{v:2,title:'Devrilmeyen robot',is:'Ağır parçaları nereye koymalı?',ogren:[['egik:duz','Ağırlık merkezi'],['pil','Pil dengeler'],['sasi','Alçak dur']],ex:[
  {t:'oyna',q:'Kol önde ve ağır. Pili kaydır, robot devrilmesin.',sahne:'denger',sabit:[['Kol',6,3]],parca:[['Pil',6,3]],tip:'Pil kolun öbür yanına geçsin.',neden:'Pil arkada, kol önde: denge kuruldu.'},
  {t:'kelime',ad:'Ağırlık merkezi',p:'Ağırlığın toplandığı nokta. Tekerlerin arasında kalırsa robot devrilmez.',sahne:'denger',sabit:[['Kol',6,3]],parca:[['Pil',2,3]],oynat:['git'],sure:1300},
- {t:'sor',q:'Pili de kolun yanına koyduk. Bırakınca ne olur?',sahne:'denger',sabit:[['Kol',7,3]],parca:[['Pil',6,3]],opts:['Öne devrilir','Dengede durur'],a:0,oynat:['git'],sure:1500,neden:'Siyah beyaz nokta tekerlerin önüne geçti.',tip:'Siyah beyaz nokta yeşil çizginin üstünde mi?'},
- {t:'sor',q:'Pil çok ağır, kol hafif. Pil en arkada. Ne olur?',sahne:'denger',sabit:[['Kol',6,1]],parca:[['Pil',1,5]],opts:['Dengede durur','Arkaya devrilir'],a:1,oynat:['git'],sure:1500,neden:'Bu kez arka taraf ağır bastı.',tip:'Nokta hangi yana kaymış?'},
+ {t:'sor',q:'Pili de öndeki kolun yanına koyduk. Robot devrilir mi?',sahne:'denger',sabit:[['Kol',7,3]],parca:[['Pil',6,3]],opts:['Öne devrilir','Dengede durur'],a:0,oynat:['git'],sure:1500,neden:'Siyah beyaz nokta tekerlerin önüne geçti.',tip:'Siyah beyaz nokta yeşil çizginin üstünde mi?'},
+ {t:'sor',q:'Ağır pil arkada, hafif kol önde. Robot devrilir mi?',sahne:'denger',sabit:[['Kol',6,1]],parca:[['Pil',1,5]],opts:['Dengede durur','Arkaya devrilir'],a:1,oynat:['git'],sure:1500,neden:'Bu kez arka taraf ağır bastı.',tip:'Nokta hangi yana kaymış?'},
  {t:'sor',q:'İki robot aynı. Hangisi yokuşta daha zor devrilir?',opts:[['durus:genis','Alçak ve geniş'],['durus:dar','Yüksek ve dar']],a:0,neden:'Ağırlık merkezi alçaktaysa robot daha sağlam durur.',tip:'Ağır parçalar yere yakın olunca ne olur?'},
  {t:'oyna',boss:true,q:'İki ağır parça var. Robotu dengele!',sahne:'denger',sabit:[['Kol',7,4]],parca:[['Pil',5,4],['Motor',6,3]],tip:'Nokta yeşil çizginin ortasına gelene kadar kaydır.',neden:'Nokta tam tekerlerin arasında. Robot ayakta!'}]});
 
 dersYaz('mksg',{v:2,title:'Görev: Çark\'ın yeni şasisi',gorev:{h:'Çark\'ın şasisi',p:'Çark\'ın şasisi eskidi, köşeleri oynuyor. Ona yepyeni bir iskelet yap.',son:'Çark yeni şasisiyle yola çıktı!'},ogren:[['metre','Ölçtün'],['civata','Bağladın'],['pil','Dengeledin']],ex:[
- {t:'oyna',q:'Şasiye 35 cm çubuk lazım. İşaretle, kestir.',sahne:'kes',boy:60,hedef:35,bas0:10,tip:'30 ile 40\'ın tam ortası.',neden:'İlk çubuk hazır.'},
+ {t:'oyna',q:'35 cm\'yi işaretle, çubuğu kestir.',sahne:'kes',boy:60,hedef:35,bas0:10,tip:'30 ile 40\'ın tam ortası.',neden:'İlk çubuk hazır.'},
  {t:'sor',q:'Dört köşe var, her köşeye 2 cıvata. Kaç cıvata alırsın?',res:'sasi',opts:['6','8','12'],sabit:1,a:1,neden:'2 + 2 + 2 + 2 = 8 cıvata.',tip:'Her köşe için iki say.'},
  {t:'oyna',q:'Köşeleri bağla, it ve dene.',sahne:'kose',n:2,c0:1,tip:'Tek cıvatalı köşe döner.',neden:'Köşeler artık oynamıyor.'},
- {t:'sor',q:'Büyüğün kenarı zımparalıyor. Sen ne takarsın?',guvenlik:true,opts:[['gozlukk','Koruyucu gözlük'],['atki','Atkı']],a:0,neden:'Toz ve talaş göze sıçrar, gözlük korur.',tip:'Sıçrayan şeyden neyi korursun?'},
+ {t:'sor',q:'Yetişkin parçayı zımparalıyor. Sen ne takarsın?',guvenlik:true,opts:[['gozlukk','Koruyucu gözlük'],['atki','Atkı']],a:0,neden:'Toz ve talaş göze sıçrar, gözlük korur.',tip:'Sıçrayan şeyden neyi korursun?'},
  {t:'oyna',boss:true,q:'Pili ve motoru yerleştir, Çark devrilmesin.',sahne:'denger',sabit:[['Kol',6,4]],parca:[['Pil',6,3],['Motor',5,4]],tip:'Ağır parçalar kolun öbür yanına.',neden:'Çark dengede, görev tamam!'}]});
 
 kupaYaz('mk7',[
- {t:'sor',q:'Metal kesilirken gözüne ne takarsın?',guvenlik:true,opts:[['gozlukk','Koruyucu gözlük'],['atki','Atkı']],a:0,neden:'Parçalar sıçrar.'},
+ {t:'sor',q:'Metal kesilirken gözlerini neyle korursun?',guvenlik:true,opts:[['gozlukk','Koruyucu gözlük'],['atki','Atkı']],a:0,neden:'Parçalar sıçrar.'},
  {t:'oyna',q:'İki tehlikeyi bul.',sahne:'tehlike',tehlike:['canta','atki'],guvenli:['gozlukk','anahtar_','kitap'],tip:'Yola ve makineye bak.',neden:'İkisi de tehlikeliydi.'},
  {t:'sor',q:'90 cm profilden 40 cm\'lik kaç parça çıkar?',sahne:'kes',boy:90,coklu:40,hedef:40,opts:['2 parça','3 parça','4 parça'],sabit:1,a:0,oynat:['git'],sure:2300,neden:'40 + 40 = 80. Kalan 10 yetmez.'},
  {t:'sor',q:'Tek cıvatalı köşeyi ittik. Ne olur?',sahne:'kose',c0:1,opts:['Sağlam durur','Çubuk döner'],a:1,oynat:['it'],sure:1300,neden:'Tek cıvata menteşe olur.'},
  {t:'sor',q:'Kol da pil de önde. Robot ne yapar?',sahne:'denger',sabit:[['Kol',7,3]],parca:[['Pil',6,4]],opts:['Dengede durur','Öne devrilir'],a:1,oynat:['git'],sure:1500,neden:'Ağırlık merkezi öne kaydı.'},
- {t:'oyna',boss:true,q:'Pili kaydır, robotu dengele.',sahne:'denger',sabit:[['Kol',7,3]],parca:[['Pil',5,4]],tip:'Pil kolun karşı yanına.',neden:'Dengede!'}]);
+ {t:'oyna',boss:true,q:'Pili kaydır, robotu dengele.',sahne:'denger',sabit:[['Kol',7,3]],parca:[['Pil',5,4]],tip:'Pili kolun karşı tarafına kaydır.',neden:'Dengede!'}]);
 
 CIZGI.ekle({
 mks1:['atolye',['Burası çok heyecanlı!','virr','wow','s',['matkap 190 .85 tit','testere 300 .95 sal']],['Önce kurallar!','oldu','cheer','s',['gozlukk 200 .95 zip','yetiskin 304 .9']]],

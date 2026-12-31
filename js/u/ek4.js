@@ -39,42 +39,42 @@ OYN.fren={yuk:ex=>ex.izle?206:280,kes:()=>200,ip:'Frenin başlayacağı uzaklı�
   const vur=s.mesgul&&son<=0&&s.x<=0,g=q(svg,'rb');if(g)g.innerHTML=golge(P(s.x)-28,162,32)+robot(P(s.x)-28,160,1,'mesafesensor',{r:vur?-8:0})+(s.fr&&s.x>Math.max(0,son)+.5?`<path d="M${f1(P(s.x)-70)} 152h-22M${f1(P(s.x)-74)} 142h-14" stroke="${GK.steelD}" stroke-width="5" stroke-linecap="round"/>`:'')+(vur?`<path d="M296 92l5 12 13 -5 -5 13 12 6 -13 5 5 13 -13 -6 -6 12 -4 -14 -13 3 8 -11 -11 -8 14 -2Z" fill="${GK.yellow}" ${S3}/>`:s.duy&&son>0?etiket(f1((P(son)+300)/2+4),130,son+' cm',{s:12}):'')}};
 
 /* ================= DERSLER ================= */
-dersYaz('ek10',{v:2,title:'Sensörleri Tanıyalım',is:'Robotun gözü kulağı nerede?',ogren:[['mesafesensor','Uzaklığı ölçer'],['isiksensor','Işığı ölçer'],['mikrofon','Sesi duyar']],ex:[
+dersYaz('ek10',{v:2,title:'Sensörleri Tanıyalım',is:'Robot çevresini nasıl algılar?',ogren:[['mesafesensor','Uzaklığı ölçer'],['isiksensor','Işığı ölçer'],['mikrofon','Sesi duyar']],ex:[
  {t:'oyna',q:'Robot duvara çarpmasın. Doğru sensörü tak.',sahne:'duvar',sec:['mikrofon','mesafesensor','isisensor'],dogru:1,tip:'Duvarın uzaklığını hangisi ölçer?',neden:'Uzaklık sensörü duvarı fark etti, robot durdu.'},
  {t:'kelime',ad:'Sensör',p:'Çevreyi ölçer, sonucu elektrik sinyaline çevirir.',sahne:'algi',tur:'mesafe',bas0:5,oynat:['azal','azal','azal'],ara:450,sure:900},
- {t:'sor',q:'Kapı biri yaklaşınca kendi kendine açılıyor. Hangi sensör?',opts:[['mesafesensor','Uzaklık sensörü'],['isisensor','Sıcaklık sensörü'],['nemsensor','Nem sensörü']],a:0,neden:'Yaklaşan kişi uzaklığı azaltır, sensör bunu görür.',tip:'Kapı neyi fark ediyor?'},
+ {t:'sor',q:'Yaklaşınca açılan kapıda hangi sensör var?',opts:[['mesafesensor','Uzaklık sensörü'],['isisensor','Sıcaklık sensörü'],['nemsensor','Nem sensörü']],a:0,neden:'Yaklaşan kişi uzaklığı azaltır, sensör bunu görür.',tip:'Kapı neyi fark ediyor?'},
  {t:'sor',q:'El çırpınca lamba yanıyor. Lambanın “kulağı” hangisi?',opts:[['isiksensor','Işık sensörü'],['mikrofon','Mikrofon'],['dokunmasensor','Dokunma sensörü']],a:1,neden:'Mikrofon sesi elektrik sinyaline çevirir.',tip:'Çırpınca ne çıkar?'},
- {t:'oyna',boss:true,q:'Sensör aydınlığı ölçüyor. Sayıyı 80\'in üstüne çıkar.',sahne:'algi',tur:'isik',bas0:2,hedef:[80,100],tip:'Bulut çekilsin, güneş çıksın.',neden:'Işık arttı, sayı da arttı.'}]});
+ {t:'oyna',boss:true,q:'Işık değerini en az 80 yap.',sahne:'algi',tur:'isik',bas0:2,hedef:[80,100],tip:'Bulut çekilsin, güneş çıksın.',neden:'Işık arttı, sayı da arttı.'}]});
 
 dersYaz('ek11',{v:2,title:'Sensörlerle Ölçüm',is:'Sensör dünyayı sayılarla anlatır!',ogren:[['isiksensor','Az ışık, küçük sayı'],['mesafesensor','Yakın, küçük sayı'],['metre','Birimi oku']],ex:[
- {t:'oyna',q:'Sensörü gölgede bırak, sayı 20\'nin altına insin.',sahne:'algi',tur:'isik',bas0:5,hedef:[0,20],tip:'Bulutu güneşin önüne getir.',neden:'Işık azaldı, sayı küçüldü.'},
- {t:'sor',q:'Robot duvara yaklaşıyor. Uzaklık sayısı ne olur?',sahne:'algi',tur:'mesafe',bas0:5,opts:['Küçülür','Büyür','Değişmez'],a:0,oynat:['azal','azal','azal'],ara:450,sure:900,neden:'50, 40, 30... Yaklaştıkça sayı azaldı.',tip:'Yaklaşınca aradaki yol uzar mı, kısalır mı?'},
+ {t:'oyna',q:'Işık değerini 20 veya altına indir.',sahne:'algi',tur:'isik',bas0:5,hedef:[0,20],tip:'Bulutu güneşin önüne getir.',neden:'Işık azaldı, sayı küçüldü.'},
+ {t:'sor',q:'Robot duvara yaklaşıyor. Ölçülen uzaklık ne olur?',sahne:'algi',tur:'mesafe',bas0:5,opts:['Küçülür','Büyür','Değişmez'],a:0,oynat:['azal','azal','azal'],ara:450,sure:900,neden:'50, 40, 30... Yaklaştıkça sayı azaldı.',tip:'Yaklaşınca aradaki yol uzar mı, kısalır mı?'},
  {t:'sor',q:'Sensör 24 °C yazıyor. Neyi ölçtü?',res:'isisensor',opts:['Sıcaklığı','Uzaklığı','Işığı'],a:0,neden:'°C derece demektir, sıcaklığın birimi. cm uzaklığın birimi.',tip:'Sayının yanındaki işarete bak.'},
- {t:'oyna',q:'Robot frenden sonra 8 cm kayıyor. Duvara çarpmadan dursun.',sahne:'fren',kay:8,sec:[5,20,70],dogru:1,tip:'Kayma için yer bırak ama çok erken durma.',neden:'20 cm kala frene bastı, 12 cm kala durdu.'},
- {t:'sor',q:'Yer ıslak, kayma 25 cm oldu. Freni ne zaman yapmalı?',opts:['Daha erken','Daha geç'],a:0,res:'dur',neden:'Daha çok kayacaksa daha uzaktayken frene basmalı.',tip:'Islak yerde koşarken durmak kolay mı?'},
- {t:'oyna',boss:true,q:'Islak yer: kayma 25 cm! Fren uzaklığını seç.',sahne:'fren',kay:25,sec:[20,35,75],dogru:1,tip:'25 cm kayacak, birazcık da pay kalsın.',neden:'35 − 25 = 10 cm kala durdu.'}]});
+ {t:'oyna',q:'Robot 8 cm kayıyor. Duvara en yakın güvenli yerde dur.',sahne:'fren',kay:8,sec:[5,20,70],dogru:1,tip:'Kayma için yer bırak ama çok erken durma.',neden:'20 cm kala frene bastı, 12 cm kala durdu.'},
+ {t:'sor',q:'Robot 25 cm kayıyor. Ne kadar uzakta frenlemeli?',opts:['Daha erken','Daha geç'],a:0,res:'dur',neden:'Daha çok kayacaksa daha uzaktayken frene basmalı.',tip:'Islak yerde koşarken durmak kolay mı?'},
+ {t:'oyna',boss:true,q:'Robot 25 cm kayıyor. Duvara en yakın güvenli yerde dur.',sahne:'fren',kay:25,sec:[20,35,75],dogru:1,tip:'25 cm kayacak, birazcık da pay kalsın.',neden:'35 − 25 = 10 cm kala durdu.'}]});
 
 dersYaz('ek12',{v:2,title:'Elektronik Kontrol Sistemleri',is:'Lamba karanlığı kendi anlasın!',ogren:[['isiksensor','Ölçer'],['arduino','Karar verir'],['lamba:on','Yapar']],ex:[
- {t:'oyna',q:'Lamba yalnız karanlıkta yansın. Çizgiyi ayarla, günü oynat.',sahne:'gun',tur:'isik',alt:30,ust:50,tip:'Gündüz yanıyorsa çizgiyi indir, gece yanmıyorsa yükselt.',neden:'Çizginin altında yandı, üstünde söndü.'},
+ {t:'oyna',q:'Işık sınırını ayarla, lamba karanlıkta yansın.',sahne:'gun',tur:'isik',alt:30,ust:50,tip:'Gündüz yanıyorsa çizgiyi indir, gece yanmıyorsa yükselt.',neden:'Çizginin altında yandı, üstünde söndü.'},
  {t:'kelime',ad:'Eşik',p:'Kararın değiştiği sınır sayı. Az önceki kırmızı çizgi.',sahne:'gun',tur:'isik',alt:30,ust:50,kur:['art','art','art','art','art','art'],kes:226,oynat:['git'],sure:3900},
- {t:'sor',q:'Kim ölçer, kim karar verir, kim yapar?',res:'arduino',opts:['Sensör, kart, lamba','Lamba, sensör, kart','Kart, lamba, sensör'],a:0,neden:'Sensör ölçer, kart karar verir, lamba yanar.',tip:'Göz, beyin, el gibi düşün.'},
- {t:'sor',q:'Fan 28 °C\'yi geçince çalışıyor. Şimdi 26 °C. Fan?',res:'termometre',opts:[['vantilator:on','Döner'],['vantilator','Durur']],a:1,neden:'26, 28\'den küçük. Daha sırası gelmedi.',tip:'26 sınırı geçti mi?'},
+ {t:'sor',q:'Hangi parça ölçer, karar verir, çalışır?',res:'arduino',opts:['Sensör, kart, lamba','Lamba, sensör, kart','Kart, lamba, sensör'],a:0,neden:'Sensör ölçer, kart karar verir, lamba yanar.',tip:'Göz, beyin, el gibi düşün.'},
+ {t:'sor',q:'Fan 28 °C\'nin üstünde çalışır. Şu an 26 °C. Çalışır mı?',res:'termometre',opts:[['vantilator:on','Döner'],['vantilator','Durur']],a:1,neden:'26, 28\'den küçük. Daha sırası gelmedi.',tip:'26 sınırı geçti mi?'},
  {t:'sor',q:'Kart çıkarıldı. Sensör ve fan yerinde. Fan çalışır mı?',res:'isisensor',opts:[['evet','Evet'],['hayir','Hayır']],sabit:1,a:1,neden:'Karar veren yoksa fana “çalış” diyen de olmaz.',tip:'Kararı kim veriyordu?'},
  {t:'oyna',boss:true,q:'Fan yalnız sıcak saatlerde dönsün.',sahne:'gun',tur:'isi',alt:30,ust:50,tip:'Serin saatler çizginin altında kalsın.',neden:'Sıcakta döndü, serinde durdu.'}]});
 
 dersYaz('ekg4',{v:2,title:'Görev: Akıllı sera',gorev:{h:'Akıllı sera',p:'Domatesler sıcaktan bunaldı, toprağı kurudu. Seraya duyan ve karar veren bir sistem kur.',son:'Domatesler kızardı, sera kendi kendine bakıyor!'},ogren:[['isisensor','Sıcağı ölçtün'],['nemsensor','Kuruluğu ölçtün'],['pompa','Suyu yönettin']],ex:[
  {t:'sor',q:'Seranın çok ısındığını hangisi anlar?',opts:[['mikrofon','Mikrofon'],['isisensor','Sıcaklık sensörü'],['isiksensor','Işık sensörü']],a:1,neden:'Sıcaklığı sıcaklık sensörü ölçer.',tip:'Üstünde termometre olanı ara.'},
- {t:'oyna',q:'Sera 46 derece! 20 ile 30 arasına indir.',sahne:'algi',tur:'isi',bas0:6,hedef:[20,30],tip:'Soğut, sayı insin.',neden:'Domatesler rahatladı.'},
- {t:'oyna',q:'Fan yalnız sıcak saatlerde dönsün.',sahne:'gun',tur:'isi',alt:35,ust:55,tip:'Kırmızı çizgiyi ayarla.',neden:'Fan artık kendi karar veriyor.'},
+ {t:'oyna',q:'Sera 46 °C. Sıcaklığı 20–30 °C arasına indir.',sahne:'algi',tur:'isi',bas0:6,hedef:[20,30],tip:'Soğut, sayı insin.',neden:'Domatesler rahatladı.'},
+ {t:'oyna',q:'Serada fanı yalnız sıcak saatlerde çalıştır.',sahne:'gun',tur:'isi',alt:35,ust:55,tip:'Kırmızı çizgiyi ayarla.',neden:'Fan artık kendi karar veriyor.'},
  {t:'sor',q:'Toprak ıslak ama pompa çalışıyor. Neyi düzeltirsin?',res:'pompa',opts:['Nem çizgisini indiririm','Daha büyük pompa takarım'],a:0,neden:'Eşik çok yüksekse ıslak toprağı da kuru sanır.',tip:'Karar hangi sayıya göre veriliyor?'},
  {t:'oyna',boss:true,q:'Pompa yalnız toprak kuruyken çalışsın.',sahne:'gun',tur:'nem',alt:30,ust:50,tip:'Islak saatler çizginin üstünde kalsın.',neden:'Sera artık kendine bakıyor!'}]});
 
 kupaYaz('ek4',[
  {t:'sor',q:'Robot duvarı hangisiyle fark eder?',opts:[['mesafesensor','Uzaklık sensörü'],['nemsensor','Nem sensörü'],['mikrofon','Mikrofon']],a:0,neden:'Uzaklığı ölçer.'},
- {t:'sor',q:'Bulut geldi. Işık sayısı ne olur?',sahne:'algi',tur:'isik',bas0:5,opts:['Küçülür','Büyür'],a:0,oynat:['azal','azal','azal'],ara:450,sure:900,neden:'Işık az, sayı küçük.'},
+ {t:'sor',q:'Bulut geldi. Ölçülen ışık değeri ne olur?',sahne:'algi',tur:'isik',bas0:5,opts:['Küçülür','Büyür'],a:0,oynat:['azal','azal','azal'],ara:450,sure:900,neden:'Işık az, sayı küçük.'},
  {t:'sor',q:'Hangisi uzaklık ölçümü?',opts:['30 cm','30 °C'],a:0,res:'mesafesensor',neden:'cm uzunluk, °C sıcaklık birimidir.'},
- {t:'oyna',q:'Kayma 10 cm. Freni doğru yerde yap.',sahne:'fren',kay:10,sec:[8,25,75],dogru:1,tip:'Kaymaya yer bırak.',neden:'15 cm kala durdu.'},
- {t:'sor',q:'Işık 30\'un altındaysa lamba yanar. Işık şimdi 12. Lamba?',res:'isiksensor',opts:[['lamba:on','Yanar'],['lamba','Söner']],a:0,neden:'12, 30\'dan küçük.'},
+ {t:'oyna',q:'Robot 10 cm kayıyor. Duvara en yakın güvenli yerde dur.',sahne:'fren',kay:10,sec:[8,25,75],dogru:1,tip:'Kaymaya yer bırak.',neden:'15 cm kala durdu.'},
+ {t:'sor',q:'Işık 30\'dan azsa lamba yanar. Şimdi 12. Yanar mı?',res:'isiksensor',opts:[['lamba:on','Yanar'],['lamba','Söner']],a:0,neden:'12, 30\'dan küçük.'},
  {t:'oyna',boss:true,q:'Lamba yalnız karanlıkta yansın.',sahne:'gun',tur:'isik',alt:35,ust:50,tip:'Çizgi ne çok altta ne çok üstte.',neden:'Tam yerinde!'}]);
 
 CIZGI.ekle({

@@ -48,40 +48,40 @@ OYN.duzgit={yuk:ex=>ex.izle?216:280,kes:()=>212,ip:'Sağ motorun gücünü ayarl
 
 /* ================= DERSLER ================= */
 const SR=[['pil','Pil'],['arduino','Kart'],['surucu','Sürücü'],['motor','Motor']];
-dersYaz('ekm1',{v:2,title:'Motor neden sürücü ister?',is:'Kart küçük, motor obur!',ogren:[['arduino','Kart: az akım'],['surucu','Sürücü: aracı'],['motor','Motor: çok akım']],ex:[
+dersYaz('ekm1',{v:2,title:'Motor neden sürücü ister?',is:'Motor neden daha çok akım ister?',ogren:[['arduino','Kart: az akım'],['surucu','Sürücü: aracı'],['motor','Motor: çok akım']],ex:[
  {t:'oyna',q:'Motoru döndür. Kart tek başına yetiyor mu?',sahne:'transistor',tip:'Kartla motorun arasına bir aracı koy.',neden:'Kart yalnız “çalış” dedi, akımı pil verdi.'},
  {t:'kelime',ad:'Motor sürücü',p:'Kartın küçük sinyalini alır, motora pilin büyük akımını verir.',res:'surucu'},
- {t:'sor',q:'Kart 20 mA verir, motor 200 mA ister. Bu kaç katı?',res:'motor',opts:['2 katı','10 katı','180 katı'],sabit:1,a:1,neden:'20 × 10 = 200.',tip:'20\'yi kaç kez toplarsan 200 olur?'},
- {t:'sor',q:'Hangisi için sürücü gerekir?',opts:[['led','LED yakmak'],['motor','Motor döndürmek'],['isiksensor','Sensör okumak']],a:1,neden:'LED ve sensör az akım ister, kart onlara yeter.',tip:'En çok güç isteyen hangisi?'},
+ {t:'sor',q:'Kart 20 mA verir. Motorun 200 mA ihtiyacı bunun kaç katı?',res:'motor',opts:['2 katı','10 katı','180 katı'],sabit:1,a:1,neden:'20 × 10 = 200.',tip:'20\'yi kaç kez toplarsan 200 olur?'},
+ {t:'sor',q:'Hangi parça için sürücü gerekir?',opts:[['led','LED yakmak'],['motor','Motor döndürmek'],['isiksensor','Sensör okumak']],a:1,neden:'LED ve sensör az akım ister, kart onlara yeter.',tip:'En çok güç isteyen hangisi?'},
  {t:'sor',q:'Sürücü çok ısındı, kötü kokuyor. İlk ne yaparsın?',guvenlik:true,opts:[['yetiskin','Uzak durur, bir büyüğü çağırırım'],['parmak','Parmağımla yoklarım']],a:0,neden:'Isınan parça yakar. Büyüğün pili çıkarır.',tip:'Sıcak parçaya dokunulmaz.'},
- {t:'oyna',boss:true,q:'Motor susuyor. Sinyalin durduğu iki yeri onar.',sahne:'sistem',zin:SR,kop:[1,2],tip:'Yolla, bak, onar, yeniden yolla.',neden:'Kart, sürücü, motor: zincir tamam!'}]});
+ {t:'oyna',boss:true,q:'Motor çalışmıyor. Sinyalin kesildiği iki yeri onar.',sahne:'sistem',zin:SR,kop:[1,2],tip:'Yolla, bak, onar, yeniden yolla.',neden:'Kart, sürücü, motor: zincir tamam!'}]});
 
 dersYaz('ekm2',{v:2,title:'H köprüsü',is:'Motor nasıl geri döner?',ogren:[['ok:sag','1 ve 4: ileri'],['ok:sol','2 ve 3: geri'],['kisadevre','Aynı yan: tehlike']],ex:[
  {t:'oyna',q:'Motoru ileri döndür. Çapraz iki anahtarı kapat.',sahne:'hkopru',hedef:['ileri'],tip:'1 ile 4 birbirinin çaprazında.',neden:'Akım motorun içinden soldan sağa geçti.'},
- {t:'kelime',ad:'H köprüsü',p:'Dört anahtar. Hangi ikisi kapanırsa motor o yöne döner.',sahne:'hkopru',kur:['a2','a3'],oynat:['git'],sure:1800},
- {t:'sor',q:'1 ve 3 birlikte kapandı. Ne olur?',guvenlik:true,sahne:'hkopru',bas0:[1,3],opts:['Kısa devre olur','Motor hızlanır'],a:0,oynat:['git'],sure:1500,neden:'Akım motora uğramadan döndü. Pil ve teller çok ısınır.',tip:'Akımın yolu motordan geçiyor mu?'},
- {t:'sor',q:'2 ve 3 kapandı. Motor hangi yöne döner?',sahne:'hkopru',bas0:[2,3],opts:[['donsag','İleri'],['donsol','Geri']],a:1,oynat:['git'],sure:1500,neden:'Akım bu kez sağdan sola geçti.',tip:'Akım sağ üstten giriyor.'},
+ {t:'kelime',ad:'H köprüsü',p:'Dört anahtar motorun dönüş yönünü belirler.',sahne:'hkopru',kur:['a2','a3'],oynat:['git'],sure:1800},
+ {t:'sor',q:'1. ve 3. anahtar kapandı. Ne olur?',guvenlik:true,sahne:'hkopru',bas0:[1,3],opts:['Kısa devre olur','Motor hızlanır'],a:0,oynat:['git'],sure:1500,neden:'Akım motora uğramadan döndü. Pil ve teller çok ısınır.',tip:'Akımın yolu motordan geçiyor mu?'},
+ {t:'sor',q:'2. ve 3. anahtar kapandı. Motorun yönü ne olur?',sahne:'hkopru',bas0:[2,3],opts:[['donsag','İleri'],['donsol','Geri']],a:1,oynat:['git'],sure:1500,neden:'Akım bu kez sağdan sola geçti.',tip:'Akım sağ üstten giriyor.'},
  {t:'oyna',boss:true,q:'Robot ileri gitsin, sonra geri dönsün!',sahne:'hkopru',hedef:['ileri','geri'],tip:'Önce 1 ve 4, sonra 2 ve 3.',neden:'Dört anahtarla iki yön. Motorun şoförü sensin!'}]});
 
 dersYaz('ekm3',{v:2,title:'Hızı ayarla: PWM',is:'Yarım hız nasıl olur?',ogren:[['pwm:50','Hızlı aç kapa'],['pwm:20','Az açık: yavaş'],['pwm:90','Çok açık: hızlı']],ex:[
  {t:'oyna',q:'Robot yarım güçle gitsin.',sahne:'guc',bas0:10,hedef:[50,50],tip:'Yeşil çizginin yarısı yukarıda kalsın.',neden:'Yarısı açık, yarısı kapalı: yarım güç.'},
  {t:'kelime',ad:'PWM',p:'Elektriği çok hızlı açıp kapamak. Açık kalma süresi uzadıkça motor hızlanır.',sahne:'guc',bas0:20,oynat:['art','art','art','art','art','art'],ara:350,sure:700},
  {t:'sor',q:'analogWrite 0 ile 255 arası sayı alır. 255 ne yapar?',res:'pwm:100',opts:['Durdurur','Yarım güç verir','Tam güç verir'],a:2,neden:'255 en büyük sayı, elektrik hep açık.',tip:'En büyük sayı en çok güç demek.'},
- {t:'sor',q:'Gücü yalnız %10 yaptık. Robot kalkar mı?',sahne:'guc',bas0:0,opts:[['evet','Evet'],['hayir','Hayır']],sabit:1,a:1,oynat:['art'],sure:1200,neden:'Bu kadar az güç motoru döndürmeye yetmez, yalnız titretir.',tip:'Ağır bir kapıyı tek parmakla itmek gibi.'},
+ {t:'sor',q:'Robot %10 güçle hareket eder mi?',sahne:'guc',bas0:0,opts:[['evet','Evet'],['hayir','Hayır']],sabit:1,a:1,oynat:['art'],sure:1200,neden:'Bu kadar az güç motoru döndürmeye yetmez, yalnız titretir.',tip:'Ağır bir kapıyı tek parmakla itmek gibi.'},
  {t:'oyna',q:'Dar köprü! Yavaş git ama durma.',sahne:'guc',bas0:90,hedef:[20,30],tip:'%10 yetmiyordu, biraz üstü.',neden:'Yavaş ve güvenli geçtin.'},
  {t:'oyna',boss:true,q:'Robot sağa kayıyor. Sağ motoru ayarla, düz gitsin.',sahne:'duzgit',sol:80,bas0:50,tip:'İki yan aynı güçte olmalı.',neden:'İki yan eşitlendi, robot dümdüz gitti!',sv:[{sol:60,bas0:40},{},{sol:50,bas0:90,q:'Robot sola kayıyor. Sağ motoru ayarla, düz gitsin.'}]}]});
 
 dersYaz('ekmg',{v:2,title:'Görev: Çark yola çıkıyor',gorev:{h:'Çark yola çıkıyor',p:'Çark\'ın tekerlekleri hazır ama nasıl süreceğini bilmiyor. Ona ileri, geri ve hız öğret.',son:'Çark ilk turunu attı, hiç çarpmadı!'},ogren:[['ok:sag','İleri, geri'],['pwm:90','Hız'],['ok:yukari','Dümdüz']],ex:[
  {t:'sor',q:'Kabloları bağladın. Pili takmadan önce ne yaparsın?',guvenlik:true,opts:[['goz','Kabloları kontrol ederim'],['pil','Hemen takarım']],a:0,neden:'Ters kablo pil takılınca parçayı bozar.',tip:'Yanlış kabloyu ne zaman görmek istersin?'},
  {t:'oyna',q:'Çark kutuya çarptı. Motoru geri döndür.',sahne:'hkopru',hedef:['geri'],tip:'2 ve 3 çapraz ikili.',neden:'Geri çekildi, kurtuldu.'},
- {t:'oyna',q:'Yol düz ve boş. %90 güçle git.',sahne:'guc',bas0:40,hedef:[90,90],tip:'Artır, sayıyı izle.',neden:'Rüzgâr gibi!'},
+ {t:'oyna',q:'Düz yolda %90 güçle git.',sahne:'guc',bas0:40,hedef:[90,90],tip:'Artır, sayıyı izle.',neden:'Rüzgâr gibi!'},
  {t:'oyna',q:'Motor 1 saniye dönüp dursun. Son sayıyı seç.',sahne:'pano',mod:'yaz',cih:['fan:9'],tur:1,prg:['analogWrite(9, 200);','delay(1000);','analogWrite(9, {0});'],dogru:['0'],sec:['0','128','255'],tip:'Hiç güç yok, hangi sayı?',neden:'0 gücü keser, motor durur.'},
  {t:'oyna',boss:true,q:'Çark sola kayıyor. Sağ motoru ayarla, bayrağa ulaş.',sahne:'duzgit',sol:60,bas0:90,tip:'Sağ yan fazla hızlı.',neden:'Dümdüz bayrağa! Çark artık şoför.'}]});
 
 kupaYaz('ek7',[
  {t:'sor',q:'Kartla motor arasına ne konur?',opts:[['surucu','Motor sürücü'],['led','LED'],['bant','Bant']],a:0,neden:'Sürücü büyük akımı pilden verir.'},
  {t:'oyna',q:'Motoru geri döndür.',sahne:'hkopru',hedef:['geri'],tip:'2 ve 3.',neden:'Akım ters yönde geçti.'},
- {t:'sor',q:'2 ve 4 birlikte kapandı. Ne olur?',sahne:'hkopru',bas0:[2,4],opts:['Motor geri döner','Kısa devre olur'],a:1,oynat:['git'],sure:1500,neden:'İkisi aynı yanda.'},
+ {t:'sor',q:'2. ve 4. anahtar kapandı. Ne olur?',sahne:'hkopru',bas0:[2,4],opts:['Motor geri döner','Kısa devre olur'],a:1,oynat:['git'],sure:1500,neden:'Aynı yandaki iki anahtar kapandı, kısa devre oluştu.'},
  {t:'oyna',q:'Robotu %70 güce getir.',sahne:'guc',bas0:30,hedef:[70,70],tip:'Artır.',neden:'%70!'},
  {t:'sor',q:'analogWrite(9, 0) ne yapar?',res:'motor',opts:['Motoru durdurur','Motoru hızlandırır'],a:0,neden:'0 hiç güç yok demek.'},
  {t:'oyna',boss:true,q:'Sağ motoru ayarla, robot düz gitsin.',sahne:'duzgit',sol:70,bas0:40,tip:'İki sayı aynı olsun.',neden:'Dümdüz!'}]);

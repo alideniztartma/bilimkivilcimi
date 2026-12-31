@@ -91,42 +91,42 @@ OYN.disliler={yuk:ex=>ex.bos!=null&&!ex.izle?290:206,kes:()=>206,ip:'Turuncu di�
 /* ================= DERSLER ================= */
 const SS=[['donsag','Sağa'],['donsol','Sola']],EH=[['evet','Evet'],['hayir','Hayır']],EG=[['egik:sol','Sol iner'],['egik:duz','Düz durur'],['egik:sag','Sağ iner']];
 dersYaz('mi2',{v:2,is:'Neler yuvarlanır, bulalım!',ogren:[['top','Yuvarlanır'],['kutu','Yuvarlanmaz'],['araba:y','Yuvarlak teker']],ex:[
- {t:'oyna',q:'İkisine de dokun!',sahne:'yuvar',ust:'top',alt:'kutu'},
- {t:'sor',q:'Hangisi zile gider?',sahne:'yuvar',ust:'canta',alt:'karpuz',yer:[[56,34,'Çanta',40],[56,164,'Karpuz',40]],a:1,oynat:['a','b'],sure:2600,neden:'Karpuz yuvarlak, döner gider.'},
+ {t:'oyna',q:'Topa ve kutuya dokun!',sahne:'yuvar',ust:'top',alt:'kutu'},
+ {t:'sor',q:'Hangisi yuvarlanıp zile ulaşır?',sahne:'yuvar',ust:'canta',alt:'karpuz',yer:[[56,34,'Çanta',40],[56,164,'Karpuz',40]],a:1,oynat:['a','b'],sure:2600,neden:'Karpuz yuvarlak olduğu için yuvarlanır.'},
  {t:'oyna',q:'Arabaya teker tak!',sahne:'teker'},
- {t:'sor',q:'Bu tekerle gider mi?',sahne:'teker',oynat:['k'],opts:EH,sabit:1,a:1,sure:1150,neden:'Köşeli teker dönmez.',renk:'#3E6E8E',kes:182},
+ {t:'sor',q:'Araba bu tekerlekle gider mi?',sahne:'teker',oynat:['k'],opts:EH,sabit:1,a:1,sure:1150,neden:'Köşeli teker dönmez.',renk:'#3E6E8E',kes:182},
  {t:'oyna',boss:true,q:'Yuvarlanan her şeyi bul!',sahne:'topla',liste:[['nar','Nar',1],['ayakkabi','Ayakkabı',0],['teker','Teker',1],['tahta','Tahta',0],['top','Top',1],['tv','Televizyon',0]]}]});
 
 dersYaz('mi3',{v:2,is:'Kim ağır, kim hafif?',ogren:[['fil','Ağır'],['tuy','Hafif'],['egik:duz','Denge']],ex:[
  {t:'oyna',q:'Kediyi yukarı kaldır!',sahne:'tahta',sol:['kedi'],sag:[],tepsi:['fare','fil'],hedef:'kaldir',tip:'Ağır olan aşağı iner.'},
- {t:'sor',q:'Hangisi yukarı çıkar?',sahne:'tahta',sol:['robot'],sag:['elma'],yer:[[78,88,'Robot',46],[282,98,'Elma',46]],a:1,oynat:['birak'],neden:'Elma hafif, yukarı çıktı.'},
- {t:'oyna',q:'Sağa da iki elma koy!',sahne:'denge',sol:2,tip:'İki yanda aynı sayıda elma olsun.'},
- {t:'kelime',ad:'Denge',p:'İki yan eşitse düz durur.',sahne:'tahta',sol:['elma','elma'],sag:['elma','elma'],oynat:['birak']},
- {t:'sor',q:'Bırakınca ne olur?',sahne:'tahta',sol:['elma','elma','elma'],sag:['elma'],opts:EG,sabit:1,a:0,oynat:['birak'],neden:'Üç elma, bir elmadan ağır.'},
+ {t:'sor',q:'Hangisi yukarı çıkar?',sahne:'tahta',sol:['robot'],sag:['elma'],yer:[[78,88,'Robot',46],[282,98,'Elma',46]],a:1,oynat:['birak'],neden:'Elma daha hafif olduğu için yukarı çıktı.'},
+ {t:'oyna',q:'Tahterevalliyi dengelemek için doğru nesneyi seç.',sahne:'tahta',sol:['elma','elma','elma'],sag:['elma','elma'],tepsi:['kitap','elma','kedi'],hedef:'denge',tip:'Sağ taraf daha hafif.'},
+ {t:'kelime',ad:'Denge',p:'İki taraf eşit ağırlıktaysa çubuk düz durur.',sahne:'tahta',sol:['elma','elma'],sag:['elma','elma'],oynat:['birak']},
+ {t:'sor',q:'Tahterevalliyi bırakınca hangi taraf iner?',sahne:'tahta',sol:['elma','elma','elma'],sag:['elma'],opts:EG,sabit:1,a:0,oynat:['birak'],neden:'Üç elma, bir elmadan ağır.'},
  {t:'oyna',boss:true,q:'Büyük kayayı yukarı kaldır!',sahne:'tahta',sol:['tas'],sag:[],tepsi:['karpuz','fil','kedi'],hedef:'kaldir',tip:'Kayadan daha ağır olanı bul.'}]});
 
 dersYaz('mi4',{v:2,is:'Pervaneleri döndürelim!',ogren:[['disli','Dişli'],['disliDegen','Değince döner']],ex:[
- {t:'oyna',q:'Çevir, pervane dönsün!',sahne:'disliler',n:2},
- {t:'kelime',ad:'Dişli',p:'Dişler birbirini iter. Yandaki ters döner.',sahne:'disliler',n:2,izle:1,yon:1,oynat:['don'],sure:2400},
- {t:'sor',q:'Pervane ne yana döner?',sahne:'disliler',n:2,izle:1,yon:-1,opts:SS,sabit:1,a:0,oynat:['don'],sure:2400,neden:'Biri sola, yandaki sağa döner.'},
- {t:'sor',q:'Pervane döner mi?',sahne:'disliler',n:3,bos:1,izle:1,yon:1,opts:EH,sabit:1,a:1,oynat:['don'],sure:2400,neden:'Arada boşluk var, dişler değmiyor.'},
+ {t:'oyna',q:'Dişliyi çevir, pervane dönsün!',sahne:'disliler',n:2},
+ {t:'kelime',ad:'Dişli',p:'Dişler birbirini iter. Yan yana dişliler ters yönlerde döner.',sahne:'disliler',n:2,izle:1,yon:1,oynat:['don'],sure:2400},
+ {t:'sor',q:'Pervane hangi yöne döner?',sahne:'disliler',n:2,izle:1,yon:-1,opts:SS,sabit:1,a:0,oynat:['don'],sure:2400,neden:'Biri sola, yandaki sağa döner.'},
+ {t:'sor',q:'Pervane neden dönmez?',sahne:'disliler',n:3,bos:1,izle:1,yon:1,opts:['Pervane ağır olduğu için','Aradaki dişli eksik olduğu için'],sabit:1,a:1,oynat:['don'],sure:2400,neden:'Aradaki dişli eksik, hareket pervaneye ulaşamıyor.'},
  {t:'oyna',q:'Boşluğa sığan dişliyi bul!',sahne:'dislitak'},
  {t:'oyna',boss:true,q:'Dört dişliyi birden döndür!',sahne:'disliler',n:4,bos:2}]});
 
 dersYaz('mig',{v:2,is:'Bozulan oyuncakları tamir edelim!',ogren:[['araba:y','Tekeri taktın'],['disliDegen','Dişliyi taktın'],['tahterevalli','Dengeyi kurdun']],ex:[
  {t:'oyna',q:'Yeşil arabaya teker tak!',sahne:'teker',renk:'#4B5A3A'},
- {t:'sor',q:'Hangisi yokuştan kaçar?',sahne:'yuvar',ust:'robot',alt:'top',yer:[[56,34,'Robot',40],[56,164,'Top',40]],oynat:['a','b'],sure:2600,neden:'Top yuvarlak, kaçtı!',a:1},
+ {t:'sor',q:'Hangisi yokuştan yuvarlanır?',sahne:'yuvar',ust:'robot',alt:'top',yer:[[56,34,'Robot',40],[56,164,'Top',40]],oynat:['a','b'],sure:2600,neden:'Top yuvarlanıp gitti!',a:1},
  {t:'oyna',q:'Pervaneyi tamir et!',sahne:'disliler',n:3,bos:1},
- {t:'oyna',q:'İki yan eşit olsun!',sahne:'denge',sol:3},
+ {t:'oyna',q:'İki taraftaki elma sayısını eşitle!',sahne:'denge',sol:3},
  {t:'oyna',q:'Atlıkarıncayı tamir et!',sahne:'dislitak',r:36},
- {t:'oyna',boss:true,q:'Topla hepsini devir!',sahne:'it',sayi:6}]});
+ {t:'oyna',boss:true,q:'Topu yuvarla, hepsini devir!',sahne:'it',sayi:6}]});
 
 kupaYaz('mi0',[
  {t:'sec',q:'Hangisi yuvarlanır?',kart:[['karpuz','Karpuz'],['kutu','Kutu'],['kitap','Kitap']],a:0},
  {t:'sor',q:'Hangisi yukarı çıkar?',sahne:'tahta',sol:['fil'],sag:['kedi'],yer:[[78,88,'Fil',46],[282,88,'Kedi',46]],a:1,oynat:['birak'],neden:'Hafif olan yukarı çıktı.'},
- {t:'sor',q:'Pervane ne yana döner?',sahne:'disliler',n:2,izle:1,yon:1,opts:SS,sabit:1,a:1,oynat:['don'],sure:2400,neden:'Biri sağa, yandaki sola döner.'},
+ {t:'sor',q:'Pervane hangi yöne döner?',sahne:'disliler',n:2,izle:1,yon:1,opts:SS,sabit:1,a:1,oynat:['don'],sure:2400,neden:'Biri sağa, yandaki sola döner.'},
  {t:'sec',q:'Hangi araba daha zor gider?',kart:[['araba:k','Kare teker'],['araba:y','Yuvarlak teker']],a:0},
- {t:'oyna',q:'İki yan eşit olsun!',sahne:'denge',sol:2},
+ {t:'oyna',q:'İki taraftaki elma sayısını eşitle!',sahne:'denge',sol:2},
  {t:'oyna',boss:true,q:'Dişliyi tak, pervaneyi döndür!',sahne:'disliler',n:3,bos:1}]);
 
 /* ================= ÇİZGİ ROMAN AÇILIŞLARI (js/cizgi.js) =================

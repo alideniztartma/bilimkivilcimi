@@ -58,43 +58,43 @@ OYN.yaris={yuk:ex=>ex.serbest||ex.izle?236:300,kes:()=>214,ip:'Alttaki arabayı 
 /* ================= DERSLER ================= */
 const EH=[['evet','Evet'],['hayir','Hayır']];
 dersYaz('mk13',{v:2,title:'Mekanik Tasarıma Giriş',is:'Çiçeği kendi sulayan kol yapalım!',ogren:[['saksi','İhtiyaç'],['karton','Prototip'],['dur','Sınır']],ex:[
- {t:'oyna',q:'Karton kolu uzat, su çiçeğe yetişsin.',sahne:'kolsu',uzak:5,tip:'Kolun ucu saksının tam üstünde olmalı.',neden:'50 cm kol tam yetti, çiçek suyunu içti.'},
- {t:'sor',q:'Kolu 30 cm yaptık. Suyu açınca ne olur?',sahne:'kolsu',uzak:6,kol0:3,opts:['Çiçek sulanır','Masa ıslanır'],a:1,oynat:['su'],sure:1700,neden:'Kol kısa kaldı, su yere düştü.',tip:'Kolun ucu nerede, saksı nerede?'},
+ {t:'oyna',q:'Karton kolu uzat, su çiçeğe ulaşsın.',sahne:'kolsu',uzak:5,tip:'Kolun ucu saksının tam üstünde olmalı.',neden:'50 cm\'lik kol çiçeğe tam ulaştı.'},
+ {t:'sor',q:'Sulama kolu 30 cm. Suyu açınca çiçeğe ulaşır mı?',sahne:'kolsu',uzak:6,kol0:3,opts:['Çiçek sulanır','Masa ıslanır'],a:1,oynat:['su'],sure:1700,neden:'Kol kısa kaldı, su yere düştü.',tip:'Kolun ucu nerede, saksı nerede?'},
  {t:'kelime',ad:'Prototip',p:'Bir fikri denemek için yapılan ilk modeldir.',res:'karton'},
- {t:'sor',q:'Kolun boyunu ilk kez deneyeceksin. Neyle yaparsın?',opts:[['karton','Karton'],['celik','Çelik']],a:0,neden:'Karton ucuz ve hızlıdır, yanlışsa yenisini kesersin.',tip:'Yanlış olursa hangisini atmak daha kolay?'},
- {t:'kelime',ad:'Sınır',p:'Tasarımda geçemeyeceğin ölçüdür: boy, ağırlık, zaman.',sahne:'kolsu',uzak:6,kol0:4,sinir:4,oynat:['uzat','uzat','uzat']},
- {t:'oyna',boss:true,q:'Kol en çok 40 cm. Tabanı kaydır, çiçeği sula.',sahne:'kolsu',uzak:7,tab:1,sinir:4,tip:'Kol yetmiyorsa taban saksıya yaklaşsın.',neden:'Sınırı aşmadan çözdün. İşte tasarım bu!'}]});
+ {t:'sor',q:'Kolun uzunluğunu denemek için hangi malzemeyi seçersin?',opts:[['karton','Karton'],['celik','Çelik']],a:0,neden:'Karton ucuz ve hızlıdır, yanlışsa yenisini kesersin.',tip:'Yanlış olursa hangisini atmak daha kolay?'},
+ {t:'kelime',ad:'Sınır',p:'Tasarımın aşmaması gereken boy, ağırlık veya zaman gibi ölçülerdir.',sahne:'kolsu',uzak:6,kol0:4,sinir:4,oynat:['uzat','uzat','uzat']},
+ {t:'oyna',boss:true,q:'Kol en çok 40 cm. Tabanı kaydır, çiçeği sula.',sahne:'kolsu',uzak:7,tab:1,sinir:4,tip:'Kol kısa kalıyorsa tabanı saksıya yaklaştır.',neden:'Sınırı aşmadan çözdün. İşte tasarım bu!'}]});
 
 dersYaz('mk14',{v:2,title:'Mekanik Sistem Tasarlama',is:'Parçaları birleştir, vinç çalışsın!',ogren:[['motor','Motor döndürür'],['disli','Dişli aktarır'],['cikrik','Tambur sarar']],ex:[
  {t:'oyna',q:'Vinci tamamla, sonra kasayı yukarı çek.',sahne:'vinckur',bos:['disli','tambur'],fazla:'teker',tip:'Hareket motordan başlar, ipe kadar gider.',neden:'Motor dişliyi, dişli tamburu döndürdü. İp sarıldı.'},
  {t:'sor',q:'Dişliyi çıkardık. Motor dönünce kasa kalkar mı?',sahne:'vinckur',bos:['disli'],opts:EH,sabit:1,a:1,oynat:['git'],sure:1700,neden:'Hareket yolda kesildi, tambur dönmedi.',tip:'Motorla tamburun arasında ne kaldı?'},
  {t:'kelime',ad:'Mekanizma',p:'Hareketi birbirine aktaran parçaların bütünüdür.',sahne:'vinckur',bos:[],oynat:['git'],sure:2000},
  {t:'sor',q:'Motor durdu ama vinçte fren yok. Kasa ne yapar?',sahne:'vinckur',havada:1,fren:1,bos:['fren'],opts:['Havada kalır','Aşağı düşer'],a:1,oynat:['dur'],sure:1500,neden:'Tamburu tutan bir şey yok, ip geri boşaldı.',tip:'Yükü yukarıda tutan motordu. Şimdi kim tutacak?'},
- {t:'sor',q:'Tambura çok büyük dişli taktık. Kasa nasıl kalkar?',sahne:'disvinc',m:10,yuk:3,secim:[20,30,40],kur:['d2'],kes:210,opts:['Yavaş ama güçlü','Hızlı ama zayıf'],a:0,oynat:['git'],sure:2400,neden:'Büyük dişli yavaş döner, daha güçlü çeker.',tip:'Küçük dişli büyüğü döndürürken ne olmuştu?'},
+ {t:'sor',q:'Tambura çok büyük dişli taktık. Kasa daha hızlı mı, yavaş mı yükselir?',sahne:'disvinc',m:10,yuk:3,secim:[20,30,40],kur:['d2'],kes:210,opts:['Yavaş ama güçlü','Hızlı ama zayıf'],a:0,oynat:['git'],sure:2400,neden:'Büyük dişli yavaş döner, daha güçlü çeker.',tip:'Küçük dişli büyüğü döndürürken ne olmuştu?'},
  {t:'oyna',boss:true,q:'Vincin her şeyini sen tak. Freni unutma!',sahne:'vinckur',bos:['motor','disli','tambur','fren'],fren:1,tip:'Motor, dişli, tambur, fren: dört yer var.',neden:'Yük kalktı, fren de onu yukarıda tutar.'}]});
 
 dersYaz('mk15',{v:2,title:'Test Etme ve Geliştirme',is:'Hangi değişiklik işe yaradı, nasıl anlarız?',ogren:[['araba','Adil test'],['teker','Tek şey değişir']],ex:[
- {t:'oyna',q:'Arabaları yarıştır. Hangisi uzağa gitti?',sahne:'yaris',serbest:1,a:{zemin:0,teker:0,renk:0},b:{zemin:1,teker:0,renk:0},neden:'Yalnız zemin farklıydı. Araba parkede daha uzağa gitti.'},
- {t:'sor',q:'Bu kez zemin de teker de farklı. B neden kazanır?',sahne:'yaris',serbest:1,a:{zemin:0,teker:0,renk:0},b:{zemin:1,teker:1,renk:0},kes:206,opts:['Zemin yüzünden','Teker yüzünden','Bilemeyiz'],a:2,oynat:['git'],sure:1900,neden:'İki şey birden değişti. Hangisi yaptı, anlaşılmaz.',tip:'Kazandıran iki şeyden hangisi olabilir?'},
+ {t:'oyna',q:'Arabaları yarıştır. Hangisi daha uzağa gidiyor?',sahne:'yaris',serbest:1,a:{zemin:0,teker:0,renk:0},b:{zemin:1,teker:0,renk:0},neden:'Yalnız zemin farklıydı. Araba parkede daha uzağa gitti.'},
+ {t:'sor',q:'B arabasının hem zemini hem tekeri farklı. Neden kazandığını bilebilir miyiz?',sahne:'yaris',serbest:1,a:{zemin:0,teker:0,renk:0},b:{zemin:1,teker:1,renk:0},kes:206,opts:['Zemin yüzünden','Teker yüzünden','Bilemeyiz'],a:2,oynat:['git'],sure:1900,neden:'İki şey birden değişti. Hangisi yaptı, anlaşılmaz.',tip:'Kazandıran iki şeyden hangisi olabilir?'},
  {t:'kelime',ad:'Adil test',p:'Yalnız bir şeyi değiştir, gerisi aynı kalsın.',sahne:'yaris',serbest:1,a:{zemin:1,teker:0,renk:0},b:{zemin:1,teker:1,renk:0},oynat:['git'],sure:1900},
- {t:'oyna',q:'Tekeri deniyoruz. Yalnız teker farklı olsun, sonra yarıştır.',sahne:'yaris',ara:'teker',a:{zemin:1,teker:0,renk:0},b:{zemin:0,teker:0,renk:0},tip:'A ile B yan yana: zemin ve renk aynı mı?',neden:'Adil test! Büyük teker biraz daha uzağa gitti.'},
- {t:'sor',q:'Yalnız rengi değiştirdik. Hangisi uzağa gider?',sahne:'yaris',serbest:1,a:{zemin:1,teker:1,renk:0},b:{zemin:1,teker:1,renk:1},kes:206,opts:['Kırmızı','Mavi','İkisi aynı'],a:2,oynat:['git'],sure:1900,neden:'Renk arabayı hızlandırmaz.',tip:'Boya tekeri döndürür mü?'},
+ {t:'oyna',q:'Tekerleri karşılaştıracağız. Sadece tekerler farklı olsun, sonra yarıştır.',sahne:'yaris',ara:'teker',a:{zemin:1,teker:0,renk:0},b:{zemin:0,teker:0,renk:0},tip:'A ile B yan yana: zemin ve renk aynı mı?',neden:'Adil test! Büyük teker biraz daha uzağa gitti.'},
+ {t:'sor',q:'İki arabanın sadece rengi farklı. Hangisi daha uzağa gider?',sahne:'yaris',serbest:1,a:{zemin:1,teker:1,renk:0},b:{zemin:1,teker:1,renk:1},kes:206,opts:['Kırmızı','Mavi','İkisi aynı'],a:2,oynat:['git'],sure:1900,neden:'Renk arabayı hızlandırmaz.',tip:'Boya tekeri döndürür mü?'},
  {t:'sor',q:'Teker takılıyor. Motor kapalı. İlk ne yaparsın?',guvenlik:true,opts:[['teker','Elimle yavaşça çeviririm'],['motor','Hemen motoru değiştiririm']],a:0,neden:'Elle çevirince nerede sürttüğünü bulursun.',tip:'Önce sorunu bul, sonra parça değiştir.'},
- {t:'oyna',boss:true,q:'Zemini deniyoruz. B arabasını adil test için hazırla.',sahne:'yaris',ara:'zemin',a:{zemin:0,teker:1,renk:1},b:{zemin:0,teker:0,renk:0},tip:'Zemin farklı, geri kalan her şey aynı olmalı.',neden:'Tam adil test! Farkı yalnız zemin yaptı.'}]});
+ {t:'oyna',boss:true,q:'Zemini test ediyoruz. B arabasını adil bir deneme için hazırla.',sahne:'yaris',ara:'zemin',a:{zemin:0,teker:1,renk:1},b:{zemin:0,teker:0,renk:0},tip:'Zemin farklı, geri kalan her şey aynı olmalı.',neden:'Tam adil test! Farkı yalnız zemin yaptı.'}]});
 
 dersYaz('mkg5',{v:2,title:'Görev: Mini mancınık',gorev:{h:'Mini mancınık',p:'Bilim şenliğinde topu sepete atan mancınık yarışacak. Kur, dene, geliştir.',son:'Top sepette. Şenliğin birincisi sensin!'},ogren:[['tahterevalli','Kol bir kaldıraç'],['top','Çok ger, uzağa at'],['karton','Dene, düzelt']],ex:[
  {t:'oyna',q:'Isınma atışı: Yakındaki sepeti vur.',sahne:'mancinik',hedef:2,tip:'Açıyı ortada tut, germeyi birer birer değiştir.',neden:'Aynı açıda çok gerince top uzağa gider.'},
  {t:'sor',q:'Bu kez bir kademe fazla gerdik. Top nereye düşer?',sahne:'mancinik',hedef:2,kur:['a1','art','art'],kes:218,opts:['Sepetin önüne','Sepete','Sepetin arkasına'],sabit:1,a:2,oynat:['git'],sure:2600,neden:'Fazla gerilen kol topu daha uzağa attı.',tip:'Sepet için bir kademe yetmişti.'},
- {t:'sec',q:'Mancınığın kolu hangisi gibi çalışıyor?',kart:[['makara','Makara'],['tahterevalli','Kaldıraç'],['rampa','Rampa']],a:1,tip:'Bir noktanın çevresinde dönen çubuğu ara.',neden:'Kol, desteğin çevresinde dönen bir kaldıraçtır.'},
+ {t:'sec',q:'Mancınığın kolu hangi basit makineye benziyor?',kart:[['makara','Makara'],['tahterevalli','Kaldıraç'],['rampa','Rampa']],a:1,tip:'Bir noktanın çevresinde dönen çubuğu ara.',neden:'Kol, desteğin çevresinde dönen bir kaldıraçtır.'},
  {t:'oyna',q:'Atıştan önce kolu karşı ağırlıkla düz tut.',sahne:'terazi',tema:'kol',sol:[[20,2]],sag:[10],tip:'Hafif ağırlık ortaya daha uzakta dengeler.',neden:'İki yanda ağırlık çarpı uzaklık eşit oldu.',sv:[{sol:[[20,1]],sag:[10]},{sol:[[20,2]],sag:[10]},{sol:[[20,3]],sag:[15]}]},
  {t:'oyna',boss:true,q:'Final atışı! Uzaktaki sepeti vur.',sahne:'mancinik',hedef:3,tip:'Her atıştan sonra yalnız bir şeyi değiştir.',neden:'Denedin, düzelttin, vurdun!'}]});
 
 kupaYaz('mk5',[
- {t:'sor',q:'Kol saksıyı geçiyor. Suyu açınca ne olur?',sahne:'kolsu',uzak:4,kol0:6,opts:['Çiçek sulanır','Su öteye düşer'],a:1,oynat:['su'],sure:1700,neden:'Kol uzun kaldı.'},
+ {t:'sor',q:'Sulama kolu saksıdan uzun. Suyu açınca ne olur?',sahne:'kolsu',uzak:4,kol0:6,opts:['Çiçek sulanır','Su öteye düşer'],a:1,oynat:['su'],sure:1700,neden:'Kol uzun kaldı.'},
  {t:'sor',q:'Tamburu çıkardık. Motor dönünce kasa kalkar mı?',sahne:'vinckur',bos:['tambur'],opts:EH,sabit:1,a:1,oynat:['git'],sure:1700,neden:'İpi saracak tambur yok.'},
  {t:'sec',q:'İlk deneme modeline ne denir?',kart:[['karton','Prototip'],['dur','Sınır'],['civata','Bağlantı']],a:0,tip:'Kartondan bile olabilir.',neden:'Prototip, fikri denemek için yapılır.'},
- {t:'sor',q:'Zemin de teker de farklı. Kazandıran hangisi?',sahne:'yaris',serbest:1,a:{zemin:0,teker:0,renk:0},b:{zemin:1,teker:1,renk:0},kes:206,opts:['Zemin','Teker','Bilemeyiz'],a:2,oynat:['git'],sure:1900,neden:'Adil testte tek şey değişir.'},
- {t:'oyna',q:'Tekeri deniyoruz. Yalnız teker farklı olsun.',sahne:'yaris',ara:'teker',a:{zemin:0,teker:0,renk:1},b:{zemin:1,teker:0,renk:1},tip:'Zemin ve renk aynı olsun.',neden:'Adil test!'},
+ {t:'sor',q:'Hem zemin hem teker farklı. Hangisinin kazandırdığını bilebilir miyiz?',sahne:'yaris',serbest:1,a:{zemin:0,teker:0,renk:0},b:{zemin:1,teker:1,renk:0},kes:206,opts:['Zemin','Teker','Bilemeyiz'],a:2,oynat:['git'],sure:1900,neden:'Adil testte tek şey değişir.'},
+ {t:'oyna',q:'Tekerleri karşılaştıracağız. Sadece tekerler farklı olsun.',sahne:'yaris',ara:'teker',a:{zemin:0,teker:0,renk:1},b:{zemin:1,teker:0,renk:1},tip:'Zemin ve renk aynı olsun.',neden:'Adil test!'},
  {t:'oyna',boss:true,q:'Topu sepete at!',sahne:'mancinik',hedef:3,tip:'Açıyı ortada tut, germeyi değiştir.',neden:'Tam isabet!'}]);
 
 CIZGI.ekle({

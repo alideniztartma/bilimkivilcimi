@@ -56,39 +56,39 @@ OYN.hafif={H:300,ip:'Ortadaki yuvarlaklara dokun, boşluk aç.',Y:[[120,84],[180
 
 /* ================= DERSLER ================= */
 dersYaz('mkc1',{v:2,title:'CAD\'e giriş',is:'Parçayı yapmadan önce ekranda çiz!',ogren:[['cad','CAD: ekranda çizmek'],['milim','1 cm = 10 mm'],['dkutu','En, boy, yükseklik']],ex:[
- {t:'oyna',q:'Kutuyu çizgili kutuyla aynı ölçüye getir.',sahne:'cadk',hedef:[4,2,3],eks:['en','yuk'],tip:'Yazan sayıya gelene kadar artır.',neden:'Bir parçayı ekranda çizdin!'},
+ {t:'oyna',q:'Kutunun ölçülerini çizgili örnekle aynı yap.',sahne:'cadk',hedef:[4,2,3],eks:['en','yuk'],tip:'Ölçüleri örnekteki sayılara getir.',neden:'Bir parçayı ekranda çizdin!'},
  {t:'kelime',ad:'CAD',p:'Parçayı bilgisayarda ölçüleriyle çizmek. Okunuşu: ked.',sahne:'cadk',hedef:[4,3,2],bas0:[1,1,1],oynat:['oyna'],sure:1200},
  {t:'kelime',ad:'Milimetre',p:'Cetveldeki en küçük aralık. 10 milimetre, 1 santimetredir.',res:'milim'},
- {t:'sor',q:'Tasarımda 3 cm yazacaktın. Kaç mm eder?',res:'milim',opts:['3 mm','30 mm','300 mm'],sabit:1,a:1,neden:'Her santimde 10 mm var: 10 + 10 + 10.',tip:'10, 20, 30... Üç kez say.'},
- {t:'sor',q:'50 cm yerine 50 mm yazdık. Parça nasıl çıkar?',opts:['Kat kat küçük','Kat kat büyük','Aynı boyda'],a:0,res:'metre',neden:'50 mm yalnız 5 cm eder. Parça 10 kat küçük olur!',tip:'Milimetre mi büyük, santimetre mi?'},
- {t:'oyna',boss:true,q:'Robotun pil kutusunu çiz. Üç ölçü de tutsun.',sahne:'cadk',hedef:[5,3,2],bas0:[2,4,4],tip:'Sırayla git: önce en, sonra boy, sonra yükseklik.',neden:'Üç ölçü, bir kutu. Tasarımcı oldun!',sv:[{hedef:[4,3,2],bas0:[2,2,2]},{hedef:[5,3,2]},{hedef:[6,2,4],bas0:[2,5,1]}]}]});
+ {t:'sor',q:'3 cm kaç mm eder?',res:'milim',opts:['3 mm','30 mm','300 mm'],sabit:1,a:1,neden:'Her santimde 10 mm var: 10 + 10 + 10.',tip:'10, 20, 30... Üç kez say.'},
+ {t:'sor',q:'50 cm yerine 50 mm yazarsak parça küçülür mü, büyür mü?',opts:['Daha küçük','Daha büyük','Aynı boyda'],a:0,res:'metre',neden:'50 mm yalnız 5 cm eder. Parça 10 kat küçük olur!',tip:'Milimetre mi büyük, santimetre mi?'},
+ {t:'oyna',boss:true,q:'Robotun pil kutusunu üç ölçüye uygun çiz.',sahne:'cadk',hedef:[5,3,2],bas0:[2,4,4],tip:'Sırayla git: önce en, sonra boy, sonra yükseklik.',neden:'Üç ölçü, bir kutu. Tasarımcı oldun!',sv:[{hedef:[4,3,2],bas0:[2,2,2]},{hedef:[5,3,2]},{hedef:[6,2,4],bas0:[2,5,1]}]}]});
 
 dersYaz('mkc2',{v:2,title:'İyi parça tasarımı',is:'Cıvata deliğe neden girmiyor?',ogren:[['civata','Delik biraz geniş'],['delikli','Boşluk hafifletir'],['kosebent','Köşe sağlam kalır']],ex:[
  {t:'oyna',q:'Cıvataya uygun deliği seç, sonra bırak.',sahne:'delik',civ:3,secim:[2.5,3.2,5],hedef:3.2,tip:'Cıvatadan azıcık geniş olsun.',neden:'3,2 mm delik: rahat girdi, sallanmadı.'},
- {t:'sor',q:'Cıvata 4 mm, delik de tam 4 mm. Ne olur?',sahne:'delik',civ:4,secim:[4],hedef:4.3,bas0:4,opts:['Rahatça girer','Sıkışır, girmez'],a:1,oynat:['git'],sure:1300,neden:'Arada hiç boşluk yok, cıvata takılır.',tip:'Ayağınla aynı boydaki ayakkabıyı düşün.'},
+ {t:'sor',q:'Cıvata ve delik 4 mm. Cıvata rahatça girer mi?',sahne:'delik',civ:4,secim:[4],hedef:4.3,bas0:4,opts:['Rahatça girer','Sıkışır, girmez'],a:1,oynat:['git'],sure:1300,neden:'Arada hiç boşluk yok, cıvata takılır.',tip:'Ayağınla aynı boydaki ayakkabıyı düşün.'},
  {t:'oyna',q:'Plaka ağır. Boşluk aç, 60 grama indir.',sahne:'hafif',hedef:60,tip:'Köşelere dokunma, cıvatalar orada.',neden:'Ortadan boşluk açtın, köşeler sağlam kaldı.'},
- {t:'kelime',ad:'Hafifletme deliği',p:'Yük taşımayan yerden malzeme çıkarır, robotu hızlandırır.',res:'delikli'},
- {t:'sor',q:'Yük parçanın köşesine biniyor. Köşeyi ne yaparsın?',opts:[['kosebent','Güçlendiririm'],['delikli','Delerim']],a:0,neden:'Yük nereye biniyorsa orası dolu ve güçlü kalır.',tip:'Boşluk yük taşımayan yere açılır.'},
+ {t:'kelime',ad:'Hafifletme deliği',p:'Yük taşımayan yerden malzeme çıkarılarak parça hafifletilir.',res:'delikli'},
+ {t:'sor',q:'Köşe yük taşıyor. Köşeye ne yaparsın?',opts:[['kosebent','Güçlendiririm'],['delikli','Delerim']],a:0,neden:'Yük nereye biniyorsa orası dolu ve güçlü kalır.',tip:'Boşluk yük taşımayan yere açılır.'},
  {t:'oyna',boss:true,q:'Cıvata 5 mm. Doğru deliği bul, dene.',sahne:'delik',civ:5,secim:[4.5,5,5.3,7],hedef:5.3,tip:'Aynısı sıkışır, çok genişi sallanır.',neden:'5,3 mm! Azıcık pay her şeyi çözdü.'}]});
 
 dersYaz('mkc3',{v:2,title:'Parçaları birleştir',is:'Parçalar üretilmeden önce ekranda buluşsun!',ogren:[['carpis','Çakışma'],['milim','Boşluk payı'],['cad','Önce ekranda dene']],ex:[
- {t:'sor',q:'Sensör 40 mm, yuva 30 mm. Bırakınca ne olur?',sahne:'montaj',parca:40,pay:10,bas0:30,opts:['Yerine girer','Yuvaya çarpar'],a:1,oynat:['git'],sure:1300,neden:'Parça yuvadan geniş, sığmaz.',tip:'40 mı büyük, 30 mu?'},
+ {t:'sor',q:'Sensör 40 mm, yuva 30 mm. Sensör yuvaya sığar mı?',sahne:'montaj',parca:40,pay:10,bas0:30,opts:['Yerine girer','Yuvaya çarpar'],a:1,oynat:['git'],sure:1300,neden:'Parça yuvadan geniş, sığmaz.',tip:'40 mı büyük, 30 mu?'},
  {t:'kelime',ad:'Çakışma',p:'İki parçanın aynı yere girmeye çalışması. Ekranda kırmızı yanar.',res:'carpis'},
- {t:'oyna',q:'Yuvayı genişlet: iki yanda 10 mm boşluk kalsın.',sahne:'montaj',parca:40,pay:10,bas0:40,tip:'40 mm parça, bir yanda 10, öbür yanda 10.',neden:'10 + 40 + 10 = 60 mm. Kabloya da yer kaldı.'},
- {t:'sor',q:'Çakışmayı ne zaman bulmak daha ucuz?',opts:[['cad','Ekranda çizerken'],['testere','Parça kesildikten sonra']],a:0,neden:'Ekranda düzeltmek bir dakika, yeniden kesmek yeni malzeme ister.',tip:'Hangisinde malzeme boşa gitmez?'},
- {t:'sor',q:'Bir milimlik baskı 4 dakika. 10 milim kaç dakika?',res:'baski',opts:['14 dakika','40 dakika','400 dakika'],sabit:1,a:1,neden:'10 × 4 = 40 dakika.',tip:'Dörtten on tane say.'},
+ {t:'oyna',q:'Yuvayı genişlet: iki yanda 10 mm boşluk kalsın.',sahne:'montaj',parca:40,pay:10,bas0:40,tip:'40 mm parça, bir yanda 10, öbür yanda 10.',neden:'10 + 40 + 10 = 60 mm. İki yanda boşluk kaldı.'},
+ {t:'sor',q:'Çakışmayı ne zaman bulmak daha ucuz?',opts:[['cad','Ekranda çizerken'],['testere','Parça kesildikten sonra']],a:0,neden:'Ekranda düzeltmek kolaydır. Yeniden kesmek malzeme ister.',tip:'Hangisinde malzeme boşa gitmez?'},
+ {t:'sor',q:'1 mm baskı 4 dakika sürüyor. 10 mm kaç dakika sürer?',res:'baski',opts:['14 dakika','40 dakika','400 dakika'],sabit:1,a:1,neden:'10 × 4 = 40 dakika.',tip:'Dörtten on tane say.'},
  {t:'oyna',boss:true,q:'Pil 50 mm. İki yanda 5 mm boşluk bırak.',sahne:'montaj',ad:'Pil',parca:50,pay:5,bas0:40,tip:'50, bir de 5 ve 5.',neden:'5 + 50 + 5 = 60 mm. Tam oturdu!'}]});
 
 dersYaz('mkcg',{v:2,title:'Görev: Kolu ekranda tasarla',gorev:{h:'Robot kolu',p:'Çark\'a yeni bir kol lazım. Üretmeden önce ekranda çiz ve dene.',son:'Kol baskıdan çıktı, ilk denemede oturdu!'},ogren:[['cad','Çizdin'],['civata','Deliği açtın'],['delikli','Hafiflettin']],ex:[
  {t:'oyna',q:'Kolun gövdesini çiz.',sahne:'cadk',hedef:[7,2,2],bas0:[3,2,4],eks:['en','yuk'],tip:'Kol uzun ve ince olacak.',neden:'Uzun, ince bir gövde.'},
  {t:'oyna',q:'Cıvata 4 mm. Uygun deliği aç.',sahne:'delik',civ:4,secim:[3.8,4.3,6],hedef:4.3,tip:'Cıvatadan azıcık geniş.',neden:'Cıvata rahatça girdi.'},
- {t:'oyna',q:'Kol ağır oldu, 70 grama indir.',sahne:'hafif',hedef:70,tip:'Ortadan boşluk aç.',neden:'30 gram hafifledi, motor rahatladı.'},
- {t:'sor',q:'Ekranda kol pile çarpıyor. Ne yaparsın?',res:'carpis',opts:['Ölçüyü ekranda düzeltirim','Yine de üretirim'],a:0,neden:'Çakışma ekranda düzelir, malzeme boşa gitmez.',tip:'Üretilen parça geri dönmez.'},
+ {t:'oyna',q:'Kolu 70 grama kadar hafiflet.',sahne:'hafif',hedef:70,tip:'Ortadan boşluk aç.',neden:'30 gram hafifledi, motor rahatladı.'},
+ {t:'sor',q:'Ekranda kol pile çarpıyor. Ne yaparsın?',res:'carpis',opts:['Ölçüyü ekranda düzeltirim','Yine de üretirim'],a:0,neden:'Çakışma ekranda düzelir, malzeme boşa gitmez.',tip:'Ekranda düzeltirsen malzeme boşa gitmez.'},
  {t:'oyna',boss:true,q:'Kol 30 mm. İki yanda 10 mm boşlukla yerleştir.',sahne:'montaj',ad:'Kol',parca:30,pay:10,bas0:30,tip:'10, 30 ve 10\'u topla.',neden:'50 mm yuva. Kol yerinde, görev tamam!'}]});
 
 kupaYaz('mk8',[
  {t:'sor',q:'5 cm kaç mm eder?',res:'milim',opts:['5 mm','50 mm','500 mm'],sabit:1,a:1,neden:'5 × 10 = 50 mm.'},
- {t:'oyna',q:'Kutuyu ölçüsüne getir.',sahne:'cadk',hedef:[3,5,2],bas0:[3,2,4],eks:['boy','yuk'],tip:'Yazan sayıya kadar.',neden:'Ölçüler tuttu.'},
+ {t:'oyna',q:'Kutunun ölçülerini örnekle aynı yap.',sahne:'cadk',hedef:[3,5,2],bas0:[3,2,4],eks:['boy','yuk'],tip:'Ölçüyü örnekte yazan sayıya getir.',neden:'Ölçüler tuttu.'},
  {t:'sor',q:'Cıvata 3 mm, delik 5 mm. Ne olur?',sahne:'delik',civ:3,secim:[5],hedef:3.2,bas0:5,opts:['Cıvata sallanır','Tam oturur'],a:0,oynat:['git'],sure:1500,neden:'Delik fazla geniş.'},
  {t:'sor',q:'Robotu hafifletmek için nereye boşluk açılır?',res:'delikli',opts:['Yük taşımayan yere','Cıvatanın olduğu köşeye'],a:0,neden:'Köşe yük taşır, dolu kalır.'},
  {t:'sor',q:'İki parça ekranda aynı yere girmiş. Bunun adı ne?',res:'carpis',opts:['Çakışma','Milimetre','Boşluk payı'],a:0,neden:'Aynı yere iki parça sığmaz.'},

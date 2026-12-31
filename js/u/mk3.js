@@ -114,33 +114,33 @@ OYN.kule={yuk:()=>338,kes:()=>234,ip:'Ara dişliyi ve ibre dişlisini seç, sonr
 const YN=[['donsag','Saat yönü'],['donsol','Tersi']],EH=[['evet','Evet'],['hayir','Hayır']];
 const dz=(q,o,a,neden,tip,opts)=>Object.assign({t:'sor',q,sahne:'dizi',izle:1,opts:opts||YN,sabit:1,a,oynat:['don'],sure:2300,neden,tip:tip||'Birinciden başla, her dişlide yönü değiştir.'},o);
 dersYaz('mk07',{v:2,title:'Dişlileri Tanıyalım',is:'Saatin dişlileri hangi yana döner?',ogren:[['disli','Dişli'],['disliDegen','Yan yana: ters yön'],['donsag','Saat yönü']],ex:[
- {t:'oyna',q:'Soldaki dişliyi çevir. Sağdaki ne yapıyor?',sahne:'dizi',n:2,tip:'Sarı dişlinin kenarından tut, daire çiz.',neden:'Biri bir yana, öteki ters yana döndü.'},
- dz('Birinci saat yönünde dönüyor. İkinci ne yana döner?',{n:2,yon:1},1,'Dişler birbirini iter. Yandaki dişli ters döner.','Biraz önce ne olmuştu?'),
+ {t:'oyna',q:'Soldaki dişliyi çevir. Sağdaki hangi yöne dönüyor?',sahne:'dizi',n:2,tip:'Sarı dişlinin kenarından tut, daire çiz.',neden:'Biri bir yana, öteki ters yana döndü.'},
+ dz('İlk dişli saat yönünde dönüyor. İkinci hangi yöne döner?',{n:2,yon:1},1,'Dişler birbirini iter. Yandaki dişli ters döner.','Biraz önce ne olmuştu?'),
  {t:'kelime',ad:'Dişli',p:'Kenarında dişleri olan çark. Dişleriyle yandakini iter, ters döndürür.',sahne:'dizi',izle:1,n:2,yon:1,oynat:['don'],sure:2400},
- dz('Üç dişli oldu. Üçüncü ne yana döner?',{n:3,yon:1},0,'İki kez ters döndü, yine saat yönü oldu.'),
+ dz('Üç dişli yan yana. Sonuncusu hangi yöne döner?',{n:3,yon:1},0,'Yön iki kez değişti. Üçüncü dişli saat yönünde döndü.'),
  {t:'kelime',ad:'Ara dişli',p:'İki dişlinin arasına girer. Çıkışın yönünü değiştirir.',sahne:'dizi',izle:1,n:3,yon:1,oynat:['don'],sure:2400},
- {t:'oyna',q:'Çıkış motorla aynı yöne dönsün. Araya dişli koy.',sahne:'disliyon',hedef:1,ara:[0,1,2],tip:'Motor bir, çıkış bir dişli. Aradakiyle sırayı say.',neden:'Araya bir dişli girdi, yön düzeldi.'},
+ {t:'oyna',q:'Çıkış motorla aynı yöne dönsün. Araya dişli koy.',sahne:'disliyon',hedef:1,ara:[0,1,2],tip:'Motor bir, çıkış bir dişli. Aradakiyle sırayı say.',neden:'Bir ara dişli sayesinde motor ve çıkış aynı yöne döndü.'},
  dz('Üç dişli birbirine değiyor. Dönebilirler mi?',{ucgen:1,n:3},1,'Üçüncü dişli iki yana birden itildi. Hepsi kilitlendi!','Yandakiler hep ters dönmeli. Üçünde de olur mu?',EH),
- {t:'oyna',boss:true,q:'Çıkış ters dönsün. Kaç ara dişli gerek?',sahne:'disliyon',hedef:-1,ara:[1,2,3],tip:'Bir dişli denedikten sonra bir tane daha düşün.',neden:'Motorla çıkış arasına iki dişli girdi: üç kez ters, sonuç ters.',sv:[{ara:[1,2]},{ara:[1,2,3]},{ara:[1,3,4,5],neden:'Araya dört dişli girdi. Yön beş kez değişti, sonuç ters.'}]}]});
+ {t:'oyna',boss:true,q:'Çıkış motora ters dönsün. Araya kaç dişli gerekir?',sahne:'disliyon',hedef:-1,ara:[1,2,3],tip:'Bir dişli denedikten sonra bir tane daha düşün.',neden:'Motorla çıkış arasına iki dişli girdi: üç kez ters, sonuç ters.',sv:[{ara:[1,2]},{ara:[1,2,3]},{ara:[1,3,4,5],neden:'Araya dört dişli girdi. Yön beş kez değişti, sonuç ters.'}]}]});
 
 const HZ=['Hızlı','Aynı hızda','Yavaş'],orS=(q,o,opts,a,neden,tip)=>Object.assign({t:'sor',q,sahne:'oran',opts,sabit:1,a,oynat:['tur'],sure:1600,neden,tip},o);
 dersYaz('mk08',{v:2,title:'Dişli Oranı',is:'Küçük dişli büyüğü çevirirse ne olur?',ogren:[['cift:kb','Yavaş ama güçlü'],['cift:bk','Hızlı ama zayıf']],ex:[
  {t:'oyna',q:'Küçük dişliyi çevir. Büyük dişli bir tur atsın.',sahne:'oran',m:10,c:20,hedef:1,tip:'Turuncu dişlinin üstünde parmağınla daire çiz.',neden:'Küçük 2 tur attı, büyük ancak 1 tur döndü.'},
  {t:'kelime',ad:'Dişli oranı',p:'Çıkışta kaç kat çok diş varsa, o kadar kat yavaş döner.',sahne:'oran',m:10,c:20,oynat:['tur','tur'],sure:1700},
- orS('Büyük dişli bir tur atsın. Küçük kaç tur atmalı?',{m:10,c:30,oynat:['tur','tur','tur']},['1 tur','2 tur','3 tur'],2,'30 ÷ 10 = 3. Küçük üç tur atınca büyük bir tur döner.','Büyüğün dişi kaç kat fazla?'),
- orS('Motor ve çıkış eşit. Motor bu ağır yükü kaldırır mı?',{m:10,c:10,yuk:3,oynat:['cal'],sure:1350},EH,1,'Eşit dişli kuvveti artırmaz. Motor tek başına yetmedi.','Eşit dişliler bir şeyi değiştirir mi?'),
- orS('Çıkışa üç kat büyük dişli taktık. Şimdi kaldırır mı?',{m:10,c:30,yuk:3,oynat:['cal'],sure:2900},EH,0,'Üç kat yavaş döndü ama üç kat kuvvetli döndürdü.','Yavaş dönen dişli ne kazanır?'),
+ orS('Büyük dişli bir tur dönsün. Küçük kaç tur dönmeli?',{m:10,c:30,oynat:['tur','tur','tur']},['1 tur','2 tur','3 tur'],2,'30 ÷ 10 = 3. Küçük üç tur atınca büyük bir tur döner.','Büyüğün dişi kaç kat fazla?'),
+ orS('Motor ve çıkış dişlileri aynı boyda. Motor yükü kaldırır mı?',{m:10,c:10,yuk:3,oynat:['cal'],sure:1350},EH,1,'Eşit dişli kuvveti artırmaz. Motor tek başına yetmedi.','Eşit dişliler bir şeyi değiştirir mi?'),
+ orS('Çıkış dişlisi artık üç kat büyük. Motor yükü kaldırır mı?',{m:10,c:30,yuk:3,oynat:['cal'],sure:2900},EH,0,'Çıkış üç kat yavaş döndü ama döndürme gücü üç kat arttı.','Yavaş dönen dişli ne kazanır?'),
  {t:'kelime',ad:'Tork',p:'Döndürme etkisinin adı. Çıkış yavaşladıkça tork artar.',sahne:'oran',m:10,c:20,yuk:2,oynat:['cal'],sure:2600},
  {t:'sec',q:'Robot yokuş çıkacak. Turuncu motor hangi dişliyi çevirsin?',kart:[['cift:bk','Küçük çıkış'],['cift:ee','Eşit çıkış'],['cift:kb','Büyük çıkış']],a:2,tip:'Yokuşta hız mı gerekir, kuvvet mi?'},
- {t:'oyna',boss:true,q:'Yükü kaldır! Yeten en küçük dişliyi seç.',sahne:'disvinc',m:10,yuk:3,secim:[20,30,40],tip:'Çıkışın dişini motorun dişine böl.',neden:'30 ÷ 10 = 3 kat tork. Tam yetti!',sv:[{yuk:2,secim:[10,20,30],neden:'20 ÷ 10 = 2 kat tork. Tam yetti!'},{yuk:3,secim:[20,30,40]},{m:12,yuk:4,secim:[24,36,48],neden:'48 ÷ 12 = 4 kat tork. Tam yetti!'}]}]});
+ {t:'oyna',boss:true,q:'Yükü kaldırabilecek en küçük dişliyi seç.',sahne:'disvinc',m:10,yuk:3,secim:[20,30,40],tip:'Çıkışın dişini motorun dişine böl.',neden:'30 ÷ 10 = 3 kat tork. Tam yetti!',sv:[{yuk:2,secim:[10,20,30],neden:'20 ÷ 10 = 2 kat tork. Tam yetti!'},{yuk:3,secim:[20,30,40]},{m:12,yuk:4,secim:[24,36,48],neden:'48 ÷ 12 = 4 kat tork. Tam yetti!'}]}]});
 
 const ky=(q,o,opts,a,neden,tip)=>orS(q,o,opts,a,neden,tip||'Kayışın üst yanını parmağınla izle.');
 dersYaz('mk09',{v:2,title:'Kayış, Kasnak ve Zincir',is:'Uzaktaki çarkı nasıl döndürürüz?',ogren:[['kemer:duz','Düz kayış: aynı yön'],['kemer:capraz','Çapraz: ters yön'],['zincir','Zincir kaymaz']],ex:[
- {t:'oyna',q:'Soldaki çarkı çevir. Uzaktaki de bir tur atsın.',sahne:'oran',bag:'kayis',m:20,c:20,hedef:1,tip:'Turuncu çarkın üstünde daire çiz.',neden:'Çarklar değmiyor ama kayış dönüşü taşıdı.'},
+ {t:'oyna',q:'Soldaki çarkı çevir. Sağdaki de bir tur dönsün.',sahne:'oran',bag:'kayis',m:20,c:20,hedef:1,tip:'Turuncu çarkın üstünde daire çiz.',neden:'Çarklar değmiyor ama kayış dönüşü taşıdı.'},
  {t:'kelime',ad:'Kayış ve kasnak',p:'Kayış iki çarkı uzaktan bağlar. Bu çarklara kasnak denir.',sahne:'oran',bag:'kayis',m:20,c:20,oynat:['tur','tur'],sure:1600},
- ky('Soldaki saat yönünde dönüyor. Sağdaki ne yana döner?',{bag:'kayis',m:20,c:20,sure:1600},YN,0,'Düz kayış iki kasnağı aynı yöne çevirir.'),
- ky('Kayışı çapraz taktık. Sağdaki şimdi ne yana döner?',{bag:'capraz',m:20,c:20,sure:1600},YN,1,'Çapraz kayış yönü ters çevirir.'),
- ky('Çıkışa küçük kasnak taktık. Sağdaki nasıl döner?',{bag:'kayis',m:20,c:10,sure:1600},HZ,0,'Sol 1 tur attı, küçük kasnak 2 tur döndü.','Küçük çarkın çevresi kısa. Turu çabuk mu biter?'),
+ ky('Sol kasnak saat yönünde dönüyor. Sağ kasnak hangi yöne döner?',{bag:'kayis',m:20,c:20,sure:1600},YN,0,'Düz kayış iki kasnağı aynı yöne çevirir.'),
+ ky('Kayış artık çapraz. Sağ kasnak hangi yöne döner?',{bag:'capraz',m:20,c:20,sure:1600},YN,1,'Çapraz kayış yönü ters çevirir.'),
+ ky('Çıkışa küçük kasnak taktık. Sağ kasnağın hızı nasıl değişir?',{bag:'kayis',m:20,c:10,sure:1600},HZ,0,'Sol kasnak 1 tur, küçük kasnak 2 tur döndü.','Küçük çarkın çevresi kısa. Turu çabuk mu biter?'),
  {t:'kelime',ad:'Zincir',p:'Halkaları dişlere oturur. Kayış gibi kaymaz.',sahne:'oran',bag:'zincir',bis:1,m:40,c:20,oynat:['tur'],sure:1600},
  {t:'oyna',q:'Pedalı çevir. Arka teker dört tur atsın.',sahne:'oran',bag:'zincir',bis:1,m:40,c:20,hedef:4,tip:'Pedalın üstünde daire çiz.',neden:'Pedal 2 tur attı, küçük arka dişli 4 tur döndü.'},
  {t:'oyna',boss:true,q:'Çıkışı istenen yönde ve hızda döndür.',sahne:'kasnak',yon:-1,hiz:'yavas',tip:'Önce hıza bak, boyu seç. Sonra yöne bak, kayışı seç.',neden:'Hem yön hem hız tamam!',sv:[{yon:1,hiz:'yavas'},{yon:-1,hiz:'yavas'},{yon:-1,hiz:'yavas'}]}]});
@@ -151,14 +151,14 @@ dersYaz('mkg3',{v:2,title:'Görev: Saat ustası',gorev:{h:'Kuledeki saat durdu',
  {t:'oyna',q:'Ara dişli sayısını seç, ibre motorla aynı yöne dönsün.',sahne:'disliyon',hedef:1,ara:[1,2,4],tip:'Motoru ve çıkışı da say. Tek sayılılar aynı yöne döner.',neden:'İbrenin yönü düzeldi.',sv:[{ara:[0,1]},{ara:[0,1,2]},{ara:[2,3,4]}]},
  {t:'oyna',q:'Motoru elinle çevir. Çan dişlisi iki tur atsın.',sahne:'oran',m:12,c:24,hedef:2,tip:'Turuncu dişliyi dört tur çevirmen gerekiyor.',neden:'Motor 4 tur attı, çan 2 kez vurdu.'},
  ky('Tepedeki fener kayışla dönüyor. Kayış çapraz. Fener ne yana döner?',{bag:'capraz',m:20,c:20,sure:1600},YN,1,'Çapraz kayış feneri ters yana çevirdi.'),
- {t:'oyna',q:'Çanın ağır tokmağını kaldır. Yeten en küçük dişliyi seç.',sahne:'disvinc',m:10,yuk:2,secim:[10,20,30],tip:'Çıkışın dişini motorun dişine böl.',neden:'Tokmak kalktı, çan hazır.',sv:[{yuk:2,secim:[10,20,30]},{yuk:3,secim:[20,30,40]},{m:8,yuk:4,secim:[16,24,32]}]},
+ {t:'oyna',q:'Çanın tokmağını kaldırabilecek en küçük dişliyi seç.',sahne:'disvinc',m:10,yuk:2,secim:[10,20,30],tip:'Çıkışın dişini motorun dişine böl.',neden:'Tokmak kalktı, çan hazır.',sv:[{yuk:2,secim:[10,20,30]},{yuk:3,secim:[20,30,40]},{m:8,yuk:4,secim:[16,24,32]}]},
  {t:'oyna',boss:true,q:'Saati çalıştır! Yönü ve hızı ayarla.',sahne:'kule',yon:1,kat:3,tip:'Yön için ara dişliye, hız için diş sayısına bak.',neden:'İbre doğru yönde, doğru hızda. Çan çaldı!',sv:[{yon:-1,kat:2},{yon:1,kat:3},{yon:1,kat:2}]}]});
 
 kupaYaz('mk3',[
- dz('Beş dişli yan yana. Beşinci ne yana döner?',{n:5,yon:1},0,'Tek sayılılar birinciyle aynı yöne döner.'),
- orS('Büyük dişli bir tur atsın. Küçük kaç tur atmalı?',{m:12,c:24,oynat:['tur','tur']},['1 tur','2 tur','4 tur'],1,'24 ÷ 12 = 2 tur.','Büyüğün dişi kaç kat fazla?'),
+ dz('Beş dişli yan yana. Beşinci hangi yöne döner?',{n:5,yon:1},0,'Tek numaralı dişliler ilk dişliyle aynı yönde döner.'),
+ orS('Büyük dişli bir tur dönsün. Küçük kaç tur dönmeli?',{m:12,c:24,oynat:['tur','tur']},['1 tur','2 tur','4 tur'],1,'24 ÷ 12 = 2 tur.','Büyüğün dişi kaç kat fazla?'),
  {t:'evet',q:'Çıkış motorun tersine mi döner?',kart:[['kemer:capraz','Çapraz kayış',true],['kemer:duz','Düz kayış',false],['disliDegen','Değen iki dişli',true],['bisiklet','Bisiklet zinciri',false]],tip:'Değen dişler ve çapraz kayış ters çevirir.'},
  {t:'sec',q:'Motor turuncu. Hangisi yükü en güçlü çeker?',kart:[['cift:kb','Büyük çıkış'],['cift:ee','Eşit çıkış'],['cift:bk','Küçük çıkış']],a:0,tip:'En yavaş dönen çıkış hangisi?'},
- ky('Çıkış kasnağı iki kat büyük. Sağdaki nasıl döner?',{bag:'kayis',m:10,c:20,sure:1600},HZ,2,'Sol 1 tur attı, sağ yarım tur döndü.','Büyük çarkın turu geç biter.'),
- {t:'mc',q:'Pedal dişlisi 40, arka dişli 20 diş. Pedal 3 tur atarsa teker?',opts:['3 tur','6 tur','9 tur'],a:1,tip:'Arka dişli kaç kat küçük?',neden:'40 ÷ 20 = 2. Teker 3 × 2 = 6 tur döner.'}]);
+ ky('Çıkış kasnağı iki kat büyük. Sağ kasnağın hızı nasıl değişir?',{bag:'kayis',m:10,c:20,sure:1600},HZ,2,'Sol 1 tur attı, sağ yarım tur döndü.','Büyük çarkın turu geç biter.'),
+ {t:'mc',q:'Pedal dişlisi 40, arka dişli 20 diş. Pedal 3 tur dönerse teker kaç tur döner?',opts:['3 tur','6 tur','9 tur'],a:1,tip:'Arka dişli kaç kat küçük?',neden:'40 ÷ 20 = 2. Teker 3 × 2 = 6 tur döner.'}]);
 })();

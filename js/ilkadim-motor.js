@@ -10,7 +10,7 @@
 'use strict';
 const RES={},OYN={};
 const iaSnd=k=>{try{if(CIZGI.acik&&CIZGI.ses(k))return;if(k==='yanlis')k='thud';const X=EXT._t&&EXT._t.SND;if(X&&X[k]){X[k]();return}if(typeof sfx==='object'&&sfx[k])sfx[k]()}catch(e){}};
-const iaRM=()=>typeof reduce!=='undefined'&&reduce;
+const iaRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 'lamba:on' → RES.lamba('on') */
 const iaRes=k=>{const [n,v]=String(k).split(':');return RES[n]?RES[n](v):''};
 const iaPic=(k,cls)=>`<svg class="${cls||'ia-pic'}" viewBox="-52 -52 104 104" aria-hidden="true">${iaRes(k)}</svg>`;
@@ -105,12 +105,14 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   IA_ST.set(ex._k||ex,{st,goster:acik=>{if(acik)yardim=3;elGoster()}});
   /* Sonuç kesinleşince çocuk bekletilmez: sahnenin bir kopyası (çizilmeden, sessizce) ileri sarılır, başka dokunuş olmadan
      bitiyorsa 'doğru' paneli hemen çıkar. Asıl sahne canlandırmasını arkada sürdürür. */
-  const kesin=()=>{if(!D.hareket||D.elle)return false;/* elle: sonucu çocuğun eli belirler (js/u/u10.js kosu) */let s,kotu=false;try{s=structuredClone(st)}catch(e){return false}
+  // Robotun gerçek son karesi görülmeden sonucu açma; diğer oyunların hızlı geri bildirimi aynı kalır.
+  const robotHareket=['yuru','yol','iso','dongu','hizyol','sirayap'].includes(ex.sahne);
+  const kesin=()=>{if(robotHareket||!D.hareket||D.elle)return false;/* elle: sonucu çocuğun eli belirler (js/u/u10.js kosu) */let s,kotu=false;try{s=structuredClone(st)}catch(e){return false}
    const V=svg.cloneNode(false),B={ses(){},de(){},cocuk:el,miss:A.miss,yanlis(){kotu=true},yenile(){V.innerHTML='<g class="ia-c">'+D.ciz(s,ex)+'</g>'}};
    try{B.yenile();for(let i=0;i<400&&!kotu;i++){if(D.bitti(s,ex))return true;D.hareket(V,s,.05,B,ex)}}catch(e){}return false};
-  let sonDok=0,bekle=.4;/* son dokunuştan panele PANEL_SURE geçsin; sahne zaten sürdüyse az beklenir */const son=()=>{if(fin)return;fin=true;bekle=Math.max(.4,1-(performance.now()-sonDok)/PANEL_SURE);F.innerHTML='';if(!CIZGI.acik)iaSnd('yay');
+  let sonDok=0,bekle=.4;/* son dokunuştan panele PANEL_SURE geçsin; sahne zaten sürdüyse az beklenir */const son=()=>{if(fin)return;fin=true;bekle=robotHareket?0:Math.max(.4,1-(performance.now()-sonDok)/PANEL_SURE);F.innerHTML='';if(!CIZGI.acik)iaSnd('yay');
    $('.ia-yld',svg).innerHTML=Array.from({length:9},(_,i)=>{const a=i*40*Math.PI/180,r=70+(i%3)*26;return `<path class="ia-y" style="--dx:${(Math.cos(a)*r*1.5).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--d:${(i%3)*.05}s" transform="translate(180 ${H/2-20})" d="M0 -11L3.3 -3.3L11 0L3.3 3.3L0 11L-3.3 3.3L-11 0L-3.3 -3.3Z" fill="${['#EBC27A','#D9822B','#FFF3C4'][i%3]}" stroke="#2F2E24" stroke-width="1.5"/>`}).join('');
-   if(!ex.ilk)panelBekle(bekle).then(()=>A.de(ex.neden||'Doğru!','ok'));o.done=true;c.ch(true)};
+   if(!ex.ilk){if(robotHareket)A.de(ex.neden||'Doğru!','ok');else panelBekle(bekle).then(()=>{if(el.isConnected)A.de(ex.neden||'Doğru!','ok')})}o.done=true;c.ch(true)};
   const bak=()=>{if(!fin&&D.bitti(st,ex))son()},bak2=()=>{sonDok=performance.now();bak();if(!fin&&kesin())son()};
   const dokun=(k,B)=>{if(fin||o.done)return;elGizle();D.dokun(st,k,A,ex,B);draw();bak2()};
   const pt=e=>{const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y}};

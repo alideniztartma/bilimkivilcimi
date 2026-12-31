@@ -151,9 +151,9 @@ const yolGeo=ex=>{const M=ex.harita,R=M.length,K=M[0].length,b=Math.min(64,300/K
 OYN.yol={H:300,ip:'Yıldıza giden okları seç.',coz:ex=>ex.cozum.concat(ex.prog?['git']:[]),
  bas(ex){const g=yolGeo(ex);return{g,x:g.r[0],y:g.r[1],px:g.r[0],py:g.r[1],P:[],i:-1,t:0,bump:0}},
  parmak(s,ex){if(s.i>=0)return null;if(ex.prog){const n=s.P.length;if(n===ex.cozum.length&&s.P.every((p,i)=>p===ex.cozum[i]))return{x:326,y:266};if(s.P.length)return null}else if(s.x!==s.g.r[0]||s.y!==s.g.r[1])return null;const k=['sol','yukari','asagi','sag'].indexOf(ex.cozum[0]);return{x:(ex.prog?34:54)+k*(ex.prog?62:84),y:266}},
- bitti:s=>s.x===s.g.y[0]&&s.y===s.g.y[1]&&Math.hypot(s.px-s.x,s.py-s.y)<.04&&s.i<0,
+ bitti:s=>s.x===s.g.y[0]&&s.y===s.g.y[1]&&s.px===s.x&&s.py===s.y&&s.i<0,
  adim(s,k,A){const d=YON[k],x=s.x+d[0],y=s.y+d[1],g=s.g;s.yon=k;if(x<0||y<0||x>=g.K||y>=g.R||g.M[y][x]==='#'){s.bump=.350;s.bd=d;A.ses('thud');return false}s.x=x;s.y=y;A.ses('tap');return true},
- dokun(s,k,A,ex){if(s.i>=0)return;if(k==='git'){if(!s.P.length)return;s.x=s.px=s.g.r[0];s.y=s.py=s.g.r[1];s.i=0;s.t=.250;A.ses('click');return}
+ dokun(s,k,A,ex){if(s.i>=0)return;if(k==='git'){if(!s.P.length)return;s.x=s.px=s.g.r[0];s.y=s.py=s.g.r[1];s.i=0;s.t=.08;A.ses('click');return}
   if(k==='sil'){s.P.pop();s.x=s.g.r[0];s.y=s.g.r[1];A.ses('pick');return}
   if(!ex.prog){this.adim(s,k,A);return}if(s.P.length<(ex.en||6)){if(!s.P.length){s.x=s.g.r[0];s.y=s.g.r[1]}s.P.push(k);A.ses('pick')}},
  ciz(s,ex){const g=s.g,b=g.b,ok=(k,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${RES.ok(k)}</g>`;let h=`<rect width="360" height="300" fill="#B7CB95"/><rect x="${g.x0-6}" y="${g.y0-6}" width="${g.K*b+12}" height="${g.R*b+12}" rx="14" fill="${GK.olive}" ${S3}/>`;
@@ -164,10 +164,10 @@ OYN.yol={H:300,ip:'Yıldıza giden okları seç.',coz:ex=>ex.cozum.concat(ex.pro
   h+=ks.map((k,i)=>{const w=ex.prog?54:72,x=(ex.prog?34:54)+i*(ex.prog?62:84);return kart(k,x,by+34,w,58,ok(k,x,by+34,.52),{ad:{sol:'Sola',yukari:'Yukarı',asagi:'Aşağı',sag:'Sağa'}[k]})}).join('');
   if(ex.prog)h+=`<g data-k="git" aria-label="Çalıştır"><rect x="284" y="222" width="76" height="72" fill="transparent"/><circle cx="320" cy="256" r="30" fill="${s.P.length?'#4F8A3A':'#A9B49A'}" ${S3}/><path d="M311 242L334 256L311 270Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>`;
   return h},
- hareket(svg,s,dt,A,ex){const g=s.g,v=Math.min(1,dt*11);s.px+=(s.x-s.px)*v;s.py+=(s.y-s.py)*v;if(Math.hypot(s.px-s.x,s.py-s.y)<.03){s.px=s.x;s.py=s.y}s.bump=Math.max(0,s.bump-dt);
+ hareket(svg,s,dt,A,ex){const g=s.g,v=Math.min(1,dt*19);s.px+=(s.x-s.px)*v;s.py+=(s.y-s.py)*v;if(Math.hypot(s.px-s.x,s.py-s.y)<.035){s.px=s.x;s.py=s.y}s.bump=Math.max(0,s.bump-dt);
   if(s.i>=0){s.t-=dt;if(s.t<=0){if(s.dur){s.dur=0;s.i=-1;s.x=g.r[0];s.y=g.r[1];A.yenile();return}
-   if(s.i<s.P.length&&!(s.x===g.y[0]&&s.y===g.y[1])){const ok=this.adim(s,s.P[s.i],A);s.t=.480;A.yenile();if(!ok){s.dur=1;s.t=.900}else s.i++;return}
-   if(s.x===g.y[0]&&s.y===g.y[1]){s.i=-1;A.yenile()}else{s.dur=1;s.t=.600;A.ses('thud')}}}
+   if(s.i<s.P.length&&!(s.x===g.y[0]&&s.y===g.y[1])){const ok=this.adim(s,s.P[s.i],A);s.t=.25;A.yenile();if(!ok){s.dur=1;s.t=.45}else s.i++;return}
+   if(s.x===g.y[0]&&s.y===g.y[1]){s.i=-1;A.yenile()}else{s.dur=1;s.t=.35;A.ses('thud')}}}
   const bx=s.bump&&s.bd?s.bd[0]*Math.sin(s.bump*18)*.16:0,byy=s.bump&&s.bd?s.bd[1]*Math.sin(s.bump*18)*.16:0;
   T(q(svg,'bot'),`translate(${(g.x0+(s.px+bx)*g.b+g.b/2).toFixed(1)} ${(g.y0+(s.py+byy)*g.b+g.b/2).toFixed(1)})`)}};
 })();
