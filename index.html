@@ -19,9 +19,9 @@
 <link rel="stylesheet" href="css/gorevler.css">
 <style>
 /* Yerel Android açılış rengi: tema/otomatik karartma açılışı yeniden renklendirmesin. */
-:root.booting{color-scheme:only light;background:#E26715}
+:root.booting{color-scheme:only light;background:#D9822B}
 /* Onaylanan devre desenli açılış. SVG yazıları yerel dosyadan, font beklemeden çizilir. */
-#boot{color-scheme:only light;position:fixed;inset:0;z-index:9999;background:#E26715 url('img/splash-circuits.svg') center/100% 100% no-repeat;overflow:hidden;isolation:isolate;display:grid;place-items:center;transition:opacity .32s cubic-bezier(.4,0,.2,1)}
+#boot{color-scheme:only light;position:fixed;inset:0;z-index:9999;background:#D9822B url('img/splash-circuits.svg') center/100% 100% no-repeat;overflow:hidden;isolation:isolate;display:grid;place-items:center;transition:opacity .32s cubic-bezier(.4,0,.2,1)}
 #boot.out{opacity:0;pointer-events:none}
 #boot .bt-lockup{display:block;width:min(100%,580px);height:auto;animation:btSettle .2s cubic-bezier(.2,.7,.4,1) both}
 #boot .bt-team{position:absolute;bottom:calc(7.9% + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(100%,580px);height:auto;display:block}
@@ -33,7 +33,7 @@
 </head>
 <body>
 <div id="boot" role="presentation"><img class="bt-lockup" src="img/splash-brand.svg" width="1080" height="240" alt="#BilimKıvılcımı. Dokun. Dene. Keşfet."><img class="bt-team" src="img/splash-team.svg" width="1080" height="60" alt="Antioch Rising #10947" lang="en"></div>
-<script>(function(){var b=document.getElementById('boot');if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){b.remove();return}document.documentElement.classList.add('booting');document.documentElement.style.background='#E26715';window.__bootT=Date.now();
+<script>(function(){var b=document.getElementById('boot');if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){b.remove();return}document.documentElement.classList.add('booting');document.documentElement.style.background='#D9822B';window.__bootT=Date.now();
 /* Yedek: açılışta bir betik hata verirse açılış ekranı sonsuza dek kalmasın (normalde main.js 0,7 sn'de kaldırır) */
 setTimeout(function(){var x=document.getElementById('boot');if(x){x.classList.add('out');document.documentElement.style.background='';document.documentElement.classList.remove('booting');setTimeout(function(){if(x.parentNode)x.remove()},340)}try{var SP=window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;if(SP){var r=SP.hide();if(r&&r.catch)r.catch(function(){})}}catch(e){}},6000)})()</script>
 
