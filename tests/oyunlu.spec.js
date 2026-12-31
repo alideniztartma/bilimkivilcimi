@@ -95,8 +95,10 @@ for (const [w,h] of [[360,740],[390,844]]) test(`trafik ipucu doğru düğmeyi g
   await page.waitForFunction(()=>!IA_ST.get(L.cur.ex).st.mesgul);
   expect(await page.evaluate(()=>L.cur.miss)).toBe(1);
   await testHint('s1');await tap('yy');await testHint('yr');await testHint('git');
-  await expect(page.locator('.ia-not')).toContainText('Doğru!',{timeout:300});
-  await page.waitForFunction(()=>L.state==='fb'&&L.lastOk);
+  // Trafiğin hareketi bitmeden başarı paneli açılmamalı; gerçek bitişte ek gecikme yok.
+  const result=await page.evaluate(()=>new Promise(resolve=>{const ex=L.cur.ex,st=IA_ST.get(ex._k||ex).st,D=OYN.trafik,t=performance.now();let doneAt=null;const f=()=>{const done=D.bitti(st,ex);if(done&&doneAt===null)doneAt=performance.now();if(L.state==='fb')return resolve({done,delta:doneAt===null?9999:performance.now()-doneAt,ok:L.lastOk});if(performance.now()-t>10000)return resolve({timeout:true});requestAnimationFrame(f)};requestAnimationFrame(f)}));
+  expect(result).toMatchObject({done:true,ok:true});expect(result.delta).toBeLessThan(140);
+  await expect(page.locator('.ia-not')).toContainText('Doğru!');
   hataYok(hatalar);
 });
 

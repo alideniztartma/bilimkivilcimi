@@ -98,6 +98,24 @@ function haptic(k){if(!S||S.vib===false)return;try{const d=k==='bad'?[18,40,18]:
   if(navigator.vibrate)navigator.vibrate(d)}catch(e){}}
 ['ok','bad','win'].forEach(k=>{const f=sfx[k];sfx[k]=(...a)=>{haptic(k);return f(...a)}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button,a[href],[role="button"],[data-node],.node,label,summary');if(t&&!t.disabled)haptic('tap')},true);
+/* Dokunmatik Chrome/WebView :active durumunu bazen parmak bırakılana kadar
+   göstermiyor. Görsel basmayı pointerdown'da uygula; gerçek seçim yine click.
+   Kaydırma, iptal, çoklu dokunma ve kapanan ekranlar eski basılı hali taşımamalı. */
+(function(){
+ const targets='button, a.b3, a.stn, [role="button"][data-k]';
+ let active=null,id=null,x=0,y=0;
+ const release=()=>{if(active)active.classList.remove('bk-pressed');active=null;id=null};
+ document.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary)return;release();
+  const t=e.target.closest&&e.target.closest(targets);
+  if(!t||t.disabled||t.getAttribute('aria-disabled')==='true'||t.closest('[inert],[hidden]')||t.matches('[data-d],[data-r],[data-c],[data-an]'))return;
+  if(t.closest('.lock-ui')||t.closest('.xk-busy'))return;
+  active=t;id=e.pointerId;x=e.clientX;y=e.clientY;t.classList.add('bk-pressed');
+ },{capture:true,passive:true});
+ document.addEventListener('pointermove',e=>{if(e.pointerId===id&&Math.hypot(e.clientX-x,e.clientY-y)>10)release()},{capture:true,passive:true});
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,e=>{if(e.pointerId===id)release()},{capture:true,passive:true});
+ addEventListener('blur',release);document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+})();
 
 /* Yazdır: tarayıcıda window.print(). Android uygulamasında WebView window.print() desteklemez;
    Anka eklentisinin yazdir() metodu Android'in yazdırma ekranını açar (yazıcı ya da PDF).
@@ -217,14 +235,14 @@ function questCheck(){const out=[];quests().forEach(q=>{if(!S.day.claimed[q.id]&
 function quests(){const d=dayNum(S.day.k),a=QPOOL[d%QPOOL.length];let b=QPOOL[(d+2)%QPOOL.length];if(b.id===a.id)b=QPOOL[(d+1)%QPOOL.length];
   return[{id:'xp',name:S.goal+' DP kazan',n:S.goal,f:'xp',gems:10,icon:'bolt'},a,b]}
 /* Ders dışı küçük ödül (atölye, laboratuvar): DP + mozaik taşı + seri + görevler + rozetler, hepsini bildirir */
-function smallReward(xp,gems,why){
+function smallReward(xp,gems,why,notice=toast){
   const before=new Set(Object.keys(S.badges));addXP(xp);S.gems+=gems;touchStreak();
   const q=questCheck();const nb=[...badgeSet()].filter(b=>!before.has(b));nb.forEach(b=>S.badges[b]=dkey());save();renderStats();
   const totG=gems+q.reduce((a,x)=>a+(x.gems||0),0);
   const parts=[`${why?esc(why)+' · ':''}+${xp} DP${totG?` · +${totG} taş`:''}`];
   if(q.length)parts.push(q.length>1?`${q.length} görev tamam`:`Görev: ${esc(q[0].name)}`);
   if(nb.length){const b=BADGES.find(x=>x.id===nb[0]);if(b)parts.push(`Rozet: ${esc(b.name)}`)}
-  toast(`${fi('bolt',20)} ${parts.join(' · ')}`,(q.length||nb.length)?2600:1800);
+  notice(`${fi('bolt',20)} ${parts.join(' · ')}`,(q.length||nb.length)?2600:1800);
 }
 
 /* Uygulamada (APK) durum çubuğunu temaya uydur */

@@ -478,14 +478,12 @@ function showEx(){
   addHint(L.cur.ex,ex);
   if(typeof flowAssist==='function')flowAssist(L.cur,L);
 }
-/* Süre: js/ders-ayar.js PANEL_SURE */
-const panelBekle=k=>new Promise(r=>setTimeout(r,L&&L.mode==='speed'?0:PANEL_SURE*k));
+/* Statik cevap: aynı olayda sonuç. Canlandırmalı kontrol kendi gerçek bitişini bekler. */
 async function mainBtn(){
   const btn=$('#lbtn');if(btn.disabled||!L||L.checking)return;
   if(L.state==='q'){
     btn.disabled=true;const ex=L.queue[0],lesson=L,cur=L.cur;lesson.checking=true;
-    let r;try{r=await cur.check()}catch(err){console.error('Alıştırma kontrolü',err);if(L===lesson&&L.cur===cur){lesson.checking=false;showEx();toast('Bir kez daha dene.')}return}
-    if(L===lesson&&!r.more&&!r.silent&&r.bekle!==0)await panelBekle(r.bekle||.6);
+    let r;try{r=cur.check();if(r&&typeof r.then==='function')r=await r}catch(err){console.error('Alıştırma kontrolü',err);if(L===lesson&&L.cur===cur){lesson.checking=false;showEx();toast('Bir kez daha dene.')}return}
     if(L!==lesson||L.cur!==cur||L.state!=='q')return;lesson.checking=false;
     if(r.more){btn.textContent=r.btn||'Devam';btn.disabled=false;return}
     L.cur.el.classList.add('lock-ui');
@@ -511,17 +509,17 @@ async function mainBtn(){
     const hb=$('#lhint');if(hb)hb.hidden=true;const foot=$('#lfoot');foot.className='lfoot '+(ok?'ok':free?'warn':'bad');if(ok||!free)CIZGI.sonuc(ok,ex);
     /* Art arda ikinci yanlışta Anka 'Doğru cevap:' yerine cesaret verir, doğrusu altında yazar */
     const enc=!ok&&(L.wrongRun||0)>=2,pk=v=>Array.isArray(v)?pickL(v):v,okLine=L.combo===8?pk(ANKA.combo8):L.combo===5?pk(ANKA.combo5):L.combo===3?pk(ANKA.combo3):comeback&&ANKA.comeback?pickL(ANKA.comeback):pickL(ANKA.ok);
-    if(free){$('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>${extra?'Güzel deneme! Birlikte öğreniyoruz.':'Güzel tahmin! Şimdi nedenini öğrenelim.'}</h3>${r.ans?`<p>Doğrusu: ${esc(r.ans)}</p>`:''}${r.tip?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;btn.textContent='Devam';btn.className='b3 warn';btn.disabled=false;L.state='fb';btn.focus();return}
+    if(free){$('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>${extra?'Güzel deneme! Birlikte öğreniyoruz.':'Güzel tahmin! Şimdi nedenini öğrenelim.'}</h3>${r.ans?`<p>Doğrusu: ${esc(r.ans)}</p>`:''}${r.tip?`<p class="tp">${esc(r.tip)}</p>`:''}</div>`;btn.textContent='Devam';btn.className='b3 warn';btn.disabled=false;L.state='fb';btn.focus({preventScroll:true});return}
     if(coaching){
       $('#fb').innerHTML=`<div class="fa">${anka('think',80,undefined,'act-nod')}</div><div><h3>Bir ipucu!</h3>${r.robot&&r.ans?`<p>${esc(r.ans)}</p>`:''}<p class="tp">${esc(learningHint(cur.ex,r))}</p></div>`;
-      btn.textContent='Devam';btn.className='b3 garnet';btn.disabled=false;L.state='fb';btn.focus();
+      btn.textContent='Devam';btn.className='b3 garnet';btn.disabled=false;L.state='fb';btn.focus({preventScroll:true});
       // First error remains counted exactly once, including a heart if appropriate.
       if(kalpli()&&S.hearts<=0){L.state='dead';return}
       if(cur.ex.t==='robot')offerRobotReplay(lesson,cur,btn);
       return;
     }
     $('#fb').innerHTML=`<div class="fa">${anka(ok?'cheer':'sad',80,undefined,ok?(L.combo>=5?'act-spin':L.combo>=3?'act-flip':'act-jump'):'act-shake')}</div><div><h3>${ok?okLine:r.robot||enc?pickL(ANKA.bad):'Doğru cevap:'}</h3>${ok&&typeof funLine==='function'&&!(L.lesson&&L.lesson.v===2)?funLine():''}${!ok&&r.ans?(r.mono?`${enc&&!r.robot?'<p>Doğrusu:</p>':''}<pre>${esc(r.ans)}</pre>`:`<p>${enc&&!r.robot?'Doğrusu: ':''}${esc(r.ans)}</p>`):''}${r.tip&&(!ok||ex.t==='mc'||r.goster)?`<p class="tp">${esc(r.tip)}</p>`:''}${bonus?`<p class="bossbonus">${fi('gem',18)} +3 bonus taş!</p>`:''}</div>${ok&&!reduce?`<span class="dpfly${L.combo>=3?' hot':''}" aria-hidden="true">${fi('bolt',18)}+DP${L.combo>=3?`<i>${fi('flame',16)}${L.combo}</i>`:''}</span>`:''}`;
-    btn.textContent=ok?'Devam':ex.guvenlik&&MODES[L.mode].requeue?'Tekrar dene':'Anladım';btn.className='b3 '+(ok?'olive':'garnet');btn.disabled=false;L.state='fb';btn.focus();
+    btn.textContent=ok?'Devam':ex.guvenlik&&MODES[L.mode].requeue?'Tekrar dene':'Anladım';btn.className='b3 '+(ok?'olive':'garnet');btn.disabled=false;L.state='fb';btn.focus({preventScroll:true});
     if(ok&&!extra&&typeof adaptiveChallenge==='function'){const next=adaptiveChallenge(L);if(next){L.adaptiveOffered=true;$('#fb').classList.add('adapt-fb');$('#fb').insertAdjacentHTML('beforeend','<button type="button" id="adaptTry" class="b3 ghost sm">Ek alıştırma dene</button>');$('#adaptTry').onclick=()=>{if(L!==lesson||L.state!=='fb')return;L.queue.splice(1,0,next);L.total++;advance(true)}}}
     if(!ok&&kalpli()&&S.hearts<=0&&!ex.guvenlik)L.state='dead';
     if(!ok&&cur.ex.t==='robot'&&['lesson','practice','mistakes','preview'].includes(L.mode)&&!extra&&L.state==='fb')offerRobotReplay(lesson,cur,btn);
@@ -788,8 +786,12 @@ function renderGloss(){
 }
 
 /* ---------- Çizim atölyesi (kalemli robot) ---------- */
-let DR={ch:0,prog:[],target:null,running:false,segs:[],tx:0,ty:0,th:0,pen:true,col:0};
-function newBlk(t){return t==='rep'?{t,n:4,kids:[]}:t==='f'?{t,n:50}:t==='r'||t==='l'?{t,n:90}:t==='c'?{t,n:0}:{t}}
+let DR={ch:0,prog:[],target:null,running:false,segs:[],tx:0,ty:0,th:0,pen:true,col:0,advanced:false,sel:null};
+function drawDefaults(c=CHAL[DR.ch]){
+  const blocks=c.prog?.[0]?.kids||[],f=blocks.find(b=>b.t==='f'),r=blocks.find(b=>b.t==='r'||b.t==='l');
+  return {step:f?.n||50,turn:r?.n||90,rep:c.prog?.[0]?.n||4}
+}
+function newBlk(t){const d=drawDefaults();return t==='rep'?{t,n:d.rep,kids:[]}:t==='f'?{t,n:d.step}:t==='r'||t==='l'?{t,n:d.turn}:t==='c'?{t,n:0}:{t}}
 function flatT(p,out=[]){for(const b of p){if(b.t==='rep'){for(let i=0;i<b.n;i++)flatT(b.kids,out)}else out.push(b);if(out.length>2000)break}return out}
 function simT(prog,sx,sy){let x=sx,y=sy,h=0,pen=true,c=0;const segs=[];for(const b of flatT(prog)){
   if(b.t==='f'){const nx=x+Math.sin(h*Math.PI/180)*b.n,ny=y-Math.cos(h*Math.PI/180)*b.n;if(pen)segs.push([x,y,nx,ny,c]);x=nx;y=ny}
@@ -808,31 +810,53 @@ function drawCovers(target,actual){
     for(const [lo,hi] of parts){if(lo>end+eps)return false;end=Math.max(end,hi);if(end>=len-eps)return true}return false});
 }
 const sameDrawing=(a,b)=>drawCovers(a,b)&&drawCovers(b,a);
-function renderDraw(){
-  const c=CHAL[DR.ch];
-  DR.target=c.free?null:simT(c.prog,c.sx,c.sy);
-  const lengths=DR.target?[...new Set(DR.target.map(q=>Math.round(Math.hypot(q[2]-q[0],q[3]-q[1]))))]:[];
-  $('#pgDraw').innerHTML=`<p><a href="#atolye" style="text-decoration:none;font-weight:800">← Atölye</a></p><h1 style="font-size:2.2rem;margin:8px 0 6px">Çizim atölyesi</h1><p class="sub">Robot yukarı bakarak başlar. Komut ekle, + / − ile uzaklığı ayarla, sonra Çiz’e dokun.</p>
-  <div class="chal" role="tablist">${CHAL.map((x,i)=>`<button type="button" role="tab" data-ch="${i}" aria-pressed="${i===DR.ch}">${S.draw[x.id]?`<span class="ok">${ic('check',16)}</span>`:''}${x.name}</button>`).join('')}</div>
-  <div class="draw"><div><div class="cv"><canvas id="tcv" width="600" height="600" aria-label="Çizim alanı"></canvas></div>
-    <div class="draw-guide"><span class="draw-scale">▦ 1 küçük kare = 10 birim</span><strong>${c.free?'Serbest çizim':c.name+' hedefi'}</strong><p>${esc(c.hint)}</p>${lengths.length?'<p>Çizgi uzunluğu: <b>'+lengths.join(' / ')+' birim</b>. Soluk çizgileri robotla takip et.</p>':''}</div></div>
-    <div style="display:grid;gap:12px">
-      <div class="pal" id="tpal">
-        <button class="pz f" type="button" data-tadd="f">${ic('arrowU',18)}İleri</button>
-        <button class="pz r" type="button" data-tadd="r">${ic('rotR',18)}Sağa dön</button>
-        <button class="pz l" type="button" data-tadd="l">${ic('rotL',18)}Sola dön</button>
-        <button class="pz" type="button" data-tadd="rep" style="background:#D9822B;color:#2F2E24">${ic('loop',18)}Tekrarla</button>
-        <button class="pz" type="button" data-tadd="c" style="background:#6F3420">${ic('pen',18)}Renk</button>
-        <button class="pz" type="button" data-tadd="u" style="background:#6B604A">${ic('penOff',18)}Kalemi kaldır</button>
-        <button class="pz" type="button" data-tadd="d" style="background:#6B604A">${ic('pen',18)}Kalemi indir</button>
-      </div>
-      <p class="cnt" id="ttip"></p>
-      <div class="tprog" id="tprog"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="b3" type="button" id="trun">${ic('play',18)}Çiz</button><button class="b3 ghost" type="button" id="tclear">${ic('trash',18)}Temizle</button></div>
-      <p id="tres" role="status" style="font-weight:800;min-height:1.5em"></p>
-    </div></div>`;
-  drawTProg();resetCanvas();
+function drawOptionMarkup(){
+  return CHAL.map((c,i)=>`<option value="${i}" ${i===DR.ch?'selected':''}>${S.draw[c.id]?'✓ ':''}${c.name}</option>`).join('')
 }
+function drawView(){
+  // Tüm hedefi görünür tut. Serbest çizimde orijinal 300×300 alanı koru.
+  const c=CHAL[DR.ch],points=(DR.previewTarget||DR.target)?.flatMap(s=>[[s[0],s[1]],[s[2],s[3]]])||[[0,0],[300,300]];
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),m=25;
+  const width=Math.max(150,Math.max(...xs)-Math.min(...xs)+2*m),height=Math.max(150,Math.max(...ys)-Math.min(...ys)+2*m);
+  return {cx:(Math.max(...xs)+Math.min(...xs))/2,cy:(Math.max(...ys)+Math.min(...ys))/2,width,height}
+}
+function renderDraw(){
+  document.body.classList.add('in-draw');
+  const c=CHAL[DR.ch],d=drawDefaults(c);
+  DR.runId=(DR.runId||0)+1;DR.running=false;DR.advanced=!!c.free;DR.sel=null;DR.progress=-1;DR.result='';
+  DR.target=c.free?null:simT(c.prog,c.sx,c.sy);DR.previewTarget=null;DR.view=drawView();
+  $('#pgDraw').innerHTML=`
+  <div class="rd-head"><a href="#atolye" class="rd-back" aria-label="Atölyeye dön"><span style="transform:rotate(-90deg)">${ic('arrowU',22)}</span></a><h1>Robotla çiz</h1><span class="rd-done">${ic('check',15)} ${CHAL.filter(x=>S.draw[x.id]).length}/${CHAL.length}</span></div>
+  <div class="rd-select"><label for="drawChallenge">Görev</label><select id="drawChallenge">${drawOptionMarkup()}</select></div>
+  <div class="draw rd-layout">
+    <div class="rd-paper-col">
+      <div class="draw-guide"><strong>${c.free?'Kendi desenini oluştur.':'Soluk şekli tamamla.'}</strong><button type="button" id="drawHint" aria-expanded="false">${ic('bulb',18)} İpucu</button><p id="rdHint" hidden>${esc(c.hint)}${c.free?'':` Her kenar ${d.step} birim.`}</p></div>
+      <div class="cv"><canvas id="tcv" width="600" height="440" aria-label="Çizim alanı"></canvas></div>
+      <p class="draw-scale">Her kare 10 birim. <span>${c.free?'':`Kenar: ${d.step} birim`}</span></p>
+    </div>
+    <div class="rd-controls">
+      <p class="rd-command-label">Komut ekle</p>
+      <div class="rd-palette" id="tpal">
+        <button class="rd-key rd-turn" type="button" data-tadd="l">${ic('rotL',24)}<b>Sola dön</b><small>${d.turn}°</small></button>
+        <button class="rd-key rd-forward" type="button" data-tadd="f">${ic('arrowU',24)}<b>İleri</b><small>${d.step} birim</small></button>
+        <button class="rd-key rd-turn" type="button" data-tadd="r">${ic('rotR',24)}<b>Sağa dön</b><small>${d.turn}°</small></button>
+      </div>
+      <div class="rd-sequence-head"><b>Komutların</b><button type="button" id="tundo" aria-label="Son komutu geri al">${ic('rotL',17)}<span>Geri al</span></button><button type="button" class="rd-reset" id="tclear" aria-label="Komutları temizle">${ic('trash',17)}<span>Sil</span></button></div>
+      <div class="rd-prog" id="tprog" aria-label="Komut sırası"></div>
+      <div class="rd-feedback" hidden><p id="tres" class="rd-result" role="status" aria-live="polite"></p><div id="rdReward" hidden></div></div>
+      <div class="rd-run-row"><button class="b3 rd-run" type="button" id="trun">${ic('play',19)} Çiz</button><button class="b3 ghost" type="button" id="tstop" hidden>Durdur</button><button class="b3 ghost" type="button" id="tnext" hidden>Sonraki şekil <span style="transform:rotate(90deg)">${ic('arrowU',18)}</span></button></div>
+      <details class="rd-more" id="tmore" ${DR.advanced?'open':''}><summary>Daha fazla komut</summary>
+        <div class="rd-extra"><button type="button" data-tadd="rep">${ic('loop',18)} Tekrarla</button><button type="button" data-tadd="c">${ic('pen',18)} Renk</button><button type="button" data-tadd="u">${ic('penOff',18)} Kalemi kaldır</button><button type="button" data-tadd="d">${ic('pen',18)} Kalemi indir</button></div>
+        <p id="ttip"></p><div id="tedit" class="rd-edit"></div>
+      </details>
+      <div id="rdSaveActions"></div>
+    </div>
+  </div>`;
+  $('#drawChallenge').onchange=e=>changeDrawChallenge(+e.target.value);
+  $('#tmore').addEventListener('toggle',()=>{if(page!=='cizim'||DR.running)return;DR.advanced=$('#tmore').open;if(!DR.advanced)DR.sel=null;drawTProg()});
+  resetCanvas();drawTProg();
+}
+function changeDrawChallenge(i){if(!CHAL[i])return;DR.ch=i;DR.prog=[];DR.sel=null;renderDraw()}
 function tTarget(){return DR.sel!=null&&DR.prog[DR.sel]&&DR.prog[DR.sel].t==='rep'?DR.prog[DR.sel].kids:DR.prog}
 function tbHTML(b,path){
   const label={f:'İleri',r:'Sağa dön',l:'Sola dön',c:'Renk',u:'Kalemi kaldır',d:'Kalemi indir',rep:'Tekrarla'}[b.t];
@@ -843,70 +867,172 @@ function tbHTML(b,path){
   if(b.t!=='rep')return row;
   const i=+path;return `<div class="tloop ${DR.sel===i?'target':''}" data-tsel="${i}">${row}<div class="tbody">${b.kids.map((k,j)=>tbHTML(k,i+'.'+j)).join('')||'<p class="ph">Döngünün içi boş.</p>'}</div></div>`;
 }
-function drawTProg(){
-  $('#tprog').innerHTML=DR.prog.map((b,i)=>tbHTML(b,String(i))).join('')||'<p class="cnt" style="padding:6px">Yukarıdaki bloklara dokun. Komutlar buraya sırayla eklenir.</p>';
-  const tgt=DR.sel!=null&&DR.prog[DR.sel];$('#ttip').textContent=tgt?'Yeni bloklar seçili döngünün içine ekleniyor. Bırakmak için döngünün başlığına tekrar dokun.':'Bir döngünün içine blok eklemek için döngünün başlığına dokun.';
+function drawChip(b,i){
+  const label={f:'İleri',r:'Sağa dön',l:'Sola dön',c:'Renk',u:'Kalemi kaldır',d:'Kalemi indir',rep:'Tekrarla'}[b.t];
+  const icon={f:'arrowU',r:'rotR',l:'rotL',c:'pen',u:'penOff',d:'pen',rep:'loop'}[b.t];
+  const val=b.t==='f'?b.n+' birim':b.t==='r'||b.t==='l'?b.n+'°':b.t==='rep'?b.n+' kez':b.t==='c'?'<span class="swatch" style="background:'+PENC[b.n]+'"></span>':'';
+  const title=b.t==='rep'?label+' '+b.n+' kez: '+b.kids.map(k=>k.t==='f'?'İleri '+k.n+' birim':k.t==='r'?'Sağa '+k.n+'°':k.t==='l'?'Sola '+k.n+'°':k.t).join(', '):label;
+  return `<div class="rd-chip ${b.t}" data-rd-index="${i}" title="${esc(title)}" aria-label="${esc(title)}${b.t==='rep'?'': ' '+(typeof b.n==='number'?b.n:'') }">${ic(icon,18)}<small>${val||label}</small>${b.t==='rep'?'<span class="rd-chip-kids">'+b.kids.length+' komut</span>':''}</div>`
 }
+function drawTProg(){
+  const q=$('#tprog');if(!q)return;
+  q.innerHTML=DR.prog.map(drawChip).join('')||'<p class="rd-empty">Oklarla komut ekle.</p>';
+  q.scrollLeft=q.scrollWidth;
+  const tgt=DR.sel!=null&&DR.prog[DR.sel],edit=$('#tedit');
+  if(edit){edit.innerHTML=DR.prog.map((b,i)=>tbHTML(b,String(i))).join('')||'<p class="cnt">Önce komut ekle.</p>'}
+  $('#ttip').textContent=tgt?'Seçili tekrarın içine komut ekliyorsun. Çıkmak için başlığına dokun.':'Uzaklık, açı ve tekrar sayısını buradan ayarlayabilirsin.';
+  drawControls();
+}
+function drawControls(){
+  if(!$('#trun'))return;
+  const has=flatT(DR.prog).length>0;
+  $('#trun').disabled=DR.running||!has;$('#trun').hidden=DR.running;
+  $('#tstop').hidden=!DR.running;
+  $('#tundo').disabled=DR.running||!DR.prog.length;
+  $('#tclear').disabled=DR.running||(!DR.prog.length&&!DR.segs.length);
+  $$('#pgDraw [data-tadd],#pgDraw [data-tv],#pgDraw [data-tdel]').forEach(b=>b.disabled=DR.running);
+  const saveButton=$('#galAdd');if(saveButton){saveButton.disabled=DR.running||!DR.segs.length;saveButton.hidden=!DR.segs.length||DR.running;}
+}
+function drawHighlight(index){
+  if(DR.progress===index)return;DR.progress=index;
+  $$('#tprog .rd-chip').forEach(el=>el.classList.toggle('rd-current',+el.dataset.rdIndex===index));
+  const node=$('#tprog .rd-current'),q=$('#tprog');if(node&&q){if(node.offsetLeft<q.scrollLeft)q.scrollLeft=node.offsetLeft;else if(node.offsetLeft+node.offsetWidth>q.scrollLeft+q.clientWidth)q.scrollLeft=node.offsetLeft+node.offsetWidth-q.clientWidth}
+}
+function drawResult(text='',tone=''){
+  DR.result=tone;
+  const p=$('#tres');if(p){p.textContent=text;p.dataset.tone=tone;p.style.color='';p.parentElement.hidden=!text}
+  const next=$('#tnext');if(next)next.hidden=tone!=='good'||DR.ch>=CHAL.length-1;
+  const reward=$('#rdReward');if(reward){reward.hidden=true;reward.textContent=''}
+  if(tone==='good'||tone==='bad')drawEnsureVisible()
+}
+function drawEnsureVisible(){
+  // Alt menü ekran üzerinde durur; sonuç ve sonraki adımı onun arkasında bırakma.
+  const main=$('#main'),nav=$('#tabNav'),row=$('#pgDraw .rd-run-row');
+  if(main&&nav&&row&&nav.getClientRects().length){
+    const off=row.getBoundingClientRect().bottom-nav.getBoundingClientRect().top+8;
+    if(off>0)main.scrollTop+=off;
+  }
+}
+function drawReward(html){
+  const reward=$('#rdReward');if(!reward)return;
+  reward.innerHTML=html;reward.hidden=false;drawEnsureVisible()
+}
+function drawEdited(){drawResult();resetCanvas();drawTProg()}
 function getBlk(path){const p=path.split('.').map(Number);return p.length===1?[DR.prog,p[0]]:[DR.prog[p[0]].kids,p[1]]}
-function resetCanvas(){const c=CHAL[DR.ch];DR.segs=[];DR.tx=c.sx;DR.ty=c.sy;DR.th=0;DR.pen=true;DR.col=0;paintT()}
+function resetCanvas(){const c=CHAL[DR.ch];DR.segs=[];DR.tx=c.sx;DR.ty=c.sy;DR.th=0;DR.pen=true;DR.col=0;DR.previewTarget=null;DR.view=drawView();paintT()}
 function paintT(partial){
-  const cv=$('#tcv');if(!cv)return;const x=cv.getContext('2d'),k=2;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,600,600);x.setTransform(k,0,0,k,0,0);
-  const cs=getComputedStyle(document.documentElement),line=cs.getPropertyValue('--line').trim(),mut=cs.getPropertyValue('--muted').trim();
-  x.strokeStyle=line;
-  for(let i=0;i<=300;i+=10){x.globalAlpha=i%50===0?.9:.38;x.lineWidth=i%50===0?.8:.35;x.beginPath();x.moveTo(i,0);x.lineTo(i,300);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(300,i);x.stroke()}x.globalAlpha=1;
-  if(DR.target){x.setLineDash([5,6]);x.strokeStyle=mut;x.globalAlpha=.55;x.lineWidth=4;x.lineCap='round';DR.target.forEach(s=>{x.beginPath();x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3]);x.stroke()});x.setLineDash([]);x.globalAlpha=1;
-    /* Her farklı hedef uzunluğunu bir kez göster: yıldız gibi şekillerde etiketler üst üste binmez. */
-    const labeled=new Set();x.font='bold 10px Manrope, sans-serif';x.textAlign='center';x.textBaseline='middle';
-    DR.target.forEach(s=>{const dx=s[2]-s[0],dy=s[3]-s[1],len=Math.hypot(dx,dy),n=Math.round(len);if(n<1||labeled.has(n))return;labeled.add(n);
-      const px=Math.max(22,Math.min(278,(s[0]+s[2])/2+dy/len*12)),py=Math.max(12,Math.min(288,(s[1]+s[3])/2-dx/len*12)),label=n+' b';
-      const w=x.measureText(label).width+9;x.fillStyle=cs.getPropertyValue('--raised').trim();x.fillRect(px-w/2,py-8,w,16);x.fillStyle=cs.getPropertyValue('--ink').trim();x.fillText(label,px,py)})}
-  x.lineWidth=4;x.lineCap='round';
+  const cv=$('#tcv');if(!cv)return;const x=cv.getContext('2d'),W=cv.width,H=cv.height,v=DR.view||drawView();
+  // Kamerayı hedefe kilitle; robot yanlış yönde giderse çizim alanı onu takip eder.
+  const ext=DR.segs.concat(partial?[partial]:[]).flatMap(s=>[[s[0],s[1]],[s[2],s[3]]]);ext.push([DR.tx,DR.ty]);
+  const x0=Math.min(v.cx-v.width/2,...ext.map(p=>p[0]-13)),x1=Math.max(v.cx+v.width/2,...ext.map(p=>p[0]+13));
+  const y0=Math.min(v.cy-v.height/2,...ext.map(p=>p[1]-13)),y1=Math.max(v.cy+v.height/2,...ext.map(p=>p[1]+13));
+  const cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const k=Math.min(W/(x1-x0),H/(y1-y0),(W/2-44)/Math.max(1,Math.abs(DR.tx-cx)),(H/2-44)/Math.max(1,Math.abs(DR.ty-cy)));
+  x.setTransform(1,0,0,1,0,0);x.fillStyle='#F5E9CD';x.fillRect(0,0,W,H);
+  x.setTransform(k,0,0,k,W/2-cx*k,H/2-cy*k);
+  const left=cx-W/2/k,right=cx+W/2/k,top=cy-H/2/k,bottom=cy+H/2/k;
+  // Çok uzak serbest çizimlerde binlerce ızgara çizgisi çizme.
+  const stride=Math.max(10,Math.ceil(Math.max(right-left,bottom-top)/1000)*10);
+  const scaleText=$('#pgDraw .draw-scale');if(scaleText&&scaleText.firstChild&&scaleText.firstChild.nodeType===3){const label='Her kare '+stride+' birim. ';if(scaleText.firstChild.nodeValue!==label)scaleText.firstChild.nodeValue=label}
+  x.strokeStyle='#CDBB95';x.lineWidth=.7/k;
+  x.beginPath();for(let i=Math.floor(left/stride)*stride;i<right;i+=stride){x.moveTo(i,top);x.lineTo(i,bottom)}for(let i=Math.floor(top/stride)*stride;i<bottom;i+=stride){x.moveTo(left,i);x.lineTo(right,i)}x.stroke();
+  const guide=DR.previewTarget||DR.target;
+  if(guide){
+    x.strokeStyle='#8F927A';x.globalAlpha=.55;x.lineWidth=8/k;x.lineCap='round';x.lineJoin='round';x.setLineDash([11/k,9/k]);
+    x.beginPath();guide.forEach(s=>{x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3])});x.stroke();x.setLineDash([]);x.globalAlpha=1;
+  }
+  const c=CHAL[DR.ch];x.lineWidth=2/k;x.strokeStyle='#A3461F';x.beginPath();x.arc(c.sx,c.sy,6/k,0,7);x.stroke();
+  x.lineWidth=8/k;x.lineCap='round';
   DR.segs.concat(partial?[partial]:[]).forEach(s=>{x.strokeStyle=PENC[s[4]];x.beginPath();x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3]);x.stroke()});
-  x.save();x.translate(DR.tx,DR.ty);x.rotate(DR.th*Math.PI/180);
-  x.fillStyle='#A3461F';x.strokeStyle='#2F2E24';x.lineWidth=1.5;x.beginPath();x.moveTo(0,-12);x.lineTo(9,9);x.lineTo(0,4);x.lineTo(-9,9);x.closePath();x.fill();x.stroke();
-  if(DR.pen){x.fillStyle=PENC[DR.col];x.beginPath();x.arc(0,0,3,0,7);x.fill()}x.restore();
+  // Tepeden görülen, kalemi ortada olan Anka'nın yeşil çizim robotu. Anten/ok yönünü gösterir.
+  x.save();x.translate(DR.tx,DR.ty);x.scale(2.3/k,2.3/k);x.rotate(DR.th*Math.PI/180);
+  x.strokeStyle='#2F2E24';x.lineWidth=1.7;
+  x.fillStyle='#A39679';x.beginPath();x.ellipse(1,8,12,10,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#756C55';for(const q of [-11,7]){x.fillRect(q,-4,4,13);x.strokeRect(q,-4,4,13)}
+  x.fillStyle='#687E50';x.beginPath();x.moveTo(-4,-10);x.lineTo(4,-10);x.quadraticCurveTo(9,-10,9,-5);x.lineTo(9,8);x.quadraticCurveTo(9,13,4,13);x.lineTo(-4,13);x.quadraticCurveTo(-9,13,-9,8);x.lineTo(-9,-5);x.quadraticCurveTo(-9,-10,-4,-10);x.closePath();x.fill();x.stroke();
+  x.fillStyle='#EBC075';x.beginPath();x.arc(-3.5,-4,2.7,0,7);x.arc(3.5,-4,2.7,0,7);x.fill();
+  x.fillStyle='#FBF6EA';x.beginPath();x.moveTo(0,-18);x.lineTo(-5,-11);x.lineTo(5,-11);x.closePath();x.fill();x.stroke();
+  x.fillStyle=DR.pen?PENC[DR.col]:'#F5E9CD';x.strokeStyle='#2F2E24';x.beginPath();x.arc(0,4,3.5,0,7);x.fill();x.stroke();x.restore();
 }
 async function runT(){
-  if(DR.running)return;const c=CHAL[DR.ch];if(!DR.prog.length){$('#tres').textContent='Önce birkaç blok ekle.';return}
-  const myRun=DR.runId=(DR.runId||0)+1;
-  DR.running=true;resetCanvas();$('#tres').textContent='Çiziliyor…';$('#tres').style.color='var(--muted)';
-  const ops=flatT(DR.prog);if(ops.length>=2000){$('#tres').textContent='Program çok uzun. Tekrar sayılarını azalt.';DR.running=false;return}
-  for(const b of ops){if(!$('#tcv')||DR.runId!==myRun||page!=='cizim'){if(DR.runId===myRun)DR.running=false;return}
-    if(b.t==='f'){const sx=DR.tx,sy=DR.ty,nx=sx+Math.sin(DR.th*Math.PI/180)*b.n,ny=sy-Math.cos(DR.th*Math.PI/180)*b.n;
-      const dur=reduce?0:Math.min(500,b.n*4),t0=performance.now();
-      await new Promise(res=>{const f=t=>{if(DR.runId!==myRun||page!=='cizim'){res();return}const p=dur?Math.min(1,(t-t0)/dur):1;DR.tx=sx+(nx-sx)*p;DR.ty=sy+(ny-sy)*p;paintT(DR.pen?[sx,sy,DR.tx,DR.ty,DR.col]:null);if(p<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
-      if(DR.runId!==myRun||page!=='cizim'){if(DR.runId===myRun)DR.running=false;return}
-      if(DR.pen)DR.segs.push([sx,sy,nx,ny,DR.col]);DR.tx=nx;DR.ty=ny}
-    else if(b.t==='r'||b.t==='l'){const s=DR.th,e=s+(b.t==='r'?b.n:-b.n),dur=reduce?0:220,t0=performance.now();
-      await new Promise(res=>{const f=t=>{if(DR.runId!==myRun||page!=='cizim'){res();return}const p=dur?Math.min(1,(t-t0)/dur):1;DR.th=s+(e-s)*p;paintT();if(p<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)});
-      if(DR.runId!==myRun||page!=='cizim'){if(DR.runId===myRun)DR.running=false;return}}
-    else if(b.t==='c')DR.col=b.n;else if(b.t==='u')DR.pen=false;else if(b.t==='d')DR.pen=true;
-    paintT()}
-  DR.running=false;
-  if(c.free){$('#tres').textContent='Güzel çizim!';$('#tres').style.color='var(--olive-ts)';if(!S.draw.serbest){S.draw.serbest=1;smallReward(5,0,'Serbest çizim')}return}
-  const T=DR.target,M=T.map(s=>[2*c.sx-s[0],s[1],2*c.sx-s[2],s[3]]);
-  if(sameDrawing(DR.segs,T)||sameDrawing(DR.segs,M)){sfx.win();confetti();$('#tres').textContent=c.name+' tamam! Harika çizim.';$('#tres').style.color='var(--olive-ts)';
-    if(!S.draw[c.id]){S.draw[c.id]=1;smallReward(10,10,c.name+' çizimi');const tb=$(`[data-ch="${DR.ch}"]`);if(tb&&!$('.ok',tb))tb.insertAdjacentHTML('afterbegin',`<span class="ok">${ic('check',16)}</span>`)}}
-  else{sfx.bad();$('#tres').textContent='Bir daha dene! Soluk çizgiyi nerede kaçırdığını kontrol et; her küçük kare 10 birim.';$('#tres').style.color='var(--garnet)'}
+  if(DR.running)return;
+  const c=CHAL[DR.ch],ops=flatT(DR.prog);
+  if(!ops.length)return;
+  if(ops.length>200){drawResult('Komutlar çok uzun. Tekrar sayısını azalt.','bad');return}
+  const myRun=DR.runId=(DR.runId||0)+1,active=()=>$('#tcv')&&DR.runId===myRun&&page==='cizim';
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animate=async(dur,frame)=>{
+    if(reduced){frame(1);return}
+    const start=performance.now();
+    await new Promise(resolve=>{const tick=t=>{if(!active()){resolve();return}const p=Math.min(1,(t-start)/dur);frame(p);if(p<1)requestAnimationFrame(tick);else resolve()};requestAnimationFrame(tick)})
+  };
+  DR.running=true;DR.progress=-1;resetCanvas();
+  // Ayna görüntüsü eskiden de doğru sayılıyordu. O geçerli yolu seçen çocuğa
+  // hedefi de aynı yöne yansıt; çizim ve soluk kılavuz çelişmesin.
+  if(DR.target){const T=DR.target,M=T.map(s=>[2*c.sx-s[0],s[1],2*c.sx-s[2],s[3]]),preview=simT(DR.prog,c.sx,c.sy);
+    if(!sameDrawing(preview,T)&&sameDrawing(preview,M)){DR.previewTarget=M;DR.view=drawView();paintT()}}
+  drawResult('Çiziliyor…','info');drawControls();
+  let index=0;
+  for(const topBlock of DR.prog){
+    if(!active())return;drawHighlight(index++);
+    for(const b of flatT([topBlock])){
+      if(!active())return;
+      if(b.t==='f'){
+        const sx=DR.tx,sy=DR.ty,nx=sx+Math.sin(DR.th*Math.PI/180)*b.n,ny=sy-Math.cos(DR.th*Math.PI/180)*b.n;
+        await animate(Math.min(240,70+b.n),p=>{DR.tx=sx+(nx-sx)*p;DR.ty=sy+(ny-sy)*p;paintT(DR.pen?[sx,sy,DR.tx,DR.ty,DR.col]:null)});
+        if(!active())return;
+        if(DR.pen)DR.segs.push([sx,sy,nx,ny,DR.col]);DR.tx=nx;DR.ty=ny;
+      }else if(b.t==='r'||b.t==='l'){
+        const s=DR.th,e=s+(b.t==='r'?b.n:-b.n);
+        await animate(105,p=>{DR.th=s+(e-s)*p;paintT()});if(!active())return;
+      }else if(b.t==='c')DR.col=b.n;else if(b.t==='u')DR.pen=false;else if(b.t==='d')DR.pen=true;
+      paintT();
+    }
+  }
+  if(!active())return;
+  // Son çizgi çizilmiş durumda: sonucu aynı animasyon karesinde göster.
+  DR.running=false;drawHighlight(-1);drawControls();
+  if(c.free){
+    if(!DR.segs.length){drawResult('Çizgi çizmek için kalemi indirip ilerle.','bad');return}
+    drawResult('Çizimin hazır!','good');
+    if(!S.draw.serbest){S.draw.serbest=1;smallReward(5,0,'',drawReward)}
+  }else{
+    const T=DR.target,M=T.map(s=>[2*c.sx-s[0],s[1],2*c.sx-s[2],s[3]]);
+    if(sameDrawing(DR.segs,T)||sameDrawing(DR.segs,M)){
+      drawResult(c.name+' tamam!','good');sfx.win();
+      if(!S.draw[c.id]){S.draw[c.id]=1;smallReward(10,10,'',drawReward)}
+    }else{drawResult('Çizgiyi kontrol et ve tekrar dene.','bad');sfx.bad()}
+  }
+  const select=$('#drawChallenge');if(select){select.innerHTML=drawOptionMarkup();$('.rd-done').innerHTML=ic('check',15)+' '+CHAL.filter(c=>S.draw[c.id]).length+'/'+CHAL.length}
+}
+function cancelDraw(){
+  if(!DR.running)return;
+  DR.runId=(DR.runId||0)+1;DR.running=false;drawHighlight(-1);resetCanvas();drawResult();drawControls()
 }
 document.addEventListener('click',e=>{
   if(page!=='cizim')return;
-  const ch=e.target.closest('[data-ch]');if(ch){DR.runId=(DR.runId||0)+1;DR.running=false;DR.ch=+ch.dataset.ch;DR.prog=[];DR.sel=null;renderDraw();return}
+  if(e.target.closest('#tstop')){cancelDraw();return}
+  if(e.target.closest('#drawHint')){const hint=$('#rdHint');hint.hidden=!hint.hidden;$('#drawHint').setAttribute('aria-expanded',String(!hint.hidden));return}
   if(DR.running)return;
-  const a=e.target.closest('[data-tadd]');if(a){const tgt=tTarget();if(flatT(DR.prog).length>200||DR.prog.length+tgt.length>40){toast('En fazla bu kadar blok ekleyebilirsin.');return}
+  if(e.target.closest('#tnext')){changeDrawChallenge(DR.ch+1);return}
+  if(e.target.closest('#tundo')){const tgt=tTarget();if(tgt.length)tgt.pop();else if(DR.sel!=null){DR.prog.splice(DR.sel,1);DR.sel=null}drawEdited();return}
+  const a=e.target.closest('[data-tadd]');if(a){
+    const tgt=tTarget();if(flatT(DR.prog).length>=200||DR.prog.length>=40||tgt.length>=40){toast('Komut sayısı sınırına ulaştın.');return}
     if(a.dataset.tadd==='rep'&&tgt!==DR.prog){DR.prog.push(newBlk('rep'))}else tgt.push(newBlk(a.dataset.tadd));
-    if(a.dataset.tadd==='rep')DR.sel=DR.prog.length-1;sfx.tap();drawTProg();return}
-  const d=e.target.closest('[data-tdel]');if(d){const [arr,i]=getBlk(d.dataset.tdel);arr.splice(i,1);if(!d.dataset.tdel.includes('.')&&DR.sel!=null){if(+d.dataset.tdel===DR.sel)DR.sel=null;else if(+d.dataset.tdel<DR.sel)DR.sel--}drawTProg();return}
+    if(a.dataset.tadd==='rep')DR.sel=DR.prog.length-1;sfx.tap();drawEdited();return
+  }
+  const d=e.target.closest('[data-tdel]');if(d){const [arr,i]=getBlk(d.dataset.tdel);arr.splice(i,1);if(!d.dataset.tdel.includes('.')&&DR.sel!=null){if(+d.dataset.tdel===DR.sel)DR.sel=null;else if(+d.dataset.tdel<DR.sel)DR.sel--}drawEdited();return}
   const v=e.target.closest('[data-tv]');if(v){const [arr,i]=getBlk(v.dataset.p),b=arr[i],s=+v.dataset.tv;
     if(b.t==='f')b.n=Math.max(10,Math.min(200,b.n+s*10));
     else if(b.t==='r'||b.t==='l'){const k=ANG.indexOf(b.n);b.n=ANG[(k+s+ANG.length)%ANG.length]}
     else if(b.t==='rep')b.n=Math.max(2,Math.min(12,b.n+s));
     else if(b.t==='c')b.n=(b.n+s+PENC.length)%PENC.length;
-    drawTProg();return}
+    drawEdited();return}
   const sel=e.target.closest('[data-tsel]');if(sel&&!e.target.closest('button')){const i=+sel.dataset.tsel;DR.sel=DR.sel===i?null:i;drawTProg();return}
   if(e.target.closest('#trun'))runT();
-  if(e.target.closest('#tclear')){DR.prog=[];DR.sel=null;drawTProg();resetCanvas();$('#tres').textContent=''}
+  if(e.target.closest('#tclear')){DR.prog=[];DR.sel=null;drawEdited()}
 });
+addEventListener('hashchange',()=>{if(location.hash!=='#cizim'){document.body.classList.remove('in-draw');if(DR.running){DR.runId=(DR.runId||0)+1;DR.running=false}}});
 
 /* ================= MAĞAZA ================= */
 let SHOP_TAB='all';

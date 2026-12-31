@@ -56,7 +56,7 @@ function yap(ad,o){
   sonuc(ex,p){for(const e of o.olay(ex)){const r=o.isle(p,e,ex),h=o.isle(ex.dogru||ex.prg,e,ex);if(r.kom.join()!==h.kom.join())return o.neden(ex,e,r.kom,h.kom)}return null},
   sure:ex=>Math.round(o.olay(ex).length*DUR*1000+700),
   bas(ex){if(ex.mod)this.ip=ex.mod==='canli'?'Kuralı oku, robotun yerine sen karar ver.':'Kuralı kur, sonra yeşil düğmeye bas.';const p=kop(ex.prg);return{p,yv:o.yuva(p).filter(([y])=>ex.duz&&al(p,y)!=='degilse'||al(p,y)==null).map(a=>a[0]),sel:null,i:0,u:0,t:0,e:0,geri:0,mesgul:ex.mod==='canli'?1:0,kos:ex.mod==='canli'}},
-  bitti:s=>!!s.ok&&s.t>.9,
+  bitti:s=>!!s.ok&&!s.mesgul,
   parmak(s,ex,m){if(s.mesgul||s.ok)return null;const g=olc(ex);if(ex.mod==='canli')return m>=2||!s.i&&!ex.sus?{x:TX(ex,this.coz(ex)[s.i]),y:g.ty+6}:null;if(m<2&&(s.el||ex.sus))return null;const k=coz1(s,ex)[0];if(k[0]==='c')return o.yer(k.slice(1));return{x:TX(ex,k),y:g.ty+6}},
   baslat(s,ex){const e=o.olay(ex)[s.i],r=o.isle(s.p,e,ex);s.d=r.d;s.kom=r.kom;s.hd=o.isle(ex.dogru||ex.prg,e,ex).kom;s.u=0;s.sg=0},
   dokun(s,k,A,ex){if(s.ok)return;

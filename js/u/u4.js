@@ -117,7 +117,7 @@ function yap(ad,o){
   coz(ex){if(ex.mod==='canli'||ex.mod==='oyun')return o.canliCoz(ex);return ex.mod?coz(this.bas(ex),ex):['git']},
   sure:ex=>{const R=kos(ex,metin(ex,ex.dolu||[],null));return Math.round((R.F.reduce((t,f,j)=>t+hz(f,j,ex),0)+(R.hata?2.2:o.bek||1.6))*1000+450)},
   bas(ex){if(ex.mod)this.ip=ex.gir?'Kesikli satıra dokun: içeri girer ya da dışarı çıkar.':ex.mod==='canli'?'Bir düğmeye bas, kutuya bak.':ex.mod==='oyun'?'Bir yola dokun, robot oraya koşar.':'Bir parçaya dokun, yuvaya girsin. Sonra çalıştır.';const b=bosS(ex),v=vOku(ex.v0);return Object.assign({sl:b.sl.slice(),gi:b.gi&&b.gi.slice(),sel:null,F:[],j:0,u:0,fr:null,v,out:[],q:[],t:0,e:0,h:0,n:0,rz:null,hata:null,hd:ex.mod&&ex.mod!=='canli'&&ex.mod!=='oyun'?hedef(ex):null},o.ilkHal?o.ilkHal(ex):{})},
-  bitti:s=>!!s.ok&&s.t>(o.kutla||1.1),
+  bitti:s=>!!s.ok&&!s.mesgul,
   parmak(s,ex,m){if(s.mesgul||s.ok)return null;const g=olc(ex,s);if(o.canliParmak&&(ex.mod==='canli'||ex.mod==='oyun')){return m>=2||!s.el&&!ex.sus?o.canliParmak(s,ex,g):null}if(m<2&&(s.el||ex.sus))return null;const k=coz(s,ex)[0];if(k==='git')return{x:322,y:g.y1+g.tp.h/2+2};if(k[0]==='l')return{x:60,y:g.d.yc(+k.slice(1))};if(k[0]==='c'){const n=+k.slice(1);for(const l of g.d.D)for(const t of l.T)if(t.k==='yuva'&&t.n===n)return{x:t.x+t.w/2,y:g.d.yc(t.r)}}const p=g.tp.P[+k.slice(1)];return p?{x:p.x,y:g.ty(p.r)}:null},
   basla(s,ex,F,A){s.F=F;s.j=0;s.u=0;s.fr=F[0];s.mesgul=1;s.e=0;s.rz={};if(F[0]&&F[0].hata===undefined&&o.ses)A.ses(o.ses(F[0]))},
   sifir(s,ex){s.v=vOku(ex.v0);s.out=[];s.fr=null;s.bitik=0;s.hata=null;s.f=null;s.rz=null;s.kaldi=0;s.e=0;if(o.ilkHal)Object.assign(s,o.ilkHal(ex))},

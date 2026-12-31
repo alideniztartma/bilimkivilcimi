@@ -11,9 +11,9 @@ const _renderDrawG=renderDraw;
 renderDraw=function(){
   _renderDrawG();
   const pg=$('#pgDraw');if(!pg)return;
-  const row=$('#tclear')&&$('#tclear').parentElement;
-  if(row)row.insertAdjacentHTML('beforeend',`<button class="b3 ghost" type="button" id="galAdd">${ic('download',18)}Galeriye kaydet</button>`);
-  pg.insertAdjacentHTML('beforeend',`<section class="gal" aria-label="Çizim galerim"><h2 class="gal-h">Galerim</h2><div id="galGrid"></div></section>`);
+  const row=$('#rdSaveActions');
+  if(row)row.insertAdjacentHTML('beforeend',`<button class="b3 ghost" type="button" id="galAdd" hidden disabled>${ic('download',18)}Galeriye kaydet</button>`);
+  pg.insertAdjacentHTML('beforeend',`<details class="gal" aria-label="Çizim galerim"><summary>Galerim</summary><div id="galGrid"></div></details>`);
   galPaint();
 };
 function galPaint(){
@@ -22,14 +22,15 @@ function galPaint(){
     :`<p class="cnt">Henüz resim yok. Bir çizim yap, sonra "Galeriye kaydet"e dokun.</p>`;
 }
 function galAdd(){
-  const cv=$('#tcv'),res=$('#tres');if(!cv)return;
+  const cv=$('#tcv'),res=$('#tres');if(!cv||DR.running||!DR.segs.length)return;
   const o=document.createElement('canvas');o.width=o.height=360;const x=o.getContext('2d');
-  x.fillStyle='#FBF6EA';x.fillRect(0,0,360,360);x.drawImage(cv,0,0,360,360);
+  x.fillStyle='#FBF6EA';x.fillRect(0,0,360,360);const k=Math.min(360/cv.width,360/cv.height),w=cv.width*k,h=cv.height*k;x.drawImage(cv,(360-w)/2,(360-h)/2,w,h);
   const d=o.toDataURL('image/jpeg',.72),a=galLoad();
   a.push({d,n:(CHAL[DR.ch]&&CHAL[DR.ch].name)||'Çizim',t:Date.now()});
   const ok=galSave(a);galPaint();
-  if(ok){sfx.ok();if(res){res.textContent='Galeriye kaydedildi!';res.style.color='var(--olive-ts)'}}
-  else{sfx.bad();if(res){res.textContent='Kaydedilemedi, yer yok.';res.style.color='var(--garnet)'}}
+  const reward=$('#rdReward');if(reward){reward.hidden=true;reward.textContent=''}
+  if(ok){sfx.ok();if(res){res.textContent='Galeriye kaydedildi!';res.dataset.tone='good';res.style.color=''}}
+  else{sfx.bad();if(res){res.textContent='Kaydedilemedi, yer yok.';res.dataset.tone='bad';res.style.color=''}}
 }
 document.addEventListener('click',e=>{
   if(typeof page==='undefined'||page!=='cizim')return;

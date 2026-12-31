@@ -72,7 +72,7 @@ function yap(ad,o){
   sure:ex=>{let t=0;const S=ac(ex.prg);let w=o.ilk(ex);for(let j=0;j<S.length;j++){t+=D.hz(j,ex);w=o.adim(w,S[j].k,ex);if(w.hata)break}return Math.round((t+(o.bek||1.5))*1000+400)},
   hz:(j,ex)=>ex.mod==='canli'?(o.hiz||.6)*.7:Math.max((o.hiz||.6)*.62,(o.hiz||.6)*Math.pow(.94,j)),
   bas(ex){if(ex.mod)this.ip=ex.mod==='canli'?'Düğmelere sen bas.':ex.tasi?'Karta dokun: çerçeveye girer ya da çıkar.':'Çerçevenin içi tekrar eder.';const yv=[];let ds=null;const p=kop(ex.prg||[]);gez(p,(y,k)=>{if(LP(k))ds=ds||y;else if(k==null||ex.duz)yv.push(y)});return{p,yv,ds,sel:null,st:[],j:0,u:0,w:o.ilk(ex),w1:null,q:[],t:0,e:0,bek:0,geri:0}},
-  bitti:s=>!!s.ok&&(ad==='dongu'?!s.mesgul:s.t>(o.kutla||1)),
+  bitti:s=>!!s.ok&&!s.mesgul,
   parmak(s,ex,m){if(s.mesgul||s.ok)return null;const g=olc(ex);if(ex.mod==='canli'){const A=ac(ex.dogru)[s.n||0];return A&&(m>=2||!s.n&&!ex.sus)?{x:TX(ex,'e'+ex.tus.indexOf(A.k)),y:g.ty+6}:null}
    if(m<2&&(s.el||ex.sus))return null;const k=coz1(s,ex)[0],r=serit(s.p);if(k==='yok-1')return null;if(k[0]==='c'&&k!=='c'){const c=r.C.find(c=>c.y===k.slice(1));return c&&{x:c.x,y:r.cy+4}}if(k[0]==='d'){const c=r.D.find(c=>c.y===k.slice(1));return{x:c.bx,y:r.cy+4}}return{x:TX(ex,k),y:g.ty+6}},
   dokun(s,k,A,ex){if(s.ok)return;
