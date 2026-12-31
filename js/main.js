@@ -142,7 +142,7 @@ setInterval(()=>{const h=S.hearts;dayCheck();if(S.hearts!==h)renderStats()},3000
 (function(){const hide=()=>{try{const SP=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SplashScreen;if(SP)SP.hide({fadeOutDuration:150})}catch(e){}};
   requestAnimationFrame(()=>requestAnimationFrame(hide));setTimeout(hide,3000);
   const b=document.getElementById('boot');if(!b)return;
-  const go=()=>{b.classList.add('out');document.documentElement.style.background='';setTimeout(()=>{b.remove();if(typeof appBars==='function')appBars()},340)};
+  const go=()=>{b.classList.add('out');document.documentElement.style.background='';document.documentElement.classList.remove('booting');setTimeout(()=>{b.remove();if(typeof appBars==='function')appBars()},340)};
   setTimeout(go,Math.max(0,680-(Date.now()-(window.__bootT||Date.now()))))})();
 
 /* Otomatik güncelleme (yalnızca Android uygulamasında):

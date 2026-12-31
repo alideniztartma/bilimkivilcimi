@@ -18,8 +18,10 @@
 <link rel="stylesheet" href="css/atolye.css">
 <link rel="stylesheet" href="css/gorevler.css">
 <style>
+/* Yerel Android açılış rengi: tema/otomatik karartma açılışı yeniden renklendirmesin. */
+:root.booting{color-scheme:only light;background:#E26715}
 /* Onaylanan devre desenli açılış. SVG yazıları yerel dosyadan, font beklemeden çizilir. */
-#boot{position:fixed;inset:0;z-index:9999;background:#E26715 url('img/splash-circuits.svg') center/100% 100% no-repeat;overflow:hidden;isolation:isolate;display:grid;place-items:center;transition:opacity .32s cubic-bezier(.4,0,.2,1)}
+#boot{color-scheme:only light;position:fixed;inset:0;z-index:9999;background:#E26715 url('img/splash-circuits.svg') center/100% 100% no-repeat;overflow:hidden;isolation:isolate;display:grid;place-items:center;transition:opacity .32s cubic-bezier(.4,0,.2,1)}
 #boot.out{opacity:0;pointer-events:none}
 #boot .bt-lockup{display:block;width:min(100%,580px);height:auto;animation:btSettle .2s cubic-bezier(.2,.7,.4,1) both}
 #boot .bt-team{position:absolute;bottom:calc(7.9% + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(100%,580px);height:auto;display:block}
@@ -31,9 +33,9 @@
 </head>
 <body>
 <div id="boot" role="presentation"><img class="bt-lockup" src="img/splash-brand.svg" width="1080" height="240" alt="#BilimKıvılcımı. Dokun. Dene. Keşfet."><img class="bt-team" src="img/splash-team.svg" width="1080" height="60" alt="Antioch Rising #10947" lang="en"></div>
-<script>(function(){var b=document.getElementById('boot');if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){b.remove();return}document.documentElement.style.background='#E26715';window.__bootT=Date.now();
+<script>(function(){var b=document.getElementById('boot');if(!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){b.remove();return}document.documentElement.classList.add('booting');document.documentElement.style.background='#E26715';window.__bootT=Date.now();
 /* Yedek: açılışta bir betik hata verirse açılış ekranı sonsuza dek kalmasın (normalde main.js 0,7 sn'de kaldırır) */
-setTimeout(function(){var x=document.getElementById('boot');if(x){x.classList.add('out');document.documentElement.style.background='';setTimeout(function(){if(x.parentNode)x.remove()},340)}try{var SP=window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;if(SP){var r=SP.hide();if(r&&r.catch)r.catch(function(){})}}catch(e){}},6000)})()</script>
+setTimeout(function(){var x=document.getElementById('boot');if(x){x.classList.add('out');document.documentElement.style.background='';document.documentElement.classList.remove('booting');setTimeout(function(){if(x.parentNode)x.remove()},340)}try{var SP=window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;if(SP){var r=SP.hide();if(r&&r.catch)r.catch(function(){})}}catch(e){}},6000)})()</script>
 
 <div class="app">
   <aside class="side" aria-label="Menü">
@@ -95,7 +97,7 @@ setTimeout(function(){var x=document.getElementById('boot');if(x){x.classList.ad
 <script>/* Çok eski WebView/tarayıcı (Chrome 88 öncesi): uygulama çalışmaz ya da ekranları bozuk çıkar. Boş ekran yerine ne yapılacağını söyle. ES5 ile yazıldı. */
 (function(){var ok=true;try{ok=new Function('var a={};return a?.b??1')()===1}catch(e){ok=false}if(ok&&(!Array.prototype.flatMap||!String.prototype.matchAll))ok=false;
 /* Chrome 88 öncesi: ders ekranı (inset), robot ızgarası (aspect-ratio) ve aralıklar (flex gap) bozuk çıkar */if(ok)try{ok=CSS.supports('aspect-ratio','1')&&CSS.supports('inset','0')}catch(e){ok=false}if(ok)return;window.__eski=true;
-document.addEventListener('DOMContentLoaded',function(){var n=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform();var b=document.getElementById('boot');if(b&&b.parentNode)b.parentNode.removeChild(b);document.documentElement.style.background='';
+document.addEventListener('DOMContentLoaded',function(){var n=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform();var b=document.getElementById('boot');if(b&&b.parentNode)b.parentNode.removeChild(b);document.documentElement.style.background='';document.documentElement.classList.remove('booting');
 try{var SP=n&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SplashScreen;if(SP){var r=SP.hide();if(r&&r.catch)r.catch(function(){})}}catch(e){}
 var d=document.createElement('div');d.id='eski';d.setAttribute('role','alert');d.style.cssText='position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:#FBF8F2;color:#2F2E24;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;font:17px/1.5 sans-serif';
 d.innerHTML='<img src="img/anka-bas.jpg" width="120" height="120" alt="" style="border-radius:50%;margin-bottom:18px"><b style="font-size:21px;margin-bottom:8px">Bir güncelleme gerekiyor</b><span style="max-width:420px">'+(n?'Bu cihazdaki <b>Android System WebView</b> çok eski, uygulama açılamıyor. Play Store\'dan <b>Android System WebView</b> ve <b>Chrome</b> uygulamalarını güncelleyip tekrar aç.':'Tarayıcın çok eski, uygulama açılamıyor. Tarayıcını güncelleyip sayfayı yeniden aç.')+'</span>';
