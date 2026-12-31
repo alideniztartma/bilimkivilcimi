@@ -84,6 +84,23 @@ EXT.gor={btn:'Dokun',hintFirst:true,
            data-c yay gibi çekilir (cek/birak). Sürükleyip bırakınca dokun'un son parametresi bırakılan yerdir ({x,y}).
    İleri ünitelerde: A.yanlis(söz) denemeyi sayar ve nedenini söyler, A.de(söz) bilgi verir. Kalp gitmez. */
 const IA_ST=new WeakMap();
+/* Parmağın ucu hedefi gösterir; dar kenarda el içeriye döner. İki uç için
+   de aynı güvenli açı/ölçek seçilirse sürükleme boyunca tüm el sahnede kalır. */
+function iaElYer(p,H){
+ const sur=Number.isFinite(p.x2)&&Number.isFinite(p.y2),limit=(n,max)=>Math.max(10,Math.min(max-10,n));
+ const x=limit(p.x,360),y=limit(p.y,H),x2=sur?limit(p.x2,360):x,y2=sur?limit(p.y2,H):y;
+ const P=[[x,y],[x2,y2]],angles=[0,180,90,-90,45,-45,135,-135];
+ let a=0,k=.1;
+ sec:for(const sc of [1.05,.92,.78,.64,.48,.32,.2,.1])for(const deg of angles){
+   const t=deg*Math.PI/180,C=Math.cos(t),S=Math.sin(t);
+   /* Elin stroke'u ve dokunma sırasında yaptığı 7 birimlik hareket de hesaba katılır. */
+   const B=[[-20,-2],[28,-2],[-20,sur?58:65],[28,sur?58:65]].map(([u,v])=>[(u*C-v*S)*sc,(u*S+v*C)*sc]);
+   if(P.every(([px,py])=>B.every(([u,v])=>px+u>=4&&px+u<=356&&py+v>=4&&py+v<=H-4))){a=deg;k=sc;break sec}
+ }
+ /* Dalga, köşede sahne dışına taşmaz; asıl dokunulabilir alan değişmez. */
+ const edge=Math.min(...P.map(([px,py])=>Math.min(px,360-px,py,H-py)));
+ return{x,y,x2,y2,sur,a,k,r:Math.min(15,Math.max(1,(edge-4)/1.7))};
+}
 EXT.oyna={btn:'Oyna',hintFirst:true,
  hint(ex){const s=IA_ST.get(ex._k||ex),D=OYN[ex.sahne];if(s)s.goster(true);if(!ex.ilk&&ex.tip)return ex.tip;return D&&(ex.ipu||D.ip)||'Parmağı izle, sen de yap.'},
  build(ex,c){const {el,o}=c,D=OYN[ex.sahne],H=(typeof D.yuk==='function'?D.yuk(ex):D.H)||270,st=D.bas(ex);
@@ -98,10 +115,10 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
    if(D.hareket)D.hareket(svg,st,0,A,ex);
    if(fk){const n=$(`[data-k="${fk}"]`,G);if(n)try{n.focus({preventScroll:true})}catch(e){}}};
   /* Parmak: ne yapılacağını yazısız gösterir. Başta ve 5 sn hareketsizlikte görünür. */
-  let yardim=0;/* ipucu istenince parmak çözümü gösterir */
-  const elGoster=()=>{const p=!o.done&&!fin&&D.parmak&&D.parmak(st,ex,Math.max(A.miss,yardim));if(!p){F.innerHTML='';return}
-   const sur=p.x2!=null;F.innerHTML=`<g class="ia-el ${sur?'sur':'tik'}" style="--x:${p.x}px;--y:${p.y}px;--x2:${sur?p.x2:p.x}px;--y2:${sur?p.y2:p.y}px"><circle r="15" class="ia-dal"/><g transform="translate(3 20) scale(1.05)">${IA_EL}</g></g>`};
-  const elGizle=()=>{F.innerHTML='';last=performance.now()};
+  let yardim=0,sonYokla=-Infinity;/* ipucu istenince parmak çözümü gösterir */
+  const elGoster=()=>{sonYokla=performance.now();const p=!o.done&&!fin&&D.parmak&&D.parmak(st,ex,Math.max(A.miss,yardim));if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)){if(F.firstChild)F.innerHTML='';return}
+   const v=iaElYer(p,H);F.innerHTML=`<g class="ia-el ${v.sur?'sur':'tik'}" style="--x:${v.x}px;--y:${v.y}px;--x2:${v.x2}px;--y2:${v.y2}px"><circle r="${v.r}" class="ia-dal"/><g class="ia-el-acisi" transform="rotate(${v.a}) scale(${v.k})"><g class="ia-parmak"><g transform="translate(-.5 22.5)">${IA_EL}</g></g></g></g>`};
+  const elGizle=()=>{if(F.firstChild)F.innerHTML='';last=performance.now()};
   IA_ST.set(ex._k||ex,{st,goster:acik=>{if(acik)yardim=3;elGoster()}});
   /* Sonuç kesinleşince çocuk bekletilmez: sahnenin bir kopyası (çizilmeden, sessizce) ileri sarılır, başka dokunuş olmadan
      bitiyorsa 'doğru' paneli hemen çıkar. Asıl sahne canlandırmasını arkada sürdürür. */
@@ -141,7 +158,7 @@ EXT.oyna={btn:'Oyna',hintFirst:true,
   {let t1=performance.now(),seen=false;const t0=t1;let ilkEl=false;const loop=now=>{if(!el.isConnected){if(seen||now-t0>8000)return}else seen=true;
     const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;
     if(el.isConnected&&!document.hidden){if(D.hareket&&!(dg&&!dg.r&&!dg.c))D.hareket(svg,st,D.elle?dt:dt*(iaRM()?5:DERS_HIZ),A,ex);bak();
-     const bos=now-last;if(!F.firstChild&&!dg&&!fin&&(ilkEl?bos>5000:bos>900)){ilkEl=true;elGoster()}}
+     const bos=now-last;if(!F.firstChild&&!dg&&!fin&&now-sonYokla>=300&&(ilkEl?bos>5000:bos>900)){ilkEl=true;elGoster()}}
     requestAnimationFrame(loop)};requestAnimationFrame(loop)}
   o.ready=()=>!!o.done;o.check=()=>({ok:true,tip:ex.neden||ex.tip,goster:!ex.ilk,bekle})}};
 
@@ -192,13 +209,13 @@ function iaZemin(stage,svg,H){try{let u=null,a=null;svg.querySelectorAll('.ia-c>
 .ia-nab{animation:iaNab 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .ia-f{pointer-events:none}
 .ia-el{transform:translate(var(--x),var(--y))}
-.ia-el.tik{animation:iaTik 1.15s ease-in-out infinite}
+.ia-el.tik .ia-parmak{animation:iaTik 1.15s ease-in-out infinite}
 .ia-el.sur{animation:iaSur 1.9s ease-in-out infinite}
 .ia-dal{fill:#D9822B;opacity:.4}
 .ia-el.tik .ia-dal{animation:iaDal 1.15s ease-out infinite}
 .ia-y{animation:iaYld 1s cubic-bezier(.2,.8,.3,1) var(--d) both}
 @keyframes iaNab{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-@keyframes iaTik{0%,100%{transform:translate(var(--x),calc(var(--y) + 12px))}45%,60%{transform:translate(var(--x),var(--y))}}
+@keyframes iaTik{0%,100%{transform:translateY(7px)}45%,60%{transform:translateY(0)}}
 @keyframes iaDal{0%,40%{transform:scale(.3);opacity:0}55%{opacity:.6}100%{transform:scale(1.7);opacity:0}}
 @keyframes iaSur{0%{transform:translate(var(--x),var(--y));opacity:0}15%{opacity:1}75%{transform:translate(var(--x2),var(--y2));opacity:1}100%{transform:translate(var(--x2),var(--y2));opacity:0}}
 @keyframes iaYld{0%{translate:0 0;scale:.2;opacity:0}25%{opacity:1}100%{translate:var(--dx) var(--dy);scale:1.25;opacity:0}}

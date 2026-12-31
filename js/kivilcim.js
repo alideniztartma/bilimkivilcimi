@@ -27,7 +27,13 @@ function perde(ex,kutu,ek){const D=OYN[ex.sahne],H=cizilen(ex),hz=DERS_HIZ;
    while(kutu.isConnected&&!P.dondu&&hareketSuruyor())await new Promise(requestAnimationFrame);
    if(kutu.isConnected)P.dondu=true;return}
   await sleep(iaRM()?Math.min(500,(ex.sure||1500)/4):(ex.sure||1500)/hz);P.dondu=true};
- P.bas();iaZemin(kutu.firstElementChild,svg,H);if(CIZGI.acik)CIZGI.sahne(svg,ex,()=>P.st);let t1=performance.now(),gor=false;const t0=t1,don=now=>{if(!kutu.isConnected){if(gor||now-t0>8000)return}else gor=true;const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;if(gor&&!document.hidden)P.kare(iaRM()?dt*5:dt*hz);requestAnimationFrame(don)};requestAnimationFrame(don);
+ P.bas();iaZemin(kutu.firstElementChild,svg,H);if(CIZGI.acik)CIZGI.sahne(svg,ex,()=>P.st);let t1=performance.now(),gor=false,raf=0;const t0=t1;
+ // Donmuş sahnenin her karede boş yere çalışmasını önle; tekrar yalnız bir döngü başlatır.
+ const baslat=()=>{if(raf||P.dondu)return;t1=performance.now();raf=requestAnimationFrame(don)};
+ const don=now=>{raf=0;if(P.dondu)return;if(!kutu.isConnected){if(gor||now-t0>8000)return}else gor=true;
+  const dt=Math.min(.05,Math.max(0,(now-t1)/1000));t1=now;if(gor&&!document.hidden)P.kare(iaRM()?dt*5:dt*hz);
+  if(!P.dondu)raf=requestAnimationFrame(don)};
+ const onceBas=P.bas;P.bas=()=>{onceBas();baslat()};baslat();
  return P}
 
 EXT.sor={btn:'Bakalım',hintFirst:true,

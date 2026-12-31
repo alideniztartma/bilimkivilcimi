@@ -51,6 +51,49 @@ function doRoute(){
   if(typeof unitSpy==='function')unitSpy(true);
 }
 addEventListener('hashchange',route);
+/* Mobil alt menüde yatay kaydırma: sola → sonraki, sağa → önceki.
+   Yalnız menüde başlayan tek parmak hareketi; ders, sayfa ve sistem hareketleri serbest. */
+(function tabSwipe(){
+  const nav=$('#tabNav');if(!nav)return;
+  let start=null,engelle=0;
+  const clear=()=>{start=null};
+  nav.addEventListener('pointerdown',e=>{
+    engelle=0;
+    if(e.pointerType!=='touch'||!e.isPrimary||start){clear();return}
+    const a=e.target.closest('.nav:not(.dsk)');
+    /* Kenardaki Android geri hareketini ve menünün dışındaki güvenli alanı yakalama. */
+    if(!a||e.clientX<24||e.clientX>innerWidth-24||!$('#lesson').hidden||!$('#modal').hidden)return;
+    start={id:e.pointerId,x:e.clientX,y:e.clientY,hash:location.hash,from:a,vertical:false,moved:false,time:performance.now()};
+  });
+  nav.addEventListener('pointermove',e=>{
+    if(!start||e.pointerId!==start.id)return;
+    const x=Math.abs(e.clientX-start.x),y=Math.abs(e.clientY-start.y);
+    if(Math.hypot(x,y)>12)start.moved=true;
+    if(y>18&&y>x*1.2)start.vertical=true;
+  });
+  nav.addEventListener('pointercancel',clear);
+  nav.addEventListener('lostpointercapture',clear);
+  nav.addEventListener('pointerup',e=>{
+    if(!start||e.pointerId!==start.id)return;
+    const s=start;clear();
+    const dx=e.clientX-s.x,dy=e.clientY-s.y;
+    if(s.hash!==location.hash||!$('#lesson').hidden||!$('#modal').hidden)return;
+    /* Bazı WebView'lar kaydırmadan hemen sonraki sentetik click'i yutar.
+       Gerçek kısa dokunuşu bağlantının normal davranışıyla tamamla. */
+    if(!s.moved&&Math.hypot(dx,dy)<=10&&performance.now()-s.time<600){
+      engelle=performance.now()+500;s.from.click();return;
+    }
+    if(s.vertical||Math.abs(dx)<44||Math.abs(dx)<Math.abs(dy)*1.45||Math.abs(dy)>56)return;
+    /* Sınırda dahi, kaydırmanın ardından tarayıcının ürettiği tıklama sekme açmasın. */
+    engelle=performance.now()+500;
+    const tabs=$$('.nav:not(.dsk)',nav),active=tabs.findIndex(a=>a.getAttribute('aria-current')==='page');
+    const i=active>=0?active:tabs.indexOf(s.from),next=tabs[i+(dx<0?1:-1)];
+    if(i>=0&&next)location.hash=next.hash;
+  });
+  nav.addEventListener('click',e=>{
+    if(engelle>performance.now()&&e.detail>0){e.preventDefault();e.stopImmediatePropagation();engelle=0}
+  },true);
+})();
 function scrollCur(){if(page!=='ogren')return;requestAnimationFrame(()=>{const c=$('.node.cur');if(c&&c.getBoundingClientRect().top>innerHeight*.7)c.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})}
 function renderAll(){dayCheck();renderStats();renderPath();renderNav();
   if(page==='atolye')renderHub();if(page==='sozluk')renderGloss();if(page==='gorevler')renderQuests();if(page==='magaza')renderShop();if(page==='profil')renderProfile();if(page==='cizim')paintT();

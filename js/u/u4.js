@@ -100,7 +100,14 @@ function yap(ad,o){
  /* tepsi: parçalar satırlara dizilir */
  const tepsi=ex=>{const M=ex.mod==='canli'?ex.tus:ex.sec||[],en=ex.mod==='canli'?344:284,rh=KISA?40:44,R=[[]];let x=0;M.forEach((t,i)=>{const w=ku(t);if(x+w>en&&R[R.length-1].length){R.push([]);x=0}R[R.length-1].push({i,t,w});x+=w+8});const P=[];R.forEach((r,j)=>{const W=r.reduce((a,b)=>a+b.w+8,-8);let x=(ex.mod==='canli'?180:146)-W/2;r.forEach(k=>{P[k.i]={t:k.t,x:x+k.w/2,w:k.w,r:j};x+=k.w+8})});return{P,n:R.length,rh,h:Math.max(ex.mod==='canli'?0:KISA?64:70,R.length*rh+12)}};
  const bosS=ex=>({sl:ex.dolu||Array(yuvaN(ex)).fill(null),gi:ex.gir?ex.prg.map(l=>/^\s/.test(l)):null});
- const GM=new Map(),olc=(ex,s)=>{const d=!ex.prg?{h:0,D:[],L:[],RH:0,yc:()=>0}:duzen(s||bosS(ex),ex,o.py),T=ex.mod?KISA?284:300:KISA?212:226,tp=ex.mod&&ex.mod!=='oyun'?tepsi(ex):{P:[],n:0,h:0,rh:0},A=Math.max(o.azA||0,Math.min(ex.en||999,T-d.h-tp.h));return{d,tp,Y0:d.h,A,y1:d.h+A,H:d.h+A+tp.h,ty:r=>d.h+A+8+tp.rh*(r+.5)}};
+ const GM=new Map(),olcCache=new WeakMap(),boyaCache=new WeakMap(),olc=(ex,s)=>{
+   /* Program geometrisi yalnız yuva ve girinti değişince hesaplanır; robotun her karesinde değil. */
+   const key=s||ex,imza=s?JSON.stringify([s.sl,s.gi]):'',once=olcCache.get(key);
+   if(once&&once.ex===ex&&once.imza===imza)return once.g;
+   const d=!ex.prg?{h:0,D:[],L:[],RH:0,yc:()=>0}:duzen(s||bosS(ex),ex,o.py),T=ex.mod?KISA?284:300:KISA?212:226,tp=ex.mod&&ex.mod!=='oyun'?tepsi(ex):{P:[],n:0,h:0,rh:0},A=Math.max(o.azA||0,Math.min(ex.en||999,T-d.h-tp.h));
+   const g={d,tp,Y0:d.h,A,y1:d.h+A,H:d.h+A+tp.h,ty:r=>d.h+A+8+tp.rh*(r+.5)};
+   olcCache.set(key,{ex,imza,g});return g
+ };
  const metin=(ex,sl,gi)=>ex.prg.map((l,i)=>doldur(gi?(gi[i]?'    ':'')+l.trim():l,sl));
  const kos=(ex,L)=>o.cerceve?o.cerceve(L,ex):calistir(L);
  const hedef=ex=>{if(ex.hedefler)return null;let h=GM.get(ex);if(!h){h=kos(ex,metin(ex,ex.dogru||ex.dolu||[],ex.dgir?ex.prg.map((_,i)=>ex.dgir.includes(i)):ex.gir?bosS(ex).gi:null));if(GM.size>60)GM.clear();GM.set(ex,h)}return h};
@@ -134,7 +141,7 @@ function yap(ad,o){
      if(ex.mod==='canli'||ex.mod==='oyun'){o.canliSon(s,A,ex,D);A.yenile();return}
      if(ex.mod&&!A.izle){const H=hedef(ex),R=s.R,fr=ex.serbest?null:o.neden(ex,R,H,s);if(fr){s.f=fr;s.kaldi=1;A.yanlis(fr)}else{s.ok=1;A.ses('coin')}}else s.bitik=1;
      A.yenile();return}}
-   if(n)n.innerHTML=o.ciz(ex,g,s)}};
+   if(n){const html=o.ciz(ex,g,s);if(boyaCache.get(n)!==html){n.innerHTML=html;boyaCache.set(n,html)}}}};
  return D}
 window.KODS={yap,kutular,kutuC,levha,calistir,mono,sade,krn,KISA,MONO};
 
