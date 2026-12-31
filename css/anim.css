@@ -1,44 +1,43 @@
 /* #BilimKıvılcımı · Arayüz animasyonları (Duolingo tarzı yaylanan hareket)
    Yalnızca transform / opacity / scale / translate. Anka (.anka) bu dosyada hiç ele alınmaz. */
-:root{--spring:cubic-bezier(.3,1.6,.5,1);--spring2:cubic-bezier(.2,1.35,.4,1);--out:cubic-bezier(.22,.8,.3,1)}
+:root{--spring:cubic-bezier(.2,1.15,.34,1);--spring2:cubic-bezier(.2,1.06,.35,1);--out:cubic-bezier(.2,.8,.3,1)}
 
 /* ---------- Düğmeler: alt kenarlı bas-kalk, bırakınca yay ---------- */
 .b3,.obtn,.opt,.chip,.goals button{transition:transform .22s var(--spring),box-shadow .22s var(--spring),filter .15s,background-color .2s,border-color .2s}
 .b3:active,.obtn:active:not(:disabled),.opt:active,.chip:active,.goals button:active{transition-duration:.05s}
 .b3:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 var(--cd)}
 .opt:active,.chip:active,.goals button:active{transform:translateY(3px)}
-.opt,.chip{will-change:transform}
+/* Yalnız dokunulan parça hareket eder; tüm seçenekler için ayrı katman açmayız. */
 
 /* ---------- Ders: seçenekler ---------- */
 /* Yeni soru dokunulabilir olduğu anda hedef sabit kalsın.
    Tepki hareketleri yalnızca öğrencinin seçimi ve sonuçta devam eder. */
 .lbody .ex{animation:exIn2 .14s ease-out both}
-@keyframes exIn2{from{opacity:.82}to{opacity:1}}
-.ex .opts>.opt,.ex .chips>.chip{animation:optIn .14s ease-out both}
-@keyframes optIn{from{opacity:.82}to{opacity:1}}
-.opt[aria-pressed="true"],.chip[aria-pressed="true"]{animation:optPick .38s var(--spring) both}
-@keyframes optPick{0%{scale:1}35%{scale:1.035;translate:0 -3px}100%{scale:1;translate:0 0}}
+@keyframes exIn2{from{opacity:.94}to{opacity:1}}
+/* Çifte giriş animasyonu yok: soru ve seçenekler ilk karede okunur. */
+.ex .opts>.opt,.ex .chips>.chip{animation:none}
+.opt[aria-pressed="true"],.chip[aria-pressed="true"]{animation:optPick .18s var(--spring) both}
+@keyframes optPick{0%{scale:1}40%{scale:.985}100%{scale:1}}
 .opt.hinted,.chip.hinted{transition:opacity .3s}
 
-/* ---------- Ders: sonuç paneli aşağıdan yumuşakça gelir (ne zaman geleceği: js/learn.js PANEL_SURE) ---------- */
-.lfoot.ok,.lfoot.bad,.lfoot.warn{animation:panelGel .28s cubic-bezier(.22,.9,.3,1) both;transition:none}
-@keyframes panelGel{from{translate:0 46px;opacity:0}to{translate:0 0;opacity:1}}
-.lfoot.ok .fb>div:not(.fa),.lfoot.bad .fb>div:not(.fa),.lfoot.warn .fb>div:not(.fa){animation:none}
+/* ---------- Ders: sonuç ilk karede görünür; yalnız metin kısa bir oturma hareketi yapar. ---------- */
+.lfoot.ok,.lfoot.bad,.lfoot.warn{animation:none;transition:none}
+.lfoot.ok .fb>div:not(.fa),.lfoot.bad .fb>div:not(.fa),.lfoot.warn .fb>div:not(.fa){animation:fbSettle .16s var(--out) both}
+@keyframes fbSettle{from{translate:0 3px}to{translate:0 0}}
 .lfoot.ok #lbtn,.lfoot.bad #lbtn,.lfoot.warn #lbtn{animation:none}
 #lesson button{touch-action:manipulation}
-/* Yanlışta sorunun kendisi hafifçe sarsılır */
-.lesson:has(#lfoot.bad) .lbody .ex{animation:exShake .46s ease-out both}
-@keyframes exShake{0%,100%{translate:0 0}15%{translate:-9px 0}35%{translate:8px 0}55%{translate:-5px 0}75%{translate:3px 0}}
-/* Doğruda seçilen seçenek hafifçe zıplar */
-.lesson:has(#lfoot.ok) .lbody .opt[aria-pressed="true"]{animation:optHop .5s var(--spring) both}
-@keyframes optHop{0%{translate:0 0}30%{translate:0 -6px;scale:1.03}100%{translate:0 0;scale:1}}
+/* Yanlışta tüm sahne değil, yalnız yanlış seçenek tepki verir. Robot/deney yerinde kalır. */
+.opt.bad[aria-pressed="true"],.opt.bad,.lr.bad{animation:optBad .22s ease-out}
+@keyframes optBad{0%,100%{transform:none}30%{transform:translateX(-3px)}65%{transform:translateX(3px)}}
+.lesson:has(#lfoot.ok) .lbody .opt[aria-pressed="true"]{animation:optHop .24s var(--spring) both}
+@keyframes optHop{0%,100%{scale:1}38%{scale:1.018}}
 
 /* ---------- Ders: ilerleme çubuğu ---------- */
 .lbar i{position:relative;overflow:hidden;transition:background-color .3s}
 .lbar i.on::before{content:"";position:absolute;left:12%;right:12%;top:3px;height:4px;border-radius:2px;background:rgba(255,255,255,.34)}
-.lbar i.fresh{animation:segPop .6s var(--spring) both}
-.lbar i.fresh::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);translate:-120% 0;animation:segShine .7s .12s ease-out both}
-@keyframes segPop{0%{scale:.6 1}45%{scale:1.12 1.25}100%{scale:1 1}}
+.lbar i.fresh{animation:segPop .28s var(--spring) both}
+.lbar i.fresh::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);translate:-120% 0;animation:segShine .42s ease-out both}
+@keyframes segPop{0%,100%{scale:1}40%{scale:1 1.1}}
 @keyframes segShine{to{translate:260% 0}}
 .lbar i.now{transform-origin:50% 50%}
 
@@ -52,10 +51,10 @@
 .lhearts{transform-origin:50% 50%}
 
 /* ---------- Yol sayfası ---------- */
-.path-in .nw.gir{animation:nwIn2 .6s var(--spring2) both;animation-delay:calc(var(--g,0) * 34ms)}
-@keyframes nwIn2{from{opacity:0;scale:.35;translate:0 26px}}
-.path-in .uhead{animation:uhIn .45s var(--out) both}
-@keyframes uhIn{from{opacity:0;translate:0 10px}}
+.path-in .nw.gir{animation:nwIn2 .22s var(--spring2) both;animation-delay:min(calc(var(--g,0) * 8ms),64ms)}
+@keyframes nwIn2{from{opacity:.92}}
+.path-in .uhead{animation:uhIn .18s var(--out) both}
+@keyframes uhIn{from{opacity:.94}}
 .node{transition:transform .22s var(--spring),box-shadow .22s var(--spring),filter .15s}
 .node:active{transition-duration:.05s}
 .node.k-chest,.node.k-trophy{transition:none}
@@ -66,18 +65,17 @@
 @keyframes curRing{0%{opacity:.7;scale:1}100%{opacity:0;scale:1.45}}
 .node.k-trophy.ready{animation:curBeat 1.9s ease-in-out infinite}
 /* Açılır pencere yaylanarak açılır */
-.pop{transform-origin:50% -12px;animation:popOpen .42s var(--spring2) both}
-@keyframes popOpen{from{opacity:0;scale:.82;translate:0 -12px}60%{opacity:1}to{opacity:1;scale:1;translate:0 0}}
-.pop .b3{animation:popBtn .4s .12s var(--spring) both}
-@keyframes popBtn{from{opacity:0;scale:.9}}
+.pop{transform-origin:50% -12px;animation:popOpen .19s var(--spring2) both}
+@keyframes popOpen{from{opacity:.9;translate:0 -5px}to{opacity:1;translate:0 0}}
+.pop .b3{animation:none}
 .tipstart{transition:none}
 
 /* ---------- Modal: ölçek + saydamlık, yalnızca karartma ---------- */
 .modal{background:rgba(20,18,12,.6)}
-.modal:not([hidden]){animation:mdBg .22s ease-out both}
-.modal:not([hidden]) .mbox{animation:mdBox .42s var(--spring2) both}
-@keyframes mdBg{from{opacity:0}}
-@keyframes mdBox{from{opacity:0;scale:.86;translate:0 18px}50%{opacity:1}}
+.modal:not([hidden]){animation:mdBg .16s ease-out both}
+.modal:not([hidden]) .mbox{animation:mdBox .2s var(--spring2) both}
+@keyframes mdBg{from{background:rgba(20,18,12,.2)}}
+@keyframes mdBox{from{opacity:.94;translate:0 6px}to{opacity:1;translate:0 0}}
 .modal.closing{animation:mdBgOut .17s ease-in both!important;pointer-events:none}
 .modal.closing .mbox{animation:mdBoxOut .17s ease-in both!important}
 @keyframes mdBgOut{to{opacity:0}}
@@ -89,8 +87,8 @@
 
 /* ---------- Sekme çubuğu: seçilince ikon zıplar ---------- */
 .nav .ni{display:inline-grid;transform-origin:50% 100%}
-.nav[aria-current="page"] .ni{animation:tabHop .55s var(--spring) both}
-@keyframes tabHop{0%{translate:0 0;scale:1}30%{translate:0 -6px;scale:1.2 .9}60%{translate:0 1px;scale:.94 1.06}100%{translate:0 0;scale:1}}
+.nav[aria-current="page"] .ni{animation:tabHop .26s var(--spring) both}
+@keyframes tabHop{0%,100%{translate:0 0;scale:1}40%{translate:0 -3px;scale:1.07 .97}}
 .mtab .nav,.side .nav{transition:background-color .2s,box-shadow .2s,color .2s}
 .mtab .nav:active .ni{scale:.88;transition:scale .05s}
 
@@ -101,16 +99,21 @@
 @keyframes statDown2{20%{translate:-4px 0;scale:.94}40%{translate:4px 0}60%{translate:-3px 0}80%{translate:2px 0}100%{translate:0 0;scale:1}}
 
 /* ---------- Genel: kartlar ---------- */
-.card.xcard,.card.hubc,.card.item,.nfc{animation:cardIn .45s var(--out) both}
-@keyframes cardIn{from{opacity:0;translate:0 14px}}
+/* Bir tek sayfa geçişi; kartlar ayrı ayrı gecikerek kaymaz. */
+section.pg-in>*{animation:pageReveal .18s var(--out) both}
+section.pg-in>*:nth-child(n){animation-delay:0s}
+@keyframes pageReveal{from{opacity:.92}to{opacity:1}}
+.card.xcard,.card.hubc,.card.item,.nfc{animation:none}
 .card.xcard:active,.card.hubc:active,.card.item:active{scale:.985;transition:scale .06s}
 
 /* ---------- Hareketi azalt ---------- */
 @media (prefers-reduced-motion:reduce){
-  .lbody .ex,.ex .opts>.opt,.ex .chips>.chip,.opt[aria-pressed="true"],.chip[aria-pressed="true"],.lfoot.ok,.lfoot.bad,.lfoot .fb>div,.lfoot #lbtn,
-  .lesson:has(#lfoot.bad) .lbody .ex,.lesson:has(#lfoot.ok) .lbody .opt,.lbar i.fresh,.lbar i.fresh::after,.combo,.combo svg,
+  .lbody .ex,.ex .opts>.opt,.ex .chips>.chip,.opt[aria-pressed="true"],.chip[aria-pressed="true"],.lfoot.ok,.lfoot.bad,.lfoot.warn,.lfoot .fb>div,.lfoot #lbtn,
+  .opt.bad,.lr.bad,.lesson:has(#lfoot.ok) .lbody .opt,.lbar i.now,.lbar i.fresh,.lbar i.fresh::after,.combo,.combo svg,section.pg-in>*,
   .path-in .nw.gir,.path-in .uhead,.node.cur,.node.cur::after,.node.k-trophy.ready,.pop,.pop .b3,.modal:not([hidden]),.modal:not([hidden]) .mbox,
   .modal.closing,.modal.closing .mbox,.nav[aria-current="page"] .ni,.stat.up,.stat.down,.card.xcard,.card.hubc,.card.item,.nfc{animation:none!important}
   #toast,#toast.show{transition:opacity .2s,visibility 0s}
-  .b3,.obtn,.opt,.chip,.node{transition:none}
+  .b3,.obtn,.opt,.chip,.node,.goals button,.mtab .nav,.side .nav,.card.xcard,.card.hubc,.card.item{transition:none}
+  .b3:active:not(:disabled),.opt:active,.chip:active,.goals button:active{transform:none}
+  .mtab .nav:active .ni,.card.xcard:active,.card.hubc:active,.card.item:active{scale:1;transition:none}
 }
