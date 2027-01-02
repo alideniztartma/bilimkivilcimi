@@ -31,6 +31,6 @@
 - Son durumda 128 ders, 851 aşama, 31 ünite. Öğrencinin tamamlamaları, puanı, seri ve ham hata/tekrar kayıtları kalır.
 
 ### Dokunma hedefleri (telefon geri bildirimi)
-- Sahne üzerindeki yuvarlak seçenekler sabit: beklerken ölçeklenmez, basılıyken merkez koordinatı kaymaz. Basma hissi renk ve gölgeyle verilir.
+- Sahne üzerindeki yuvarlak seçenekler sabit: beklerken ölçeklenmez, basılıyken merkez koordinatı kaymaz. Çizgi roman modundaki soru giriş/geri dönüş animasyonu da halkaları kaydırmaz. Basma hissi renk ve gölgeyle verilir.
 - Yakın seçenekler birbirini örtmeden, uzak seçenekler küçük ekranda mümkünse en az 44 CSS piksel olur.
 - 320 ve 390 px mobil gerçek dokunma, iptal ve klavye testleri; mevcut 24 sahne sorusunun hedef geometrisi doğrulandı.

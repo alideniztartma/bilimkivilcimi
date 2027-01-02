@@ -35,8 +35,16 @@ for(const id of ['u1l1','u2l1']) test(id+' normal ders yolunda gerçek dokunuşl
    }
    if(d.t==='sor'){
      // Real touch at the displayed option, including a target on the SVG overlay.
-     const b=await page.locator('#lbody [data-i="'+d.a+'"]').first().boundingBox();
-     expect(b).toBeTruthy();await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);
+     const target=page.locator('#lbody [data-i="'+d.a+'"]').first();
+     const b=await target.boundingBox();expect(b).toBeTruthy();
+     if(await target.evaluate(e=>e.classList.contains('kv-yer'))){
+       // Comic mode also has its own entrance animation; that parent must not
+       // move the target while the learner is already able to tap it.
+       expect(await target.evaluate(e=>getComputedStyle(e.closest('.ex')).animationName)).toBe('none');
+       await page.waitForTimeout(120);const after=await target.boundingBox();
+       expect(Math.max(Math.abs(b.x-after.x),Math.abs(b.y-after.y))).toBeLessThan(1);
+     }
+     await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);
    }else{
      for(const k of d.keys){
        const el=page.locator('#lbody .ia-c [data-k="'+k+'"]').first();
