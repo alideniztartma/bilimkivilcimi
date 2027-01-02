@@ -43,7 +43,12 @@ EXT.sor={btn:'Bakalım',hintFirst:true,
  hint(ex){return ex.tip||'Aklında canlandır. Sonra ne olur?'},
  build(ex,c){const {el,o}=c,Y=ex.yer,K=(Y||ex.opts).map((x,i)=>({i,r:Y?null:Array.isArray(x)?x[0]:null,t:Y?x[2]:Array.isArray(x)?x[1]:x}));
   const ord=Y||ex.sabit?K.map(k=>k.i):iaKaris(K.length),resli=!Y&&K.every(k=>k.r),kisa=!Y&&!resli&&K.length<4&&K.every(k=>String(k.t).length<=11);let sel=-1,P=null;
-  const nokta=H=>Y?Y.map((y,i)=>`<button class="kv-yer" type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(y[2]||'Yer '+(i+1))}" style="left:${(y[0]/3.6).toFixed(2)}%;top:${(y[1]/H*100).toFixed(2)}%;width:${((y[3]||34)*2/3.6).toFixed(2)}%"></button>`).join(''):'';
+  const nokta=H=>Y?Y.map((y,i)=>{
+   /* Küçük ekranda hedef mümkünse en az 44 px; yakın iki şıkkın alanı
+      üst üste binmesin. Uzaklık SVG koordinatlarında hesaplanır. */
+   const gap=Math.min(360,...Y.filter((_,j)=>i!==j).map(z=>Math.hypot(y[0]-z[0],y[1]-z[1])));
+   return `<button class="kv-yer" type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(y[2]||'Yer '+(i+1))}" style="left:${(y[0]/3.6).toFixed(2)}%;top:${(y[1]/H*100).toFixed(2)}%;width:${((y[3]||34)*2/3.6).toFixed(2)}%;--kv-gap:${(Math.max(1,gap-1)/3.6).toFixed(2)}%"></button>`
+  }).join(''):'';
   el.innerHTML=c.qHead(ex,c.top)+(ex.sahne||ex.res?'<div class="kv-w"></div>':'')+(Y?'':resli?`<div class="ia-kartlar kv-res" data-n="${K.length}">${ord.map(i=>`<button class="ia-kart" type="button" data-i="${i}" aria-pressed="false">${iaPic(K[i].r)}<span>${esc(K[i].t)}</span></button>`).join('')}</div>`
    :`<div class="opts kv-op${kisa?' yan':''}" data-n="${K.length}">${ord.map((i,n)=>`<button class="opt" type="button" data-i="${i}" aria-pressed="false"><kbd>${n+1}</kbd>${ex.mono?`<pre>${hl(String(K[i].t))}</pre>`:`<span>${esc(K[i].t)}</span>`}</button>`).join('')}</div>`);
   const W=$('.kv-w',el);
@@ -108,9 +113,13 @@ const st=document.createElement('style');st.id='kv-css';st.textContent=`
 .ia-kartlar.kv-res[data-n="3"]>:last-child{grid-column:auto;width:auto;justify-self:stretch}
 .kv-res .ia-pic{max-width:min(112px,14vh)!important}
 .kv-res .ia-kart{padding:8px 6px 9px;font-size:clamp(.88rem,3.5vw,1.05rem)}
-.kv-yer{position:absolute;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:4px dashed #fff;background:rgba(255,255,255,.2);box-shadow:0 0 0 3px rgba(47,46,36,.75);padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:kvYer 1.5s ease-in-out infinite}
-.kv-yer[aria-pressed="true"]{border:5px solid var(--ember);background:color-mix(in srgb,var(--ember) 28%,transparent);animation:none}
-.kv-yer.ok{border:5px solid #4F8A3A;background:rgba(79,138,58,.3);animation:iaHop .4s cubic-bezier(.3,1.5,.5,1)}.kv-yer.bad{border:5px solid var(--garnet);background:rgba(142,43,34,.28);animation:none}.kv-yer.sol{opacity:.25;animation:none}
+/* Hedef sahnedeki nesneye sabitlenir. Genel basma hareketi yüzde konumunu
+   değiştirmemeli: hem dokunma alanı hem halka aynı koordinatta kalır. */
+.kv-yer{position:absolute;min-width:min(44px,var(--kv-gap,100%));max-width:var(--kv-gap,100%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px dashed #fff;background:rgba(255,255,255,.2);box-shadow:0 0 0 3px rgba(47,46,36,.75);padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.kv-yer.bk-pressed:not(:disabled){translate:none!important;background:rgba(255,255,255,.42);box-shadow:0 0 0 3px #2F2E24}
+.kv-yer:focus-visible{outline:3px solid #2F2E24;outline-offset:5px}
+.kv-yer[aria-pressed="true"]{border:5px solid var(--ember);background:color-mix(in srgb,var(--ember) 28%,transparent)}
+.kv-yer.ok{border:5px solid #4F8A3A;background:rgba(79,138,58,.3)}.kv-yer.bad{border:5px solid var(--garnet);background:rgba(142,43,34,.28)}.kv-yer.sol{opacity:.25}
 .kv-izle .kv-yer:not([aria-pressed="true"]),.kv-izle .opt:not([aria-pressed="true"]),.kv-izle .ia-kart:not([aria-pressed="true"]){opacity:.4}
 .kv-kel{display:flex;flex-direction:column;gap:clamp(14px,3vh,26px);margin-block:auto}
 .kv-kel .kv-perde{--mh:calc(100vh - 360px);--mh:calc(100dvh - 360px)}
@@ -147,10 +156,11 @@ const st=document.createElement('style');st.id='kv-css';st.textContent=`
  .lesson:has(#lfoot.ok,#lfoot.bad) .lbody>.ex>:is(.ia-w,.kv-w){min-height:110px}.lesson:has(#lfoot.ok,#lfoot.bad) .lbody>.ex{gap:6px}
  .lesson:has(#lfoot.ok,#lfoot.bad) .lbody .kv-op .opt:not(.ok,.bad,[aria-pressed="true"]){display:none}
 }
-@keyframes kvYer{0%,100%{scale:1}50%{scale:1.08}}
 @keyframes kvAd{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
 @keyframes kvGir{0%{transform:translateX(34px);opacity:0}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:no-preference){.lbody .ex{animation:kvGir .24s cubic-bezier(.2,.8,.3,1) both}.lbody .ex.ayni{animation:none}.lbody .ex.ayni>.qh{animation:kvGir .22s cubic-bezier(.2,.8,.3,1) both}}
+/* Sahneye dokunulan tahmin ilk kareden itibaren yerinden oynamaz. */
+.lbody .ex:has(.kv-yer){animation:none}
 @media (max-height:640px){.kv-perde,.kv-kel .kv-perde{--mh:calc(100vh - 330px)}.kv-ad .anka{width:52px}}
 @media (orientation:landscape) and (max-height:620px){.kv-perde,.kv-perde:has(.kv-yer),.kv-kel .kv-perde{--mh:calc(100vh - 200px)}.lbody .ex{min-height:0}
  .lbody .ex:has(>.kv-w):has(>.kv-op,>.kv-res){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 18px;align-items:center}
@@ -158,6 +168,6 @@ const st=document.createElement('style');st.id='kv-css';st.textContent=`
  .lbody .ex>.kv-w,.lbody .ex>.kv-op,.lbody .ex>.kv-res{margin:0}
  .kv-kel:has(>.kv-w){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
 }
-@media (prefers-reduced-motion:reduce){.kv-yer,.kv-ad h2{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.kv-ad h2{animation:none!important}}
 `;document.head.appendChild(st);
 })();

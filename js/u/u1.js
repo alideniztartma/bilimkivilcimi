@@ -51,18 +51,18 @@ const y=(q,o)=>Object.assign({t:'oyna',q,sahne:'yuru',mod:'yaz'},D(o)),isl=(q,o)
 const son=(q,is,prg,opts,a,neden,o)=>Object.assign({t:'sor',q,sahne:'sirayap',is,prg,robot:1,opts,a,oynat:['git'],sure:prg.length*1350+500,neden},o);
 const kel=(ad,p,o)=>Object.assign({t:'kelime',ad,p,sahne:'yuru',oynat:['git'],sure:o.prg.length*800+900},D(o));
 const yer3=(q,o,K,n,e)=>nerede(q,D(o),K,n,Object.assign({tip:'Komutları tek tek parmağınla izle.'},e)),kart=(q,o,a,n,e)=>hangiKart(q,D(o),a,n,Object.assign({tip:'Baştan başla. Robot hangi kartta yoldan ayrılıyor?'},e)),gor=(q,o,op,a,n,e)=>bak(q,D(o),op,a,n,Object.assign({sabit:1,tip:'Robotu aklında adım adım yürüt.'},e));
-const BIR=['Birinci kare','İkinci kare','Üçüncü kare'],TAM=['kadayif','peynir','kadayif2','pisir','serbet'];
+const BIR=['Birinci kare','İkinci kare','Üçüncü kare'];
 
 /* ---------- Dersler ---------- */
-dersYaz('u1l1',{v:2,title:'Algoritma nedir?',is:'Sıra bozulursa ne olur?',ogren:[['sonuc:kutu/koy,kapak,bant/kitap','Algoritma: sıralı adımlar'],['kunefe','Tarif de algoritmadır'],['kutu','Adım açık olmalı']],ex:[
+/* Tek gündelik örnek, kısa tanım, hemen robot üzerinde uygula. */
+dersYaz('u1l1',{v:2,title:'Algoritma nedir?',is:'Adımları sırala, robotu çalıştır.',ogren:[['dizi:sag,yukari','Algoritma: sıralı adımlar'],['robot','Adım açık olmalı'],['yildiz','Sıra sonucu değiştirir']],ex:[
  isl('Kitabı kargola. Adımlara sırayla dokun.',{mod:'canli',is:'kutu',dogru:['koy','kapak','bant'],esya:'kitap',tip:'Kapak kapanınca kitap içeri girebilir mi?',neden:'Üç adım, doğru sırada. Kargo hazır!'}),
  son('Robot kapalı kutuya kitap koymaya çalıştı. Kitap nerede kaldı?','kutu',['kapak','koy','bant'],['Kutunun içinde','Kutunun dışında'],1,'Adımlar aynı, sıra yanlış. Kitap dışarıda kaldı.',{esya:'kitap',tip:'Kapalı kutuya kitap girer mi?'}),
- {t:'kelime',ad:'Algoritma',p:'Bir işi tamamlamak için izlenen adımlardır.',sahne:'sirayap',is:'kutu',esya:'kitap',robot:1,prg:['koy','kapak','bant'],oynat:['git'],sure:4500},
- {t:'kelime',ad:'Açık adım',p:'Kitabı nereye koyacağını robota açıkça söyle.',sahne:'sirayap',is:'kutu',esya:'kitap',robot:1,prg:['bir','kapak'],oynat:['git'],sure:3300},
- {t:'evet',q:'Robot bu adımı şaşırmadan yapar mı?',kart:[['kutu','Kitabı kutuya koy',true],['kunefe','Güzel bir tatlı yap',false],['kapak','Kapağı kapat',true],['serbet','Biraz bir şey dök',false]],tip:'Ne yapacağı tam belli mi?'},
- isl('Künefenin eksik adımını bul.',{mod:'bos',is:'kunefe',prg:['kadayif','peynir',null,'pisir','serbet'],sec:['serbet','kadayif2','pisir'],tip:'Peynir iki kadayıfın arasında olmalı.',neden:'Peynir iki kadayıfın arasında erir.'}),
- son('Peynir en alta kondu. Pişince ne olur?','kunefe',['peynir','kadayif','kadayif2','pisir'],['Ortada güzelce erir','Tepsiye yapışır'],1,'Peynir sıcak tepsiye değdi, yapışıp yandı.',{tip:'Sıcak tepsiye hangisi değiyor?'}),
- isl('Karışan tarifi baştan sıraya diz.',{boss:true,mod:'yaz',is:'kunefe',dogru:TAM.concat('fistik'),tip:'Önce katlar, sonra ateş, en son süs.',neden:'Bu bir algoritma: her adım tam yerinde!'})]});
+ {t:'kelime',ad:'Algoritma',p:'Bir işi tamamlamak için izlenen açık ve sıralı adımlardır.',res:['dizi:sag,yukari']},
+ bak('Bu komutlarla robot yıldıza varır mı?',{harita:['#*','R.'],prg:['yukari','sag']},['Varır','Yolda kalır'],1,'İlk okta taş var. Komutların sırası önemli.',{sabit:1,tip:'İlk ok robotu nereye götürüyor?'}),
+ {t:'oyna',q:'Eksik komutu seç.',sahne:'yuru',mod:'bos',harita:['.*','R.'],prg:['sag',null],sec:['sol','yukari','asagi'],tip:'Yıldız robotun hangi tarafında?',neden:'Açık komut verirsen robot doğru yere gider.'},
+ {t:'oyna',q:'Okları sırala, yıldızı topla.',sahne:'yuru',mod:'yaz',harita:['#.*','R..'],en:3,tus:['sag','yukari'],boss:true,tip:'Taşa çarpmadan önce sağa ilerle.',neden:'Kendi algoritmanı yazdın; robot adımlarını uyguladı.'}]});
+{const l=U.flatMap(u=>u.lessons).find(l=>l.id==='u1l1');l.rev=DERS_REV+2;l.exSlots=[0,1,2,8,9,10]}
 
 dersYaz('u1l2',{v:2,title:'Robota komut ver',is:'Üç komutla robotu her yere götür!',ogren:[['dizi:f','İleri: bir kare'],['dizi:l,r','Dön: yerinde döner'],['dizi:f,r,f','Sıra yolu değiştirir']],ex:[
  y('Robotu yıldıza götür.',{mod:'canli',harita:['R..*'],yon:1,tus:['f'],neden:'Her “ileri” komutu robotu bir kare yürütür.'}),

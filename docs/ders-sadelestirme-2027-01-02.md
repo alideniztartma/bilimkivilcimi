@@ -22,3 +22,15 @@
 
 - OpenStax, *College Physics 2e*: [akım](https://openstax.org/books/college-physics-2e/pages/20-1-current), [Ohm yasası ve devre](https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits). Gerilim, akım, direnç ve güç aynı kavram değildir.
 - Google, [What is machine learning?](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml): veriyle eğitim ve tahmin ayrımı. Öğrencinin oynadığı sahne küçük bir öğretim modelidir; gerçek yapay zekânın doğruluk garantisi yoktur.
+
+## Telefon geri bildirimi: girişleri kısalt
+
+- Algoritma ve döngü girişleri sekizden altı adıma indi. Tek gündelik örnek (kutu/balon), kısa görsel tanım ve hemen robot üzerinde uygulama; künefe tarifi ünite görevinde kalır.
+- Her iki çizgi roman açılışı, tahminler, uygulamalı son görev ve öğrenme hedefleri korunur.
+- Algoritma soru numaraları `0,1,2,8,9,10`; döngü soru numaraları `0,3,2,4,5,7`. Silinen numaralar başka sorulara atanmaz. Bu iki dersin revizyonu 12; eski yayınlar kullanılmaz.
+- Son durumda 128 ders, 851 aşama, 31 ünite. Öğrencinin tamamlamaları, puanı, seri ve ham hata/tekrar kayıtları kalır.
+
+### Dokunma hedefleri (telefon geri bildirimi)
+- Sahne üzerindeki yuvarlak seçenekler sabit: beklerken ölçeklenmez, basılıyken merkez koordinatı kaymaz. Basma hissi renk ve gölgeyle verilir.
+- Yakın seçenekler birbirini örtmeden, uzak seçenekler küçük ekranda mümkünse en az 44 CSS piksel olur.
+- 320 ve 390 px mobil gerçek dokunma, iptal ve klavye testleri; mevcut 24 sahne sorusunun hedef geometrisi doğrulandı.

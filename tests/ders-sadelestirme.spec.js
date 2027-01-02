@@ -12,7 +12,7 @@ test('iki tekrar dersi kaldırılır; konu, dört alan, güvenlik ve son görev 
   safety:ALL_LESSONS.find(l=>l.id==='ei2').ex.filter(e=>e.guvenlik).length,
   missions:['eig','ekg5'].every(id=>ALL_LESSONS.find(l=>l.id===id).ex.at(-1).boss)
  }));
- expect(r.count).toBe(128);expect(r.stages).toBe(855);expect(r.units).toBe(31);expect(r.fields).toEqual(['yazilim','mekanik','elektronik','yapayzeka']);expect(r.removed).toBe(false);
+ expect(r.count).toBe(128);expect(r.stages).toBe(851);expect(r.units).toBe(31);expect(r.fields).toEqual(['yazilim','mekanik','elektronik','yapayzeka']);expect(r.removed).toBe(false);
  expect(r.basic.map(e=>e[0])).toEqual(Array.from({length:8},(_,i)=>`ei3-${i}`));
  expect(r.basic.slice(6)).toEqual([['ei3-6','dugme',false],['ei3-7','akim',true]]);
  expect(r.advanced.map(e=>e[0])).toEqual(Array.from({length:8},(_,i)=>`ek15-${i}`));expect(r.advanced.slice(6)).toEqual([['ek15-6','sistem',false],['ek15-7','sistem',true]]);
