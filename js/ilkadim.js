@@ -36,7 +36,7 @@ const ILK_MEK={id:'mi0',field:'mekanik',icon:'gear',ord:5.05,ilk:true,title:'İl
   {t:'sec',q:'Hangi araba daha zor gider?',kart:[['araba:k','Kare teker'],['araba:y','Yuvarlak teker']],a:0},
   {t:'evet',q:'Ağır mı?',kart:[['tas','Kaya',true],['tuy','Tüy',false],['fil','Fil',true]]}]};
 
-const ILK_ELK={id:'ei0',field:'elektronik',icon:'bulb',ord:8.05,ilk:true,title:'İlk Adım: Işık ve Pil',desc:'Pili tak, yolu tamamla, ışığı yak!',badge:'Işık Kaşifi',
+const ILK_ELK={id:'ei0',field:'elektronik',icon:'bulb',ord:8.05,ilk:true,title:'İlk Adım: Işık ve Pil',desc:'Pili tak, yolu tamamla, ışığı yak!',cikan:['ei4'],badge:'Işık Kaşifi',
  guide:[{h:'Oyna ve gör',p:'Az okuma var. Dokun, dene, ne olduğuna bak. Hoparlöre dokunursan soruyu okurum.'},{h:'Önce güvenlik',p:'Deneyleri uygulamada yap. Gerçek pilli deneyler için bir büyükten yardım iste. <b>Prize asla dokunma.</b>'}],
  gloss:[['Pil','Oyuncaklara güç veren küçük kutu.','Fenerin pili'],['Düğme','Işığı açıp kapatan parça.'],['Priz','Duvardaki elektrik yeri. Çocuklar dokunmaz!']],
  lessons:[
@@ -55,11 +55,6 @@ const ILK_ELK={id:'ei0',field:'elektronik',icon:'bulb',ord:8.05,ilk:true,title:'
   {t:'sec',q:'Hangi lamba yanar?',kart:[['devre:lamba0','Yol tam','devre:lamba'],['devreKopuk:lamba','Yol kopuk']],a:0,tip:'Yol koparsa elektrik geçemez.'},
   {t:'oyna',q:'Pervaneyi döndür!',sahne:'kablo',ne:'fan',bos:[0,2,3],tip:'Bütün yol tamam olmalı.'},
   {t:'sec',q:'Hangi pervane duruyor?',kart:[['devreKopuk:fan','Yol kopuk'],['devre:fan0','Yol tam','devre:fan']],a:0,tip:'Yol koparsa elektrik geçemez.'}]},
- {id:'ei4',title:'Düğmeye bas',ex:[
-  {t:'oyna',q:'Işığı yak!',sahne:'dugme',tip:'Düğme yolu açar ve kapatır.'},
-  {t:'oyna',q:'Işığı kapat, Anka uyusun!',sahne:'dugme',hedef:'kapat'},
-  {t:'oyna',q:'Zili çal!',sahne:'teli',tip:'Teli takip et.'},
-  {t:'sira',q:'Önce hangisi? Sırayla dokun.',kart:[['lamba','Lamba sönük'],['dugme:on','Düğmeye bas'],['lamba:on','Lamba yandı']]}]},
  {id:'ei5',title:'Geçer mi?',ex:[
   {t:'oyna',q:'Hepsini tek tek dene!',sahne:'gecer',tip:'Metaller elektriği geçirir.'},
   {t:'evet',q:'Elektrik geçer mi?',kart:[['para','Metal para',true],['silgi','Silgi',false],['civi','Çivi',true],['tahta','Kuru tahta',false]],tip:'Metaller elektriği geçirir.'},

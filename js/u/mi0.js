@@ -101,7 +101,7 @@ dersYaz('mi3',{v:2,is:'Kim ağır, kim hafif?',ogren:[['fil','Ağır'],['tuy','H
  {t:'oyna',q:'Kediyi yukarı kaldır!',sahne:'tahta',sol:['kedi'],sag:[],tepsi:['fare','fil'],hedef:'kaldir',tip:'Ağır olan aşağı iner.'},
  {t:'sor',q:'Hangisi yukarı çıkar?',sahne:'tahta',sol:['robot'],sag:['elma'],yer:[[78,88,'Robot',46],[282,98,'Elma',46]],a:1,oynat:['birak'],neden:'Elma daha hafif olduğu için yukarı çıktı.'},
  {t:'oyna',q:'Tahterevalliyi dengelemek için doğru nesneyi seç.',sahne:'tahta',sol:['elma','elma','elma'],sag:['elma','elma'],tepsi:['kitap','elma','kedi'],hedef:'denge',tip:'Sağ taraf daha hafif.'},
- {t:'kelime',ad:'Denge',p:'İki taraf eşit ağırlıktaysa çubuk düz durur.',sahne:'tahta',sol:['elma','elma'],sag:['elma','elma'],oynat:['birak']},
+ {t:'kelime',ad:'Denge',p:'Uzaklıklar aynıysa eşit ağırlıklar denge kurar.',sahne:'tahta',sol:['elma','elma'],sag:['elma','elma'],oynat:['birak']},
  {t:'sor',q:'Tahterevalliyi bırakınca hangi taraf iner?',sahne:'tahta',sol:['elma','elma','elma'],sag:['elma'],opts:EG,sabit:1,a:0,oynat:['birak'],neden:'Üç elma, bir elmadan ağır.'},
  {t:'oyna',boss:true,q:'Büyük kayayı yukarı kaldır!',sahne:'tahta',sol:['tas'],sag:[],tepsi:['karpuz','fil','kedi'],hedef:'kaldir',tip:'Kayadan daha ağır olanı bul.'}]});
 
@@ -144,4 +144,6 @@ CIZGI.yaz('mi4',{kare:[
 CIZGI.yaz('mig',{kare:[
  {ic:()=>gok('atolye')+An(180,168,92,'sad','cz-tit')+R('araba:yok',74,136,.78,'',-6)+R('disliAyri',294,130,.8),soz:'Hepsi bozulmuş!',yer:'left:47%;top:8%',ses:'tuh'},
  {ic:()=>gok('atolye')+An(180,168,104,'cheer','cz-zip')+R('teker',70,126,.66,'cz-don')+`<g transform="translate(294 126)"><g class="cz-nod">${gGear(0,0,32,10,GK.oliveL)}</g></g>`,soz:'Birlikte tamir edelim!',yer:'left:32%;top:4%',ses:'hop'}]});
+/* İçerik revizyonu: eski yayın bu düzeltilmiş derslere geri yazılmasın. */
+{const idler=new Set(['mi3']);U.forEach(u=>u.lessons.forEach(l=>{if(idler.has(l.id))l.rev=DERS_REV+2}))}
 })();

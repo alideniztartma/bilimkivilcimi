@@ -337,7 +337,7 @@ const ELK=[
 ]},
 
 /* ===== 5. ÜNİTE ===== */
-{id:'ek5',field:'elektronik',icon:'pen',title:'Elektronik Tasarım ve Uygulamalar',desc:'Öğrendiklerimizi nasıl kullanırız?',badge:'Genç Elektronikçi',
+{id:'ek5',field:'elektronik',icon:'pen',cikan:['ek14'],title:'Elektronik Tasarım ve Uygulamalar',desc:'Öğrendiklerimizi nasıl kullanırız?',badge:'Genç Elektronikçi',
  guide:[{h:'Nasıl proje yapılır?',p:'Önce ihtiyacı bul. Sonra çiz, kur, test et ve geliştir.'},
         {h:'Sistem',p:'Sensör, beyin, çıkış ve pil birlikte çalışır. Böylece akıllı bir sistem olur.'},
         {h:'Bu ünitede',p:'Şema çizmeyi, sistem kurmayı ve test etmeyi öğreneceksin.'}],
@@ -349,7 +349,6 @@ const ELK=[
   ['Arıza bulma','Bozuk devrede sorunu adım adım aramak.']],
  lessons:[
  {id:'ek13',rev:2,title:'Devre Tasarımına Giriş',desc:'Devre şeması, semboller ve deneme tahtası.'},
- {id:'ek14',rev:2,title:'Elektronik Sistem Oluşturma',desc:'Parçaları birleştirip akıllı sistem kurmak.'},
  {id:'ek15',rev:2,lab:'devre',title:'Test Etme ve Geliştirme',desc:'Ölç, arızayı bul, daha iyisini yap.'},
  {id:'ekg5',rev:2,title:'Görev: Bilim şenliği',desc:'Kendi projeni tasarla ve test et.'}
 ]}

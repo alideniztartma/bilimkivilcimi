@@ -30,7 +30,7 @@ test('sürükleyerek ve klavyeyle de oynanıyor', async ({ page }) => {
   await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.down();
   await page.mouse.move(bb.x + bb.width / 2 - 20, bb.y - 90, { steps: 6 }); await page.mouse.up();
   await page.waitForFunction(() => L && L.state === 'fb');
-  await page.evaluate(ONIZLE, ['ei4', 0]);
+  await page.evaluate(ONIZLE, ['ei3', 6]);
   await page.locator('#lesson [data-k="d"]').focus(); await page.keyboard.press('Enter');
   await page.waitForFunction(() => L && L.state === 'fb');
   hataYok(hatalar);

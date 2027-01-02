@@ -171,7 +171,7 @@ const YANLIS=['elmaK',['limon',E],'limonK'];
 dersYaz('u9l3',{v:2,title:'Yanlış etiketi bul',is:'Biri robotu şaşırtmış!',ogren:[['yzo:limon','Etiket doğru olmalı'],['robot','Robot bize inanır'],['yzo:gulen','Önce örneklere bak']],ex:[
  oy('Bir örnek yanlış kutuda. Dokun, öteki kutuya geçsin.',EL,{hafiza:YANLIS,duzelt:1,sinav:['limon2','elmaK2'],tip:'Elma kutusunda bir limon var.',neden:'Etiket düzeldi, robot da düzeldi.'}),
  so('Limonu Elma kutusuna koyduk. Yeni limona ne der?',EL,{hafiza:YANLIS,sinav:['limon2']},RE,0,'Robot bize inandı. Ona "Elma" diye öğretmiştik.','Yeni limon en çok hangi örneğe benziyor?'),
- {t:'kelime',ad:'Yanlış etiket',p:'Örneğin adı yanlışsa robot da yanlış öğrenir. Bunu kendi fark edemez.',sahne:'ayiran',kutular:EL,hafiza:YANLIS,sinav:['limon2'],oynat:['git'],sure:3000},
+ {t:'kelime',ad:'Yanlış etiket',p:'Yanlış etiketler modelin yanlış öğrenmesine yol açabilir.',sahne:'ayiran',kutular:EL,hafiza:YANLIS,sinav:['limon2'],oynat:['git'],sure:3000},
  isaret('Hangi örnek yanlış kutuda?',TK,['topT','koniM','topM2'].map((u,i)=>i===2?['topM',Kn]:u).concat(['koniT']),[0,1,2,3],2,['topM2'],'Mavi top, Koni kutusundaymış. Robot yeni topa da koni dedi.','Kutunun adına, sonra içindekilere bak.'),
  oy('Bu kez etiketleri sen ver. Her yüzü kutusuna koy.',YU,{raf:['gulenK','uzgun','gulen2','uzgunK'],elle:1,hak:4,sinav:['gulenY','uzgunY'],tip:'Önce yüze, sonra kutuya dokun.',neden:'Senin verdiğin adlarla öğrendi.'}),
  {t:'sor',q:'Robot sık sık yanılıyor. Önce neye bakarız?',opts:['Örneklere ve etiketlere','Robotun boyasına','Ekranın parlaklığına'],a:0,neden:'Robot ne gördüyse onu öğrenir.',tip:'Robot bildiklerini nereden aldı?'},
@@ -180,7 +180,7 @@ dersYaz('u9l3',{v:2,title:'Yanlış etiketi bul',is:'Biri robotu şaşırtmış!
 const ye=(q,o,opts,a,oynat,neden,tip)=>Object.assign({t:'sor',q,sahne:'yuzemin',opts,sabit:1,a,oynat,neden,tip,sure:2000},o);
 dersYaz('u9l4',{v:2,title:'Emin mi, değil mi?',is:'Robot ne kadar emin?',ogren:[['emin:95','Çok emin'],['emin:52','Kararsız'],['anka','Emin değilse sorar']],ex:[
  {t:'oyna',q:'Ağız şeklini değiştir. Robot ne zaman kararsız kalır?',sahne:'yuzemin',ilkYer:.95,amac:'kararsiz',tip:'Ağzı ne gülen ne üzgün yap.',neden:'Yüz iki örneğe de eşit benzeyince robot kararsız kaldı.'},
- {t:'kelime',ad:'Eminlik',p:'Robotun tahminine güvenini gösterir. %50 kararsız, %95 çok emin demektir.',sahne:'yuzemin',ilkYer:.5,oynat:['p100','p50'],ara:1800,sure:900},
+ {t:'kelime',ad:'Eminlik',p:'Bu modelin tahmin puanıdır. Yüksek puan doğru cevabı garanti etmez.',sahne:'yuzemin',ilkYer:.5,oynat:['p100','p50'],ara:1800,sure:900},
  ye('Gülen yüz düzleşiyor. Eminlik ne olur?',{ilkYer:1},['Artar','Azalır'],1,['p50'],'Ortada iki örneğe de uzak kaldı. Eminlik düştü.','Düz ağız kime benziyor?'),
  so('Robot domatesi hiç görmedi. Ona ne der?',EL,{hafiza:['elmaK','limon'],sinav:['domates'],emin:1},['Elma, çok eminim','Bilmiyorum'],0,'Çok emindi ama yanıldı. Emin olmak haklı olmak değildir.','Domates kırmızı ve yuvarlak.'),
  {t:'kelime',ad:'Sınır',p:'Robot yeterince emin değilse bir insana sorar.',sahne:'ayiran',kutular:TK,hafiza:['topT','koniM'],sinav:['topM2'],emin:1,sinir:80,oynat:['git'],sure:3400},
@@ -210,4 +210,6 @@ kupaYaz('u9',[
 
 {const u=U.find(u=>u.id==='u9');if(u){u.guide=[{h:'Makine örneklerden öğrenir',p:'Robota örnek gösterir, adını söyleriz. O da yeni şeyi en çok benzediği örneğin adıyla çağırır.'},{h:'İyi örnek, iyi sonuç',p:'Örnekler çeşit çeşit, etiketleri doğru olmalı. Robot yanılıyorsa önce örneklere bak.'},{h:'Emin olan da yanılır',p:'Robot çok emin olsa bile yanılabilir. Sağlık ve güvenlikte hep bir büyüğe sor.'}];
  u.gloss=[['Yapay zekâ','Görme, tanıma, konuşma gibi işleri yapabilen bilgisayar programları.'],['Makine öğrenmesi','Programın kuralları tek tek yazmak yerine örneklerden öğrenmesi.'],['Örnek','Öğrensin diye makineye gösterdiğimiz şey.'],['Etiket','Bir örneğin ne olduğunu söyleyen ad.','kırmızı elma resmi: "Elma"'],['Sınama','Makineyi daha önce görmediği örneklerle denemek.'],['Eminlik','Makinenin tahminine ne kadar güvendiği. Yüksekse de yanılabilir.']]}}
+/* İçerik revizyonu: eski yayın bu düzeltilmiş derslere geri yazılmasın. */
+{const idler=new Set(['u9l3','u9l4']);U.forEach(u=>u.lessons.forEach(l=>{if(idler.has(l.id))l.rev=DERS_REV+2}))}
 })();

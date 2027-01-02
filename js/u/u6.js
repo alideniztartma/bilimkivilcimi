@@ -24,7 +24,7 @@ dersYaz('yz1',{v:2,title:'Program nasıl çalışır?',is:'Makineye sayı at, s�
  {t:'kelime',ad:'Girdi',p:'Programa giren bilgi: bastığın tuş, ölçülen sıcaklık.',res:'giris'},
  {t:'kelime',ad:'Çıktı',p:'Programın verdiği sonuç: ekrandaki yazı, dönen motor.',res:'cikis'},
  {t:'sor',q:'Hesap makinesinde 2 + 3 yazdın, 5 çıktı. Girdi hangisi?',res:'hesap',opts:['2 + 3','5'],a:0,neden:'Sen 2 + 3 verdin, makine 5 çıkardı.',tip:'Makineye ne girdin?'},
- {t:'sor',q:'2 + 3 işlemini on kez yaparsan ne çıkar?',res:'hesap',opts:['Hep 5','Her seferinde başka sayı'],a:0,neden:'Aynı girdi, aynı işlem, aynı çıktı.',tip:'Kural değişti mi?'},
+ {t:'sor',q:'2 + 3 işlemini on kez yaparsan ne çıkar?',res:'hesap',opts:['Hep 5','Her seferinde başka sayı'],a:0,neden:'Bu hesapta girdi ve kural değişmiyor; sonuç hep 5.',tip:'Kural değişti mi?'},
  {t:'oyna',boss:true,q:'Bu makine daha zor. Kuralını bul!',sahne:'fonk',kural:'x * 3',secim:['x * 3','x + 3','x + 6'],tip:'Önce 1’i, sonra 5’i dene.',neden:'Her sayıyı üçe katlıyor. Sır çözüldü!',sv:[{kural:'x * 2',secim:['x * 2','x + 2','x + 1']},{},{kural:'x * 2 + 1',secim:['x * 2 + 1','x * 3','x + 3']}]}]});
 
 const RZ=[['mesafesensor','Göz'],['cip','Beyin'],['motor','Motor']];
@@ -63,4 +63,6 @@ yz1:['lab',['2 attım, 4 çıktı!','virr','wow','s',['!2 176 34 zip','cip 250 .
 yz2:['saha',['Robot duvarı nasıl gördü?','hop','think','s',['robot 206 .95','tas 316 .95']],['Göz, beyin, ayak!','tik','cheer','s',['mesafesensor 172 .7 zip','cip 250 .7 zip','teker 328 .7 zip']]],
 yz3:['saha',['Kumandayı kaybettim!','tuh','wow','s',['kumanda 250 1.1 tit']],['Olsun, kendi gider!','vij','cheer','s',['robot 206 .95 zip','bayrak 314 .9 sal']]],
 yz4:['saha',['Büyük maç başlıyor!','davul','cheer','s',['cark 194 .95 zip','robot 312 .9 zip']],['Önce tek başına!','vij','wow','s',['robot 200 .95 zip','yildiz 314 .85 zip']],'Robotunu maça hazırla!']});
+/* İçerik revizyonu: eski yayın bu düzeltilmiş derslere geri yazılmasın. */
+{const idler=new Set(['yz1']);U.forEach(u=>u.lessons.forEach(l=>{if(idler.has(l.id))l.rev=DERS_REV+2}))}
 })();

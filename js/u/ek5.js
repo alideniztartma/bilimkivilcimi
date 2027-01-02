@@ -48,24 +48,19 @@ dersYaz('ek13',{v:2,title:'Devre Tasarımına Giriş',is:'Lehimlemeden önce tah
  {t:'sor',q:'Maketi yapıştırmadan önce ne yaparsın?',opts:[['bread','Tahtada denerim'],['kaynak','Hemen lehimlerim']],a:0,neden:'Tahtada hatayı bulmak bir dakika sürer.',tip:'Hangisinden geri dönmek kolay?'},
  {t:'oyna',boss:true,q:'Bağlantılar değişti. LED\'i yine yak!',sahne:'bread',dir:2,arti:5,eksi:8,tip:'Mavi teli izle, hangi sütunda?',neden:'Telleri izledin, yolu sen kapattın!',sv:[{dir:1,arti:4,eksi:6},{},{dir:3,arti:6,eksi:2}]}]});
 
-dersYaz('ek14',{v:2,title:'Elektronik Sistem Oluşturma',is:'Fesleğen tatilde de susuz kalmasın!',ogren:[['nemsensor','Sensör ölçer'],['arduino','Kart karar verir'],['pompa','Pompa sular']],ex:[
- {t:'oyna',q:'Pompa çalışmıyor. Sinyalin kesildiği yeri onar.',sahne:'sistem',zin:SU,kop:[1],tip:'Yeşil ışıkların bittiği yere bak.',neden:'Sensörün sesi artık karta ulaşıyor.'},
- {t:'kelime',ad:'Sistem',p:'Birlikte tek bir işi yapan parçalar. Biri koparsa iş durur.',sahne:'sistem',zin:SU,kop:[],oynat:['git'],sure:2600},
- {t:'sor',q:'Sensörün kartla bağlantısı koptu. Pompa çalışır mı?',sahne:'sistem',zin:SU,kop:[1],opts:['Çalışmaz','Yine de sular'],a:0,oynat:['git'],sure:1500,neden:'Kart toprağın kuruduğunu öğrenemez.',tip:'Karta haber gitmezse ne olur?'},
- {t:'sor',q:'Toprak ıslandı. Kart pompaya hangi komutu verir?',res:'saksi',opts:['“Dur”','“Daha çok sula”'],a:0,neden:'Fazla su da bitkiye zarar verir.',tip:'Islak toprağa su gerekir mi?'},
- {t:'oyna',boss:true,q:'Pompa yalnız toprak kuruyken çalışsın.',sahne:'gun',tur:'nem',alt:30,ust:60,tip:'Islak saatlerde çalışıyorsa çizgiyi indir.',neden:'Sen tatildeyken fesleğen iyi olacak!'}]});
-
-dersYaz('ek15',{v:2,title:'Test Etme ve Geliştirme',is:'Tahmin etme, ölç!',ogren:[['olcualeti','Ölçü aleti'],['pilbos','Bitmiş pili bul'],['evet','Tek tek dene']],ex:[
+dersYaz('ek15',{v:2,title:'Ölç, arızayı bul',is:'Tahmin etme, ölç!',ogren:[['olcualeti','Gerilimi ölç'],['pilbos','Bitmiş pili bul'],['arduino','Sinyali izle']],ex:[
  {t:'oyna',q:'Fener yanmıyor. Pilleri ölç, bitmiş olanı değiştir.',sahne:'pilolc',v:[1.5,0.3,1.4],tip:'Sağlam pil 1,5 V\'a yakın gösterir.',neden:'0,3 V gösteren pil bitmişti.'},
- {t:'kelime',ad:'Ölçü aleti',p:'Pilin gücünü volt olarak gösterir. Öbür adı multimetre.',res:'olcualeti'},
- {t:'sor',q:'Pil 1,5 V, yani dolu. Lamba hâlâ yanmıyor. Şimdi neye bakarsın?',opts:[['kablo','Kablolara'],['pil','Yine pile']],a:0,neden:'Pil sağlam çıktı, sıra bağlantılarda.',tip:'Pil sağlamsa sorun başka yerde.'},
- {t:'oyna',q:'Ölçü aletini gezdir, kopuk parçayı bul.',sahne:'ariza',parca:4,bozuk:2,tip:'Önce 9 V, sonra 0 V gördüğün yer.',neden:'Gerilim o parçada kayboldu.'},
+ {t:'kelime',ad:'Ölçü aleti',p:'Gerilimi volt cinsinden ölçer. Bu alet bir multimetredir.',res:'olcualeti'},
+ {t:'sor',q:'Pil yük altında sağlam ölçüldü. Lamba yanmıyor. Sırada ne var?',opts:[['kablo','Kablolara'],['pil','Yine pile']],a:0,neden:'Pil sağlam çıktı, sıra bağlantılarda.',tip:'Pil sağlamsa sorun başka yerde.'},
+ {t:'oyna',q:'Ölçü aletini gezdir, kopuk parçayı bul.',sahne:'ariza',parca:4,bozuk:2,tip:'Önce 9 V, sonra 0 V gördüğün yer.',neden:'Bağlantıyı izleyerek gerilimin kesildiği noktayı buldun.'},
  {t:'sor',q:'Pili, LED\'i ve kabloyu birden değiştirdin, çalıştı. Hangisi bozuktu?',res:'soruK_',opts:['Bilemem','Kesin LED'],a:0,neden:'Her seferinde tek şeyi değiştirirsen nedeni bulursun.',tip:'Üçünü birden değiştirdin.'},
- {t:'oyna',boss:true,q:'Dört pil var. Bitmiş olanı bul, değiştir.',sahne:'pilolc',v:[1.4,1.5,1.5,0.2],tip:'Hepsini tek tek ölç.',neden:'Ölçerek buldun, tahminle değil!',sv:[{v:[1.5,0.4,1.5]},{},{v:[1.5,1.4,0.9,1.5],q:'Bu kez fark az. En zayıf pili bul, değiştir.'}]}]});
+ {t:'oyna',q:'Dört pil var. Bitmiş olanı bul, değiştir.',sahne:'pilolc',v:[1.4,1.5,1.5,0.2],tip:'Hepsini tek tek ölç.',neden:'Ölçerek buldun, tahminle değil!',sv:[{v:[1.5,0.4,1.5]},{},{v:[1.5,1.4,0.9,1.5],q:'Bu kez fark az. En zayıf pili bul, değiştir.'}]},
+ {t:'sor',q:'Sensörün kartla bağlantısı koptu. Bu sulama sistemi ne yapmalı?',sahne:'sistem',zin:SU,kop:[1],opts:['Sulamayı durdurmalı','Aralıksız sulamalı'],a:0,oynat:['git'],sure:1500,neden:'Nem bilgisi yoksa güvenli durum pompayı durdurmaktır.',tip:'Kart toprağın kuru olduğunu bilebilir mi?'},
+ {t:'oyna',boss:true,q:'Pompa çalışmıyor. Sinyalin kesildiği iki yeri onar.',sahne:'sistem',zin:SU,kop:[1,2],tip:'Yeşil ışıkların bittiği yere bak.',neden:'Sensör ve kart yeniden haberleşiyor; pompa çalışıyor.'}]});
 
 dersYaz('ekg5',{v:2,title:'Görev: Bilim şenliği',gorev:{h:'Yıldız panosu',p:'Şenliğe iki saat kaldı! Karanlıkta kendi yanan yıldız panosunu yetiştir.',son:'Işıklar söndü, yıldızlar yandı. Herkes alkışladı!'},ogren:[['bread','Denedin'],['isiksensor','Karanlığı öğrettin'],['olcualeti','Arızayı buldun']],ex:[
  {t:'oyna',q:'Önce tahtada bir yıldız LED\'i yak.',sahne:'bread',dir:2,arti:4,eksi:7,tip:'Mavi telin sütununa.',neden:'İlk yıldız parladı.'},
- {t:'sor',q:'Bir LED 20 mA çekiyor. 4 yıldız kaç mA çeker?',res:'led:on',opts:['24 mA','40 mA','80 mA'],sabit:1,a:2,neden:'20 + 20 + 20 + 20 = 80 mA.',tip:'Dört tane 20 topla.'},
+ {t:'sor',q:'Paralel dört LED, her biri 20 mA çekiyor. Toplam kaç mA?',res:'led:on',opts:['24 mA','40 mA','80 mA'],sabit:1,a:2,neden:'20 + 20 + 20 + 20 = 80 mA.',tip:'Dört tane 20 topla.'},
  {t:'oyna',q:'Yıldızlar yalnız karanlıkta yansın.',sahne:'gun',tur:'isik',alt:35,ust:50,tip:'Gündüz yanıyorsa çizgiyi indir.',neden:'Karanlığı kendisi anlıyor.'},
  {t:'oyna',q:'Pano çalışmıyor. Sinyalin kesildiği yeri onar.',sahne:'sistem',zin:[['pil','Pil'],['isiksensor','Sensör'],['arduino','Kart'],['led','Yıldız']],kop:[2],tip:'Yeşil ışıklar nerede bitiyor?',neden:'Kart yıldızlara yeniden ulaştı.'},
  {t:'oyna',boss:true,q:'İki bağlantı birden koptu! İkisini de bul.',sahne:'sistem',zin:[['pil','Pil'],['dugme','Düğme'],['isiksensor','Sensör'],['arduino','Kart'],['lamba','Pano']],kop:[0,3],tip:'Onar, sinyali tekrar gönder.',neden:'Adım adım aradın, ikisini de buldun!'}]});
@@ -73,14 +68,15 @@ dersYaz('ekg5',{v:2,title:'Görev: Bilim şenliği',gorev:{h:'Yıldız panosu',p
 kupaYaz('ek5',[
  {t:'sor',q:'Breadboard\'da aynı sütundaki delikler nasıldır?',res:'bread',opts:['Birbirine bağlı','Birbirinden ayrı'],a:0,neden:'Sütunun altında metal şerit var.'},
  {t:'oyna',q:'LED\'in kısa bacağını tak, yak.',sahne:'bread',dir:1,arti:4,eksi:7,tip:'Mavi teli izle.',neden:'Devre tamamlandı.'},
- {t:'sor',q:'Pilde 0,2 V ölçtün. Ne yaparsın?',res:'olcualeti',opts:['Pili değiştiririm','LED\'i değiştiririm'],a:0,neden:'0,2 V bitmiş pil demek.'},
+ {t:'sor',q:'Pilde 0,2 V ölçtün. Ne yaparsın?',res:'olcualeti',opts:['Pili değiştiririm','LED\'i değiştiririm'],a:0,neden:'1,5 V değerindeki bir pil için 0,2 V çok düşüktür.'},
  {t:'sor',q:'Sensörün kartla bağlantısı kopuk. Pompa çalışır mı?',sahne:'sistem',zin:SU,kop:[1],opts:[['evet','Evet'],['hayir','Hayır']],sabit:1,a:1,oynat:['git'],sure:1500,neden:'Haber karta ulaşmaz.'},
  {t:'oyna',q:'Biten pili bul, değiştir.',sahne:'pilolc',v:[0.4,1.5,1.4],tip:'En küçük sayı.',neden:'Bulundu.'},
  {t:'oyna',boss:true,q:'Sinyalin kesildiği iki yeri onar.',sahne:'sistem',zin:SU,kop:[0,2],tip:'Onar, yeniden yolla.',neden:'Sistem çalışıyor!'}]);
 
 CIZGI.ekle({
 ek13:['atolye',['Yapıştırdım ama yanmıyor!','tuh','sad','s',['led 250 1.15 tit']],['Önce tahtada deneyelim!','tik','cheer','s',['bread 210 1.15 zip','led:on 320 .8 zip']]],
-ek14:['bahce',['Tatildeyim, fesleğen kurudu!','tuh','sad','s',['saksi 250 1.1 tit']],['Kendi kendini sulasın!','virr','cheer','s',['nemsensor 176 .75 zip','arduino 250 .75 zip','pompa 324 .75 zip']]],
 ek15:['gece',['Fener neden yanmıyor?','tik','think','s',['fener 206 1 tit','soruK_ 312 .7 zip']],['Ölçelim, bulalım!','oldu','cheer','s',['olcualeti 200 1.05 zip','fener:on 312 .95 zip']]],
 ekg5:['gece',['Şenliğe iki saat kaldı!','davul','wow','s',['saat 250 1.1 sal']],['Yıldızlar yansın!','geri','cheer','s',['yildiz 176 .7 zip','yildiz 250 .9 zip','yildiz 324 .7 zip']],'Karanlıkta parlayan panoyu yetiştir!']});
+/* İçerik revizyonu: eski yayın bu düzeltilmiş derslere geri yazılmasın. */
+{const idler=new Set(['ek15','ekg5']);U.forEach(u=>u.lessons.forEach(l=>{if(idler.has(l.id))l.rev=DERS_REV+2}))}
 })();

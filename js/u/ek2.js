@@ -194,7 +194,7 @@ dersYaz('ek06',{v:2,title:'Paralel Devreler',is:'Biri sönünce öteki yansın!'
  so('Üç koldan ortadakini söktük. Kaç lamba yanar?','lambalar',{tur:'paralel',say:3},['Hiçbiri','1','2'],2,['l1'],'Öteki iki kolun yolu sağlam kaldı.','Kaç kolun yolu hâlâ tam?'),
  so('Hangi devrenin pili önce biter?','pilyaris',{solda:'seri',sagda:'paralel'},SP,1,['git'],'Paralelde her kol ayrı akım çeker. Pil daha çok çalışır.','Hangisinde lambalar daha parlak?',{sure:4000}),
  {t:'oyna',q:'Pervane dönsün, lamba sönük kalsın.',sahne:'akim',dal:[['lamba','dugme:1'],['fan','dugme']],hedef:[0,1],tip:'Her kolun kendi anahtarı var.',neden:'Kollar ayrı, her alıcıyı tek başına yönettin.'},
- so('Lambanın yanına boş bir tel taktık. Lamba ne yapar?','akim',kapat(),['Daha parlak','Aynı kalır','Söner'],2,['e1'],'Akım lambayı bıraktı, telden kestirme döndü. Pil kızardı.','Akım kolay yolu mu seçer, zor yolu mu?',Object.assign({sure:3000},GU)),
+ so('Lambanın yanına boş bir tel taktık. Lamba ne yapar?','akim',kapat(),['Daha parlak','Aynı kalır','Söner'],2,['e1'],'Tel düşük dirençli kestirme oluşturdu. Pil aşırı ısınabilir.','Boş telin direnci lambanınkinden çok daha az.',Object.assign({sure:3000},GU)),
  {t:'kelime',...GU,ad:'Kısa devre',p:'Akım alıcıya uğramadan döner. Pil çok ısınır, tehlikelidir. Asla deneme.',sahne:'akim',...kapat(),oynat:['e1'],sure:3000},
  {t:'oyna',boss:true,q:'Lamba yansın, pervane dönsün, zil sussun.',sahne:'akim',dal:[['lamba','dugme'],['fan','dugme'],['zil','dugme:1']],sag:'dugme',hedef:[1,1,0],tip:'Önce ortak yoldaki anahtara bak.',neden:'Ortak devre tamamlandı, kollar ayrı çalıştı.',sv:[{dal:[['lamba','dugme'],['fan','dugme:1'],['zil','dugme:1']],sag:''},{},{dal:[['zil','dugme:1'],['lamba','dugme'],['fan','dugme']],sag:'dugme',hedef:[0,1,1]}]}]});
 
@@ -216,4 +216,6 @@ kupaYaz('ek2',[
 
 {const u=U.find(u=>u.id==='ek2');u.guide=[{h:'Devrenin parçaları',p:'Pil enerji verir, tel yol olur, anahtar yolu birleştirir ya da ayırır. Lamba, pervane ve zil iş yapar: onlar alıcıdır.'},{h:'Seri ve paralel',p:'Seride tek yol vardır. Lamba arttıkça ışık azalır, biri çıkınca hepsi söner. Paralelde her lambanın kendi yolu vardır, hepsi tam parlar ama pil daha çabuk biter.'},{h:'Kısa devreden uzak dur',p:'Pilin iki ucunu düz telle birleştirme. Pil çok ısınır. <b>Deney için yalnız kalem pil kullan, prize asla dokunma.</b>'}];
  u.gloss=[['Devre','Elektriğin pilden çıkıp geri döndüğü kapalı yol.'],['Anahtar','Yolu birleştiren ve ayıran parça. Kapalıyken akım geçer.'],['Alıcı','Elektrikle iş yapan parça.','Lamba, pervane, zil'],['Simge','Bir parçanın kısa çizimi. Pilde uzun çizgi artıdır.'],['Seri devre','Parçalar art arda, tek yolda bağlıdır.','Eski ışık zincirleri'],['Paralel devre','Her parçanın kendi yolu vardır.','Evdeki lambalar'],['Kısa devre','Akımın alıcıya uğramadan geri dönmesi. Pil ısınır, tehlikelidir.']]}
+/* İçerik revizyonu: eski yayın bu düzeltilmiş derslere geri yazılmasın. */
+{const idler=new Set(['ek06']);U.forEach(u=>u.lessons.forEach(l=>{if(idler.has(l.id))l.rev=DERS_REV+2}))}
 })();

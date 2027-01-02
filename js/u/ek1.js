@@ -143,13 +143,13 @@ dersYaz('ek01',{v:2,title:'Elektronik Nedir?',is:'Aletler nasıl karar verir?',o
  {t:'oyna',boss:true,q:'Kurala uygun aleti kur.',sahne:'akilli',giris:'isik',cikis:'lamba',bos:['giris','cip','cikis'],sec:['ses','isik','cip','lamba','fan'],tip:'Önce olayı fark edecek sensörü seç.',neden:'Algıladı, karar verdi, yaptı!',
   sv:[{giris:'ses',cikis:'fan',bos:['giris','cikis'],sec:['ses','isik','lamba','fan']},{giris:'isik',cikis:'lamba',bos:['giris','cip','cikis'],sec:['ses','isik','cip','lamba','fan']},{giris:'dokun',cikis:'zil',bos:['giris','cip','cikis','pil'],sec:['yakin','dokun','cip','pil','zil','lamba']}]}]});
 
-dersYaz('ek02',{v:2,title:'Elektrik Akar',is:'Pildeki elektrik nereye gider?',ogren:[['devre:lamba','Akım dolaşır'],['pil','Artıdan eksiye'],['devreKopuk:lamba','Yol koparsa durur']],ex:[
+dersYaz('ek02',{v:2,title:'Elektrik Akar',is:'Akım nasıl oluşur?',ogren:[['devre:lamba','Akım dolaşır'],['pil','Artıdan eksiye'],['devreKopuk:lamba','Yol koparsa durur']],ex:[
  {t:'oyna',q:'Balonu saça sürtünce saç ne yapar?',sahne:'balon',tip:'Balonu saçın üstünde ileri geri gezdir.',neden:'Saçtan balona minik elektronlar geçti. Balon saçı çekiyor.'},
- {t:'kelime',ad:'Elektron',p:'Elektriği taşıyan minicik parçacık. Telin içinde de çok var.',sahne:'balon',oynat:['balon','balon','balon','balon','balon','balon'],ara:330,sure:2200},
+ {t:'kelime',ad:'Elektron',p:'Negatif elektrik yüklü küçük parçacık. Metalde hareket edebilir.',sahne:'balon',oynat:['balon','balon','balon','balon','balon','balon'],ara:330,sure:2200},
  ak('Pili tak, devredeki boşluğu kapat.',{dal:[['lamba']],sag:'bos',pilyok:1,tip:'Pil ve tam bir yol lazım.',neden:'Devre tamamlanınca akım oluştu.'}),
- {t:'kelime',ad:'Akım',p:'Elektriğin telde akmasıdır. Işıklı noktalar yönünü gösterir.',sahne:'akim',dal:[['lamba']],pilyok:1,oynat:['pil'],sure:3600},
+ {t:'kelime',ad:'Akım',p:'Elektrik yüklerinin hareketidir. Bu modelde noktalar akım yönünü gösterir.',sahne:'akim',dal:[['lamba']],pilyok:1,oynat:['pil'],sure:3600},
  as('Lambadan geçen akım azalır mı? Ölçerlere bak.',{dal:[['olcer','lamba','olcer']],sag:'dugme'},['Azalır','Aynı kalır'],1,['e3'],'İki ölçer aynı. Akım bitmez, pilin enerjisi azalır.','Giren kadar akım çıkmak zorunda mı?',{sure:2800}),
- as('Bir pil daha ekledik. Lamba ne yapar?',{dal:[['lamba']]},['Daha parlak','Daha sönük'],0,['ekle'],'İki pil daha güçlü iter, akım artar.','Noktalar hızlanır mı, yavaşlar mı?'),
+ as('Bir pil daha ekledik. Lamba ne yapar?',{dal:[['lamba']]},['Daha parlak','Daha sönük'],0,['ekle'],'Seri iki pilin gerilimi artar; bu lambada akım da artar.','Noktalar hızlanır mı, yavaşlar mı?'),
  {t:'kelime',ad:'Volt (V)',p:'Gerilimin birimidir. Kalem pil genellikle 1,5 volttur.',sahne:'akim',dal:[['lamba']],oynat:['ekle','cikar'],ara:1800,sure:1600},
  {t:'sec',...GU,q:'Kırık bir priz gördün. Ne yaparsın?',kart:[['bant','Bantlarım'],['yetiskin','Uzaklaşır, büyüğe söylerim'],['parmak','Yoklarım']],a:1,tip:'Priz kalem pilden çok daha güçlüdür.',neden:'Prizde 230 volt var. Ona hiç dokunulmaz.'},
  ak('Lamba tam parlasın. Kaç pil lazım?',{boss:true,dal:[['lamba']],sag:'dugme',pilmod:1,dayan:4.5,tip:'Her pil 1,5 volt ekler.',neden:'Pillerin gerilimi lambaya uydu.',sv:[{dayan:3},{dayan:4.5},{dayan:6}]})]});
@@ -158,7 +158,7 @@ dersYaz('ek03',{v:2,title:'İletkenler ve Yalıtkanlar',is:'Elektrik nelerden ge
  ak('İki kaşık var. Hangisi lambayı yakar? Dene.',{dal:[['lamba','bos']],tepsi:['kasikp','kasik'],tip:'Biri plastik, biri metal.',neden:'Biçimleri aynı. Metal olan akımı geçirdi.'}),
  kop('para','Boşluğa metal para koyduk. Lamba yanar mı?',0,'Para da metal, akımı geçirdi.','Para neyden yapılmış?'),
  {t:'kelime',ad:'İletken',p:'Elektriği kolay geçiren madde. Bütün metaller iletkendir.',sahne:'akim',dal:[['lamba']],sag:'bos:civi',pilyok:1,oynat:['pil'],sure:3000},
- {t:'kelime',ad:'Yalıtkan',p:'Elektriği geçirmeyen madde. Plastik, cam, kauçuk ve kuru tahta gibi.',sahne:'akim',dal:[['lamba']],sag:'bos:kasikp',pilyok:1,oynat:['pil'],sure:3000},
+ {t:'kelime',ad:'Yalıtkan',p:'Akımı zor geçiren madde. Kuru plastik, cam ve kauçuk gibi.',sahne:'akim',dal:[['lamba']],sag:'bos:kasikp',pilyok:1,oynat:['pil'],sure:3000},
  {t:'oyna',q:'Hangi maddeler iletken? Tahmin et, dene.',sahne:'gecirgen',seyler:['civi','silgi','kablo','tahta'],tip:'Biçimine değil, maddesine bak.',neden:'Metaller geçirdi, silgi ve tahta geçirmedi.',sv:[{seyler:['civi','silgi','para']},{seyler:['civi','silgi','kablo','tahta']},{seyler:['tahta','kasik','cam','kablo']}]},
  {t:'oyna',q:'Kablonun içini ve dışını seç, lambayı yak.',sahne:'kabloyap',ic:['plastik','bakir'],dis:['demir','plastik'],tip:'Akım içeriden geçsin, dışarı kaçmasın.',neden:'İçi iletken, dışı yalıtkan. Akım yolunda kaldı.'},
  {t:'sor',...GU,q:'Islak elle prize ve fişe neden dokunulmaz?',res:'yasak:islak',opts:['Su prizi kirletir','Islak el elektriği geçirir'],sabit:1,a:1,neden:'Musluk suyu ve vücudun elektriği geçirir. Bu çok tehlikeli.',tip:'Su ve vücudun iletken mi, yalıtkan mı?'},
@@ -182,4 +182,6 @@ kupaYaz('ek1',[
 
 {const u=U.find(u=>u.id==='ek1');u.guide=[{h:'Elektronik nedir?',p:'Elektronik aletler algılar, karar verir ve iş yapar. Kararı içlerindeki çip verir.'},{h:'Elektrik ve akım',p:'Pil elektriği iter. Yol tam bir halka olunca akım pilden çıkar, lambadan geçer, pile döner.'},{h:'İletken ve yalıtkan',p:'Metaller akımı geçirir. Plastik, cam ve kauçuk geçirmez. <b>Deney için yalnız kalem pil kullan, prize asla dokunma.</b>'}];
  u.gloss=[['Elektronik','Elektrikle algılayan, karar veren ve iş yapan aletlerin bilimi.','Telefon, bilgisayar, robot'],['Çip','Aletin küçük beyni. Bilgiyi işler, karar verir.'],['Sensör','Işığı, sesi ya da dokunmayı fark eden parça.'],['Elektron','Atomun içindeki eksi (−) yüklü minik parçacık.'],['Akım','Elektriğin telde akması. Yönü artıdan eksiye çizilir. Birimi amper (A).'],['Gerilim','Akımı iten elektriksel fark. Birimi volt (V).','Kalem pil 1,5 V'],['İletken','Elektriği kolay geçiren madde.','Bakır, demir, alüminyum, grafit'],['Yalıtkan','Elektriği geçirmeyen madde.','Plastik, kauçuk, cam, kuru tahta']]}
+/* İçerik revizyonu: eski yayın bu düzeltilmiş derslere geri yazılmasın. */
+{const idler=new Set(['ek02','ek03']);U.forEach(u=>u.lessons.forEach(l=>{if(idler.has(l.id))l.rev=DERS_REV+2}))}
 })();
