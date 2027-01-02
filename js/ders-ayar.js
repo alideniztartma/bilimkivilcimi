@@ -12,7 +12,7 @@ const MEYDAN_SURE=700;
 const ACILIS={
  kapali:['yi3','u1l2','u2l3','u3l3','u4l2','u5l4','yz3','u7l3','u8l2','u9l2','u9l4','ual3','yzk2','yzk3','yzu3','yzu4',
   'mi4','mk02','mk05','mk09','mk11','mk14','mkr2','mks3','mks4','mkc3',
-  'ei3','ei4','ek03','ek05','ek09','ek11','ek15','eka3','ekm3','ekl3'],
+  'ei3','ek03','ek05','ek09','ek11','ek15','eka3','ekm3','ekl3'],
  sira:['iki','merak','tek','serit'],
  bicim:{}};
 const acilisVar=id=>!ACILIS.kapali.includes(id);

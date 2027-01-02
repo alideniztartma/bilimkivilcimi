@@ -129,8 +129,8 @@ dersYaz('mk08',{v:2,title:'Dişli Oranı',is:'Küçük dişli büyüğü çeviri
  {t:'kelime',ad:'Dişli oranı',p:'Çıkışta kaç kat çok diş varsa, o kadar kat yavaş döner.',sahne:'oran',m:10,c:20,oynat:['tur','tur'],sure:1700},
  orS('Büyük dişli bir tur dönsün. Küçük kaç tur dönmeli?',{m:10,c:30,oynat:['tur','tur','tur']},['1 tur','2 tur','3 tur'],2,'30 ÷ 10 = 3. Küçük üç tur atınca büyük bir tur döner.','Büyüğün dişi kaç kat fazla?'),
  orS('Motor ve çıkış dişlileri aynı boyda. Motor yükü kaldırır mı?',{m:10,c:10,yuk:3,oynat:['cal'],sure:1350},EH,1,'Eşit dişli kuvveti artırmaz. Motor tek başına yetmedi.','Eşit dişliler bir şeyi değiştirir mi?'),
- orS('Çıkış dişlisi artık üç kat büyük. Motor yükü kaldırır mı?',{m:10,c:30,yuk:3,oynat:['cal'],sure:2900},EH,0,'Çıkış üç kat yavaş döndü ama döndürme gücü üç kat arttı.','Yavaş dönen dişli ne kazanır?'),
- {t:'kelime',ad:'Tork',p:'Döndürme etkisinin adı. Çıkış yavaşladıkça tork artar.',sahne:'oran',m:10,c:20,yuk:2,oynat:['cal'],sure:2600},
+ orS('Çıkış dişlisi artık üç kat büyük. Motor yükü kaldırır mı?',{m:10,c:30,yuk:3,oynat:['cal'],sure:2900},EH,0,'İdeal düzende tork üç kat artar, hız üçte bire iner. Güç artmaz.','Yavaş dönen dişli ne kazanır?'),
+ {t:'kelime',ad:'Tork',p:'Döndürme etkisidir. İdeal dişli yavaş dönerken daha yüksek tork verebilir.',sahne:'oran',m:10,c:20,yuk:2,oynat:['cal'],sure:2600},
  {t:'sec',q:'Robot yokuş çıkacak. Turuncu motor hangi dişliyi çevirsin?',kart:[['cift:bk','Küçük çıkış'],['cift:ee','Eşit çıkış'],['cift:kb','Büyük çıkış']],a:2,tip:'Yokuşta hız mı gerekir, kuvvet mi?'},
  {t:'oyna',boss:true,q:'Yükü kaldırabilecek en küçük dişliyi seç.',sahne:'disvinc',m:10,yuk:3,secim:[20,30,40],tip:'Çıkışın dişini motorun dişine böl.',neden:'30 ÷ 10 = 3 kat tork. Tam yetti!',sv:[{yuk:2,secim:[10,20,30],neden:'20 ÷ 10 = 2 kat tork. Tam yetti!'},{yuk:3,secim:[20,30,40]},{m:12,yuk:4,secim:[24,36,48],neden:'48 ÷ 12 = 4 kat tork. Tam yetti!'}]}]});
 
@@ -161,4 +161,5 @@ kupaYaz('mk3',[
  {t:'sec',q:'Motor turuncu. Hangisi yükü en güçlü çeker?',kart:[['cift:kb','Büyük çıkış'],['cift:ee','Eşit çıkış'],['cift:bk','Küçük çıkış']],a:0,tip:'En yavaş dönen çıkış hangisi?'},
  ky('Çıkış kasnağı iki kat büyük. Sağ kasnağın hızı nasıl değişir?',{bag:'kayis',m:10,c:20,sure:1600},HZ,2,'Sol 1 tur attı, sağ yarım tur döndü.','Büyük çarkın turu geç biter.'),
  {t:'mc',q:'Pedal dişlisi 40, arka dişli 20 diş. Pedal 3 tur dönerse teker kaç tur döner?',opts:['3 tur','6 tur','9 tur'],a:1,tip:'Arka dişli kaç kat küçük?',neden:'40 ÷ 20 = 2. Teker 3 × 2 = 6 tur döner.'}]);
+{const l=U.flatMap(u=>u.lessons).find(l=>l.id==='mk08');l.rev=DERS_REV+2}
 })();

@@ -104,7 +104,7 @@ dersYaz('mks3',{v:2,title:'Sağlam bağla',is:'Köşeler oynamasın diye ne yapm
 
 dersYaz('mks4',{v:2,title:'Devrilmeyen robot',is:'Ağır parçaları nereye koymalı?',ogren:[['egik:duz','Ağırlık merkezi'],['pil','Pil dengeler'],['sasi','Alçak dur']],ex:[
  {t:'oyna',q:'Kol önde ve ağır. Pili kaydır, robot devrilmesin.',sahne:'denger',sabit:[['Kol',6,3]],parca:[['Pil',6,3]],tip:'Pil kolun öbür yanına geçsin.',neden:'Pil arkada, kol önde: denge kuruldu.'},
- {t:'kelime',ad:'Ağırlık merkezi',p:'Ağırlığın toplandığı nokta. Tekerlerin arasında kalırsa robot devrilmez.',sahne:'denger',sabit:[['Kol',6,3]],parca:[['Pil',2,3]],oynat:['git'],sure:1300},
+ {t:'kelime',ad:'Ağırlık merkezi',p:'Ağırlığın etkidiği noktadır. Yere izdüşümü tabanda kalınca robot dengededir.',sahne:'denger',sabit:[['Kol',6,3]],parca:[['Pil',2,3]],oynat:['git'],sure:1300},
  {t:'sor',q:'Pili de öndeki kolun yanına koyduk. Robot devrilir mi?',sahne:'denger',sabit:[['Kol',7,3]],parca:[['Pil',6,3]],opts:['Öne devrilir','Dengede durur'],a:0,oynat:['git'],sure:1500,neden:'Siyah beyaz nokta tekerlerin önüne geçti.',tip:'Siyah beyaz nokta yeşil çizginin üstünde mi?'},
  {t:'sor',q:'Ağır pil arkada, hafif kol önde. Robot devrilir mi?',sahne:'denger',sabit:[['Kol',6,1]],parca:[['Pil',1,5]],opts:['Dengede durur','Arkaya devrilir'],a:1,oynat:['git'],sure:1500,neden:'Bu kez arka taraf ağır bastı.',tip:'Nokta hangi yana kaymış?'},
  {t:'sor',q:'İki robot aynı. Hangisi yokuşta daha zor devrilir?',opts:[['durus:genis','Alçak ve geniş'],['durus:dar','Yüksek ve dar']],a:0,neden:'Ağırlık merkezi alçaktaysa robot daha sağlam durur.',tip:'Ağır parçalar yere yakın olunca ne olur?'},
@@ -131,4 +131,6 @@ mks2:['atolye',['Eyvah, kısa kesmişim!','tuh','sad','s',['tahta 190 .8','teste
 mks3:['atolye',['Köşe oynuyor!','gum','wow','s',['kare 256 1.2 tit']],['Sıkı sıkı bağlayalım!','tik','cheer','s',['civata 180 .8 zip','kosebent 254 .9 zip','anahtar_ 326 .85 sal']]],
 mks4:['saha',['Robot yine devrildi!','gum','wow','s',['durus:dar 250 1.2 tit 112 70']],['Ağırlığı yerleştirelim!','oldu','think','s',['pil 190 .85 zip','durus:genis 298 1 - 122']]],
 mksg:['atolye',['Şasim takır takır!','patir','sad','s',['cark 200 .95 tit','sasi 304 .85 tit']],['Yenisini yapalım!','virr','cheer','s',['metre 176 .7 zip','civata 246 .7 zip','sasi 316 .85 zip']],'Çark\'a sağlam bir şasi yap!']});
+/* İçerik revizyonu: eski yayın bu düzeltilmiş derslere geri yazılmasın. */
+{const idler=new Set(['mks4']);U.forEach(u=>u.lessons.forEach(l=>{if(idler.has(l.id))l.rev=DERS_REV+2}))}
 })();

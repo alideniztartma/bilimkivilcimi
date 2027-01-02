@@ -75,7 +75,6 @@ mkg3:['saha',['Saat kulesi susmuş!','tuh','sad','s',[`<path d="M208 150V44H304V
 ei1:['gece',['Fenerim yanmıyor!','tuh','sad','s',['fener 250 1.1 tit']],['Pili bitmiş!','tik','think','s',['pilbos 194 .9 tit','ok:sag 252 .34 - 122','pildolu 312 .8 zip']]],
 ei2:['lab',['Kablo kopmuş!','patir','wow','s',['kopuk 250 1.35 tit 116']],['Dokunma, uzaklaş!','gum','think','s',['dur 220 1 zip','priz 316 .7']]],
 ei3:['lab',['Lamba neden yanmıyor?','tik','think','s',['devreKopuk 250 1.35 - 102']],['Yolu tamamlayalım!','oldu','cheer','s',['devre 250 1.35 - 102']]],
-ei4:['gece',['Işıkta uyuyamıyorum!','tuh','sad','s',['lamba:on 230 1.15 -','dsaat 324 .5']],['Düğmeye basalım!','tik','cheer','s',['dugme 206 1 zip','parmak 304 .75 sal']]],
 ei5:['atolye',['Telim kısa kaldı!','tuh','wow','s',['kablo 196 .9 tit','lamba 304 .85']],['Kaşık olur mu?','hop','think','s',['kasik 200 .95 sal','silgi 304 .8']]],
 eig:['gece',['Karanlıktan korkuyorum!','tuh','sad','s',['lamba 256 1.1']],['Gece lambası yapalım!','oldu','cheer','s',['pil 178 .7 zip','kablo 246 .65 zip','lamba:on 318 .75']],'Anka\'nın gece lambasını yak!'],
 ek01:['lab',['İçinde ne var?','tik','think','s',['hesap 204 .95','kumanda 304 .9 tit']],['Röntgenle bakalım!','vij','cheer','s',['rontgen 206 1.1 sal','cip 312 .7']]],
