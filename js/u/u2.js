@@ -198,15 +198,15 @@ window.DNG={yap,serit,ac,K,rozet,TG,so,ke,yer,o1,kul,topc,visne};
 
 /* ================= DERSLER ================= */
 const SR=[[2,0,'Üçüncü kare'],[3,0,'Dördüncü kare'],[4,0,'Beşinci kare']];
-dersYaz('u2l1',{v:2,title:'Tekrar eden adımlar',is:'Dokuz kez basmak yerine tek kart!',ogren:[['dng:4,f','Döngü: tekrarlatır'],['balon','Tekrar sayısı: tam yetmeli']],ex:[
- o1('balonpompa','Fare uçmak istiyor. Balonu pompala!',{mod:'canli',cizgi:7,tus:['p'],dogru:[[7,'p']],neden:'Aynı düğmeye yedi kez bastın.'}),
- o1('balonpompa','Balon için pompayı 9 kez çalıştır.',{cizgi:9,prg:[[2,'p']],dogru:[[9,'p']],ay:1,tip:'Artı düğmesiyle sayıyı büyüt, sonra çalıştır.',neden:'Tek kart dokuz kez çalıştı. Parmağın yorulmadı!'}),
- ke('balonpompa','Döngü','Aynı komutu senin yerine tekrarlar.',{cizgi:5,prg:[[5,'p']]}),
- so('balonpompa','Balona 5 pompa gerek. 4 kez pompalanırsa ne olur?',{cizgi:5,prg:[[4,'p']]},['Uçar','Yerde kalır','Patlar'],1,'Bir tekrar eksik kaldı, hava yetmedi.',{sabit:1,tip:'Balonu doldurmak için kaç pompa gerek?'}),
+/* Bir balon deneyi, tek kısa tanım ve robot döngüleri. */
+dersYaz('u2l1',{v:2,title:'Tekrar eden adımlar',is:'Aynı komutu tek kartla tekrarla.',ogren:[['dng:4,f','Döngü: tekrarlatır'],['dizi:f,f,f','Tekrar sayısı: tam yetmeli']],ex:[
+ o1('balonpompa','Balonu pompala, fareyi uçur.',{mod:'canli',cizgi:4,tus:['p'],dogru:[[4,'p']],neden:'Aynı düğmeye dört kez bastın.'}),
+ so('balonpompa','Balona 4 pompa gerek. 3 pompa yeter mi?',{cizgi:4,prg:[[3,'p']]},['Uçar','Yerde kalır','Patlar'],1,'Bir tekrar eksik, hava yetmedi.',{sabit:1,tip:'Balonu doldurmak için kaç pompa gerek?'}),
+ {t:'kelime',ad:'Döngü',p:'Aynı komutu belirli sayıda tekrarlar.',res:['dng:4,f']},
  yer('“İleri” 3 kez tekrar edecek. Robot nerede durur?',{harita:['R.....'],yon:1,prg:[[3,'f']]},SR,1,'Üç tekrar, üç adım. Durduğu kare sayılmaz.',{tip:'Robotun yanındaki kareden saymaya başla.'}),
  o1('dongu','Yıldıza kaç adım var? Döngüyü ayarla.',{harita:['R....*'],yon:1,prg:[[1,'f']],dogru:[[5,'f']],ay:1,sus:1,tip:'Robotun durduğu kareyi sayma.',neden:'Kaç adım varsa o kadar tekrar.',sv:[{harita:['R..*'],dogru:[[3,'f']]},{harita:['R....*'],dogru:[[5,'f']]},{harita:['R......*'],dogru:[[7,'f']]}]}),
- {t:'evet',q:'Bu iş döngüyle kısalır mı?',kart:[['hava','Sekiz kez pompala',true],['kapak','Kapağı bir kez kapat',false],['dizi:f,f,f,f','Dört kez ileri',true],['dizi:r,f','Dön, sonra ilerle',false]],tip:'Aynı adım art arda geliyor mu?'},
  o1('dongu','Robotu yıldıza götür. İki döngünün sayısını ayarla.',{boss:true,sus:1,harita:['R....','###..','###.*'],yon:1,prg:[[1,'f'],'r',[1,'f']],dogru:[[4,'f'],'r',[2,'f']],ay:1,tip:'Önce köşeye, sonra yıldıza kaç adım? Sayı rozetine dokunup seç.',neden:'Üç kartla koca yolu yazdın!',sv:[{harita:['R...','##.*'],dogru:[[3,'f'],'r',[1,'f']]},{harita:['R....','###..','###.*'],dogru:[[4,'f'],'r',[2,'f']]},{harita:['R......','####.#.','#.#.#.*'],dogru:[[6,'f'],'r',[2,'f']]}]})]});
+{const l=U.flatMap(u=>u.lessons).find(l=>l.id==='u2l1');l.rev=DERS_REV+2;l.exSlots=[0,3,2,4,5,7]}
 
 const MER=n=>Array.from({length:n+1},(_,y)=>Array.from({length:n+1},(_,x)=>x===n&&!y?'*':!x&&y===n?'R':x===n-y||x===n-y-1?'.':'#').join(''));
 dersYaz('u2l2',{v:2,title:'Döngülü robot',is:'Bir turu kur, gerisini döngü yapsın.',ogren:[['dng:3,f,s','Tur: çerçevenin içi'],['yoliz:merdiven','Tur tekrar ettikçe yol uzar']],ex:[

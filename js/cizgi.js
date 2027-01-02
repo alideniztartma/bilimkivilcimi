@@ -214,7 +214,7 @@ const st=document.createElement('style');st.id='cizgi-css';st.textContent=`
 @keyframes czSal{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes czGeri{0%{transform:translateX(-46px);opacity:.2}100%{transform:none;opacity:1}}
 @keyframes czGir{0%{transform:translateX(60px) rotate(2.4deg);opacity:0}70%{transform:translateX(-4px) rotate(-.4deg);opacity:1}100%{transform:none;opacity:1}}
-@media (prefers-reduced-motion:no-preference){.cr .lbody .ex.cz-gir{animation:czGir calc(.34s*var(--hz,1)) cubic-bezier(.2,.8,.3,1) both}.cr .lbody .ex.cz-geri{animation:czGeri calc(.4s*var(--hz,1)) cubic-bezier(.2,.8,.3,1) both}}
+@media (prefers-reduced-motion:no-preference){.cr .lbody .ex.cz-gir:not(:has(.kv-yer)){animation:czGir calc(.34s*var(--hz,1)) cubic-bezier(.2,.8,.3,1) both}.cr .lbody .ex.cz-geri:not(:has(.kv-yer)){animation:czGeri calc(.4s*var(--hz,1)) cubic-bezier(.2,.8,.3,1) both}}
 @media (orientation:portrait) and (max-width:640px){.cr .lbody .ex>.ia-w,.cr .lbody .ex>.kv-w,.cr .kv-kel>.kv-w{margin-inline:0;padding:0 5px 6px 0}.cr .ia-stage{max-height:calc(100vw/var(--o)*1.55)}
  /* Cevap paneli açılınca ders kaymasın: kare göğünden ve çimeninden biraz verir, işi biten şeritler çekilir */
  .cr .lbody .ex:has(>.kv-w .kv-perde){height:100%;min-height:0}.cr .kv-w .kv-perde{min-height:128px}}
